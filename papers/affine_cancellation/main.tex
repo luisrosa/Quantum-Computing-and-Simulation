@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\newcommand{\DoNotLoadEpstopdf}{} % All diagrams are drawn in TeX.
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{sea}{HTML}{006B65}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Affine cancellation and normalized quotients of quantum histories},pdfauthor={L. F. Rosario Freytes},
+  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Affine cancellation}
+\fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Affine cancellation and normalized quotients\\of quantum histories}
+\author{L. F. Rosario Freytes}
+\date{Research draft, 25 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \begingroup\raggedright
+  {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
+  {\large\itshape Rank bounds, explicit obstructions, and certified reduction\par}
+  \vspace{.7em}
+  {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+  \endgroup\vspace{.4em}}
+\makeatother
+\renewenvironment{abstract}{\small\noindent\textbf{Abstract.}\enspace}{\par\medskip}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\begin{document}
+\maketitle
+\begin{abstract}
+If I cancel opposite signs at each output of a quantum circuit, can
+I write the remaining sum with fewer history bits and the usual
+normalization? For an affine involution that pairs histories this way,
+a translation orthogonality condition called balance suffices. A
+displacement of rank $r$ removes $2r$ bits, preserves every endpoint
+amplitude and balance, and never increases the phase degree.
+
+The rank is at most the degree. For cubics, rank one recovers
+common-radical reduction. I give examples of ranks two and three
+with zero common cubic radical. Conversely, $\Tr(ab^3)$ over a binary
+field of odd dimension $m\ge5$ gives a point mass at $b=0$ but admits
+no productive global affine move in these coordinates. An
+endpoint-preserving polynomial cancellation fixing exactly this
+fiber has minimum degree $m-2$.
+
+At fixed degree I can verify a proposed move and construct its
+quotient in polynomial time. For cubics I can also compute the space of rank-one
+directions and recognize separated copies of a rank-three block.
+With $d$ hidden bits left, exact parity evaluation and exact sampling
+each take $2^d$ times polynomial work.
+\end{abstract}
+
+\tableofcontents
+
+\input{papers/affine_cancellation/sections/01_problem.tex}
+\input{papers/affine_cancellation/sections/02_affine.tex}
+\input{papers/affine_cancellation/sections/03_quotient.tex}
+\input{papers/affine_cancellation/sections/04_radical.tex}
+\input{papers/affine_cancellation/sections/05_obstruction.tex}
+\input{papers/affine_cancellation/sections/06_certificates.tex}
+\input{papers/affine_cancellation/sections/07_implementation.tex}
+
+\appendix
+\input{papers/affine_cancellation/sections/08_gauss.tex}
+\input{papers/affine_cancellation/sections/09_field_proofs.tex}
+\input{papers/affine_cancellation/sections/10_counting_boundary.tex}
+\input{papers/affine_cancellation/sections/11_implementation_details.tex}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{montanaro}
+A. Montanaro,
+\emph{Quantum circuits and low-degree polynomials over $\mathbb F_2$},
+Journal of Physics A: Mathematical and Theoretical
+\textbf{50}, 084002 (2017).
+\href{https://arxiv.org/abs/1607.08473}{arXiv:1607.08473};
+\href{https://doi.org/10.1088/1751-8121/aa565f}{doi:10.1088/1751-8121/aa565f}.
+
+\bibitem{amy}
+M. Amy and L. S. Stinchcombe,
+\emph{Polynomial-Time Classical Simulation of Hidden Shift Circuits via
+Confluent Rewriting of Symbolic Sums},
+Quantum \textbf{9}, 1926 (2025).
+\href{https://arxiv.org/abs/2408.02778}{arXiv:2408.02778};
+\href{https://doi.org/10.22331/q-2025-12-02-1926}
+{doi:10.22331/q-2025-12-02-1926}.
+
+\bibitem{amy-balanced}
+M. Amy, \emph{Complete equational theories for the sum-over-paths
+with unbalanced amplitudes}, EPTCS \textbf{384}, 127--141 (2023).
+\href{https://doi.org/10.4204/EPTCS.384.8}{doi:10.4204/EPTCS.384.8}.
+
+\bibitem{vilmart}
+R. Vilmart, \emph{Rewriting and completeness of sum-over-paths
+in dyadic fragments of quantum computing}, Logical Methods in
+Computer Science \textbf{20}(1), article 20 (2024).
+\href{https://lmcs.episciences.org/13200}{Journal article}.
+
+\bibitem{gold}
+R. Gold,
+\emph{Maximal recursive sequences with 3-valued recursive cross-correlation
+functions (Corresp.)},
+IEEE Transactions on Information Theory \textbf{14}(1), 154--156 (1968).
+\href{https://doi.org/10.1109/TIT.1968.1054106}{doi:10.1109/TIT.1968.1054106}.
+
+\bibitem{bgl}
+S. Bravyi, D. Gosset and Y. Liu,
+\emph{How to simulate quantum measurement without computing marginals},
+Physical Review Letters \textbf{128}, 220503 (2022).
+\href{https://doi.org/10.1103/PhysRevLett.128.220503}{doi:10.1103/PhysRevLett.128.220503}.
+\end{thebibliography}
+\end{document}

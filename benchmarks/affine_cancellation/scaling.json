@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "experiment": "separated rank-three cores; unannotated ANF component recognition",
+  "python": "3.14.3",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "command": "python benchmarks/affine_cancellation/run_scaling.py",
+  "claims": [
+    "Each displayed instance has zero common cubic radical.",
+    "The restricted syntactic finder discovers and verifies all block cancellations.",
+    "No full-history enumeration is used by generation, recognition, quotient construction, or final readout."
+  ],
+  "nonclaims": [
+    "No complete rank-two or rank-three search is implemented.",
+    "These constructed examples do not benchmark against all existing path-sum or circuit simplifiers.",
+    "Finite timings do not establish novelty or an asymptotic bound."
+  ],
+  "rows": [
+    {
+      "blocks": 1,
+      "history_dimension": 6,
+      "hidden_dimension": 3,
+      "anf_monomials": 9,
+      "common_cubic_radical_dimension": 0,
+      "found_verified_moves": 1,
+      "terminal_history_dimension": 0,
+      "terminal_hidden_dimension": 0,
+      "terminal_parity": "1",
+      "radical_seconds": 2.358399797230959e-05,
+      "find_verify_reduce_seconds": 0.00012750003952533007
+    },
+    {
+      "blocks": 2,
+      "history_dimension": 12,
+      "hidden_dimension": 6,
+      "anf_monomials": 18,
+      "common_cubic_radical_dimension": 0,
+      "found_verified_moves": 2,
+      "terminal_history_dimension": 0,
+      "terminal_hidden_dimension": 0,
+      "terminal_parity": "1",
+      "radical_seconds": 2.4875043891370296e-05,
+      "find_verify_reduce_seconds": 0.0010812089312821627
+    },
+    {
+      "blocks": 4,
+      "history_dimension": 24,
+      "hidden_dimension": 12,
+      "anf_monomials": 36,
+      "common_cubic_radical_dimension": 0,
+      "found_verified_moves": 4,
+      "terminal_history_dimension": 0,
+      "terminal_hidden_dimension": 0,
+      "terminal_parity": "1",
+      "radical_seconds": 5.312496796250343e-05,
+      "find_verify_reduce_seconds": 0.003373833023943007
+    },
+    {
+      "blocks": 8,
+      "history_dimension": 48,
+      "hidden_dimension": 24,
+      "anf_monomials": 72,
+      "common_cubic_radical_dimension": 0,
+      "found_verified_moves": 8,
+      "terminal_history_dimension": 0,
+      "terminal_hidden_dimension": 0,
+      "terminal_parity": "1",
+      "radical_seconds": 0.0001763750333338976,
+      "find_verify_reduce_seconds": 0.014156874967738986
+    },
+    {
+      "blocks": 16,
+      "history_dimension": 96,
+      "hidden_dimension": 48,
+      "anf_monomials": 144,
+      "common_cubic_radical_dimension": 0,
+      "found_verified_moves": 16,
+      "terminal_history_dimension": 0,
+      "terminal_hidden_dimension": 0,
+      "terminal_parity": "1",
+      "radical_seconds": 0.0006028750212863088,
+      "find_verify_reduce_seconds": 0.08695779100526124
+    }
+  ]
+}

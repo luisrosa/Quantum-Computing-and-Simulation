@@ -1,0 +1,121 @@
+\section{Recovering one Gaussian from collective access}
+\label{m5:sec:recognition}
+
+Even the two terms in $(|+\rangle+|-\rangle)/\sqrt2$ have full
+support, while their sum is $|0\rangle$. If someone gives me a much
+longer list, how do I tell whether it too reduces to one Gaussian?
+I first recover the affine hull of the support of the \emph{sum}.
+A few amplitudes then determine the only possible quadratic phase.
+
+\begin{theorem}[Complete single-Gaussian recognition]
+\label{m5:thm:recognition}
+Given an explicit $J$-atom Gaussian sum, a deterministic algorithm decides
+whether it is zero or one Gaussian in the supplied coordinates, and constructs
+the atom on success. It uses $O((n+1)^2)$ affine-mass queries,
+$O((n+1)^2)$ point queries, and one candidate overlap. Its bit work is
+polynomial in the explicit input, with
+$O((n+1)^2(J+1)^2)$ Gauss calls.
+\end{theorem}
+\begin{proof}
+Compute $M_v(\F^n)$ and return zero if it vanishes. Otherwise follow a
+positive-mass child at each prefix. At most $n$ child queries find an
+address $a$ with $v(a)\ne0$.
+
+Maintain the affine span $S=a+\operatorname{span}(b_1,\ldots,b_r)$ of
+nonzero-support addresses already found. If $M_v(S)=M_v(\F^n)$,
+the support is contained in $S$, and $S$ is its exact affine hull.
+Otherwise, for any prefix cylinder $D$, its mass outside $S$ is
+\[
+ M_v(D\setminus S)=M_v(D)-M_v(D\cap S).
+\]
+Both right-hand sets are affine. Descending by positive outside mass finds
+a new nonzero-support point outside $S$. Its difference from $a$ increases
+the span dimension. At most $n$ enlargements, each requiring $O(n+1)$
+queries, recover the exact support hull.
+
+Write the hull as $S=a+B\F^r$, with $B$ injective, and set
+$\kappa=v(a)\ne0$. If the function is Gaussian, its support is all of
+$S$ and its values are $\kappa(-1)^{q(t)}$ with $q(0)=0$ and
+$\deg q\le2$. Query $v(a+Be_i)$ and $v(a+B(e_i+e_j))$. Reject unless
+each is $\kappa$ or $-\kappa$. If their signs are respectively
+$(-1)^{f_i}$ and $(-1)^{f_{ij}}$, the only possible phase is
+\[
+ q(t)=\sum_i f_it_i+\sum_{i<j}(f_{ij}+f_i+f_j)t_it_j.
+\]
+Construct this candidate $g$ on $S$. Finally compute
+\[
+ \|v-g\|^2=M_v(\F^n)+\kappa^2 2^r-2\langle v,g\rangle.
+\]
+Accept if this residual vanishes. The hull, scalar and quadratic
+samples determine the only possible Gaussian, so a positive residual
+excludes every Gaussian. Proposition~\ref{m5:prop:queries} gives the
+query counts.
+\end{proof}
+
+Treating the indices of an open kernel as one register gives the
+same equality test. An arbitrarily small perturbation can change
+the support hull, so finding the nearest Gaussian would require
+another argument.
+
+When does it pay to run this test during a circuit? The next lemma
+identifies the gates that can grow the list.
+
+\begin{lemma}[Literal gate updates]
+\label{m5:lem:gates}
+An affine reversible gate, $Z$, $CZ$, or $H$ sends one real Gaussian to
+one Gaussian or zero. A $CCZ$ on distinct bits sends one atom to a sum of
+at most two atoms. These updates take polynomial time and retain all
+scalars. For a normalized Hadamard, use the fixed field $\K(\sqrt 2)$
+if necessary, or keep its normalization separate as below.
+\end{lemma}
+\begin{proof}
+Affine reversible gates substitute an affine map. The diagonal gates
+$Z,CZ$ add a linear or quadratic Boolean phase. On the Hadamard bit,
+\[
+ (H_jg)(x_{\ne j},y)=2^{-1/2}
+   \sum_{s\in\F}(-1)^{sy}g(x_{\ne j},s),
+\]
+an open Gaussian sum covered by Lemma~\ref{m5:lem:gauss}. Finally,
+\[
+ CCZ_{ijk}=I-2\Pi_{x_i=x_j=x_k=1}.
+\]
+The second term intersects the atom support with three affine equations.
+This proves the two-term update, including the scalar $-2$.
+\end{proof}
+
+For literal circuits, a useful exact arithmetic convention avoids a square
+root in each update. Replace every Hadamard by its integer kernel and count
+the processed Hadamards $h$. The represented numerator is
+$w=2^{h/2}\psi$, and all its actual amplitudes are integers, with
+$\|w\|^2=2^h$ for a normalized basis-input circuit. A physical probability
+or expectation numerator is divided by $2^h$. The convention does not alter
+support, Gaussianity, or exact matrix rank.
+
+\begin{corollary}[Gaussian return discovery]
+\label{m5:cor:returns}
+For a basis-input circuit over these gates, let $k$ be the largest number
+of $CCZ$ gates between consecutive actual one-Gaussian prefixes, including
+the initial and final tails. An exact Gaussian-list algorithm discovers the
+returns, evaluates a selected parity in $4^k\poly(N)$ work, and retains at
+most $2^k$ atoms. A supplied cap $K$ gives a complete test of $k\le K$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{m5:lem:gates}, and run
+Theorem~\ref{m5:thm:recognition} after every $CCZ$. A successful test
+resets the list to one atom. A real Clifford and its inverse preserve
+Gaussianity, so a return cannot occur unnoticed inside a Clifford stretch.
+After $j$ successive $CCZ$ updates without a reset, the list has at most
+$2^j$ atoms. Each recognition costs $4^j\poly(N)$. There are at most $N$ gates. Parity
+readout inserts a linear sign in the pairwise Gauss calculation.
+
+At a cap $K$, process and recognize the $K$th gate after a reset. If a
+further $CCZ$ remains before another recognized return, stop before
+expanding it. The preceding complete negative tests show that the next
+return, or final tail, has gap at least $K+1$. Conversely $k\le K$
+precludes this stop. Exceeding the cap leaves the parity undecided.
+
+Between resets, integer Hadamards and the factors $-2$ increase branch
+numerator magnitudes by at most an exponential with polynomial exponent.
+At a reset the new scalar is an actual numerator amplitude, whose bit
+length is bounded by $O(N)$. The cost bound includes these coefficient bits.
+\end{proof}

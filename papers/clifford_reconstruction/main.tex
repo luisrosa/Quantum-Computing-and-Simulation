@@ -1,0 +1,982 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\newcommand{\DoNotLoadEpstopdf}{} % All diagrams are drawn in TeX.
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{sea}{HTML}{006B65}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Relative Clifford contractions and certified reconstruction of circuit expectations},pdfauthor={L. F. Rosario Freytes},
+  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Clifford reconstruction}
+\fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Relative Clifford contractions and certified\\reconstruction of circuit expectations}
+\author{L. F. Rosario Freytes}
+\date{Research draft, 25 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \begingroup\raggedright
+  {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
+  \vspace{.7em}
+  {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+  \endgroup\vspace{.4em}}
+\makeatother
+\renewenvironment{abstract}{\small\noindent\textbf{Abstract.}\enspace}{\par\medskip}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Cl}{\operatorname{Cliff}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much does the number of non-Clifford rotations tell me about the
+cost of computing one expectation? I give a circuit with $9s+1$ such
+rotations at zero for which the response has Fourier degree two.
+Conjugation by the propagated observable exchanges pairs of axes,
+so equal angles cancel. At most one non-Clifford expansion per branch
+remains. More generally, for Clifford circuits with $m$ affine-angle
+Pauli rotations, I bound the cost of computing the value and derivatives
+through order $r$ at $M$ grid points. With a cap of $K$ expansions per
+branch, the cost is $M2^{K+1}\binom{2m+r}{r}$ times polynomial bit
+work, including failed attempts. I reconstruct the expectation at zero
+from the surviving data. At fixed sample accuracy a Hermite grid
+tolerates a bounded number of missing nodes. At Fourier degree
+$D\ge1$, any $2D+1$ distinct successful grid values suffice for error
+$\varepsilon$ if I can request
+$O(D\log M+\log(D/\varepsilon))$ bits of accuracy. In both cases I
+certify the error using the weights actually computed.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose I want one number, $\langle x|U^\dagger ZU|x\rangle$.
+How much of the circuit do I need to simulate? If the last rotation
+commutes with $Z$, its two copies cancel. Now suppose I have moved
+$Z$ backwards through part of the circuit and obtained a Clifford
+operator $O$. What if conjugation by $O$ exchanges two commuting
+Pauli axes? Neither rotation need commute with $O$. Still, their
+product drops out if the angles agree. Otherwise only the difference
+matters.
+
+In Example~\ref{m3:ex:cosine} the two axes are $X_u$ and $X_u Z_v$.
+I can add as many such pairs on fresh qubits as I like. At zero the
+circuit has $9s+1$ non-Clifford rotations for $s$ pairs, yet the
+expectation as a function of the angle parameter is a single cosine,
+up to a sign. What should I count instead? As I move the observable
+backwards it can become a sum of Clifford operators. I test for
+cancellation separately on each term and count the non-Clifford
+expansions left on the most expensive branch. In this example there
+is at most one.
+
+Now let each angle depend affinely on $\theta$, with integer slope.
+If the calculation at zero is expensive, can I use values at other
+angles? I have to produce enough samples of the same function
+$E(\theta)$ and know them accurately enough to recover $E(0)$.
+A low Fourier degree says little about the cost of a single sample.
+Set every slope to zero. I now have a constant function and repeat
+the original calculation at every node.
+
+Theorem~\ref{m3:thm:combined} puts the two costs together.
+If even one required branch exceeds the cap, I discard that node
+and count the work already spent there. I call the missing sample an
+\emph{erasure}. For the cosine, five values suffice. If I also compute
+the slope at each node, three nodes suffice
+(Figure~\ref{m3:fig:cosine}). Whether that saves work depends on what
+it costs to compute the slopes.
+
+\paragraph{Where does the circuit enter?}
+Sections~\ref{m3:sec:fold} and~\ref{m3:sec:jets} give the degree
+bound and the cost of a sample. If I already have samples and a
+degree bound, I can start in Section~\ref{m3:sec:reconstruction}.
+There the question is how much the interpolation amplifies errors
+at the nodes that survived.
+
+\paragraph{Relation to established methods.}
+Clifford simulation and binary quadratic forms for stabilizer
+amplitudes are standard~\cite{dehaene,aaronson}. I keep the global
+phase of each term because it affects the sum.
+Appendix~\ref{m3:sec:primitives} gives the arithmetic.
+Conjugating Pauli axes through Clifford gates and merging
+rotations are familiar compiler operations, for example in
+\texttt{staq}~\cite{staq}. Here I apply them to $V^\dagger O V$
+separately for each Clifford term $O$ of one propagated observable.
+The cost depends on what remains on each branch.
+
+Begu\v{s}i\'c, Hejazi and Chan truncate a growing Pauli expansion
+in the Heisenberg picture~\cite{begusic}. Meyer et al.\ compute
+Taylor coefficients at Clifford points to approximate a nearby
+response~\cite{meyer}. In my calculation a node can have
+non-Clifford residuals. If a branch exceeds the cap, I discard
+the whole node. Otherwise I retain every term through the requested
+derivative order at that node. I do not evaluate the truncated
+Taylor series at the target.
+
+Suppose I already have the samples. Wierichs et al.\ show how to
+recover the full response from $2D+1$ distinct values for integer
+frequencies bounded by $D$~\cite[Section~3.1]{wierichs}.
+Simon et al.\ study interpolation from black-box circuit
+evaluations~\cite{simon}. Using values and slopes on a uniform
+grid is also classical~\cite{berrut}. Poghosyan~\cite{poghosyan}
+treats higher derivatives on an equidistant grid. Del Prete~\cite{delprete}
+studies missing data in oversampling formulas on the real line.
+Here the grid is finite and periodic, and an unsuccessful circuit
+evaluation erases all the derivatives at that node.
+The question here is whether
+the data I can afford to produce still determine $E(0)$ to the
+requested accuracy. Theorem~\ref{m3:thm:combined} includes the
+failed evaluations and the precision needed at the surviving nodes.
+
+\section{Input model and the combined guarantee}\label{m3:sec:model}
+
+\subsection{Words, phases and arithmetic}
+
+On $n$ qubits write a Hermitian Pauli as
+\[
+ P=(-1)^s\ii^{x\cdot z}X^xZ^z,
+ \qquad x,z\in\F^n,\quad s\in\F,
+\]
+where the exponent $x\cdot z$ in this display is the integer overlap count.
+Two labels commute exactly when $x\cdot z'+z\cdot x'=0$ in $\F$.
+For $\alpha\in\R$, set $R_P(\alpha)=\exp(-\ii\alpha P)$.
+I absorb a Pauli sign into both angle parameters using
+$R_{-P}(\alpha+\nu\theta)=R_P(-\alpha-\nu\theta)$. Thus every rotation axis
+$P_l$ below is canonical ($s=0$). The designated observable may retain its sign.
+A Clifford word is an explicit product of $H,S,X,Z$, controlled-$X$,
+controlled-$Z$ and swap gates, together with an eighth-root global phase.
+In an operator product the rightmost factor acts first.
+
+The input is
+\begin{equation}\label{m3:eq:word}
+ U(\theta)=C V_B(\theta)\cdots V_1(\theta)C_{\rm in},\qquad
+ V_j(\theta)=\prod_{l\in I_j} R_{P_l}(\alpha_l+\nu_l\theta).
+\end{equation}
+Here $C,C_{\rm in}$ are supplied Clifford words, each $I_j$ is a consecutive
+commuting block, $\alpha_l/\pi\in\Q$, and $\nu_l\in\mathbb Z$.
+I check commutation within each block using the binary labels.
+One can always take singleton blocks or group consecutive commuting gates
+greedily.  The number of rotations is $m=\sum_j|I_j|$.
+The input also supplies a basis address $x\in\F^n$ and a designated Hermitian
+Pauli $Z$.  A stabilizer-prepared input is represented by $C_{\rm in}|x\rangle$.
+The selected scalar is
+\begin{equation}\label{m3:eq:target}
+ E(\theta)=\langle x|U(\theta)^\dagger ZU(\theta)|x\rangle.
+\end{equation}
+It is real and lies in $[-1,1]$. The cost bound uses the specified
+preparation and observable. Arbitrary succinct descriptions of either
+would require a separate bound.
+
+Let $N$ include all qubit addresses, gate descriptions, rational numerators and
+denominators, integer frequencies, and the input address.  Exact tests involving
+rational multiples of $\pi$ are performed by rational arithmetic.  Sine and
+cosine values are enclosed to requested accuracy.  A frequency's bit length
+controls local arithmetic, while its magnitude contributes to interpolation
+degree.  A polynomial-length binary encoding of a very large frequency does not
+make a grid of that frequency polynomial in $N$.
+
+Since
+\[
+ R_P(\alpha+\nu\theta)=\cos(\alpha+\nu\theta)I
+                         -\ii\sin(\alpha+\nu\theta)P,
+\]
+the Fourier frequencies of a rotation lie in $\{-\nu,\nu\}$.  Matrix
+multiplication adds frequencies.  Consequently a syntactic degree bound is
+\[
+ D_{\rm raw}=2\sum_{l=1}^m|\nu_l|.
+\]
+A smaller certified bound $D$ may be obtained by
+Proposition~\ref{m3:prop:bandwidth}.  For either valid bound,
+\begin{equation}\label{interp:eq:trig}
+ E(\theta)=\sum_{k=-D}^D c_k\e^{\ii k\theta},\quad
+ c_{-k}=\overline{c_k},\quad |E(\theta)|\le1,\quad |c_k|\le1.
+\end{equation}
+The last inequality follows from
+$c_k=(2\pi)^{-1}\int_0^{2\pi}E(\theta)\e^{-\ii k\theta}\,d\theta$.
+This degree claim requires affine angles and integer frequencies.  It does not
+hold for arbitrary parameter functions.
+
+\subsection{The output and resource cap}
+
+At a supplied anchor $\theta_*$, the evaluator maintains terms consisting of a
+Clifford word, a scalar, a Taylor order, and a defect count.  A non-Clifford
+constant rotation is expanded into its two Pauli terms and increments that
+branch's count by one.  A Clifford constant rotation is retained as one Clifford
+word and does not increment the count.  A fallback single-gate conjugation has
+two sides and can therefore incur two defects.  Relative folding is tested
+separately on each current Clifford term.
+
+\begin{definition}[Capped evaluation and erasure]\label{m3:def:erasure}
+For a nonnegative integer $K$, capped evaluation stops and returns an erasure
+when a branch would exceed $K$ defects.  Otherwise it returns certified
+intervals for every requested derivative.  An erasure contains no approximation
+claim about the omitted value.  Additional explicit work or precision caps may
+also produce erasures.
+\end{definition}
+
+For $D>0$, the \emph{jet of order $r$} at $\theta_*$ in the next theorem
+is the list $E^{(q)}(\theta_*)/D^q$ for $0\le q\le r$, with $\theta$
+in radians. At order zero this is just a value. Increasing $r$ gives
+more data at one point. Increasing the cap $K$ lets me follow more
+expansions on each branch. These choices enter the work bound
+differently.
+
+\begin{theorem}[Capped relative reconstruction]\label{m3:thm:combined}
+Fix an input \eqref{m3:eq:word}, a certified degree $D\ge1$, integers
+$r,K\ge0$, accuracies $0<\eta,\zeta\le1$, and $M$ half-shifted nodes
+\[
+ \theta_j=2\pi(j+\tfrac12)/M,\qquad 0\le j<M.
+\]
+Put $d=2D+1$ and $\kappa_r=[\sqrt{r+1}(r+1)^r]^{-1}$, with $1^0=1$.
+There is a deterministic capped procedure which attempts all normalized jets
+through order $r$ with pointwise absolute error at most $\eta$.
+Its total evaluation work, including erasures, is at most
+\begin{equation}\label{m3:eq:combinedcost}
+ M2^{K+1}\binom{2m+r}{r}
+ \poly\!\left(N,m,r,K,\log(1/\eta),
+               \log(2+\max_l|\nu_l|),\log(2+D),\log(2+M)\right).
+\end{equation}
+If the actual number $b$ of erased nodes satisfies
+\begin{equation}\label{m3:eq:coverage}
+ M(r+1)\ge d,\qquad \frac{b(r+1)d}{M}\le\frac{\kappa_r^2}{2},
+\end{equation}
+then reconstruction returns an estimate obeying
+\begin{equation}\label{m3:eq:combinederror}
+ |\widehat E(0)-E(0)|
+ \le \frac{\sqrt{2d(r+1)}}{\kappa_r}\eta+\zeta,
+\end{equation}
+where $\zeta>0$ is a separately charged reconstruction error.
+For fixed $r$, reconstruction has polynomial bit cost in the explicit
+dimensions $D,M$, input precision and $\log(1/\zeta)$.
+Thus fixed $r$, $K=O(\log N)$, polynomial $D,M$, and
+inverse-polynomial $\eta,\zeta$ give polynomial total work under
+\eqref{m3:eq:coverage}.
+
+If $r=0$, any $d$ distinct successful nodes suffice for the alternative bound
+\begin{equation}\label{m3:eq:arbitrary-combined}
+ |\widehat E(0)-E(0)|\le dM^{d-1}\eta+\zeta
+\end{equation}
+in polynomial bit work in $N,D,M,\log(1/\eta),\log(1/\zeta)$.
+For an additive target $\varepsilon$, choosing
+$\eta\le\varepsilon/(2dM^{d-1})$ and
+$\zeta\le\varepsilon/2$ requires
+$O(D\log M+\log(D/\varepsilon))$ accuracy bits.  The same
+evaluation bound \eqref{m3:eq:combinedcost} charges all attempted
+nodes at that precision.  The implementation uses the stable grid.
+When $D=0$, one certified value suffices.  If the selected method fails
+its test, we report an erasure.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{anchor:thm:jets} supplies each capped jet and charges its failed
+branches.  Run it at all $M$ nodes.  The rational anchors have polynomial
+description length in $\log M$.  Count the failures and check
+\eqref{m3:eq:coverage} by exact rational arithmetic.
+Theorem~\ref{anchor:thm:hermite} gives \eqref{m3:eq:combinederror}
+and the stable reconstruction cost.  In the order-zero mode,
+Theorem~\ref{m3:thm:arbitrary-erasures} supplies
+\eqref{m3:eq:arbitrary-combined}; requesting its stated node
+accuracy in the same capped evaluator gives the displayed
+all-node work.  Structural Clifford and defect tests use exact
+rational angles and do not change when arithmetic precision
+increases.  A numerical precision cap must allow that increase;
+otherwise the node is erased.  When $D=0$ the function is constant, so
+any successful value gives $E(0)$ to the requested accuracy.
+\end{proof}
+
+For a promised sign decision $|E(0)|\ge\gamma$, choose the right side of
+\eqref{m3:eq:combinederror} below $\gamma$.  This gives a decision procedure on
+the checked input regime.  If a circuit is synthesized approximately into
+this input model, its separately proved expectation error must be added.
+
+\paragraph{What enters the cost?}
+The table separates the work of producing samples from the work of
+combining them.
+\begin{center}
+\begin{tabular}{@{}p{0.28\linewidth}p{0.66\linewidth}@{}}
+\toprule
+Resource or interface & What the theorem charges or requires\\
+\midrule
+Circuit and deformation & The complete explicit input length $N$, including
+signed-axis normalization, rational constants, and integer frequencies.\\
+Bandwidth and nodes & The actual magnitude $D$ and every attempted node
+among $M$; their short binary encodings do not replace these dimensions.\\
+Jets and failures & All Taylor allocations through order $r$, every
+expanded branch, and all work spent at nodes eventually erased.\\
+Anchors and precision & A separate anchor's full rational bit length,
+outward scalar arithmetic, and the chosen reconstruction error $\zeta$.\\
+Reconstruction & The stable Hermite bound, or at least $2D+1$
+order-zero successes with the explicitly higher precision;
+every returned combination has a checked residual certificate.\\
+Implementation & The code computes jets, uses the stable grid and
+checks $\ell^1$ residuals.  Arbitrary-node interpolation, the Parseval
+bound and interval optimization are proved below.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The input specifies one deformation and one budget.  Searching over
+several choices requires counting all the attempts.
+
+\section{Relative contraction and effective bandwidth}\label{m3:sec:fold}
+
+What cancels when I move a block $V$ past a Clifford operator $O$?
+The axes in $V$ commute with each other. So do the axes in
+$OVO^\dagger$. To collect the two lists by axis I also check
+commutation \emph{between} the lists.
+
+\begin{theorem}[Relative Clifford block fold]\label{anchor:thm:fold}
+Let $O$ be a supplied Clifford operator and
+$V(\theta)=\prod_lR_{P_l}(\alpha_l+\nu_l\theta)$ a commuting block.
+Suppose the original axes $P_l$ and the transported axes $OP_lO^\dagger$
+commute jointly.  Write $OP_lO^\dagger=\epsilon_lP'_l$ using canonical
+Hermitian axes and $\epsilon_l\in\{-1,1\}$.  For each distinct canonical axis
+$Q$ in their union put
+\[
+ \beta_Q(\theta)=
+ \sum_{l:P'_l=Q}\epsilon_l(\alpha_l+\nu_l\theta)
+ -\sum_{l:P_l=Q}(\alpha_l+\nu_l\theta).
+\]
+Then
+\begin{equation}\label{m3:eq:fold}
+ V(\theta)^\dagger OV(\theta)
+       =\left(\prod_Q R_Q(\beta_Q(\theta))\right)O.
+\end{equation}
+The test and the residual angles are computable in polynomial bit work.
+At an anchor where at most $k$ residual angles are not multiples of $\pi/4$,
+the result is an explicit sum of at most $2^k$ Clifford words.  If every residual
+angle is a constant multiple of $\pi/4$ as a function of $\theta$, the block
+folds into one constant Clifford word for all parameters.
+\end{theorem}
+
+\begin{proof}
+Use $V^\dagger OV=V^\dagger(OVO^\dagger)O$ and
+$OR_P(\alpha)O^\dagger=R_{OP O^\dagger}(\alpha)$.
+The joint commutation hypothesis permits combining both products axis by axis.
+Their angles add with exactly the signs displayed above.  Binary conjugation
+with sign tracking computes each transported axis and all commutation tests.
+Rational angle arithmetic computes each constant part, and integer arithmetic
+computes each frequency.  At the anchor, keep each Clifford rotation as one
+word by Lemma~\ref{m3:lem:amplitude}.  For each other factor use
+\[
+ R_Q(\beta)=\cos\beta\,I-\ii\sin\beta\,Q.
+\]
+There are at most two choices per such factor.  The constant case needs no
+expansion and retains no parameter dependence.
+\end{proof}
+
+I repeat the test for each current Clifford word. When it fails,
+I process one rotation at a time and expand the two sides of
+$R_P(-\alpha)OR_P(\alpha)$ separately.
+
+An angle can be Clifford at one value of $\theta$ and vary with
+$\theta$. To lower the degree bound I need to track the dependence
+on $\theta$ even at such a point.
+
+\begin{proposition}[Certified effective bandwidth]\label{m3:prop:bandwidth}
+Starting from $O=C^\dagger ZC$, repeatedly apply parameter-independent Clifford
+folds to a suffix of the backward computation.  If the remaining rotations have
+frequencies $\nu_l$, then
+\[
+ D_{\rm eff}\le2\sum_{l\ \mathrm{remaining}}|\nu_l|.
+\]
+If the next block also passes the joint commutation test and leaves residual
+frequencies $\omega_Q$, a valid sharper bound is
+\begin{equation}\label{m3:eq:effective}
+ D_{\rm eff}\le\sum_Q|\omega_Q|
+                  +2\sum_{l\ \mathrm{earlier}}|\nu_l|.
+\end{equation}
+These are syntax-derived certificates requiring no unknown Fourier coefficient
+or target value.
+\end{proposition}
+
+\begin{proof}
+Every removed suffix has been replaced by an equal constant Clifford word.
+Its operator norm remains one.  Each remaining conjugation adds at most twice
+its rotation frequency magnitude to the Fourier support.  For the sharper
+bound, use \eqref{m3:eq:fold}: each residual rotation appears once, so it adds
+only $|\omega_Q|$.  Earlier conjugations still appear on both sides.
+The fixed preparation Clifford introduces no frequency.  All transformations
+and frequency sums are explicit.  In particular, the resulting bound can be
+zero even when evaluating that constant response is expensive.
+\end{proof}
+
+Changing the observable can change the degree bound even for the same circuit.
+
+\section{Capped values and Taylor jets}\label{m3:sec:jets}
+
+Knowing that a rotation is Clifford at the sampling point tells me
+how to handle its constant term. What happens when I differentiate it?
+
+Fix an anchor $\theta_*$ that is a rational multiple of $\pi$ and put
+$z=\theta-\theta_*$.  Let $B_*$ be the bit length of the supplied rational
+$\theta_*/\pi$, charged separately from the circuit description.
+For an affine residual angle,
+\begin{equation}\label{m3:eq:taylorfactor}
+ R_Q(\beta+\omega z)=R_Q(\beta)
+  \sum_{q=0}^{r}\frac{(-\ii\omega Q)^q}{q!}z^q
+   \pmod {z^{r+1}}.
+\end{equation}
+All powers of $Q$ are Clifford operators.  Discarding higher powers of
+$z$ is exact for the derivatives at $\theta_*$.  It gives no error
+estimate away from $\theta_*$.
+
+\begin{theorem}[Constructive capped jet evaluator]\label{anchor:thm:jets}
+For the explicit input of Section~\ref{m3:sec:model}, an anchor as above,
+$r,K\ge0$ and an accuracy $\eta>0$, a deterministic procedure returns all
+Taylor coefficients of $E$ through order $r$ to certified accuracy or reports
+an exceeded relative defect cap.  Its work, including an erasure, is at most
+\begin{equation}\label{m3:eq:jetcost}
+ 2^{K+1}\binom{2m+r}{r}
+ \poly\!\left(N,m,r,K,B_*,\log(1/\eta),\log(2+\max_l|\nu_l|)\right).
+\end{equation}
+Instead one may request $E^{(q)}(\theta_*)/D^q$ for a supplied positive integer
+$D$, with additional polynomial dependence on $\log(2+D)$.
+\end{theorem}
+
+\begin{proof}
+Initialize the backward list with the one Clifford word $C^\dagger ZC$ at order
+zero.  Process blocks backwards.  For each current term, apply
+Theorem~\ref{anchor:thm:fold} if its test succeeds, or process that block's
+rotations individually otherwise.  Expand each resulting factor by
+\eqref{m3:eq:taylorfactor}, retain its Taylor order, and discard terms of total
+order greater than $r$.  A Clifford constant factor is represented exactly.
+A non-Clifford constant factor contributes its two Pauli terms and one defect.
+For a fallback conjugation, treat both sides in the same way.  In particular,
+a Clifford anchor does not create a spurious order-zero split.
+
+Every branch has at most $2m$ factor positions: a successful block fold has at
+most twice as many residual axes as rotations, and a fallback has two positions
+per rotation.  Pad shorter blocks by identity positions.  The number of
+nonnegative order allocations of total at most $r$ is
+$\binom{2m+r}{r}$.  For a fixed allocation, every defect has two choices and
+every Clifford factor one.  The chosen positions and these binary choices
+determine a branch even when its later Clifford labels and successful folds
+depend on earlier choices.
+
+A depth-first traversal stops as soon as a branch would exceed $K$.  Before
+that first failure, at most a polynomial factor times
+$2^{K+1}\binom{2m+r}{r}$ partial and complete terms are visited.  This charges
+the failure itself.  If there is no failure, formal multiplication in
+$\C[z]/(z^{r+1})$ proves that the retained sum has exactly the desired
+coefficients.  Multiply the final words on both sides by the fixed preparation
+Clifford and use Lemma~\ref{m3:lem:amplitude} to evaluate their basis amplitudes.
+Word lengths are polynomial: each factor adds a polynomial-size Clifford or
+Pauli word, and there are at most $2m$ factor positions.
+
+For certification, the constant-angle Clifford test is exact rational
+arithmetic.  All other scalar trigonometric factors admit certified
+polynomial-bit approximations.  Residual frequencies have magnitude at most
+$2m\max_l|\nu_l|$.  The magnitude of any product contributing to order at most
+$r$ is bounded by $(1+2m\max_l|\nu_l|)^r$; the constant sine and cosine factors
+have magnitude at most one, and the factorial denominators only improve the
+bound.  The logarithm of the number of terms, this product bound, and the
+number of arithmetic operations therefore gives a polynomial sufficient
+working precision.  Summation with outward error bounds proves each output
+interval.  Multiplication of the order-$q$ coefficient by $q!/D^q$ gives the
+normalized derivative, with polynomial additional bit cost.
+\end{proof}
+
+For fixed $r$ and logarithmic $K$ the list has polynomial size.
+A higher derivative order can save grid points, but I pay the
+binomial factor in \eqref{m3:eq:jetcost} at every attempted point.
+
+\section{Certified reconstruction in two precision regimes}\label{m3:sec:reconstruction}
+
+\subsection{One dual certificate for values, jets, and erasures}
+
+Suppose someone hands me interpolation weights. How can I check
+them? At $\theta=0$ every Fourier basis function equals one. I can
+therefore test how closely the proposed combination reproduces one
+on each frequency. The next two propositions turn those discrepancies
+into a single error interval for $E(0)$.
+
+\begin{proposition}[Global boundedness and the Fourier energy]
+\label{m3:prop:parseval}
+For the circuit deformation \eqref{interp:eq:trig},
+\[
+ \sum_{k=-D}^D|c_k|^2
+  =\frac1{2\pi}\int_0^{2\pi}|E(\theta)|^2\,d\theta\le1.
+\]
+Consequently any complex residual vector $r$ obeys
+$|\sum_kr_kc_k|\le\|r\|_2$.
+\end{proposition}
+\begin{proof}
+Expand the squared modulus of the finite Fourier sum and integrate.
+The integral of $\exp(i(k-\ell)\theta)$ is zero for $k\ne\ell$ and
+one after normalization when $k=\ell$, proving Parseval's identity
+here directly.  The bound uses $|E(\theta)|\le1$ at every parameter,
+which follows from a unitary circuit and a norm-one observable.
+Cauchy--Schwarz gives the residual inequality.  A promise only at
+$\theta=0$ would not supply this global Fourier-energy bound.
+\end{proof}
+
+\begin{proposition}[Rational-weight dual certificate]
+\label{m3:prop:weights}
+Let $\mathcal R$ be any available pairs $(j,q)$, and let the real
+interval $J_{jq}$ enclose $E^{(q)}(\theta_j)/D^q$.  Choose arbitrary
+Gaussian-rational weights $w_{jq}$ and set
+\[
+ F_{(j,q),k}=\e^{\ii k\theta_j}(k/D)^q,\qquad
+ r_k=1-\sum_{(j,q)\in\mathcal R}w_{jq}F_{(j,q),k}.
+\]
+The order-zero factor $(k/D)^0$ is one, including at $k=0$.
+If an outward calculation proves $\|r\|_2\le R$, then
+\begin{equation}\label{m3:eq:weightcertificate}
+ E(0)\in
+ \sum_{(j,q)\in\mathcal R}
+       \operatorname{Re}(w_{jq}\ii^{-q})J_{jq}+[-R,R].
+\end{equation}
+For interval radii $\eta_{jq}$, its radius is at most
+\[
+ \sum_{(j,q)\in\mathcal R}
+  |\operatorname{Re}(w_{jq}\ii^{-q})|\,\eta_{jq}+R.
+\]
+The older residual condition $\sum_k|r_k|\le R$ remains sufficient.
+At degree zero take only $q=0$ and $F_{j,0}=1$.
+\end{proposition}
+\begin{proof}
+The transformed exact data satisfy
+$\ii^{-q}E^{(q)}(\theta_j)/D^q=\sum_kF_{(j,q),k}c_k$.
+Subtracting their weighted sum from $E(0)=\sum_kc_k$ gives
+$\sum_kr_kc_k$.  Proposition~\ref{m3:prop:parseval} bounds its
+modulus by $R$.  Taking real parts and using that the untransformed
+derivatives are real yields \eqref{m3:eq:weightcertificate}.
+Real interval multiplication and addition give the radius formula.
+Finally $\|r\|_2\le\|r\|_1$, which proves the old check sufficient.
+
+To check a proposed set of weights, enclose each real and imaginary
+residual component, sum upper bounds for their squares and round the
+square root upward.  This rational check works for both constructions
+below.  If the bound is too large we reject the weights.
+Appendix~\ref{m3:sec:interval-appendix} gives a linear program for
+optimizing the interval when the sample errors differ.
+\end{proof}
+
+\subsection{Hermite data and aliases}
+
+On an equally spaced grid, frequencies that differ by a multiple of
+$M$ give proportional columns of values. Each derivative order
+weights those frequencies differently. This is where measuring slopes
+can substitute for sampling at more points.
+
+\begin{theorem}[Stable Hermite grid with erasures]\label{anchor:thm:hermite}
+Let $D\ge1$, $d=2D+1$, and $r\ge0$.  At $M$ half-shifted nodes with
+$M(r+1)\ge d$, suppose every available node supplies all normalized derivatives
+$E^{(q)}(\theta_j)/D^q$, $0\le q\le r$, to error at most $\eta$.
+Set $\kappa_r=[\sqrt{r+1}(r+1)^r]^{-1}$.
+If $b$ entire nodes are erased and
+\[
+ b(r+1)d/M\le\kappa_r^2/2,
+\]
+then deterministic reconstruction has error at most
+\[
+ \frac{\sqrt{2d(r+1)}}{\kappa_r}\eta.
+\]
+For fixed $r$, an additional prescribed error $\zeta>0$ is attainable
+in polynomial bit work in $D,M$, the data bit lengths, and $\log(1/\zeta)$.  With no erasures,
+$M=\lceil d/(r+1)\rceil$ suffices.  A constant polynomial requires one value.
+\end{theorem}
+
+\begin{proof}
+Multiply an order-$q$ datum by $\ii^{-q}/\sqrt M$.  Its matrix entries are
+\[
+ A_{(j,q),k}=M^{-1/2}\e^{\ii k\theta_j}(k/D)^q,
+\]
+with the order-zero factor equal to one also at $k=0$.
+Apply a unitary discrete Fourier transform across the node index separately at
+each order.  Frequencies separate into alias classes
+$H_h=\{k:-D\le k\le D,\ k\equiv h\pmod M\}$.
+The block for a class has entries $(k/D)^q\e^{\ii\pi k/M}$.
+Column phases do not affect singular values.  A class has at most $r+1$ columns
+because $M(r+1)\ge2D+1$.
+
+For a class of size $\ell$, retain its first $\ell$ rows.  This is the transpose
+of a Vandermonde evaluation matrix, at nodes $x_i=k_i/D\in[-1,1]$ with mutual
+separation at least $M/D$.  The coefficients of the Lagrange polynomials
+\[
+ L_i(X)=\prod_{j\ne i}\frac{X-x_j}{x_i-x_j}
+\]
+have absolute sum at most $(2D/M)^{\ell-1}$.
+For $\ell=1$ this bound is one.  For all classes it is bounded by
+$C_r=(r+1)^r$, since $2D/M<r+1$ and $\ell-1\le r$.
+The inverse Frobenius norm is therefore at most $\sqrt{r+1}C_r$, whether the
+coefficient vectors occur as rows or columns.  Restoring additional rows cannot
+decrease the least singular value.  Hence $\sigma_{\min}(A)\ge\kappa_r$.
+
+Every original row has squared norm at most $d/M$.  Erasing $b$ nodes removes
+$b(r+1)$ rows, whose positive Gram contribution has operator norm at most its
+trace, hence at most $b(r+1)d/M$.  The retained least singular value is at least
+$\kappa_r/\sqrt2$.  The normalized data error has norm at most
+$\sqrt{r+1}\eta$.  Least squares gives coefficient error at most
+$\sqrt{2(r+1)}\eta/\kappa_r$; evaluation at zero contributes $\sqrt d$.
+
+For finite precision and fixed $r$, the inverse bound is a constant, dimensions
+are polynomial, and every normalized derivative is polynomially bounded.
+For example \eqref{interp:eq:trig} gives
+$|E^{(q)}(\theta)/D^q|\le\sum_k|c_k|\le d$.
+Approximate the matrix to make its Gram perturbation smaller than
+$\kappa_r^2/4$ and solve the rational normal equations. If $G$ is the
+exact retained Gram matrix and $\widetilde G$ its rational approximation,
+then
+\[
+ G^{-1}-\widetilde G^{-1}
+ =G^{-1}(\widetilde G-G)\widetilde G^{-1}.
+\]
+The lower spectral bound and this identity control the coefficient and
+readout errors from approximate matrix entries and data. Their dimensions,
+coefficient magnitudes, and inverse bounds require only polynomially many
+bits for any prescribed extra error $\zeta>0$, with polynomial dependence
+on $\log(1/\zeta)$. Exact rational elimination and outward final rounding
+complete the finite-precision construction.
+\end{proof}
+
+The erasure bound controls sensitivity to sample errors. To see
+what can happen when it fails, first set the derivative order to zero.
+
+\subsection{Values on a Fourier grid}
+
+\begin{corollary}[Stable Fourier interpolation: the value-only case]\label{interp:thm:stable}
+Let \eqref{interp:eq:trig} hold with a known degree bound $D$, and let
+$M\ge2D+1$.  At the half-shifted grid supply approximate values on a set $S$,
+with pointwise error at most $\eta$.  Put $b=M-|S|$ and $d=2D+1$.
+If $bd/M\le1/2$, a deterministic reconstruction obeys
+\[
+ |\widehat E(0)-E(0)|\le\sqrt{2d}\,\eta
+\]
+in exact arithmetic.  An additional prescribed error $\zeta>0$ costs
+polynomial bit work in $M,D$, the input bit lengths and $\log(1/\zeta)$.
+\end{corollary}
+
+\begin{proof}
+For $D\ge1$, set $r=0$ in Theorem~\ref{anchor:thm:hermite}. Then
+$\kappa_0=1$, every available jet is one value, and its coverage, error,
+and finite-precision bounds give the displayed claims. If $D=0$, the
+polynomial is constant. The coverage condition ensures an available node;
+its value estimates $E(0)$ to error at most $\eta$, with the stated
+additional rounding allowance.
+\end{proof}
+
+The sampled signs alone can be misleading. I use the values,
+including their error bounds, to recover the value at zero.
+
+\input{papers/clifford_reconstruction/sections/precision_reconstruction.tex}
+
+\subsection{How the code checks its weights}
+The code uses the $\ell^1$ residual bound and the stable grid.
+To obtain candidate weights, form a rational approximation $\widetilde F$,
+solve $(\widetilde F^\dagger\widetilde F)v=\boldsymbol1$ exactly over
+$\Q(\ii)$, and set $w=\overline{\widetilde Fv}$ componentwise.  Independently
+enclose every residual against the true Fourier entries.  The implementation
+checks $R\le\zeta$ and
+\[
+ \left(\sum_{j,q}|\operatorname{Re}(w_{jq}\ii^{-q})|\right)^2
+       \le 2d(r+1)/\kappa_r^2
+\]
+by rational arithmetic.  Thus a successful certificate has the same stated
+noise factor as Theorem~\ref{m3:thm:combined}, with additional error at most
+$\zeta$. If the solve or the residual check fails, the code increases
+the working precision up to a specified cap. It reports an erasure
+if the check still fails. The residual check certifies the interval
+even when the candidate weights are poor approximations to the
+ideal weights.
+
+\section{A degree-two example and a limit on counting rotations}
+
+\begin{example}[Many non-Clifford rotations, degree two]\label{m3:ex:cosine}
+Use qubits $a,u_1,v_1,\ldots,u_s,v_s$, and define
+\[
+ D_0=\prod_{j=1}^s CCZ_{a,u_j,v_j},\qquad
+ O=D_0^\dagger X_aD_0=X_a\prod_{j=1}^s CZ_{u_j,v_j}.
+\]
+The equality follows by taking the difference of the two cubic diagonal
+phases at $a$ and $a+1$.  Each $CCZ$ has a commuting $Z$-rotation expansion from
+\[
+ CCZ=\exp\!\left(\frac{\ii\pi}{8}(I-Z_a)(I-Z_u)(I-Z_v)\right).
+\]
+Its scalar phase cancels in the conjugation; its nonidentity factors have
+angles $\pm\pi/8$.  Folding that diagonal block against $X_a$ leaves only
+Clifford-angle residuals and produces $O$ exactly.
+
+For arbitrary affine angles $\lambda_j(\theta)$, let
+\[
+ V(\theta)=\prod_{j=1}^s
+       R_{X_{u_j}}(\lambda_j(\theta))
+       R_{X_{u_j}Z_{v_j}}(\lambda_j(\theta)).
+\]
+All these axes commute.  Conjugation by $O$ swaps the two axes in each pair
+without a sign, so Theorem~\ref{anchor:thm:fold} gives
+$V(\theta)^\dagger OV(\theta)=O$ for every parameter.
+Prepare $H_a|0,u,v\rangle$, apply $R_{Z_a}(\varphi+\theta)$, then $V$ and
+$D_0$, and measure $X_a$.  Direct evaluation of the remaining one-qubit factor
+gives
+\begin{equation}\label{m3:eq:cosine}
+ E(\theta)=(-1)^{\sum_j u_jv_j}\cos(2(\varphi+\theta)).
+\end{equation}
+For $\varphi=\pi/8$ and $\lambda_j=\pi/8+\theta$, the displayed word has
+$9s+1$ non-Clifford rotations at zero, raw degree $4s+2$, and certified effective
+degree two.  At every anchor only the last relative one-qubit rotation can
+require a defect, so $K\le1$ for every jet order.  Five values, three first-order
+jets, or two second-order jets suffice without erasures.  The target is
+nonconstant and has a constant sign gap at zero.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, line cap=round, line join=round]
+  \foreach \panel/\countnodes/\ord in {0/5/0,1/3/1,2/2/2} {
+    \begin{scope}[xshift=\panel*4.95cm,x=4.05cm,y=.96cm]
+      \node[ink] at (.5,1.54) {$M=\countnodes,\quad r=\ord$};
+      \draw[ink!45] (0,1.1) -- (0,-1.1) (0,0) -- (1,0);
+      \draw[ink!55,thin] (1,.045) -- (1,-.045);
+      \draw[ink,semithick] plot[domain=0:1,samples=121]
+            (\x,{cos(45+720*\x)});
+      \foreach \j in {1,...,\countnodes} {
+        \pgfmathsetmacro{\where}{(\j-.5)/\countnodes}
+        \filldraw[fill=sea,draw=white,line width=.5pt]
+          (\where,{cos(45+720*\where)}) circle[radius=2.45pt];
+      }
+      \draw[ink,fill=white,thick] (0,{cos(45)}) circle[radius=2.2pt];
+      \node[ink,below] at (0,-1.06) {$0$};
+      \node[ink,below] at (.5,-1.06) {$\theta$};
+      \node[ink,below] at (1,-1.06) {$2\pi$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Three sampling grids for the same $E(\theta)$ in
+Example~\ref{m3:ex:cosine}, with $\varphi=\pi/8$ and $u=v=0$.
+The open circle marks $E(0)$. At each filled point I use the value
+alone (left), the value and slope (middle), or the value and its
+first two derivatives (right). All three grids assume no erasures.}
+\label{m3:fig:cosine}
+\end{figure}
+
+\begin{corollary}[A bounded nonzero residual]\label{m3:cor:perturbed}
+Change the second angle in at most $t$ pairs of Example~\ref{m3:ex:cosine} to
+$\lambda_j(\theta)+\epsilon_j$, with constant rational multiples
+$\epsilon_j/\pi$.  The same procedure certifies degree at most two and has
+per-branch defect budget at most $2t+1$, independently of the number of pairs.
+\end{corollary}
+
+\begin{proof}
+The diagonal $D_0$ fold is unchanged.  In a perturbed pair, the residual angles
+are $\epsilon_j$ and $-\epsilon_j$ on its two axes; every other pair cancels.
+Thus at most $2t$ non-Clifford constant factors remain at this step.  Their
+frequencies are zero, so \eqref{m3:eq:effective} leaves degree two from the
+preceding $Z_a$ rotation.  Every branch word after these constant expansions is
+a Clifford word on the $u,v$ registers times $O$.  Such a word still sends
+$Z_a$ to $-Z_a$, so the final one-qubit fold introduces at most one further
+defect.  Taylor order does not change this constant-factor count.
+\end{proof}
+
+As a check, I can evaluate the perturbed example directly on
+these basis inputs. I get
+\[
+ (-1)^{\sum_j u_jv_j}
+ \left(\prod_{j\ \mathrm{perturbed}:\,v_j=1}\cos(2\epsilon_j)\right)
+ \cos(2(\varphi+\theta)).
+\]
+A symbolic simplifier could exploit this formula too.
+
+Could I have found enough cheap nodes just by looking for angles at
+which most of the original rotations become Clifford? The next bound
+concerns this particular way of choosing nodes.
+
+\begin{proposition}[Raw-angle anchor-incidence bound]\label{m3:prop:incidence}
+Suppose $m_*$ original rotations are non-Clifford at $\theta=0$.  On a
+half-shifted grid of size $M$, let $S$ be nodes at which at most $k$ of these
+rotations remain non-Clifford.  Then
+\begin{equation}\label{m3:eq:incidence}
+ |S|(m_*-k)\le8\sum_l|\nu_l|=4D_{\rm raw}.
+\end{equation}
+If every node of a full Hermite grid based on $D_{\rm raw}$ has this property,
+then $m_*-k<2(r+1)$.
+\end{proposition}
+
+\begin{proof}
+A rotation is Clifford at grid index $j$ precisely when
+\[
+ \frac{4\alpha_l}{\pi}+\frac{8\nu_l(j+1/2)}{M}\in\mathbb Z.
+\]
+For an originally non-Clifford rotation with $\nu_l=0$, there are no such
+indices.  For $\nu_l\ne0$, if one solution exists, the differences between
+solutions satisfy $8\nu_l(j-j_0)\equiv0\pmod M$.  There are exactly
+$\gcd(M,8\nu_l)$ solutions in the residue class, at most $8|\nu_l|$.
+Summing Clifford incidences over the original non-Clifford rotations gives the
+right side of \eqref{m3:eq:incidence}.  Each node in $S$ contributes at least
+$m_*-k$ incidences.  Finally, if $S$ is the whole grid and
+$M(r+1)\ge2D_{\rm raw}+1$, division gives
+$m_*-k\le4D_{\rm raw}/M<2(r+1)$.
+\end{proof}
+
+The proposition concerns individual original rotations and the raw degree.
+It does not bound relative residual angles, equivalent circuit presentations,
+or other parameter families.  Example~\ref{m3:ex:cosine} evades its premise:
+the original rotations remain non-Clifford while their relative residuals
+cancel.  Increasing derivative order also has the explicit cost in
+\eqref{m3:eq:jetcost}.
+
+\section{Implementation and reproducibility}\label{m3:sec:implementation}
+
+The four Python modules in \texttt{code/clifford\_reconstruction/}
+use only the standard library.
+\begin{itemize}
+ \item \texttt{clifford.py}: signed Pauli labels, phase-tracked Clifford words,
+ rational-angle Clifford synthesis, affine path constraints, and exact
+ modulo-four Gauss elimination;
+ \item \texttt{arithmetic.py}: outward dyadic real and complex intervals,
+ exact Gaussian-rational linear algebra, and rational sine/cosine enclosures;
+ \item \texttt{evaluator.py}: relative folds, the syntax-only bandwidth
+ certificate, capped Taylor propagation and normalized derivative intervals;
+ \item \texttt{reconstruction.py}: the explicit Hermite erasure test,
+ rational candidate weights and independent residual certification.
+\end{itemize}
+
+The code takes the specified affine-angle word, frequencies and block
+partition as input.  It does not search for a cheaper presentation.
+The arbitrary-node construction (Theorem~\ref{m3:thm:arbitrary-erasures}),
+the Parseval refinement and the interval optimizer
+(Theorem~\ref{interp:thm:interval}) remain to be implemented.
+
+\paragraph{Certified transcendental arithmetic.}
+The code encloses $\pi$ using Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating rational series with an
+explicit next-term remainder.  Angles are reduced modulo $2\pi$ by exact
+rational arithmetic.  Sine and cosine are evaluated by a rational Taylor
+polynomial on a bounded interval, with Taylor's real remainder bound.  Every
+arithmetic operation rounds outward to a declared dyadic precision.  Square
+roots of two use integer square-root bounds.  Thus a certificate does not
+depend on the platform's floating-point rounding mode.
+
+The exact Clifford amplitude is either zero or an eighth root times an integral
+power of $\sqrt2$, as proved in Lemma~\ref{m3:lem:amplitude}.  Non-Clifford
+coefficients are intervals.  If their accumulated radii exceed the requested
+tolerance, precision is increased up to an explicit cap.  Insufficient
+precision, a failed branch cap, or a declared term-work cap produces an erasure.
+The implementation stores the current branch list rather than using an
+optimized depth-first traversal; this preserves the stated work bound and uses
+space proportional to the same list bound times polynomial word storage.
+
+\paragraph{Independent checks.}
+The test suite compares exact quadratic sums and affine solution spaces with
+exhaustive enumeration; Clifford basis amplitudes and conjugated Pauli signs
+with independently constructed matrices; and rotation synthesis with its full
+global phase.  It compares values and derivatives with high-precision dense
+matrix calculations on small circuits.  Additional tests cover non-Hermitian
+Clifford branch words, explicit defect/term/precision erasures, the constant
+degree case, incomplete grids, unresolved intervals, and independent
+reverification of serialized rational-weight certificates.  The example family
+is also evaluated at 65 qubits with no dense state representation.  These finite
+checks support the implementation; the asymptotic bounds are proved above.
+
+To reproduce the checks with the implementation, run these commands
+from the directory containing \texttt{code/} and \texttt{tests/}.
+\begin{verbatim}
+python -m unittest discover -s tests/clifford_reconstruction -v
+python code/clifford_reconstruction/demo.py --pairs 8 --order 1
+python benchmarks/clifford_reconstruction/run_benchmark.py
+\end{verbatim}
+Only the independent dense tests require \texttt{mpmath}. The
+benchmark records the circuit parameters and the work done by this
+implementation.
+
+\section{Scope and further comparisons}
+
+Which deformations make enough nodes cheap?  The circuit in
+Example~\ref{m3:ex:cosine} has both a small relative defect and a
+small effective degree.  Either property alone leaves a cost
+uncontrolled. I have no general algorithm for finding a deformation
+with both properties.
+
+For an empirical comparison I would first simplify the same gate list,
+hold the observable and final error fixed, and compare the branch count
+with the work of Pauli propagation and stabilizer simulation.  Then,
+on the same surviving nodes, I would measure how much extra precision
+arbitrary-node interpolation needs and how much the Euclidean residual
+test saves.  Both comparisons have to include the failed evaluations.
+
+\appendix
+\input{papers/clifford_reconstruction/sections/A_clifford_primitives.tex}
+\input{papers/clifford_reconstruction/sections/B_interval_optimization.tex}
+
+\begin{thebibliography}{99}
+\bibitem{dehaene}
+J.~Dehaene and B.~De Moor,
+\emph{The Clifford group, stabilizer states, and linear and quadratic operations
+over GF(2)}, Physical Review A \textbf{68}, 042318 (2003).
+\href{https://arxiv.org/abs/quant-ph/0304125}{arXiv:quant-ph/0304125}.
+
+\bibitem{aaronson}
+S.~Aaronson and D.~Gottesman,
+\emph{Improved simulation of stabilizer circuits},
+Physical Review A \textbf{70}, 052328 (2004).
+\href{https://arxiv.org/abs/quant-ph/0406196v5}{arXiv:quant-ph/0406196v5}.
+
+\bibitem{simon}
+L.~Simon, H.~Eble, H.-H.~Kowalski and M.~Radons,
+\emph{Interpolating parametrized quantum circuits using blackbox queries},
+\href{https://doi.org/10.1137/23M1609543}{doi:10.1137/23M1609543}
+(2024).
+
+\bibitem{begusic}
+T.~Begu\v{s}i\'c, K.~Hejazi and G.~K.-L.~Chan,
+\emph{Simulating quantum circuit expectation values by Clifford perturbation
+theory}, Journal of Chemical Physics \textbf{162}, 154110 (2025).
+\href{https://doi.org/10.1063/5.0269149}{doi:10.1063/5.0269149}.
+
+\bibitem{staq}
+M.~Amy and V.~Gheorghiu,
+\emph{staq -- A full-stack quantum processing toolkit},
+\href{https://doi.org/10.1088/2058-9565/ab9359}{doi:10.1088/2058-9565/ab9359}
+(2020).
+
+\bibitem{meyer}
+S.~Meyer, F.~Scala, F.~Tacchino and A.~Lucchi,
+\emph{Gradient scalability and Taylor surrogation of quantum cost landscapes},
+Physical Review Research \textbf{8}, 023325 (2026).
+\href{https://doi.org/10.1103/l9bp-dccf}{doi:10.1103/l9bp-dccf}.
+
+\bibitem{wierichs}
+D.~Wierichs, J.~Izaac, C.~Wang and C.~Y.-Y.~Lin,
+\emph{General parameter-shift rules for quantum gradients},
+Quantum \textbf{6}, 677 (2022).
+\href{https://doi.org/10.22331/q-2022-03-30-677}{doi:10.22331/q-2022-03-30-677}.
+
+\bibitem{berrut}
+J.-P.~Berrut and A.~Welscher,
+\emph{Fourier and barycentric formulae for equidistant Hermite
+trigonometric interpolation}, Applied and Computational Harmonic
+Analysis \textbf{23}, 307--320 (2007).
+\href{https://doi.org/10.1016/j.acha.2007.01.004}{doi:10.1016/j.acha.2007.01.004}.
+
+\bibitem{poghosyan}
+A.~V.~Poghosyan, \href{https://arar.sci.am/Content/46387/file_0.pdf}{Fourier Formulae for Equidistant Hermite Trigonometric Interpolation},
+Reports of the National Academy of Sciences of Armenia \textbf{110}(1), 2010.
+
+\bibitem{delprete}
+V.~Del Prete, \emph{Recovery of Missing Samples in Oversampling Formulas for Band Limited Functions}.
+\href{https://arxiv.org/abs/0811.0149}{arXiv:0811.0149}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,141 @@
+\section{Finite-field proofs for the affine obstruction}
+\label{M1:app:field-proofs}
+We take all ranks over $\F$ and express each field map in binary
+coordinates.
+
+\begin{lemma}[Zero subspaces of a balanced quadratic]
+\label{lem:cv_balanced_quadratic_zero_subspace}
+Let $q:\mathbb F_2^m\to\mathbb F_2$ be quadratic, with $q(0)=0$ and
+$\sum_x(-1)^{q(x)}=0$.  If its polarization has rank $2k$, every linear
+subspace $B$ on which $q$ vanishes has
+\[
+ \dim B\le m-k-1.
+\]
+\end{lemma}
+\begin{proof}
+Let $R$ be the polar radical, of dimension $m-2k$.  The restriction $q|_R$
+is a nonzero linear functional.  If it were zero, $q$ would descend to a
+nondegenerate quadratic on the $2k$-dimensional symplectic quotient, whose
+Gauss sum has nonzero square $2^{2k}$ by Lemma~\ref{M1:lem:gauss},
+contradicting balance.  Since $q|_B=0$,
+the image of $B$ in that quotient is isotropic and has dimension at most $k$.
+Also $B\cap R\subseteq\ker(q|_R)$ has dimension at most $m-2k-1$.
+Adding these bounds proves the claim.
+\end{proof}
+
+\begin{proposition}[Component-rank obstruction for permutation phases]
+\label{prop:cv_permutation_component_obstruction}
+Let $Q:\mathbb F_2^m\to\mathbb F_2^m$ be a quadratic permutation fixing zero,
+and set
+\[
+ f(a,b)=a^\top Q(b),\qquad
+ K=\mathbb F_2^m\times\{0\},\qquad \pi(a,b)=b.
+\]
+This is a balanced cubic pair, with normalized endpoint amplitude
+$\mathbf 1_{\{b=0\}}$.  If it admits a nonidentity endpoint-preserving affine
+sign-reversing involution, that involution has the form
+\[
+ \tau(a,b)=(a+Tb,b)
+\]
+for a linear map $T$ of rank $1\le r\le3$.  Writing $B=\ker T$ and
+$L=\operatorname{im}T$, it necessarily satisfies
+\begin{equation}
+ Q(B)=L^\perp.
+ \label{eq:cv_permutation_kernel_image}
+\end{equation}
+For each nonzero $\lambda\in L$, let $2k_\lambda$ be the polar rank of
+$q_\lambda(b)=\lambda^\top Q(b)$.  Then
+\begin{equation}
+ r\ge k_\lambda+1.
+ \label{eq:cv_permutation_rank_bound}
+\end{equation}
+In particular, if every nonzero scalar component of $Q$ has polar rank at
+least six, no such nonidentity affine involution exists.
+\end{proposition}
+\begin{proof}
+Since $Q$ is a permutation, we have, for $h\ne0$,
+\[
+ \mathbb E_{a,b}(-1)^{f(a+h,b)+f(a,b)}
+ =\mathbb E_b(-1)^{h^\top Q(b)}=0,
+\]
+which proves balance.  Character orthogonality also gives
+\[
+ 2^{-m}\sum_a(-1)^{a^\top Q(b)}=\mathbf 1_{\{b=0\}}.
+\]
+Every endpoint-preserving affine map has the form
+$\tau(a,b)=(a+Ra+Tb+c,b)$.  On the fiber $b=0$ the phase is identically zero,
+so sign reversal requires every point of that fiber to be fixed.  Thus
+$R=0$ and $c=0$.
+
+For $T\ne0$, sign reversal is equivalent to
+\[
+ (Tb)^\top Q(b)=\mathbf 1_{\{b\notin\ker T\}}.
+\]
+The left side has Boolean degree at most three, whereas the complement
+indicator of a codimension-$r$ linear space has degree exactly $r$.
+Hence $1\le r\le3$.  If $b\notin B$, the displayed identity implies
+$Q(b)\notin L^\perp$.  Therefore $Q^{-1}(L^\perp)\subseteq B$.  Both sets
+have cardinality $2^{m-r}$, proving
+\eqref{eq:cv_permutation_kernel_image}.
+
+For nonzero $\lambda\in L$, the quadratic $q_\lambda$ is balanced because
+$Q$ is a permutation, and it vanishes on $B$.  Applying
+Lemma~\ref{lem:cv_balanced_quadratic_zero_subspace} gives
+$m-r\le m-k_\lambda-1$, which is
+\eqref{eq:cv_permutation_rank_bound}.  Polar rank at least six would require
+$r\ge4$, a contradiction.
+\end{proof}
+
+\subsection{Proof of the Gold-family theorem}
+\label{M1:app:gold-proof}
+\begin{proof}[Proof of Theorem~\ref{thm:cv_gold_no_affine}]
+The cube map is a permutation of $\mathbb F$, since
+$\gcd(3,2^m-1)=1$ for odd $m$.  Squaring is binary-linear, so $b^3$ is a
+quadratic map in binary coordinates.  The balance and amplitude statements
+follow from Proposition~\ref{prop:cv_permutation_component_obstruction}.
+The trace pairing is nondegenerate here: for $x\ne0$, taking $y=x^{-1}$
+gives $\operatorname{Tr}(xy)=\operatorname{Tr}(1)=1$ because $m$ is odd.
+
+For $\lambda\ne0$, the scalar component
+$q_\lambda(b)=\operatorname{Tr}(\lambda b^3)$ has polarization
+\[
+ B_\lambda(x,y)
+ =\operatorname{Tr}\!\left(\lambda(x^2y+xy^2)\right)
+ =\operatorname{Tr}\!\left(
+ [\lambda x^2+(\lambda x)^{2^{m-1}}]y\right).
+\]
+Nondegeneracy of the trace pairing identifies its radical with the solutions
+of $\lambda x^2+(\lambda x)^{2^{m-1}}=0$.  Squaring is an automorphism of
+$\mathbb F$, so this equation is equivalent to
+\[
+ \lambda x(\lambda x^3+1)=0.
+\]
+There is exactly one nonzero solution $r_\lambda$, characterized by
+$\lambda r_\lambda^3=1$.  Consequently the radical has binary dimension one,
+the polar rank is $m-1$, and
+$q_\lambda(r_\lambda)=\operatorname{Tr}(1)=1$.
+For $m\ge7$ the rank is at least six, so the preceding proposition excludes
+every nonidentity affine involution.
+
+For $m=5$, that proposition instead forces any putative map to have rank
+$r=3$.  Its kernel $B$ has dimension two, and its cube image would have to
+be a two-dimensional linear space by
+\eqref{eq:cv_permutation_kernel_image}.  Choose independent $x,y\in B$.
+Since the cube map is injective, closure of its four-point image would require
+$(x+y)^3=x^3+y^3$.  But
+\[
+ (x+y)^3+x^3+y^3=xy(x+y)\ne0,
+\]
+a contradiction.
+
+Finally suppose $(\alpha,\beta)$ belongs to the common cubic radical.
+Testing the cubic polarization against $(x,0)$ and $(0,y)$ gives
+\[
+ \operatorname{Tr}\bigl(x(\beta^2y+\beta y^2)\bigr)=0
+ \quad\hbox{for all }x,y.
+\]
+Nondegeneracy forces $\beta^2y+\beta y^2=0$ for all $y$, which is impossible
+for $\beta\ne0$.  Thus $\beta=0$.  Testing against $(0,x),(0,y)$ would then
+make the polar form of $q_\alpha$ zero; its rank is $m-1$ for $\alpha\ne0$.
+Therefore $\alpha=0$ as well.
+\end{proof}

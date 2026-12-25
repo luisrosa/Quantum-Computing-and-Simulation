@@ -1,0 +1,136 @@
+\section{A code family and an identity circuit}\label{pc:sec:examples}
+Can the Fourier expansion be short when the factors stay connected
+under every affine change of coordinates? I start with the circuit
+family in Theorem~\ref{thm:code-embedding}. Its even-parity case
+gives two surviving terms. I then return to the one-qubit rotations
+from the introduction.
+
+\subsection{Circuit encoding of binary code weight enumerators}
+Put $\lambda=2^{-1/2}$. Let $M\in\F^{s\times d}$ be any explicit binary matrix, with $s,d\ge1$, and define its binary linear code $\mathcal C_M=\im M\subseteq\F^s$. Denote the code's dimension by $r_M=\rank M$ and its Hamming-weight enumerator by
+\[
+W_{\mathcal C_M}(z)=\sum_{v\in\mathcal C_M}z^{|v|}.
+\]
+I use the same family below to compare two requests. Can I
+approximate one value of the enumerator? Can I recover its
+coefficients from exact values?
+
+\begin{theorem}[Code weight-enumerator construction]\label{thm:code-embedding}
+A uniform Clifford+$T$ circuit on $s+d$ qubits can be constructed with $s+2d$ signed Pauli rotations and polynomial elementary-gate size. Its designated Pauli expectation on the zero basis input is
+\[
+\boxed{E(M)=2^{-d}\sum_{y\in\F^d}\lambda^{|My|}
+=2^{-r_M}W_{\mathcal C_M}(\lambda).}
+\]
+Its grouped admissible endpoint fiber is affine with dimension $d$, its phase is constant, its normalization base is $h_0=2d$, and hence its deficit is zero.
+\end{theorem}
+\begin{proof}
+Use $s$ early qubits $e_1,\ldots,e_s$ and $d$ late qubits $l_1,\ldots,l_d$. Specify the chronological layers
+\[
+(X_{e_i})_{i=1}^s;\qquad
+(X_{l_j})_{j=1}^d;\qquad
+\left(-X_{l_j}\prod_{i=1}^sZ_{e_i}^{M_{ij}}\right)_{j=1}^d.
+\]
+Take target $\prod_{j=1}^d Z_{l_j}$ and all-zero input. The endpoint condition forces all early branch bits to vanish and the two late bits for each $j$ to agree; write their common value as $y_j$. All late axes commute with one another and anticommute with the target, so their patterns are one. The early patterns are exactly $(My)_i$. Because the early branches are zero, these impose no restrictions. Thus every candidate history is admissible.
+
+For each selected late pair the two factors of $i$ multiply to $-1$, canceled by the negative sign of its second axis. Their $X$ parts cancel, leaving a diagonal Pauli whose zero-input expectation is one. The entire history phase is consequently one. The $2d$ late patterns contribute a common weight $2^{-d}$ and the early patterns contribute $\lambda^{|My|}$. Zero rows of $M$ give constant-zero patterns; all nonzero early forms have offset zero, so no further constant-one patterns or complementary pairs occur. This proves the first identity and $h_0=2d$. Every element of $\mathcal C_M$ has $2^{d-r_M}$ preimages, giving the second identity. Each rotation has an explicit polynomial-length elementary Clifford+$T$ synthesis, and the product target may be converted to one output Pauli by a Clifford suffix.
+\end{proof}
+
+For the next example, define the relaxed support-intersection width in the common rotation frame by
+\[
+r=\max_j\dim\bigl((B_0+\langle p_1,\ldots,p_j\rangle)
+                    \cap\langle p_{j+1},\ldots,p_m\rangle\bigr),
+\]
+over cuts with a nonempty affine target intersection. Here $p_j$ are the axis labels and $B_0$ is the input-supported diagonal label subspace from Appendix~\ref{wq:sec:pauli-cocycle}. Let $q_*$ be the pattern rank after affine refinement as in Proposition~\ref{wq:prop:refine}. The factor interaction graph joins free-coordinate variables occurring in one factor or one mixed phase term. Finally $\delta$ is the dimension of the compatible full-Fourier carrier, as in Corollary~\ref{wq:cor:full-dual}. These are parameters of the displayed presentation.
+
+\begin{corollary}[Connected wide fiber, two dual terms]\label{cor:even-code}
+Let $d=k\ge2$ and let $M$ have the $k$ coordinate rows and their sum, so $s=k+1$. The code is the even-parity code on $k+1$ coordinates. For the circuit of Theorem~\ref{thm:code-embedding}, the relaxed support-intersection and refined pattern widths are $r=q_*=k$. The factor interaction graph just defined is connected in every affine coordinate basis of its endpoint fiber. Nevertheless the dual width is $\delta=1$, and two dual terms give the exact expression
+\[
+\boxed{
+E(M)=2^{-(k+1)}\left[(1+\lambda)^{k+1}+(1-\lambda)^{k+1}\right].}
+\]
+\end{corollary}
+\begin{proof}
+The early forms span the entire $k$-dimensional history dual, so $q_*=k$. In the common Clifford frame, the late two layers contain $k$ independent late $X$ directions and $k$ independent differences of paired axes, all of the latter $Z$-type on the early qubits. At the cut after the early layer the prefix space contains $B_0$ and all early $X$ directions; its intersection with the suffix has dimension $k$, consisting of the late-pair differences. During the first late layer, adding $j$ of its $X$ directions increases the accessible late $X$ rank by $j$, while removing them from the suffix decreases the suffix's pure-$Z$ difference rank by $j$. The intersection remains of dimension $k$. Before the early layer is complete, its unprocessed independent early $X$ directions do not enter the intersection; after the first late layer the suffix has at most $k$ axes. Thus $r=k$.
+
+The $k+1$ early linear forms constitute a circuit of the binary vector matroid: their sum is zero, but no nonempty proper subfamily is dependent. If the factor interaction graph decomposed, each form would be supported inside one coordinate component. The full dependence would then split into separate dependencies within the direct sum of those component dual spaces. Minimality of the dependence forces all forms to belong to one component. Since they span the whole history dual, there can be no additional isolated free coordinate. This argument survives any invertible affine coordinate change.
+
+The phase is constant, so its radical is the full history space. All $k+1$ weight forms are distinct and unbalanced, with no residual constraints; hence $t=k+1$ and the dual map has rank $k$. Corollary~\ref{wq:cor:full-dual} gives $\delta=1$. The two Fourier index words in the kernel are zero and the all-ones word, since the sole dependence is the sum of all the forms. Their contributions give the displayed expression; equivalently it is the even-weight part of the binomial expansion normalized by $2^k$.
+\end{proof}
+
+The factor graph stays connected in \emph{every} affine basis of
+this history fiber. What makes the sum short is the single relation
+among the forms. This comparison concerns two ways to evaluate the
+same presentation. Rewriting the circuit could change both costs.
+
+
+\subsection{Hardness of exact evaluation versus additive approximation}
+How much information do I gain by asking for exact values? Here
+a polynomial number of them determines the whole enumerator. Recall that $\mathsf{\#P}$ consists of functions counting accepting paths of nondeterministic polynomial-time machines; $\mathsf{GapP}$ consists of differences of two such counting functions. Hardness under a polynomial-time Turing reduction means that an oracle for exact scalar evaluation can be queried polynomially many times on polynomial-size instances to compute these counting functions.
+
+\begin{corollary}[Exact evaluation can encode hard counting]\label{cor:weight-hard}
+A polynomial-time oracle that exactly evaluates the designated expectations of all circuits of Theorem~\ref{thm:code-embedding}, with outputs in exact algebraic-number representation, suffices to recover every coefficient of the weight enumerator of an arbitrary binary linear code in polynomial time. In particular the exact scalar evaluation problem for this family is $\mathsf{GapP}$-hard under polynomial-time Turing reductions.
+\end{corollary}
+\begin{proof}
+Let a code of length $s$ be given by a generator matrix in the column convention above, and compute its dimension $r_M$ by elimination. For each integer $j=1,\ldots,s+1$, repeat every row of $M$ exactly $2j$ times, forming a polynomial-size matrix $M^{(j)}$ of the same rank. Its codeword weights are $2j$ times those of the original code. The oracle gives
+\[
+2^{r_M}E(M^{(j)})=W_{\mathcal C_M}(\lambda^{2j})
+=W_{\mathcal C_M}(2^{-j}).
+\]
+These are $s+1$ distinct rational interpolation points for a polynomial of degree at most $s$. Rational Vandermonde interpolation recovers its integer coefficients in polynomial bit time: the point denominators have $O(s)$ bits, the evaluated polynomial denominators divide $2^{js}$, and all coefficients have at most $r_M+1$ bits. The weight-enumerator coefficient oracle is $\mathsf{GapP}$-hard under the stated reduction by Vyalyi's Theorem 1 \cite{vyalyi}. Composition proves the claim.
+\end{proof}
+
+By contrast, every circuit in this same family has $e=0$, so Theorem~\ref{wq:thm:packing-approx} gives a deterministic polynomial-time approximation scheme for its normalized expectation (polynomial in the circuit size and inverse additive accuracy). There is also a simpler independent proof for this family: choose $r_M$ linearly independent rows of $M$. Under uniform $y$ these outputs are independent uniform bits, and the remaining factors only decrease the nonnegative value. Consequently
+\[
+0\le E(M)\le\left(\frac{1+\lambda}{2}\right)^{r_M}.
+\]
+If this bound is smaller than the requested error, output zero. Otherwise $r_M=O(\log(1/\text{error}))$, so enumerate the distinct codewords using a basis of the image and compute the normalized sum exactly. This proof is a special case of the packing-based approximation principle.
+
+The exact and additive output tasks already differ on this explicit normalized family. The exact hardness reduction requires accuracy sufficient to recover rational interpolation data; constant additive accuracy does not supply that information.
+
+
+
+\subsection{A limitation of local phase reparameterization}
+Consider the four chronological rotations with signed axes $X,Z,-Z,-X$ on one qubit. They compose to identity. Take basis input zero and target $Z$. The endpoint equation gives $b_1=b_4=u$; write $v=b_2,w=b_3$. The four anticommutation bits are
+\[
+1+v+w,\quad u,\quad u,\quad 1.
+\]
+The first three branch constraints have distinct observation planes $\operatorname{span}(u,v+w)$, $\operatorname{span}(u,v)$, and $\operatorname{span}(u,w)$, each excluding a single point. Grouped affine constraint propagation is stable and $h_0=1,d=3$. The phase is
+\[
+F(u,v,w)=v+3w+2u(v+w)\pmod4.
+\]
+Its polarization has rank two. For $n$ independent copies and product target, the grouped path-sum representation has $d=3n$, $h_0=n$, and $E=1$. The common kernel of the factor maps is trivial: the residual factors' supports jointly span the entire history dual, and the modulus of each three-point indicator or nonconstant unary factor has no additional translation symmetry on its own observation space.
+
+\begin{proposition}[Linear lower bound on the logarithmic Fourier absolute-sum bound]\label{prop:gauge-barrier}
+For this fixed grouped presentation of the $n$-copy identity, any redistribution that multiplies the local factors by unit phases and compensates by a quadratic collective phase, while keeping their pointwise magnitudes, scalar and summation space, has logarithmic Fourier absolute-sum bound at least $n$.
+\end{proposition}
+\begin{proof}
+For any table $g$, Fourier inversion gives $\|\widehat g\|_1\ge\|g\|_\infty$. Every residual table has maximum modulus one, preserved by the redistribution. Hence each log Fourier mass is nonnegative. The phase rank is at most $d=3n$, so the logarithmic Gauss-sum prefactor is at least $d-h_0/2-d/2=n$. Add the nonnegative log masses. The same pointwise moduli retain the original common translation-invariance obstruction, so no common kernel of the factor maps becomes available merely by these phase changes.
+\end{proof}
+Canceling adjacent inverses solves this circuit immediately.
+Yet even with $E=1$, local phase changes alone cannot reduce the
+logarithmic Fourier bound below $n$ in this representation.
+
+\subsection{Which calculations does the code perform?}
+The accompanying Python implementation uses the fixed field
+\[
+\mathbb Q(\zeta_8)=\{a_0+a_1\zeta_8+a_2\zeta_8^2+a_3\zeta_8^3:a_j\in\mathbb Q\},
+\quad \zeta_8^4=-1.
+\]
+This field contains $i$ and $1/\sqrt2$. The code stores binary
+vectors and rows as integers and field coordinates as exact fractions.
+Rational enclosures of the moduli give an upper bound on mass and a
+lower bound on spread. Relative precision retains exponentially
+small scalar normalizations. No decision uses a floating-point
+comparison.
+
+The implementation takes signed Pauli axes, a Hermitian target and
+a basis input. It groups the constraints, sums on affine slices and
+implements the full Fourier transform and local phase changes.
+The gate-to-axis construction of Section~\ref{wq:sec:purified}
+and the partial transforms of
+Appendices~\ref{wq:sec:partial-fourier-full}
+and~\ref{sec:conditional-fourier} are outside this interface.
+
+For small inputs, the tests compare Pauli calculations with direct
+operator propagation and explicit sums with independent enumeration.
+They also check quadratic substitution and Gauss sums. A resource
+cap can raise an exception before an answer is available.

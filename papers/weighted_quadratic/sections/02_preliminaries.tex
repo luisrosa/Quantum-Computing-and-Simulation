@@ -1,0 +1,137 @@
+\section{Binary phases and the arithmetic model}\label{wq:sec:quadratic-basics}
+I count bit operations, including the cost of reading the tables,
+constructing the subspaces and carrying out coefficient arithmetic.
+A table of $2^k$ entries contributes its full size to $N$.
+
+Write $\F=\mathbb F_2$. Unless specified otherwise, vectors, matrices
+and ranks are binary. For $U\le\F^d$, its dot-product annihilator is
+$U^\perp=\{v:u^\top v=0\text{ for all }u\in U\}$. An affine space
+is a translate of a linear subspace. Gaussian elimination gives an
+origin and a basis or detects inconsistency.
+
+All coefficients and scalar normalizations lie in one fixed number
+field $\mathbb K\subset\mathbb C$ containing $i$. The input gives
+rational coordinates in a fixed basis and certified rational bounds on
+attenuation or spread where needed. Addition, multiplication, equality
+tests and certified real comparisons in this field have polynomial bit
+cost. Why insist on one field? The compositum can have large degree
+even when the individual coefficients have small degrees.
+
+\begin{definition}[Binary quadratic phase]\label{wq:def:binary-phase}
+A binary quadratic phase on $W=\F^d$ is
+\[
+F(y)=\alpha_0+\sum_i\alpha_i y_i+2\sum_{i<j}\beta_{ij}y_i y_j\pmod4,
+\quad \alpha_i\in\mathbb Z/4,\quad\beta_{ij}\in\F.
+\]
+The polarization $B_F$ is the symmetric binary matrix with diagonal $\alpha_i\bmod2$ and off-diagonal entries $\beta_{ij}$. If $f=F-F(0)$, then
+\[
+f(x+y)=f(x)+f(y)+2x^\top B_Fy\pmod4.
+\]
+Its radical is $\ker B_F$. On that radical, $f$ is additive and takes values zero or two modulo four.
+\end{definition}
+The polarization identity follows by expanding binary XOR. The assertion on its radical follows by setting $y=x$, which forces $2f(x)=0$ there.
+
+\begin{definition}[Weighted quadratic sum]\label{wq:def:wqrs}
+Let $W=\F^d$, let $F$ be a binary quadratic phase, and let $L_j:W\to\F^{k_j}$ be explicit linear maps. Coefficient tables $g_j:\F^{k_j}\to\mathbb K$, affine offsets $a_j$, and a scalar $\kappa\in\mathbb K$ define
+\[
+Z=\kappa\sum_{y\in W}i^{F(y)}\prod_jg_j(L_jy+a_j).
+\]
+Offsets can be absorbed into the tables, and dependent observation coordinates can be removed by restriction to their affine image. The observation rank is $\rank L_j$, not the number of variables occurring in its rows. An additive evaluator with accuracy $\epsilon$ returns $\widetilde Z$ satisfying $|Z-\widetilde Z|\le\epsilon$.
+\end{definition}
+For character calculations I also write $\varphi(y)=i^{F(y)-F(0)}$, absorbing $i^{F(0)}$ into $\kappa$, and $B(x,y)=(-1)^{x^\top B_Fy}$. Thus $B$ is a symmetric bicharacter and $\varphi(0)=1$. The symbol $B_F$ denotes a binary matrix, whereas $B(x,y)$ denotes its unit-complex-valued pairing.
+\begin{lemma}[Closure under affine substitution]\label{wq:lem:affine-phase}
+Composing a binary quadratic phase with an affine binary map gives another binary quadratic phase modulo four. Its coefficients can be constructed in polynomial time in the two dimensions.
+\end{lemma}
+\begin{proof}
+For bits, the XOR of variables equals the integer sum of those variables minus twice the sum of pairwise products, modulo four; higher terms are divisible by four. A constant complement of that XOR has the same quadratic form. Substitution into a linear term therefore has the required degree and even mixed coefficients. For a mixed term already multiplied by two, it is enough to compute the substituted product modulo two, where the product of affine linear functions is quadratic; $y_i^2=y_i$. This proves closure. One can compute the new coefficients by evaluating the composed phase at zero, at each unit vector and at each sum of two distinct unit vectors, then taking first and mixed finite differences modulo four.
+\end{proof}
+
+\begin{theorem}[Exact polynomial-time quadratic summation]\label{wq:thm:gauss}
+Given a binary quadratic phase $F$ on $d$ variables and an affine binary system $My=w$, the sum
+\[
+\sum_{y:My=w}i^{F(y)}
+\]
+is computable in deterministic polynomial bit time in the explicit input size. Its value is a Gaussian integer with real and imaginary parts of $O(d+1)$ bits.
+\end{theorem}
+\begin{proof}
+Solve the affine system by binary elimination; if inconsistent return zero. Otherwise substitute its affine parametrization using Lemma~\ref{wq:lem:affine-phase}. It suffices to sum over an unconstrained binary cube.
+
+Separate one variable $z$:
+\[
+F(z,y)=az+2z\ell(y)+f(y),
+\]
+where $a$ is a residue modulo four and $\ell$ is a binary linear function of the remaining variables. The sum over $z$ is
+\[
+i^{f(y)}\big(1+i^a(-1)^{\ell(y)}\big).
+\]
+If $a$ is even, the bracket is $2$ exactly when $\ell(y)=a/2\pmod2$ and zero otherwise. Impose this affine equation and multiply the surviving sum by $2$. A constant equation is either tautological or inconsistent; a nonconstant one removes another free variable by affine substitution. If $a$ is odd, use the exact identity
+\[
+1+i^a(-1)^{\ell(y)}=(1+i^a)i^{-a\ell(y)}.
+\]
+The remaining phase $f(y)-a\ell(y)$ is quadratic modulo four by Lemma~\ref{wq:lem:affine-phase}. Multiply the residual sum by the Gaussian integer $1+i^a$. In either case at least one variable disappears, and no case creates two recursive calls. Repeat to dimension zero. The arithmetic and coefficient transformations at each of at most $d$ steps take polynomial time. The exact sum has magnitude at most $2^d$ by the triangle inequality; the accumulated Gaussian-integer multipliers also have polynomial bit length.
+\end{proof}
+
+\subsection{A partial Gauss sum}
+For $K\le W$, define $K^{\perp_B}=\{v:B(v,k)=1\text{ for all }k\in K\}$ and $R_K=K\cap K^{\perp_B}$. Set $S_K(y)=\sum_{k\in K}\varphi(y+k)$.
+\begin{theorem}[Support and magnitude of a partial Gauss sum]\label{wq:thm:phase-only-support}
+The function $S_K$ is constant on $K$-cosets and is nonzero exactly when
+\[
+B(y,r)=\varphi(r)^{-1}\quad\forall r\in R_K.
+\]
+On its support it has magnitude $\sqrt{|K||R_K|}$.
+\end{theorem}
+\begin{proof}
+Coset invariance follows by permuting the summation set. By substituting $k'=k+r$,
+\[
+|S_K(y)|^2=\sum_{r\in K}\varphi(r)B(y,r)\sum_{k\in K}B(k,r).
+\]
+The inner sum is $|K|$ on $R_K$ and zero otherwise by character orthogonality. On $R_K$, $\varphi$ is a character, as the bicharacter restricts trivially there. The remaining character sum is $|R_K|$ precisely under the displayed compatibility condition, and zero otherwise.
+\end{proof}
+
+
+\subsection{Normalization and accuracy}\label{wq:sec:normalization}
+For a nonzero scalar $\kappa$ on a $d$-dimensional carrier, define
+\[
+\Delta=\log_2|\kappa|+d,\qquad
+\mathfrak D=\Delta-\rank B_F/2.
+\]
+If every factor has modulus at most one, $2^\Delta$ bounds the
+absolute sum. Before including the factors, a compatible full Gauss
+sum with its scalar has magnitude $2^{\mathfrak D}$. These quantities
+depend on the presentation. I handle a zero scalar before taking
+logarithms.
+
+For independent tables I use the absolute mass
+$\mathcal M=|\kappa|\prod_j\sum_z|w_j(z)|$. I use a certified integer upper bound on the relevant logarithm.
+The following table lists the assumptions to check before choosing
+a method.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}
+                   >{\raggedright\arraybackslash}p{.34\linewidth}
+                   >{\raggedright\arraybackslash}p{.35\linewidth}@{}}
+\toprule
+Method & Additional hypothesis & Output and cost parameters\\
+\midrule
+Syndrome sums (\S\ref{wq:sec:completion}) &
+Low-rank completion, supplied or found &
+Exact. Count conditioned bits and joint syndrome rank.\\
+Independent blocks (\S\ref{wq:sec:product-model}--\ref{wq:sec:completion}) &
+Lower bound on spread and upper bound on mass &
+Exact or zero with a bound on the error.\\
+Trellis (\S\ref{trellis:sec:input}) &
+Rational tables, Boolean signs and a complete-block order &
+Exact. Count the cut width and next block size.\\
+Exact prefix (\S\ref{wq:sec:hybrid-frontier}) &
+Trellis assumptions and spread on the remaining blocks &
+Additive. Count prefix transitions and remaining rows at precision set by $B_t$.\\
+Overlapping factors (\S\ref{wq:sec:general-packing}) &
+Bounded observation ranks and a common attenuation gap &
+Additive. Some branches can be exact and others discarded.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the blocks after the cut need to satisfy the spread hypothesis
+in Section~\ref{wq:sec:hybrid-frontier}. I can sum a block with
+poor spread exactly if the trellis cost permits it.

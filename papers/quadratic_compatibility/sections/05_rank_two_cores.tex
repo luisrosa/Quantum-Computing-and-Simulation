@@ -1,0 +1,166 @@
+\section{Complete discovery of a large rank-two core}\label{m4:sec:cores}
+Suppose the test in Theorem~\ref{thm:constraint-rank-two} returns
+a form of rank four. That rules out the whole span. How much of it
+can I keep? I want a subspace of the smallest possible codimension
+in which every form has rank at most two. The zero space always
+qualifies. I first isolate the part of the classification that
+makes a search possible.
+
+\begin{lemma}[Core structure and its polynomial witness]
+\label{m4:core:structure}
+A rank-two space $\mathcal A\le\operatorname{Alt}(V)$ is zero, contained
+in $\alpha\wedge V^*$ for a nonzero $\alpha$, or contained in
+$\bigwedge^2T$ for a three-dimensional $T\le V^*$.
+Given a basis we can check the rank condition and find the description
+in polynomial time. A rank-two space of dimension at least four must have
+a common factor. A nonzero form in a common-factor space has a row plane
+containing that factor; over $\F$ the plane has three nonzero covectors.
+\end{lemma}
+\begin{proof}
+Apply the complete classification and finder of
+Theorem~\ref{thm:constraint-rank-two}, the degree-two decomposable-space
+classification~\cite{ghorpade}. Its elementary test checks every basis
+form and every pairwise sum. Two distinct rank-two forms have a
+rank-at-most-two sum precisely when their row planes meet in a line.
+The pairwise-intersecting row planes either share one line or all lie
+in one three-dimensional dual space, giving the stated descriptions.
+The three-dimensional-support alternative has dimension at most three. For a nonzero
+$\alpha\wedge\beta$, its row plane is
+$\langle\alpha,\beta\rangle$, whose three nonzero members are explicitly
+available. These statements also cover a one-dimensional core; the zero
+core is returned separately.
+\end{proof}
+
+\begin{lemma}[Intersection with a supplied common-factor space]
+\label{m4:core:intersection}
+For $\mathcal S\le\operatorname{Alt}(V)$ and a supplied nonzero $\alpha$,
+\begin{equation}\label{m4:core:eq:intersection}
+ \mathcal S\cap(\alpha\wedge V^*)
+ =\ker\bigl(\mathcal S\longrightarrow
+                 \operatorname{Alt}(\ker\alpha)\bigr).
+\end{equation}
+This intersection, including a basis expressed in the supplied basis of
+$\mathcal S$, is constructible by binary linear algebra.
+\end{lemma}
+\begin{proof}
+In coordinates with $\alpha(z)=z_1$, restriction to $\ker\alpha$ deletes
+the first matrix row and column. An alternating matrix with zero
+restriction therefore has nonzero entries only in that row and column,
+so is $\alpha\wedge\beta$. Restrict the basis forms and compute the
+kernel of their coefficient map.
+\end{proof}
+
+\begin{definition}[Codimension of a largest rank-two core]
+\label{m4:core:def:defect}
+For $r=\dim\mathcal S$, put
+\[
+ c_*(\mathcal S)=r-
+ \max\{\dim\mathcal A:\mathcal A\le\mathcal S,
+             \ \rank B\le2\text{ for every }B\in\mathcal A\}.
+\]
+The zero subspace is allowed, so $0\le c_*(\mathcal S)\le r$.
+\end{definition}
+
+\begin{theorem}[Complete fixed-parameter discovery of a rank-two core]
+\label{m4:core:finder}
+Given an explicit basis of $\mathcal S\le\operatorname{Alt}(V)$ and an
+integer $c\ge0$, a deterministic algorithm decides whether
+$c_*(\mathcal S)\le c$ in
+\[
+ 2^{2c+O(1)}\poly(N)
+\]
+work. On acceptance it returns a polynomial-size core basis, its
+coordinates in $\mathcal S$, and a common factor or a supporting
+three-dimensional dual space, with a separate zero-core case. These
+data are polynomially verifiable. Trying increasing $c$ finds the
+actual minimum in $2^{2c_*(\mathcal S)+O(1)}\poly(N)$ work.
+\end{theorem}
+\begin{proof}
+Write $r=\dim\mathcal S$ and $d=r-c$. If $d\le0$, return the zero core.
+Suppose $d>0$.
+
+\emph{Large-dimension branch: $r>c+3$.}
+Choose any $(c+1)$-dimensional subspace $\mathcal T_0\le\mathcal S$,
+for example from the first $c+1$ basis forms. Enumerate its nonzero
+members. For every rank-two member $B$, compute its row plane and test
+each of that plane's three nonzero covectors $\alpha$. Construct
+\[
+ \mathcal A_\alpha=\mathcal S\cap(\alpha\wedge V^*)
+\]
+by Lemma~\ref{m4:core:intersection}. Accept if its dimension is
+at least $d$, and otherwise reject after all candidates fail.
+
+This search is sound because every accepted intersection is a rank-two
+space contained in $\mathcal S$. For completeness, suppose a qualifying
+core $\mathcal A$ exists. Its dimension is at least $d\ge4$, so
+Lemma~\ref{m4:core:structure} supplies a common factor $\alpha$.
+Dimension counting gives
+\[
+ \dim(\mathcal T_0\cap\mathcal A)
+ \ge(c+1)+(r-c)-r=1.
+\]
+A nonzero form in that intersection is rank two and has $\alpha$ in
+its row plane. The algorithm therefore tests the correct factor, and
+$\mathcal A\subseteq\mathcal A_\alpha$ makes the dimension test pass.
+
+\emph{Small-dimension branch: $r\le c+3$.}
+Here $1\le d\le3$. Enumerate all forms of $\mathcal S$, retaining the
+rank-two forms and their row planes. Test every nonzero covector in
+those planes as a common-factor candidate by the same intersection
+procedure. If no candidate succeeds and $d=3$, enumerate pairs of
+distinct retained forms whose row planes span a three-dimensional space
+$T$. Construct the three basis wedges of $\bigwedge^2T$ and test that
+all belong to $\mathcal S$. Accept this space if found; otherwise reject.
+
+Every common-factor core is found because any of its nonzero members
+supplies its factor among the enumerated covectors. Every rank-two
+space of dimension one or two has a common factor: for dimension two,
+its independent forms have row planes meeting in a line, and their
+span shares that line. Thus when $d\le2$ the common-factor search
+already covers all positive instances. When $d=3$, a qualifying core
+without a common factor must be the full $\bigwedge^2T$ of a
+three-dimensional space. Any two independent forms in that space have
+distinct row planes meeting in a line and spanning $T$. Their pair is
+enumerated, so that space is found. This exhausts the possibilities for $d=3$.
+
+The large branch enumerates at most $2^{c+1}-1$ forms and three
+candidates per rank-two form. The small branch enumerates at most
+$2^{c+3}$ forms and $2^{2c+6}$ ordered pairs. All remaining operations
+are polynomial linear algebra, proving the bound. A returned basis
+and its preimages use polynomially many coefficients; membership,
+independence, dimension, and the common-factor or three-dimensional-support containment certify the
+positive answer in polynomial work. No polynomial-size rejection
+certificate for arbitrary $c$ is asserted.
+
+Finally try $c=0,1,\ldots$ until acceptance. Completeness makes the
+first successful value $c_*(\mathcal S)$; the geometric sum of the work
+bounds has the claimed order.
+\end{proof}
+The proof gives no $2^c\poly(N)$ search bound. The choice
+of an initial slice, if we use one, is a separate optimization problem.
+
+
+\begin{corollary}[Disjoint affine cells for a rank-two test space]
+\label{m4:core:cells}
+If the whole test-polarization space has rank at most two, its common
+zero set is a disjoint union of at most four explicitly parametrized
+affine subspaces. The decomposition, including emptiness, is constructed
+in polynomial work. Exact counts, affine-event counts and quadratic
+signed moments then take polynomial work. A nonempty feasible set can
+be sampled uniformly in expected polynomial work.
+\end{corollary}
+\begin{proof}
+Use the zero, common-factor or three-dimensional-support selectors of
+Theorem~\ref{thm:constraint-rank-two}. There are at most four selector
+values, on each of which every original test is affine, including its
+constant and linear terms. Solve them. Each nonempty solution is an
+affine cell, and distinct selector values make the cells disjoint.
+A cell of dimension $e$ has $2^e$ points. Additional affine equations
+are imposed by linear elimination; a quadratic signed moment takes
+one Gauss sum per remaining cell. For sampling, draw a uniform integer
+below the total count, assign intervals of lengths $2^e$ to the cells,
+and use the chosen cell's affine parametrization. Rejection from the
+next power of two succeeds with probability greater than one half.
+The total count need not be a power of two, so a uniformly bounded
+fair-bit guarantee is not asserted for this generic feasible-set sampler.
+\end{proof}

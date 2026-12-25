@@ -1,0 +1,145 @@
+\section{Recognizing a layout when both radicals vanish}\label{sec:model}
+The input gives $n$ explicitly and lists the squarefree coefficients
+of $f$ and $g$. Write $\Delta_x f(u)=f(u+x)+f(u)$ and
+$T_f(x,y,z)=\Delta_x\Delta_y\Delta_z f(0)$. This alternating
+trilinear form has radical $\{x:T_f(x,-,-)=0\}$. Define $T_g$
+likewise.
+
+\begin{theorem}[Hidden layout from a Boolean system]\label{thm:swcsp}
+Suppose both third differences have zero radical. One can construct in
+deterministic polynomial time a system of integer linear equalities and
+Boolean clauses of arity at most four whose satisfying assignments give
+exactly the rectangular layouts up to bases within registers. No gap
+assumption is needed.
+
+Let $\nu$ be the nullity over $\mathbb Q$ of the equality matrix.
+Recognition and construction cost $2^\nu\operatorname{poly}(n+1)$.
+Alternatively, given a tree decomposition of width $w$ of the graph
+joining variables appearing in the same constraint, one can use
+$2^{O(w)}$ times a polynomial in the input and decomposition sizes.
+\end{theorem}
+
+\section{Why the problem becomes discrete}
+Why can I search over bits when I started with two bases?
+The cubic terms force me to take entire blocks. To see which
+blocks, use the finest direct summands $V_j$ of $T_f$ and $W_l$ of $T_g$.
+Let $E_j$ be the corresponding projections on $X$, and $D_l$ the
+\emph{transposes} on $X$ of the projections on $Y$. To compute them, solve
+the linear equations for a centroid map $C$,
+\[
+ T(Cx,y,z)=T(x,Cy,z)=T(x,y,Cz).
+\]
+Two such maps commute. Move them to different slots, interchange
+the order in which they act, then move them back and use the zero
+radical. Products also lie in the centroid. Since its elements
+commute, squaring is linear over $\mathbb F_2$. Solve $C^2=C$
+and split successively into the zero and one eigenspaces of a basis
+of solutions. The nonzero simultaneous eigenspaces give the finest
+blocks. A separating idempotent kills mixed terms by moving between
+slots. Conversely every direct summand projection is a centroid
+idempotent, so it selects entire blocks.
+
+Let $P$ be the projection to $a$ and $Q$ the projection to $b$ on $X$.
+A layout makes $P$ a centroid idempotent for $T_f$ and $Q^*$ one for
+$T_g$. Hence for some bits $p_j,q_l$,
+\[
+ P=\sum_j p_j E_j,\qquad Q=\sum_l q_l D_l.
+\]
+Require $\neg p_j\lor\neg q_l$ whenever $E_j D_l$ or $D_l E_j$ is
+nonzero. These clauses express $PQ=QP=0$. To isolate a single product,
+multiply on either side by the corresponding projections. The third projection is $I-P-Q$.
+
+\begin{lemma}[Preservation of each block]\label{lem:swderivation}
+For a layout, $Q$ commutes with every $E_j$ and $P$ with every $D_l$.
+\end{lemma}
+\begin{proof}
+Every left cubic term has zero or two $b$ slots. Over the binary field,
+\[
+ T_f(Qx,y,z)+T_f(x,Qy,z)+T_f(x,y,Qz)=0.
+\]
+Take $x$ in one primitive block and $y,z$ in a different one. Only
+the first term can survive. The radical of each block is zero, so the
+projection of $Qx$ to that other block vanishes. Interchange sides
+and transpose for the second assertion.
+\end{proof}
+
+\section{The local equations}
+There are two tests left. How many slots of a cubic term land in
+each register? Once that is settled, do any quadratic terms still
+couple $a$ to $h$ or $d$ to $i$?
+
+\paragraph{Counting slots.}
+For each $j,l_1,l_2,l_3$, including repetitions, test whether
+\[
+ T_f(E_jD_{l_1}X,E_jD_{l_2}X,E_jD_{l_3}X)\ne 0.
+\]
+For each nonzero restriction include the \emph{integer} equation
+\[
+             2p_j+q_{l_1}+q_{l_2}+q_{l_3}=2.                 \tag{S1}
+\]
+Include the right equations by swapping $(f,X,E,p)$ with
+$(g,Y,D^*,q)$ and using $E^*$ as the opposite projections there.
+
+\paragraph{Why the cubic test works.}
+Given a layout, Lemma~\ref{lem:swderivation} gives
+$QE_jD_l=E_jQD_l=q_l E_jD_l$. Thus (S1) counts the $b$ slots in
+a nonzero triple. There are none in a selected long block and
+exactly two in every other block.
+
+Conversely, suppose the bits satisfy the equations and the
+orthogonality clauses. We cannot yet move $Q$ past $E_j$.
+First split each input using $\sum_lD_l=I$. In the derivation
+identity, $Q$ acts on $D_lX$ by $q_l$. Now write $T_f$ as the
+sum of its restrictions to the $E_j$ blocks. Each nonzero triple
+has coefficient $q_{l_1}+q_{l_2}+q_{l_3}$, which vanishes modulo
+two by (S1). This proves the identity. The proof of
+Lemma~\ref{lem:swderivation} now shows that $Q$ preserves each block.
+
+At this point the product images $E_jD_lX$ span $V_j$ as $l$ varies
+and lie in the indicated eigenspaces of $Q$. We use (S1) again,
+this time over the integers. When $p_j=0$ it requires exactly two
+$b$ slots, whereas parity alone would allow zero. When $p_j=1$
+the whole block lies in $a$. Interchanging the two sides gives the
+right cubic condition. No pairwise commutation of $E_j,D_l$ is needed.
+
+\paragraph{Checking the quadratic terms.}
+For $u$ in a fixed basis of $V_j$ and $v$ in a spanning list of
+$E_{j'}D_lX$, test
+\[
+ f(u+v)+f(u)+f(v)+f(0).
+\]
+Whenever a test is one, impose
+$\neg p_j\lor p_{j'}\lor q_l$. Repeat on the opposite side.
+To see why this suffices, the selected $V_j$ span $a$, and the
+products with $p_{j'}=q_l=0$ span $h$ by expanding $(I-P)(I-Q)$.
+The cubic test gives $T_f(u,v,-)=0$ for $u\in a,v\in h$.
+Thus $\Delta_u\Delta_v f$ is constant. The identity
+$\Delta_{u+u'}=\Delta_u+\Delta_{u'}+\Delta_u\Delta_{u'}$
+now gives additivity in $u$ and likewise in $v$. Testing spanning
+pairs therefore excludes exactly the forbidden couplings.
+All other lower terms fit the displayed layout, including bilinear
+$b,h$ terms through the linear part of $Q_0$.
+
+\paragraph{Recovering the layout.}
+All tests use basis triples or pairs from polynomially many lists.
+Solve the equalities over $\mathbb Q$ and enumerate the $\nu$ free
+coordinates as bits. Reject nonbinary answers and failed clauses.
+There is always a rational solution to the pure equalities:
+setting every variable equal to $2/5$ satisfies each row. In fact
+if the nullity is one there is at most one Boolean solution in positive
+dimension. A Boolean solution must contain both a zero and a one by (S1).
+On a line through the all-$2/5$ point, its zero and one coordinates
+would require different ratios $-3/2$ and $-2/3$ to reach a distinct
+Boolean point.
+For the alternative bound, each constraint scope is a clique and
+occurs in a bag by the subtree intersection property. Store feasible
+assignments per bag, enforce its local tests, and join child tables
+on the shared coordinates. Backtracking gives the projections.
+Choose bases in their three images and take the dual bases on $Y$.
+This proves Theorem~\ref{thm:swcsp}.
+
+\paragraph{Scope.}
+The zero-radical assumption enters the block argument. If a radical
+is present, two choices of complement can have different mixed
+second differences. Quotienting each side separately can therefore
+lose a constraint.

@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,enumitem}
+\newcommand{\DoNotLoadEpstopdf}{} % All diagrams are drawn in TeX.
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{sea}{HTML}{006B65}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Quadratic compatibility constraints and certified contraction},pdfauthor={L. F. Rosario Freytes},
+  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Quadratic compatibility}
+\fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Quadratic compatibility constraints\\and certified contraction}
+\author{L. F. Rosario Freytes}
+\date{Research draft, 25 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \begingroup\raggedright
+  {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
+  {\large\itshape Constructive Gaussian representations and exact output laws\par}
+  \vspace{.7em}
+  {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+  \endgroup\vspace{.4em}}
+\makeatother
+\renewenvironment{abstract}{\small\noindent\textbf{Abstract.}\enspace}{\par\medskip}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\poly}{\operatorname{poly}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rad}{rad}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the quadratic tests $x_ix_j=0$ on the edges of a graph.
+Counting their common zeros amounts to counting independent sets.
+What if every linear combination of the tests has polarization
+rank at most two? I can
+then partition the common zero set into at most four affine cells.
+
+More generally, let $c$ be the least codimension of a subspace
+of the polarization span on which this rank bound holds. I find
+one in $2^{2c+O(1)}\poly(N)$ work. Expanding the remaining tests in
+characters gives at most $4\cdot2^c$ quadratic signs on affine
+supports. The expansion holds at each value of the variables I keep,
+so I can use it for several observations.
+
+For a cubic phase quadratic in its hidden variables, the same
+construction gives exact endpoint probabilities, affine event
+queries and conditional sampling. If the smallest positive endpoint
+probability is $2^{-B}$, exactly $B$ fair bits are necessary and
+sufficient in the worst case for sampling the original law.
+\end{abstract}
+\tableofcontents
+\input{papers/quadratic_compatibility/sections/01_introduction.tex}
+\input{papers/quadratic_compatibility/sections/02_model.tex}
+\input{papers/quadratic_compatibility/sections/03_closed_preprocessing.tex}
+\input{papers/quadratic_compatibility/sections/04_mixed_recognition.tex}
+\input{papers/quadratic_compatibility/sections/05_rank_two_cores.tex}
+\input{papers/quadratic_compatibility/sections/06_gaussian_representations.tex}
+\input{papers/quadratic_compatibility/sections/08_output_laws.tex}
+\input{papers/quadratic_compatibility/sections/09_boundaries.tex}
+\input{papers/quadratic_compatibility/sections/07_implementation.tex}
+\appendix
+\input{papers/quadratic_compatibility/sections/05_gaussian_quotient.tex}
+\input{papers/quadratic_compatibility/sections/06_format_boundaries.tex}
+\input{papers/quadratic_compatibility/references.tex}
+\end{document}

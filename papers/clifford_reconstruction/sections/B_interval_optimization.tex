@@ -1,0 +1,58 @@
+\section{Optimal interval reconstruction}\label{m3:sec:interval-appendix}
+
+\begin{theorem}[Optimal finite-grid interval reconstruction]\label{interp:thm:interval}
+At a full grid with $M\ge2D+1$, suppose rational intervals
+$[\ell_j,u_j]\subseteq[-1,1]$ contain $E(\theta_j)$.
+There is a deterministic polynomial-bit-time procedure returning certified
+bounds on $E(0)$ using all intervals.  Its bounds are optimal over a specified
+rational relaxation of the trigonometric constraints, and are monotone under
+tightening the intervals at fixed matrix precision.
+\end{theorem}
+
+\begin{proof}
+Use the real basis
+\[
+ a(\theta)=(1,\cos\theta,\sin\theta,\ldots,\cos D\theta,\sin D\theta),
+ \qquad E(\theta)=a(\theta)^\top v.
+\]
+Each coefficient has magnitude at most two, by Fourier integration.  Put
+$d=2D+1$, let $A$ have rows $a(\theta_j)^\top$, and choose a rational
+$\widetilde A$ with entry error at most $\delta\le1/(16d)$.
+With the exactly rational vector $a_0=a(0)$, solve
+\begin{equation}\label{m3:eq:lp}
+ L=\min_v a_0^\top v,\qquad U=\max_v a_0^\top v,
+ \quad
+ \ell_j-2d\delta\le(\widetilde Av)_j\le u_j+2d\delta.
+\end{equation}
+The true coefficient vector is feasible because its row approximation error is
+at most $2d\delta$.  We use the coefficient bound only to derive the row tolerance.
+The program imposes no coefficient constraints.
+The exact grid satisfies
+$A^\top A=\operatorname{diag}(M,M/2,\ldots,M/2)$.
+Therefore
+\[
+ \sigma_{\min}(\widetilde A)
+ \ge\sqrt{M/2}-\delta\sqrt{Md}\ge\sqrt M/3.
+\]
+The nonempty feasible polytope is bounded.  Rational linear programming in
+polynomial dimension and input bit length computes both optima.  Since the
+true vector is feasible, $E(0)\in[L,U]$; intersect with $[-1,1]$ if desired.
+Tightening intervals nests the polytopes, proving monotonicity.
+
+There are explicit rational dual certificates.  Define
+$m_j=(\ell_j+u_j)/2$ and $r_j=(u_j-\ell_j)/2+2d\delta$.  Linear programming
+duality gives
+\begin{align*}
+ U&=\min_{\widetilde A^\top w=a_0}\sum_j(w_jm_j+|w_j|r_j),\\
+ L&=\max_{\widetilde A^\top w=a_0}\sum_j(w_jm_j-|w_j|r_j).
+\end{align*}
+Split $w$ into nonnegative multipliers on the upper and lower inequalities.
+Removing simultaneous opposite-sign multipliers on one row cannot worsen the
+objective and yields the displayed expressions.  Thus the bounds are
+independently checkable rational combinations of the supplied intervals.
+Restricting the program to circuit-realizable polynomials might
+produce tighter bounds.
+\end{proof}
+
+For a sign decision, even a wide interval can suffice.  If its lower
+endpoint is positive, for instance, reducing its width buys us nothing.

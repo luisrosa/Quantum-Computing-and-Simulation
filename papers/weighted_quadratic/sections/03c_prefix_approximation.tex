@@ -1,0 +1,191 @@
+\section{Where to switch from exact summation to approximation}
+\label{wq:sec:hybrid-frontier}
+
+If two prefix coefficients cancel, why pay to approximate their common
+suffix twice? I take the absolute mass after merging rows. It tells me
+how accurately to evaluate the remaining sums at a given cut.
+
+In \eqref{trellis:eq:target}, translate the origin as in
+Section~\ref{trellis:sec:input}. If the scalar or any table vanishes
+identically, $Z=0$. Otherwise let $a_s$ denote the nonzero coefficients
+left after processing $t$ complete blocks, indexed by row class
+$s=(d,\beta)$. Write $S_t$ for their number and set
+\begin{equation}\label{wq:eq:frontier-mass}
+ m_j=\sum_{u\in X_j}|w_j(u)|,\qquad
+ B_t=|\kappa|\left(\sum_s|a_s|\right)\prod_{j>t}m_j .
+\end{equation}
+All these quantities are exact rational numbers.
+
+\begin{proposition}[A monotone frontier mass]\label{wq:prop:frontier-mass}
+At every constructed cut, $|Z|\le B_t$ and $B_{t+1}\le B_t$.
+The quantity $B_t$ has polynomial bit length in the explicit chart,
+even when its numerical value is exponentially large.
+\end{proposition}
+\begin{proof}
+In the invariant \eqref{trellis:eq:invariant}, each future row is a
+sign on an affine support.  Taking absolute values and then allowing
+all future assignments bounds its inner sum by $\prod_{j>t}m_j$,
+which proves the first assertion.
+
+Before merging at the next cut, the local transitions from one
+coefficient $a_s$ have total absolute mass at most
+$|a_s|\sum_u|w_{t+1}(u)|=m_{t+1}|a_s|$.  Incompatible transitions
+are deleted.  Merging equal states adds signed coefficients, so the
+triangle inequality gives
+\[
+ \sum_{s'}|a'_{s'}|\le m_{t+1}\sum_s|a_s|.
+\]
+Multiplying by the remaining masses proves monotonicity.
+
+For the bit bound, a product of all explicit rational denominators
+is a common denominator for the relevant products and sums.
+Each prefix coefficient sums at most $2^n$ assignments, where $n$
+is the total number of coefficient bits.  The product bit lengths
+and the additional $n$ bits for this sum are polynomial in the input.
+The same argument applies to all local masses and their product.
+An exact absolute value does not enlarge a rational description.
+\end{proof}
+
+\begin{theorem}[Exact prefix and normalized independent-block suffix]
+\label{wq:thm:prefix-suffix}
+Fix a complete-block cut $0\le t<s$ in the rational Boolean-sign chart
+and a rational error $0<\varepsilon\le1$.  Suppose every future block
+has dimension at most $k\ge1$.  Normalize its absolute table by
+\[
+ \mu_j(u)=|w_j(u)|/m_j,\qquad j>t.
+\]
+Assume either $\mu_j(u)\ge\eta>0$ for every $u\in X_j$ in each
+future block (the full-support regime), or every value of every
+nonzero binary parity has
+probability at least $\eta>0$.  No spread hypothesis is required for
+the already processed blocks.
+
+There is a deterministic algorithm which constructs the exact prefix
+and returns an additive-$\varepsilon$ estimate of $Z$.  If $B_t\le
+\varepsilon$, it returns zero with that certificate.  Otherwise put
+\[
+ p_t=\max\{1,\lceil\log_2(B_t/\varepsilon)\rceil\}.
+\]
+With $S_i$ the actual retained prefix-state counts, its bit work is
+\begin{align}
+ \mathcal W_{\le t}
+ &\le \operatorname{poly}(N)
+       \left(1+\sum_{i=0}^{t-1}S_i2^{k_{i+1}}\right),
+       \label{wq:eq:prefix-cost}\\
+ \mathcal W_{\rm total}
+ &\le \mathcal W_{\le t}
+   +S_t\,2^{O(k(p_t+1)/\eta^2)}
+             \operatorname{poly}(N,p_t)
+       \label{wq:eq:hybrid-cost}
+\end{align}
+in the full-support regime.  Replace $k$ by $k^2$ in the exponent in
+the parity-spread regime.  Here $N$ includes all table entries,
+coefficient bit lengths, the declared order, and the encodings of
+$\eta,\varepsilon$.  One may replace $S_i$ in
+\eqref{wq:eq:prefix-cost} by $2^{w_i}$ for a precomputed upper bound.
+At $t=s$, exact completion returns $Z$ without a spread hypothesis.
+\end{theorem}
+\begin{proof}
+Construct all affine kernels, sections and character lifts in
+polynomial work, and apply \eqref{trellis:eq:update} through the
+specified cut.  Every processed state examines at most
+$2^{k_{i+1}}$ local assignments, and its rational arithmetic has
+polynomial bit cost by Corollary~\ref{trellis:cor:cost}.  This proves
+\eqref{wq:eq:prefix-cost}, including transitions whose coefficients
+eventually cancel.  An empty dictionary gives exact zero.
+
+For each retained $s=(d,\beta)$ define the normalized future scalar
+\[
+ T_s=\sum_{f:\,D_Ff=d}
+ (-1)^{q_F(f)+(E_F\beta)^\top f}
+       \prod_{j>t}\frac{w_j(f_j)}{m_j}.
+\]
+The trellis invariant is the exact identity
+\[
+ Z=\kappa\left(\prod_{j>t}m_j\right)\sum_s a_sT_s.
+\]
+The variables of different future tables are still disjoint complete
+blocks.  Their normalized absolute distributions are precisely
+$\mu_j$: conditioning the syndrome has not replaced them by
+conditional probability tables.  It remains a separate affine
+constraint in the sum.  The state changes only that constraint's
+right-hand side and the linear phase.  Thus every $T_s$ satisfies the
+hypotheses of Theorem~\ref{wq:thm:product-approx}, with quadratic
+modulo-four phase twice the displayed Boolean phase, scalar one,
+and absolute coefficient mass
+$\prod_{j>t}\|w_j/m_j\|_1=1$.  Its logarithmic mass parameter is
+therefore $e=0$, and the same $k,\eta$ apply to every retained state.
+
+When $B_t>\varepsilon$, run that theorem at precision $2^{-p_t}$
+for every $T_s$.  For the resulting estimates $\widetilde T_s$,
+\[
+ \left|Z-\kappa\left(\prod_{j>t}m_j\right)
+                      \sum_s a_s\widetilde T_s\right|
+ \le B_t\,2^{-p_t}\le\varepsilon .
+\]
+Each local call returns an exact value or certified zero; their
+weighted sum need not equal either zero or the exact whole scalar.
+The number of calls and their full precision cost give
+\eqref{wq:eq:hybrid-cost}.  Exact rational comparison with powers of
+two computes $p_t$, so no unverified logarithm is required.  The
+normalized rational tables have polynomial description length, and
+the result's fixed-field exact arithmetic is that of the invoked
+theorem.  If $B_t\le\varepsilon$, Proposition~\ref{wq:prop:frontier-mass}
+already justifies zero.  If no future block remains, the exact
+frontier invariant is the final scalar.
+\end{proof}
+
+\begin{corollary}[When the combined cost is polynomial]
+\label{wq:cor:affordable-switch}
+For fixed $k,\eta$, inverse-polynomial $\varepsilon$, polynomial
+exact-prefix work and polynomial $B_t$, the preceding algorithm has
+polynomial total bit work.  A bounded search through candidate cuts
+may use this test, provided every attempted transition, failed cap,
+and suffix call is included in the total work.
+\end{corollary}
+\begin{proof}
+The hypotheses give $p_t=O(\log N)$ and a polynomial number $S_t$ of
+stored coefficients.  Substitute in \eqref{wq:eq:hybrid-cost}.  The
+same estimate applies to a polynomial number of attempts after
+adding the costs of all attempts.
+\end{proof}
+
+\begin{example}[Cancellation reduces the precision needed for the suffix]
+\label{wq:ex:frontier-cancellation}
+Let a first one-bit table have values $1$ and $-1+2^{-b}$, let
+$\kappa=2^b$, and let the remaining normalized chart have scalar
+$T$, local absolute masses one, and no interaction or constraint
+involving the first bit.  The initial bound is $B_0=2^{b+1}-1$.
+There is one exact row class after that bit, with coefficient
+$2^{-b}$, so $B_1=1$ and $Z=T$.  The coefficient input length is
+$O(b)$, and the prefix costs two transitions.  Here exact cancellation removes at least $b$ bits from the logarithmic mass
+bound at a cost of two transitions.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth,font=\small]
+\node[ink] at (0,1.15) {Before merging};
+\node[ink] at (4,1.15) {Same remaining sum};
+\node[ink] at (8,1.15) {After merging};
+\node[draw=ink,rounded corners=2pt,minimum width=2cm] (a) at (0,.5) {$2^b$};
+\node[draw=ink,rounded corners=2pt,minimum width=2cm] (b) at (0,-.38) {$1-2^b$};
+\node[draw=sea,fill=sea!6,minimum width=1.2cm,minimum height=.7cm] (t) at (4,.06) {$T$};
+\node[draw=sea,fill=sea!6,minimum width=1.5cm,minimum height=.7cm] (u) at (8,.06) {$1\cdot T$};
+\draw[->,ink] (a.east) -- (t.west);
+\draw[->,ink] (b.east) -- (t.west);
+\draw[->,sea] (t.east) -- node[above,ink]{add weights} (u.west);
+\node[ink] at (0,-1.08) {$B_0=2^{b+1}-1$};
+\node[sea] at (8,-1.08) {$B_1=1$};
+\end{tikzpicture}
+\caption{The weights include the scalar $2^b$. Bounding the
+contributions separately would require uniform accuracy
+$\varepsilon/(2^{b+1}-1)$ in the two copies of $T$.
+Adding the weights first leaves a single call at accuracy $\varepsilon$.}
+\label{wq:fig:single-call}
+\end{figure}
+
+In Figure~\ref{wq:fig:single-call} I knew which bit to sum first. In general the
+theorem prices a given cut. A search for a good one must also count
+the states visited on unsuccessful attempts. The implementation
+provides the two evaluators separately.

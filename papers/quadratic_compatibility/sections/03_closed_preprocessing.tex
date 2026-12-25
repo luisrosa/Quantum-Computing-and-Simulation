@@ -1,0 +1,59 @@
+\section{Closed quadratic preprocessing}\label{m4:sec:closed}
+Before expanding a single test, what can I eliminate by linear
+algebra? Replacing the tests by any basis of their span preserves
+the common zero set. I first find every combination in this span
+whose quadratic part vanishes. A constant one certifies emptiness.
+Otherwise I solve the affine equations, substitute an injective
+affine parametrization and repeat. Each nontrivial restriction
+lowers the dimension. I call this \emph{affine saturation}.
+
+There is a second place to look. Along a direction in the radical
+of every polarization, both the tests and the phase vary at most
+linearly. I can sum those directions while keeping the remaining
+problem quadratic.
+
+\begin{theorem}[Quadratic closure under joint-radical elimination]\label{thm:constraint-joint}
+Let
+\[
+ R=\rad B_Q\cap\bigcap_i\rad B_{q_i},\qquad d=\dim R.
+\]
+Define linear maps on $R$ by
+\[
+ L(v)=(q_i(v)+q_i(0))_{i=1}^m,\qquad
+ \ell(v)=Q(v)+Q(0),\qquad b=\rank L.
+\]
+These data and a complement $\F^n=Y\oplus R$ are polynomially constructible.
+If $\ell$ is nonzero on $\ker L$, then $Z(\mathcal C)=0$.
+Otherwise choose $\eta\in\F^m$ such that $\ell=\eta^\top L$, and let the rows of $H$ form a basis of $\ker L^\top$. Then
+\begin{equation}\label{eq:joint-constraint}
+ Z(\mathcal C)=\kappa\,2^{d-b}
+ \sum_{y\in Y}(-1)^{Q(y)+\eta^\top\mathbf q(y)}
+       \1_{H\mathbf q(y)=0}.
+\end{equation}
+The output phase and tests are quadratic, its variable dimension is $n-d$, and its counting envelope is exactly $2^{-b}\Gamma$.
+\end{theorem}
+\begin{proof}
+Because $v\in R$, the quadratic polarization identities give
+$\mathbf q(y+v)=\mathbf q(y)+L(v)$ and
+$Q(y+v)=Q(y)+\ell(v)$. For fixed $y$, the allowed $v$ satisfy
+$L(v)=\mathbf q(y)$. This fiber is empty unless
+$H\mathbf q(y)=0$, and otherwise is an affine translate of $\ker L$ with $2^{d-b}$ elements.
+If $\ell$ is nonzero on that kernel, translation by a vector on which it is one reverses every sign, so the whole fiber cancels.
+Otherwise $\ell=\eta^\top L$, and every allowed $v$ contributes the same sign
+$(-1)^{Q(y)+\eta^\top\mathbf q(y)}$. Summing the fibers proves the identity.
+The quotient coordinates are linear, so the degrees remain at most two.
+Finally
+$|\kappa|2^{d-b}2^{n-d}=2^{-b}\Gamma$.
+All maps, tests, and the character equation for $\eta$ are obtained by binary linear algebra.
+\end{proof}
+
+\begin{corollary}[A polynomial, closed constraint preprocessor]\label{cor:constraint-preprocess}
+Alternating affine saturation and Theorem~\ref{thm:constraint-joint} gives exact polynomial preprocessing which never increases $\Gamma$. It returns zero or a quadratic constraint chart with independent nonzero quadratic test tops and trivial common radical of the phase and tests. Every substantive nonzero step lowers $n$, so there are at most the initial $n$ such steps.
+\end{corollary}
+\begin{proof}
+An affine restriction of codimension $c$ leaves $\kappa$ unchanged and multiplies $\Gamma$ by $2^{-c}$. A nontrivial joint-radical quotient lowers dimension by $d>0$ and multiplies $\Gamma$ by $2^{-b}$. Delete redundant tests by coefficient elimination at each pass. All operations have polynomial description and bit cost; the scalar accumulates only powers of two with polynomial bit length. At a stable output, a dependence among quadratic tops would give an affine combination, while a nontrivial common radical would give another quotient.
+\end{proof}
+A stable result can still be inconsistent. For example,
+$xy+1=yz+1=xz=0$ is inconsistent, but its three quadratic tops are independent and have trivial common radical. The first two equations force $x=y=z=1$, contradicting the last.
+
+For $q_i=z_i+u_iv_i$ and $Q=0$, affine saturation alone finds no nonzero affine combination. The joint radical contains all $z_i$, and $L$ maps these directions onto every test coordinate. One quotient removes all tests and all $z_i$. With $\kappa=2^{-2m}$, it changes the counting envelope from $2^m$ to one and returns the exact scalar one. The gain comes from counting exactly one allowed $z$ for each $(u,v)$.

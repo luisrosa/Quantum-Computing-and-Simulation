@@ -1,0 +1,120 @@
+\section{Implementation details and reproducible checks}
+\label{M1:app:implementation}
+
+\subsection{Data structures and exact arithmetic}
+
+The accompanying implementation represents an ANF monomial by a binary
+mask of its variables and a polynomial by the set of masks having
+coefficient one. Constant one has mask zero. Addition is symmetric
+difference, multiplication uses the union of variable masks followed by
+coefficient cancellation, and affine substitution reduces automatically
+using $u_i^2=u_i$. Binary vectors and matrix rows are also masks, while
+Gaussian elimination supplies affine solution spaces, images, kernels,
+and complements. None of the quotient operations stores a truth table.
+
+The public history object stores the phase, one matrix row per endpoint
+bit, and the endpoint offset. It accepts degree at most three, matching
+the circuit model and all supplied experiments. The mathematical
+verification and quotient theorems apply to any fixed degree; extending
+the public implementation beyond cubics would require changing that
+interface and its tests. The representation itself permits arbitrary
+degree ANF polynomials for auxiliary finite checks.
+
+The operation \texttt{apply\_affine\_cancellation} verifies one supplied
+matrix and offset, returns a reduced history presentation, and records
+the fixed origin, quotient basis, image basis, rank $r$, and rank
+$q=\rank(M|_K)$. These data reconstruct a fixed history from its
+quotient and image coordinates and expose all three dimension identities
+in \eqref{eq:dimensions}. The operation \texttt{apply\_sequence} rejects
+rank-zero steps and preserves the affine endpoint map at every stage.
+Its input certificates use the coordinates returned by the previous step.
+
+The rank-one finder solves the common-radical and endpoint-kernel
+equations, as in Proposition~\ref{prop:rankone}. The terminal evaluator
+enumerates kernel displacements and calls exact quadratic elimination.
+It returns a rational number including the target offset sign.
+A work cap is checked before displacement enumeration; exceeding the
+cap raises an explicit exception and supplies no numerical estimate.
+The code assumes balance only when justified by circuit extraction
+or a proof for the input family.
+
+The function \texttt{endpoint\_mass\_numerator} accepts affine conditions
+on endpoint bits and returns their exact integer numerator in
+\eqref{M1:eq:prefix-mass}. The function \texttt{sample\_terminal\_endpoint}
+checks the total squared-amplitude mass, selects independent endpoint
+rows, and implements Theorem~\ref{M1:thm:prefix-sampling}. It checks
+the full $(b+1)2^d$ Gauss-call budget before requesting randomness or
+enumerating displacements. Its random-source argument receives $t$
+once and must return a uniform integer in $\{0,\ldots,2^t-1\}$; the
+default is Python's \texttt{secrets.randbits}. Testing every possible
+ticket on small examples verifies the exact output multiplicities.
+The normalization test suffices for this sampling construction but
+does not certify the stronger balance property of Definition~\ref{def:balance}.
+
+What if I cannot establish balance? The code also checks directly
+that the phase on the fixed set is independent of the image
+coordinates. If this check and the matrix, sign-reversal and
+fixed-point checks all pass, the same pair cancellation and $2^r$
+multiplicity prove the normalized amplitude identity. I can only
+conclude that the quotient inherits balance when the input is
+balanced.
+
+\subsection{Verification and measured scaling}
+
+The standalone test suite executes 26 test groups. It checks the
+six-variable permutation and cubic polarization, the rank-two
+strict-extension example, affine offsets, nonzero $q=\rank(M|_K)$,
+every endpoint amplitude on small supplied reductions, invalid
+certificate rejection, and failure of fixed-coset coherence without
+balance. Independent truth-table calculations check quadratic Gauss
+sums and affine substitutions; independent integer state propagation
+checks circuit extraction and all output parities of selected circuits.
+Random circuit tests use a fixed seed and explicitly verify every
+balance correlation on their small instances.
+
+Four additional sampling groups compare affine and prefix masses with
+independently propagated circuit amplitudes, enumerate all 64 random
+tickets for the nonuniform $H^{\otimes3}CCZ H^{\otimes3}$ law, and
+check offsets, redundant output rows, quotient transport, zero-dimensional
+inputs, normalization failures, and work caps. A 40-output example with
+zero hidden dimension uses exactly 41 Gauss calls including normalization.
+For each output we compare the exact number of tickets with its
+probability times $2^t$.
+
+Finite-field checks cover the component ranks and affine obstruction
+at $m=5,7$ and the inverse-cube cleanup degree. The scaling and
+discovery tests include permuted separated blocks, spectator phases,
+and a rejected candidate whose endpoint exposes the proposed hidden
+coordinates. An 80-variable quadratic with 40 independent pairs is
+evaluated as $2^{40}$ by elimination, without enumerating $2^{80}$
+histories.
+
+Table~\ref{M1:tab:scaling} gives one run on permuted copies of
+one core. The input is an unannotated ANF. Every instance has
+trivial common cubic radical and ends with no history bits and
+parity one. The timings include discovery, verification and quotient
+construction. They exclude the separate radical calculation. The raw
+JSON and CSV files record the machine and Python version.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Blocks $m$ & Histories $t$ & Hidden $d$ & ANF terms & Reduction time (s)\\
+\midrule
+1 & 6 & 3 & 9 & 0.00026\\
+2 & 12 & 6 & 18 & 0.00218\\
+4 & 24 & 12 & 36 & 0.00637\\
+8 & 48 & 24 & 72 & 0.02524\\
+16 & 96 & 48 & 144 & 0.16558\\
+\bottomrule
+\end{tabular}
+\caption{One recorded run of unannotated separated-core discovery and
+verified quotient construction. The number of found rank-three moves
+equals $m$ in each row.}
+\label{M1:tab:scaling}
+\end{table}
+
+To compare this implementation with symbolic rewriters I would
+also test independent circuit families and time the entire calculation
+through the final readout.

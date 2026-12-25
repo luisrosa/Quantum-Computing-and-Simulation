@@ -1,0 +1,157 @@
+\section{Certified sequences and the cost of readout}
+\label{sec:certificates}
+
+\subsection{Verification, application, and terminal evaluation}
+
+Suppose I have a list of moves. Each matrix $M$ and offset $\beta$
+refers to the coordinates left by the previous move. To check and
+apply one step, I proceed as follows.
+\begin{enumerate}
+ \item Check $M^2=0$, $M\beta=0$, $AM=0$, and $A\beta=0$.
+       Solve $Mu_0=\beta$ and require $1\le\rank M\le D$.
+ \item Verify all identities \eqref{eq:parameteridentities} by ANF
+       coefficient comparison.
+ \item Compute a basis of $L=\im M$ and extend it by columns of a
+       matrix $J$ to a basis of $\ker M$.
+ \item Replace $f$ by $f'(z)=f(u_0+Jz)$ and the endpoint map by
+       $\pi'(z)=x_0+Au_0+AJz$.
+\end{enumerate}
+Theorem~\ref{thm:balanced} proves descent and inherited balance for a
+balanced input. The implementation additionally checks descent directly
+by restricting to a basis of $L\oplus\im J$ and rejecting any monomial
+that contains an $L$ coordinate. This consistency check does not require
+an exponential test of the balance hypothesis.
+
+For a target parity $\eta$, the new offset is
+$c'=\eta^\top(x_0+Au_0)$ and the new linear part is $\ell J$.
+Keeping the complete affine endpoint map transports this sign
+automatically through every subsequent step. Dropping $Au_0$ can change
+the physical answer even when all quotient dimensions are correct.
+
+\begin{theorem}[Affine certificate length and terminal evaluation]
+\label{thm:sequence}
+Let the initial balanced presentation have $t$ history coordinates and
+phase degree at most a fixed constant $D$. A sequence of productive
+affine cancellation moves has at most $\lfloor t/2\rfloor$ steps.
+A supplied sequence is verifiable and applicable in polynomial bit
+work and preserves every endpoint amplitude. For a terminal cubic
+presentation with hidden dimension $d_*$, any specified output parity
+is exactly evaluable in $2^{d_*}\poly(N)$ bit work, including the
+transported affine target sign.
+\end{theorem}
+\begin{proof}
+Every step removes $2r\ge2$ coordinates by
+Theorem~\ref{thm:balanced}, so there are at most $\lfloor t/2\rfloor$
+productive steps. Phase degree never increases. Fixed-degree ANF
+lists have polynomial size, and each matrix and phase update has the
+polynomial verification and construction cost already proved.
+Composition of the amplitude identities preserves every endpoint
+amplitude with its normalization.
+
+At a cubic terminal presentation, each
+$\Delta_h f+\ell$ in \eqref{eq:correlation} has degree at most two.
+Enumerate the $2^{d_*}$ elements of the endpoint kernel using a basis.
+For each, compute its exact integer quadratic Gauss sum by
+Lemma~\ref{M1:lem:gauss}. Sum these integers, multiply by the affine
+target sign, and divide by $2^{t_*}$. This is precisely
+\eqref{M1:eq:physical-parity}. Each integer has polynomial bit length,
+and the full sum has at most $O(t_*+d_*)$ bits before normalization.
+There are $2^{d_*}$ polynomial-cost evaluations.
+\end{proof}
+
+How small is $d_*$ after reduction? A short sequence can leave
+it large. The extreme $d_*=0$ also constrains the output. Each
+endpoint in the affine image then has one history and probability
+$2^{-t_*}$, ruling out any nonuniform law on that image.
+
+\subsection{Exact prefix masses and bounded-work sampling}
+
+Suppose I want an output string instead of a parity. The usual
+sequential sampler uses prefix probabilities, as reviewed by
+Bravyi, Gosset and Liu~\cite{bgl}. Their alternative circuit sampler
+uses amplitudes of successive subcircuits. Here I keep the prefix
+queries. Each prefix is an affine event, so I can bound the cost of every
+query in the final history coordinates. All the probabilities have
+a common dyadic denominator, which lets me use one random integer
+for the whole string.
+
+\begin{theorem}[Exact prefix masses and output sampling]
+\label{M1:thm:prefix-sampling}
+Let $(f,K)$ be a balanced cubic history presentation on $\F^t$, with
+affine endpoint $\pi(u)=x_0+Au$, $d=\dim K$, and $b=\rank A=t-d$.
+For any affine endpoint condition $C$, its probability has integer numerator
+\begin{equation}\label{M1:eq:prefix-mass}
+ N_C=2^t p(C)
+ =\sum_{h\in K}\sum_{u:\,\pi(u)\in C}
+       (-1)^{f(u+h)+f(u)}.
+\end{equation}
+This numerator is computable with at most $2^d$ quadratic Gauss calls,
+with polynomial bit work per call. The full output law can be sampled
+exactly using one uniform $t$-bit integer, at most $b$ prefix decisions,
+and at most $(b+1)2^d$ Gauss calls including an optional normalization
+check. Its work is bounded by $2^d\poly(N)$ for every random string.
+After a supplied affine sequence, the same claim uses the terminal
+dimensions $t_*,d_*,b_*$ and includes the original endpoint coordinates
+through the transported affine map.
+\end{theorem}
+\begin{proof}
+For each endpoint $y$, let
+$S_y=\sum_{\pi(u)=y}(-1)^{f(u)}$. Expanding its square gives
+\[
+ \sum_{y\in C}S_y^2
+ =\sum_{h\in K}\sum_{u:\,\pi(u)\in C}
+       (-1)^{f(u+h)+f(u)}.
+\]
+Indeed, the second member of a pair with the same endpoint is uniquely
+$u+h$ for $h\in K$. This proves \eqref{M1:eq:prefix-mass}, integrality,
+and nonnegativity. The preimage $\pi^{-1}(C)$ is affine or empty.
+For fixed $h$, the cubic difference has degree at most two; affine
+parametrization followed by Lemma~\ref{M1:lem:gauss} computes its sum.
+Enumerating the hidden space accounts for all $2^d$ calls.
+
+Choose $b$ independent rows of $A$. The corresponding endpoint bits
+determine every endpoint in $x_0+\im A$: all other rows are linear
+combinations of the selected rows, and their offsets are known. Thus
+one may use these bits as coordinates for the endpoint image, without
+assuming that every coordinate value has positive probability.
+Balance gives $N_{\rm all}=2^t$. Draw a uniform integer
+$R\in\{0,\ldots,2^t-1\}$ from $t$ independent fair bits.
+At a prefix $C$ of positive mass, maintain $0\le R<N_C$. Let $C_0,C_1$
+be its two children. Compute $N_{C_0}$ by
+\eqref{M1:eq:prefix-mass}; exact partition gives
+$N_{C_1}=N_C-N_{C_0}$. If $R<N_{C_0}$ choose $C_0$ and retain $R$.
+Otherwise choose $C_1$ and replace $R$ by $R-N_{C_0}$.
+Zero-mass children are never selected. After $b$ decisions, reconstruct
+the complete affine endpoint by binary linear algebra.
+
+This partitions the initial $2^t$ tickets into intervals of exactly
+$N_{\{y\}}$ tickets per endpoint, proving the exact law. There are no
+random retries: every ticket uses at most $b$ mass queries. One extra
+query can check normalization directly, as the implementation does.
+Each Gauss sum and partial accumulation has $O(t+d)$ bits, and all
+remaining arithmetic is polynomial. For $t=0$, the unique ticket is
+zero and no randomness is needed. Finally the affine sequence preserves
+every endpoint amplitude by Theorem~\ref{thm:sequence}, so sampling its
+terminal presentation produces the original law.
+\end{proof}
+
+The prefix method replaces an expected $2^{2d}\poly(N)$ rejection
+cost by a worst-case $2^d\poly(N)$ bound. The interval endpoints
+are exact integers. An additive estimate of a parity would not
+supply them.
+
+\subsection{What remains after cancellation?}
+
+Even when every surviving sign is positive, how many survivors
+satisfy a given output condition? In Appendix~\ref{M1:app:counting},
+Theorem~\ref{thm:counting} constructs a polynomial-time nonlinear
+cancellation for which the exact accepting probability is
+$2^{-n}\#\{x:C(x)=1\}$. Sampling a classical input estimates this
+quantity to constant accuracy.
+
+For affine moves, Proposition~\ref{prop:rankone} settles rank-one
+discovery and Proposition~\ref{M1:prop:block-finder} handles separated
+rank-three cores. How can I find a productive rank-two or rank-three
+solution of Proposition~\ref{prop:parameters} whenever one exists?
+Even a complete finder would stop on the family in
+Theorem~\ref{thm:cv_gold_no_affine}.

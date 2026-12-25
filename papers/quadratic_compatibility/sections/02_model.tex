@@ -1,0 +1,64 @@
+\section{Input, arithmetic, and normalization}\label{sec:constraints}
+Write $\F=\mathbb F_2$. A Boolean polynomial is represented in its unique multilinear algebraic normal form, using $x_i^2=x_i$ and binary coefficients. Thus quadratic means degree at most two as a function on the binary cube. Constants and affine terms are part of the representation. The input is an explicit \emph{quadratic constraint chart}
+\[
+ \mathcal C=(n,Q,q_1,\ldots,q_m,\kappa),\qquad
+ Z(\mathcal C)=\kappa\sum_{x\in\F^n}
+       (-1)^{Q(x)}\prod_{i=1}^m\1_{q_i(x)=0},
+ \qquad \deg Q,\deg q_i\le2.
+\]
+Write $\mathbf q(x)=(q_1(x),\ldots,q_m(x))^\top$. All affine constants are retained, and $\kappa\in\mathbb Q$ is exact. We call the following upper bound the counting envelope
+\[
+ \Gamma(\mathcal C)=|\kappa|2^n,\qquad |Z(\mathcal C)|\le\Gamma(\mathcal C).
+\]
+We measure work in bit operations. The input length $N$ includes $n,m$, every coefficient, the numerator and denominator of $\kappa$, and any supplied slice or certificate data used by the selected theorem. Exact evaluation returns a rational scalar. For additive evaluation, $N$ includes the encoding length of the rational tolerance $\varepsilon>0$. The algorithm returns a rational $\widetilde Z$ with $|Z-\widetilde Z|\le\varepsilon$. If $\kappa=0$ the answer is zero immediately. Otherwise exact integer sums have at most $O(n+1)$ bits beyond the input coefficient sizes; all rational powers of two generated below have polynomial bit length.
+
+For any quadratic Boolean $p$, define its alternating polarization
+\[
+B_p(u,v)=p(u+v)+p(u)+p(v)+p(0).
+\]
+The radical $\rad B_p$ is the kernel of its binary matrix. Its rank is even. For linear forms $a,b$, the alternating product is $(a\wedge b)(u,v)=a(u)b(v)+a(v)b(u)$; $a\wedge W^*$ denotes the subspace of all such products with $b\in W^*$. An affine restriction means substitution of an injective affine parametrization of a solution space; it changes neither counting multiplicities nor the scalar $\kappa$.
+
+\begin{lemma}[Quadratic Gauss primitive]\label{m4:lem:gauss}
+For explicit quadratic $p$ and affine equations $Ax=b$, the integer
+$\sum_{Ax=b}(-1)^{p(x)}$ and its sign are computable in polynomial bit work. On an unconstrained $d$-dimensional carrier the value is zero or $\pm2^{d-r/2}$, where $r=\rank B_p$.
+\end{lemma}
+\begin{proof}
+Solve the affine equations or return zero if they are inconsistent. In free coordinates, binary symplectic elimination writes the phase as a constant, $r/2$ terms $u_jv_j+a_ju_j+b_jv_j$, and linear terms on the radical. A nonzero radical character cancels the sum. Otherwise each radical variable contributes two and each pair contributes $2(-1)^{a_jb_j}$. This constructs the value, using polynomially many exact binary operations and integers of polynomial bit length.
+\end{proof}
+
+\subsection{Multiplier elimination and its counting boundary}
+
+
+Where do quadratic tests come from if I start with a signed sum
+and no constraints? Suppose the phase is given as
+$F(x,y)=Q(x)+\sum_i y_iq_i(x)$, a condition I can check from its
+ANF coefficients. Each multiplier $y_i$ contributes two when
+$q_i(x)=0$ and zero otherwise.
+\begin{equation}\label{eq:multiplier-elimination}
+ \sum_{y\in\F^k}(-1)^{Q(x)+\sum_i y_i q_i(x)}
+ =2^k(-1)^{Q(x)}\prod_i\1_{q_i(x)=0},
+ \qquad \deg Q,\deg q_i\le2.
+\end{equation}
+The new coefficient is $\kappa_{\rm new}=2^k\kappa_{\rm old}$.
+This step assumes the displayed partition with quadratic $Q$.
+Writing down the surviving tests takes polynomial work. Counting
+the points that pass them is another matter, as in the opening
+graph example.
+
+\begin{proposition}[A reduced family encoding independent sets]\label{prop:graph}
+For a simple graph $G=(V,E)$ without isolated vertices, introduce bits $u_i$ for vertices and $x_e$ for edges. The cubic multiplier presentation
+\[
+ Z_G=2^{-(|V|+|E|)}\sum_{u,x}
+       (-1)^{\sum_{e=\{i,j\}}x_eu_i u_j}
+\]
+has independent cubic monomials, each supported on three coordinates, and its coordinate supports span all variables and meet pairwise in at most one coordinate. Its exact multiplier elimination gives
+\begin{equation}\label{eq:graph-count}
+ Z_G=2^{-|V|}\#\{I\subseteq V:I\text{ is independent in }G\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each factor has the distinct coordinate rows $x_e,u_i,u_j$. Its cubic monomial contains its unique edge bit, so these tops are linearly independent. Since the graph has no isolated vertices, the union of factor rows spans every coordinate. Two distinct edges share at most one vertex and have distinct edge bits, giving the intersection bound. For fixed $u$, summing $x_e$ gives two exactly when $u_i u_j=0$, and zero otherwise. The surviving vertex supports are precisely independent sets. The product of edge sums contributes $2^{|E|}$, proving~\eqref{eq:graph-count}.
+\end{proof}
+Thus quadratic constraints already contain a standard exact counting problem. Each test $u_i u_j=0$ has rank-two polarization; their entire polarization span need not have rank at most two. Counting independent sets is equivalent by complementation to counting vertex covers, or satisfying assignments of positive two-CNF; Valiant's counting theorem makes this problem $\#\mathrm P$-complete under polynomial-time oracle reductions~\cite{valiant}. One exact value in~\eqref{eq:graph-count}, followed by multiplication by $2^{|V|}$, recovers that count. Isolated vertices can be removed and their known factor restored. Consequently exact evaluation of unrestricted quadratic constraint charts is $\#\mathrm P$-hard in this sense.
+
+This is a statement about generic \emph{exact} constraint-chart evaluation. It supplies neither hardness of identifying any one favorable certificate nor a hardness reduction to the promised constant-gap circuit decision problem. In particular, constant additive error in $Z_G$ need not recover its exponentially fine integer count. 

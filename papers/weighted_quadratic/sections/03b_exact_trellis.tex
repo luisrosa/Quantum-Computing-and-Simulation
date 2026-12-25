@@ -1,0 +1,264 @@
+\section{Exact contraction in a given block order}\label{trellis:sec:input}
+After summing a prefix, how many different functions of the remaining
+bits do I have to keep? I now restrict the tables to rational
+entries and the phase to a Boolean sign. In return I can compare
+rows on the permitted affine fiber without a spread or attenuation
+bound. Entries may vanish or change sign. Related constructions include code
+trellises~\cite{Kashyap2007}, stabilizer cut ranks~\cite{Fattal2004},
+and the linear-layout algorithm of de Colnet et al.~\cite[Theorem 3]{decolnet}.
+
+Let
+\[
+ X=X_1\oplus\cdots\oplus X_s,\qquad X_j=\F^{k_j},\qquad
+ n=\sum_jk_j,
+\]
+with an explicit ordered partition into coefficient blocks. Consider
+\begin{equation}\label{trellis:eq:target}
+ Z=\kappa\sum_{x:\,Dx=c}(-1)^{q(x)}
+                    \prod_{j=1}^s w_j(x_j),
+\end{equation}
+where $q$ is Boolean quadratic, $D$ is binary linear, the scalar $\kappa$
+is rational, and each $w_j$ is a complete explicit rational table.
+All sums use counting measure. Every normalization is in $\kappa$ or the
+tables. Cuts below occur between complete blocks; a factor crossing a cut
+cannot be ignored.
+
+\paragraph{A table used in the examples.}
+The results here start from the explicit sum~\eqref{trellis:eq:target}.
+The last two examples in Appendix~\ref{trellis:sec:structure}
+use only the following identities. On a bit $x$,
+$Z|x\rangle=(-1)^x|x\rangle$ and
+$H|x\rangle=2^{-1/2}\sum_y(-1)^{xy}|y\rangle$, so $HZH=X$
+flips the bit. The three-bit diagonal gate $CCZ$ has sign
+$(-1)^{abc}$. Its Walsh expansion follows by subtracting twice
+the indicator of $111$ from the constant one. With
+$z=(a,b,c)$ and $|\xi|$ denoting Hamming weight, I get
+\[
+ (-1)^{abc}=\sum_{\xi\in\F^3}w(\xi)(-1)^{\xi^\top z},
+ \qquad w(\xi)=\1_{\xi=0}-\tfrac14(-1)^{|\xi|}.
+\]
+Thus the table used in both examples and in the layout reduction is
+\begin{equation}\label{wq:eq:fixed-table}
+w(0)=\frac34,\qquad w(\xi)=\frac{(-1)^{|\xi|+1}}4\quad(\xi\ne0).
+\end{equation}
+Expanding each gate on both sides of the selected observable gives
+one block on the ket and one on the bra. I order these pairs
+chronologically.
+Permuting complete blocks together with $D,q$ and the tables changes
+the order of summation. The gate order is already encoded in the
+coefficients.
+
+First solve $Dx=c$. Inconsistency certifies zero. Otherwise choose a
+solution $x_0$ and put $x=x_0+y$. Replace
+\[
+ w_j(v)\ \longmapsto\ w_j(v+(x_0)_j),\qquad
+ q(y)\ \longmapsto\ q(x_0+y)+q(x_0),\qquad
+ \kappa\ \longmapsto\ \kappa(-1)^{q(x_0)}.
+\]
+The new constraint is homogeneous and the new phase has zero constant
+term. This is a bijective translation: there is no factor
+$2^{-\rank D}$, and the independent table structure is preserved.
+The rest of the construction uses this homogeneous presentation.
+
+\subsection{Compatible syndromes and future row classes}
+\label{trellis:sec:rank}
+
+At a complete-block cut write $x=(p,f)\in P\oplus F$ and
+\[
+ D=(D_P\ D_F),\qquad
+ q(p,f)=q_P(p)+q_F(f)+p^\top C f.
+\]
+Let $N_P,N_F$ have basis columns for $\ker D_P,\ker D_F$. Define
+\begin{equation}\label{trellis:eq:width}
+ \boxed{
+ \begin{aligned}
+ \sigma&=\rank D_P+\rank D_F-\rank D,\\
+ \rho&=\rank(N_P^\top C N_F),\\
+ w&=\sigma+\rho.
+ \end{aligned}}
+\end{equation}
+These quantities are polynomially computable by binary elimination, and
+$\rho$ is independent of the chosen kernel bases.
+
+The two terms in $w$ answer different questions. Which right-hand sides
+can occur on both sides of the cut? For one such right-hand side, how
+many different characters can the prefix induce on the future kernel?
+Appendix~\ref{trellis:sec:structure} relates these counts to the rank
+of the complete tensor. For one scalar I need only the rows that
+survive cancellation.
+
+A processed assignment is viable precisely when
+$D_Pp\in\operatorname{im}D_F$. Choose a linear section
+$R_F:\operatorname{im}D_F\to F$ and a covector lift $E_F$ satisfying
+\begin{equation}\label{trellis:eq:duality}
+ N_F^\top E_F\beta=\beta,\qquad
+ (E_F\beta)^\top R_Fd=0.
+\end{equation}
+For example, choose independent columns of $D_F$ in ascending order. The
+section uses only those pivot coordinates. Each dependent column supplies
+a kernel vector with one new free coordinate. Place the coefficients of
+$\beta$ on the free-coordinate positions to obtain $E_F\beta$.
+
+Put
+\[
+ \ell_p=C^\top p,\qquad d=D_Pp,\qquad \beta=N_F^\top\ell_p.
+\]
+On the fiber $D_Ff=d$,
+\begin{equation}\label{trellis:eq:gauge}
+ \ell_p^\top f=(E_F\beta)^\top f+\ell_p^\top R_Fd.
+\end{equation}
+Thus the normalized future row is
+\begin{equation}\label{trellis:eq:row}
+ \phi_{d,\beta}(f)=
+ \1_{D_Ff=d}(-1)^{q_F(f)+(E_F\beta)^\top f},
+\end{equation}
+and its coherent prefix coefficient contains
+\begin{equation}\label{trellis:eq:prefix-weight}
+ (-1)^{q_P(p)+\ell_p^\top R_Fd}\prod_{j\in P}w_j(p_j).
+\end{equation}
+
+\begin{lemma}[Complete future row quotient]\label{trellis:lem:rows}
+For viable processed assignments, equality of $(d,\beta)$ is equivalent
+to proportionality of their complete unweighted future rows.
+Equation~\eqref{trellis:eq:prefix-weight} retains the exact relative
+scalar. Distinct surviving labels in~\eqref{trellis:eq:row} are linearly
+independent. The label image is a binary space of dimension $w$ and has
+exactly $2^w$ elements.
+\end{lemma}
+\begin{proof}
+Distinct syndromes have disjoint support. At fixed $d$, parametrize
+$f=R_Fd+N_Fv$. The lifted character is $\beta^\top v$.
+Different $\beta$ give different orthogonal characters, each normalized to
+one at $v=0$, and hence cannot be proportional.
+Equation~\eqref{trellis:eq:gauge} proves sufficiency and gives the scalar.
+
+The map from viable prefixes to $(d,\beta)$ is linear. Its syndrome
+image has dimension $\sigma$. The kernel of that syndrome coordinate
+consists of $\ker D_P$, whose character image has rank $\rho$.
+The complete image consequently has dimension $\sigma+\rho=w$.
+\end{proof}
+
+Nonzero future tables preserve this quotient's completeness by invertible
+multiplication. With zeros it remains safe, but additional identifications
+may exist.
+
+Let $w_{\rm raw}$ be the rank of the unquotiented summary
+$(D_Pp,C^\top p)$ on viable prefixes. The same image/kernel argument gives
+\[
+ w_{\rm raw}=\sigma+\rank(C^\top|_{\ker D_P}),
+\]
+and restriction of covectors to $\ker D_F$ has kernel
+$\operatorname{row}D_F$. Therefore
+\begin{equation}\label{trellis:eq:forgotten}
+ \boxed{
+ w_{\rm raw}-w
+ =\dim\bigl(C^\top(\ker D_P)\cap\operatorname{row}D_F\bigr).}
+\end{equation}
+These are exactly the future characters that become scalar constants
+on a surviving syndrome fiber. They may be forgotten after their scalar
+is transferred to the coherent coefficient.
+
+This does not justify forgetting a physical control just because its
+wire has had its final named use. For instance
+\[
+ \sum_c(-1)^{cxy}=2\1_{xy=0}
+\]
+has nonaffine three-point support on $(x,y)$. A discarded
+controlled-Clifford selector can leave a non-Gaussian constraint.
+Here the full remaining influence is represented by the coefficient
+tables, affine compatibility, quadratic phase, and row class.
+
+\subsection{Explicit transfer, minimality, and exact work}
+\label{trellis:sec:transfer}
+
+Let the next complete block be $B$ and write $F=B\oplus F'$:
+\[
+ D_F=(D_B\ D_{F'}),\qquad
+ q_F(v,f')=q_B(v)+q_{F'}(f')+v^\top C_{BF'}f'.
+\]
+For a current state $(d,\beta)$ with coefficient $a$, set
+$\ell=E_F\beta=(\ell_B,\ell_{F'})$. For a local value $v$, compute
+\[
+ d'=d+D_Bv,\qquad
+ \ell'=\ell_{F'}+C_{BF'}^\top v.
+\]
+If $d'\notin\operatorname{im}D_{F'}$, discard the transition exactly.
+Otherwise put $\beta'=N_{F'}^\top\ell'$ and update
+\begin{equation}\label{trellis:eq:update}
+ \boxed{
+ a'_{d',\beta'}\;{+}{=}\;
+ a\,w_B(v)
+ (-1)^{q_B(v)+\ell_B^\top v+\ell'^\top R_{F'}d'}.}
+\end{equation}
+The last term comes from evaluating the discarded part of the
+covector at the chosen section. Dropping it can reverse a sign.
+
+\begin{theorem}[Constructive exact-frontier trellis]
+\label{trellis:thm:algorithm}
+Initialize the empty-prefix state $(0,0)$ with coefficient one.
+Apply~\eqref{trellis:eq:update} block by block, adding coefficients of
+identical states and deleting exact zeros. At the empty future, only
+$(0,0)$ is viable. Its coefficient multiplied by the shifted scalar
+$\kappa$ is exactly~\eqref{trellis:eq:target}.
+
+There are at most $2^{w_t}$ retained states at cut $t$. The retained dictionary for the selected scalar can be smaller after
+cancellation.  Appendix~\ref{trellis:sec:structure} proves the separate
+minimum-dimension statement for the complete coefficient tensor.
+\end{theorem}
+\begin{proof}
+For $\kappa=0$, return zero immediately. Otherwise, at every cut the invariant is
+\begin{equation}\label{trellis:eq:invariant}
+ Z/\kappa=
+ \sum_{d,\beta}a_{d,\beta}
+ \sum_f\phi_{d,\beta}(f)\prod_{j\in F}w_j(f_j).
+\end{equation}
+It holds initially after the affine-origin and phase-constant changes.
+Restrict the inner sum to $f=(v,f')$. Its support is
+$D_{F'}f'=d'$, its constant factor is
+$w_B(v)(-1)^{q_B(v)+\ell_B^\top v}$, and its future covector is $\ell'$.
+Applying~\eqref{trellis:eq:gauge} on the new fiber supplies the last
+sign in~\eqref{trellis:eq:update}. This proves the invariant and the
+final scalar identity.
+
+Every generated state is a row class of a viable prefix, so
+Lemma~\ref{trellis:lem:rows} bounds the number.
+\end{proof}
+
+I add signed coefficients before taking absolute values. This
+order matters for the error bound in Section~\ref{wq:sec:hybrid-frontier}.
+
+\begin{corollary}[Identified width and exact bit work]
+\label{trellis:cor:cost}
+Let $N$ be the complete explicit input length, including all table entries
+and coefficient bit lengths. All widths, sections, and character lifts
+are constructible in polynomial work. Exact evaluation costs
+\begin{equation}\label{trellis:eq:cost}
+ \poly(N)+\poly(N)\sum_{t=0}^{s-1}2^{w_t+k_{t+1}}.
+\end{equation}
+For the literal circuit constructor, $k_j=3$ and the work is at most
+$(s+1)\,2^{\max_t w_t}\poly(N)$. Hence a computed logarithmic width is a
+constructive polynomial exact regime.
+\end{corollary}
+\begin{proof}
+Compute kernels and ranks at each cut, followed by ordinary binary column
+elimination for the section and its dual lift. The transfer examines at
+most $2^{k_{t+1}}$ local assignments for each retained state. All other
+operations have polynomial cost in the displayed data.
+
+For rational arithmetic, use for each table a common denominator dividing
+the product of all of its explicit entry denominators. Their product
+over processed blocks is a common denominator for partial coefficients.
+Summing at most $2^n$ assignments adds $O(n)$ numerator bits, and all
+products have bit length polynomial in $N$. Gauge factors are signs.
+For the fixed tables in~\eqref{wq:eq:fixed-table}, denominator $4^s$ suffices and numerator lengths
+are $O(s)$, apart from the original scalar.
+\end{proof}
+
+The prototype computes every cut profile before expansion. It compares
+$\max_t2^{w_t}$ with a state cap and the bound in
+\eqref{trellis:eq:cost}, without its polynomial factor, with a transition
+cap. Exceeding either returns \emph{unresolved} with no numerical value
+before any frontier expansion. Cancellations might have made the
+actual dictionary smaller. Another order or a rewrite can also
+change the bound.
+

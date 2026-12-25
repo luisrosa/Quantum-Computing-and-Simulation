@@ -1,0 +1,153 @@
+\subsection{Arbitrary successful nodes with charged bit precision}
+
+Suppose only $2D+1$ values survive and they all lie in a short arc.
+The interpolant is unique, but small errors can grow exponentially.
+When the cost is polynomial in the number of accuracy bits, we can
+afford to ask for correspondingly smaller errors.
+
+\begin{theorem}[Arbitrary erasures on a finite Fourier grid]
+\label{m3:thm:arbitrary-erasures}
+Let $D\ge1$, $d=2D+1$, and let at least $d$ distinct nodes of the
+half-shifted $M$-point grid supply certified values of
+\eqref{interp:eq:trig}, each to error at most $0<\eta\le1$.
+For any $0<\zeta\le1$, deterministic reconstruction returns
+\[
+ |\widehat E(0)-E(0)|\le dM^{d-1}\eta+\zeta .
+\]
+It uses polynomial bit work in $D,M$, the data bit lengths, and
+$\log(1/\zeta)$.  It can produce Gaussian-rational weights and an
+independent certificate of Proposition~\ref{m3:prop:weights}.
+In particular, error $\varepsilon$ is achievable with
+$O(D\log M+\log(D/\varepsilon))$ accuracy bits at the successful
+nodes.  Their positions need not satisfy the stable erasure
+inequality.  For $D=0$, one successful value suffices.
+\end{theorem}
+\begin{proof}
+Select any $d$ successful indices and write $z_j=e^{i\theta_j}$.
+The ordinary polynomial
+\[
+ p(z)=\sum_{k=-D}^Dc_kz^{k+D}
+\]
+has degree at most $d-1$.  The Lagrange polynomials
+\[
+ L_j(z)=\prod_{\ell\ne j}\frac{z-z_\ell}{z_j-z_\ell}
+\]
+satisfy $L_j(z_\ell)=\mathbf1_{j=\ell}$.  Subtracting
+$\sum_jp(z_j)L_j(z)$ from $p(z)$ leaves a polynomial of degree
+at most $d-1$ with $d$ distinct roots, so it is zero.  At $z=1$,
+\begin{equation}\label{m3:eq:lagrange-weights}
+ E(0)=\sum_jw_jE(\theta_j),\qquad
+ w_j=z_j^D\prod_{\ell\ne j}\frac{1-z_\ell}{z_j-z_\ell}.
+\end{equation}
+Distinct grid points satisfy $|z_j-z_\ell|\ge2/M$, while
+$|1-z_\ell|\le2$.  Therefore $|w_j|\le B:=M^{d-1}$.
+
+Approximate
+every $z_j$ by a Gaussian rational $\widehat z_j$ with complex
+error at most $\delta\le1/(4M)$, using outward trigonometric
+enclosures.  For one ratio
+$A=(1-z_\ell)/(z_j-z_\ell)$ and its rational approximation
+$\widehat A$, the denominator has modulus at least $2/M$,
+the approximate denominator at least $3/(2M)$ (hence at least $1/M$),
+and direct subtraction
+of the fractions gives
+\[
+ |A-\widehat A|\le4\delta M^2,\qquad
+ |A|\le M,\quad |\widehat A|\le2M.
+\]
+For products of $p=d-1$ such factors, the telescoping product
+identity bounds their difference by
+$4p\delta M^2(2M)^{p-1}$.  Also
+$|\widehat z_j^D-z_j^D|\le D2^{D-1}\delta$ and
+$|\widehat z_j^D|\le2^D$.  Combining the two bounds gives
+\[
+ |\widehat w_j-w_j|
+ \le\delta\left[
+ D2^{D-1}M^{d-1}
+ +2^D4(d-1)M^2(2M)^{d-2}\right]
+ \le\delta(8M)^{2d}.
+\]
+The last, deliberately loose bound holds for $D\ge1$ and $M\ge d$.
+Choose
+\[
+ \delta\le
+ \min\left\{\frac1{4M},
+ \frac{\zeta}{16d^2(8M)^{2d}}\right\},
+\]
+rounding downward to a dyadic rational.  Exact rational products
+and divisions then give weights with error at most
+$\alpha=\zeta/(16d^2)$.  The necessary trigonometric precision
+has $O(d\log M+\log(d/\zeta))$ bits.  There are polynomially many
+arithmetic operations, and exact rational numerator/denominator
+lengths grow by at most the sum of the factor lengths, so this is
+polynomial bit work.
+
+Take each certified value's midpoint and clip it to $[-1,1]$,
+obtaining $y_j$.  Clipping cannot increase its distance from the
+true value.  Equation~\eqref{m3:eq:lagrange-weights} gives
+\[
+ \left|\sum_j\widehat w_jy_j-E(0)\right|
+ \le\sum_j|w_j|\,|y_j-E(\theta_j)|
+      +\sum_j|\widehat w_j-w_j|\,|y_j|
+ \le dB\eta+d\alpha.
+\]
+Taking the real part preserves the bound.  Exact rational
+accumulation adds no error; an optional final outward rounding can
+be limited to $\zeta/4$.  This already proves the claimed bound.
+
+For an independent certificate, the exact weights satisfy
+$\sum_jw_je^{ik\theta_j}=1$ for every $-D\le k\le D$,
+by applying interpolation to each monomial.  Hence the actual
+residual of the rational weights has
+\[
+ |r_k|\le d\alpha,\qquad
+ \|r\|_2\le d^{3/2}\alpha\le\zeta/16.
+\]
+Enclose each Fourier entry with complex error at most
+$\zeta/[64d^2(B+1)]$.  Since
+$\sum_j|\widehat w_j|\le d(B+\alpha)$, the additional residual
+enclosure error in Euclidean norm is at most $\zeta/32$.
+An upward rational square-root bound therefore certifies, for
+example, $R\le\zeta/4$.  The extra weight mass contributes at most
+$d\alpha\eta\le\zeta/16$ to the sample-error bound, so the common
+dual certificate also proves the displayed error after rounding.
+All these entry enclosures require the same polynomial bit regime.
+
+Finally choose $\eta\le\varepsilon/(2dB)$ and
+$\zeta\le\varepsilon/2$.  Their bit lengths are
+$O(D\log M+\log(D/\varepsilon))$, as asserted.  The constant case
+has no interpolation system.
+\end{proof}
+
+\begin{corollary}[A coverage criterion for the capped evaluator]
+\label{m3:cor:precision-coverage}
+Suppose $D,M$ are polynomially bounded in the explicit circuit input,
+and at least $2D+1$ distinct grid nodes fit a supplied order-zero
+structural defect cap $K=O(\log N)$.  Then
+Theorem~\ref{anchor:thm:jets} followed by
+Theorem~\ref{m3:thm:arbitrary-erasures} computes $E(0)$ to a
+rational error $0<\varepsilon\le1$ in polynomial bit work in $N$ and
+the tolerance's encoding length.  In particular a dyadic error
+$2^{-p}$ costs polynomial work in $N,p$.  All attempted nodes and
+increased-precision evaluations are charged.
+\end{corollary}
+\begin{proof}
+Request the sufficient accuracy
+$\eta\le\varepsilon/[2dM^{d-1}]$ at all $M$ nodes from the outset,
+or rerun successful structural nodes at this precision and include
+both rounds.  The structural Clifford and defect tests depend on
+exact rational angles and labels, not on numerical accuracy.
+The order-zero cost in \eqref{m3:eq:jetcost} is polynomial in
+$\log(1/\eta)=O(D\log M+\log(D/\varepsilon))$ under the stated
+cap.  Thus every attempted node, including each structural failure,
+has polynomial charged work.  Numerical precision or term-work
+caps must permit this proved budget; an insufficient additional cap
+returns an erasure instead.  Use any $d$ successful certified values
+and apply the reconstruction theorem.  It does not prove that an
+arbitrary circuit supplies enough structurally successful nodes.
+\end{proof}
+
+If a sample costs a polynomial in $1/\eta$, asking for
+$\eta=\varepsilon/(2dM^{d-1})$ can be prohibitive.  In that case,
+controlling noise amplification matters even when we already have
+enough distinct nodes for uniqueness.

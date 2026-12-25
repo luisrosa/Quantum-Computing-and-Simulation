@@ -1,0 +1,213 @@
+\section{The complexity of exact layout recognition}
+\label{sec:swhard}
+
+How difficult is the search without a promise on $\Phi$?
+Even the following restricted family suffices for hardness.
+
+\begin{theorem}[Exact recognition]\label{thm:swhard}
+Deciding existence of a rectangular layout under a linear change of
+dual bases is $\mathsf{NP}$-complete. Hardness holds when both third
+differences have zero radical and both primitive decompositions consist
+entirely of three-dimensional volume forms. The quadratic terms can be
+confined to disjoint pairs of coordinates on one side.
+\end{theorem}
+\begin{proof}
+For membership, give the widths and two dual bases. Check the pairing
+and expand the two polynomials in these bases, reducing $x_j^2=x_j$.
+The degree bound makes this a polynomial-time test of every allowed
+monomial. This verification also handles inputs with radicals.
+
+For hardness use efficient edge domination on simple 3-regular graphs,
+which is $\mathsf{NP}$-complete by \cite[Theorem~4.2]{swcardoso}.
+An efficient edge dominating set is an induced matching such that
+every other edge shares an endpoint with a matching edge. Equivalently,
+the vertices can be partitioned into an independent set and a set
+inducing a 1-regular graph. Indeed, take the unmatched and matched
+vertices, respectively. In the converse direction the edges on the
+second part form the required matching.
+
+Let $G=(V,E)$ be such a 3-regular input graph, with $N=|V|$ and
+adjacency matrix $A$. Write $u\sim v$ for adjacency.
+Give every undirected edge both orientations and take one coordinate
+per arc, so the phase width is $n=3N$. Pair $x_{vu}$ with $y_{vu}$.
+Use the two coefficient lists
+\[
+ \begin{aligned}
+ f(x)&=\sum_{v\in V}\prod_{u\sim v}x_{vu}
+      +\sum_{\{u,v\}\in E}x_{uv}x_{vu},\\
+ g(y)&=\sum_{v\in V}\prod_{u\sim v}y_{uv}.
+ \end{aligned}
+\]
+Each list uses linearly many monomials. The left triples partition
+the arcs by tail and the right triples by head. Each three-dimensional
+volume form has zero radical. It cannot split further, since an
+alternating trilinear form vanishes in dimension less than three.
+Every centroid idempotent must therefore choose whole triples, even
+when the candidate bases can mix arbitrary coordinates.
+
+Let $p_v$ select the outgoing block of $v$ as a left long block and
+$q_v$ the incoming block of $v$ as a right long block. The arc $v\to u$ belongs to the outgoing block of $v$ and
+the incoming block of $u$. In (S1) its two labels are $p_v,q_u$.
+Summing the three opposite labels for each triple gives
+\[
+        2p+Aq=2\mathbf{1}, \qquad 2q+Ap=2\mathbf{1}.
+\]
+A selected vertex on one side forces all its neighbors on the
+other side to be unselected, so the orthogonality constraints
+already hold. On the left the quadratic monomial for $\{u,v\}$
+requires
+\[
+             p_v=1\ \Longrightarrow\ p_u=1\ \text{or}\ q_v=1
+             \qquad(u\sim v).
+\]
+In fact, when $p_v=1$, the coordinate $x_{vu}$ lies in $a$, and
+$x_{uv}$ would lie in $h$ if $p_u=q_v=0$. Applying this argument in
+both orientations accounts for all forbidden quadratic couplings.
+The right side has none.
+
+If $p_v=1$ and $q_v=0$, all three neighbors have $p_u=1$.
+This contradicts $(Ap)_v=2$. Hence $p\le q$ coordinatewise.
+At a vertex where $p_v=q_v$, the two equations give equal
+neighbor sums, so each neighbor also has equal labels. Thus at any
+vertex with $p_v<q_v$ all three neighbors would have $p_u<q_u$.
+Then $(Aq)_v=3$, contradicting the first equation. We have $p=q$.
+Conversely setting $p=q=z$ satisfies every constraint precisely when
+\[
+               z\in\{0,1\}^V,\qquad (2I+A)z=2\mathbf{1}.
+\]
+The ones form an independent set. Each zero has two neighbors
+labelled one and exactly one neighbor labelled zero. The zero
+vertices therefore induce a 1-regular graph. Conversely, for such
+a partition, assign the arcs of types $1\to0$, $0\to1$ and $0\to0$
+to $a,b,h$ respectively, with dual coordinates in $c,d,i$.
+Each outgoing triple is either entirely in $a$ or has two $b$
+coordinates and one $h$. The incoming triples obey the dual rule.
+The reversal terms pair $a$ with $b$ or $h$ with $h$, as required.
+This constructs a layout from every efficient edge dominating set.
+\end{proof}
+
+For a nonempty graph, subtracting $(2/5)\mathbf{1}$ from $z$ gives
+a nonzero eigenvector of $A$ with eigenvalue $-2$, recovering the
+cubic case of \cite[Theorem~3.3]{swcardoso}.
+
+\paragraph{What if we omit the quadratic terms?}
+Figure~\ref{fig:reversal} gives an example. Take two cycles on $0,\ldots,5$ and
+$6,\ldots,11$, each in increasing cyclic order. For $0\le j<6$
+join $12+j$ to $j$, $6+\pi(j)$ and $18+\lfloor j/3\rfloor$, where
+$(\pi(0),\ldots,\pi(5))=(0,1,3,2,5,4)$.
+This is a simple cubic graph. Let $p$ indicate the first cycle
+together with vertices $18,19$, and $q$ the second cycle together
+with $18,19$. Both integer equations hold. For example, each
+$12+j$ has one neighbor from each cycle and one selected by both
+labels. Without the reversal terms these choices give a layout.
+The arc $0\to12$ violates the reversal clause.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1cm,
+  vertex/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=16pt,
+                 font=\small\sffamily},
+  edge/.style={draw=ink!75,line width=.65pt},
+  marked/.style={draw=sea,line width=1.5pt}]
+  \foreach \j in {0,...,5}{
+    \coordinate (a\j) at (\j,1.8);
+    \coordinate (b\j) at (\j,-1.8);
+    \coordinate (c\j) at (\j,0);
+  }
+  \foreach \k in {a,b}{
+    \draw[edge] (\k0)--(\k5);
+  }
+  \draw[edge,rounded corners=7pt] (a0)--(0,2.44)--(5,2.44)--(a5);
+  \draw[edge,rounded corners=7pt] (b0)--(0,-2.44)--(5,-2.44)--(b5);
+  \foreach \j/\p in {0/0,1/1,2/3,3/2,4/5,5/4}{
+    \draw[edge] (a\j)--(c\j)--(b\p);
+  }
+  \coordinate (u) at (1.48,.94);
+  \coordinate (v) at (4.48,.94);
+  \foreach \j in {0,1,2}{\draw[edge,dashed] (u)--(c\j);}
+  \foreach \j in {3,4,5}{\draw[edge,dashed] (v)--(c\j);}
+  \draw[marked] (a0)--(c0);
+  \foreach \j [evaluate=\j as \b using int(6+\j),
+                evaluate=\j as \c using int(12+\j)] in {0,...,5}{
+    \node[vertex,fill=sea!15] at (a\j) {\j};
+    \node[vertex,fill=ink!14] at (b\j) {\b};
+    \node[vertex] at (c\j) {\c};
+  }
+  \node[vertex,fill=ink,text=white] at (u) {18};
+  \node[vertex,fill=ink,text=white] at (v) {19};
+  \node[anchor=east,font=\small] at (-.3,1.8) {$p$ only};
+  \node[anchor=east,font=\small] at (-.3,0) {neither};
+  \node[anchor=east,font=\small] at (-.3,-1.8) {$q$ only};
+\end{tikzpicture}
+\caption{Each vertex in the middle row meets one vertex of each cycle. Vertices 18 and 19 belong to both selections. Dashed
+edges show their three neighbors each. The thick edge marks the
+violation at $0\to12$. Crossings are not vertices.}
+\label{fig:reversal}
+\end{figure}
+
+Could another selection work with the quadratic terms? In vertex
+order $0,\ldots,19$, put
+\[
+ w=(2,1,0,-1,3,-3,\;2,-2,2,-1,0,0,\;-2,0,0,-1,-2,1,\;1,1)^\top.
+\]
+Direct multiplication gives $\mathbf1^\top w=1$ and
+$(2I+A)w=4e_1+e_{12}$. Since $A$ is symmetric, any common choice
+$z$ would satisfy
+\[
+ 4z_1+z_{12}=w^\top(2I+A)z=2.
+\]
+No bits satisfy this equation. The quadratic matching is therefore
+essential to this reduction.
+
+\begin{corollary}[The reduction misses the sign promise]
+\label{cor:swnopromise}
+Every nonempty yes-instance produced by the reduction satisfies
+$|\Phi|<1/3$.
+\end{corollary}
+\begin{proof}
+Use the normalized Walsh coefficients
+$\widehat{s}(x)=2^{-n}\sum_y(-1)^{x\cdot y}s(y)$ of $s=(-1)^g$.
+One triple sign has coefficient $3/4$ at zero and absolute
+coefficient $1/4$ at each of its seven nonzero frequencies, as
+it differs from the constant sign at one point. The disjoint
+triple product gives $\|\widehat{s}\|_1=(5/2)^N$. Consequently
+\[
+ |\Phi|\le 2^{-n/2}\|\widehat{s}\|_1
+          =\left(\frac{5}{4\sqrt{2}}\right)^N.
+\]
+A matching edge dominates exactly five edges, counting itself,
+and the dominated sets partition $E$. Thus $3N/2$ is a multiple
+of five, so $N\ge10$ for any nonempty yes-instance. At $N=10$
+the bound is $(25/32)^5<1/3$.
+\end{proof}
+
+\subsection{Choosing an algorithm component by component}
+A component with a wide constraint graph can still have few free
+variables, and conversely. We can use the cheaper search on each
+component without knowing either cost in advance.
+
+\begin{corollary}[No supplied decomposition]\label{cor:swadvice}
+Suppose both radicals vanish. For each connected component $C$
+of the constraint primal graph, let $\nu_C$ be the rational
+nullity of its equations on its own variables and $w_C$ its
+treewidth. Put $d=\max_C\min\{\nu_C,w_C\}$, taking zero for an empty
+graph. Exact recognition and construction of one layout take
+$2^{O(d)}\operatorname{poly}(n+1)$ deterministic time, with just
+the two coefficient lists as input.
+\end{corollary}
+\begin{proof}
+Form the primal graph from all the original constraints, before
+row reduction. Each constraint lies in a single connected
+component, so certificates can be assembled independently because
+the widths are free. For a component on $m_C$ variables, the
+algorithm of Bodlaender et al.~\cite{swbod} takes
+$2^{O(k)}m_C$ time to produce a decomposition of width at most
+$5k+4$ or certify that $w_C>k$. Try $k=1,2,\ldots$ until it returns
+a decomposition, which occurs by $k=\max\{1,w_C\}$. Apply the bag
+algorithm of Theorem~\ref{thm:swcsp}. Interleave that computation
+with the rational elimination and enumeration algorithm on the
+same component, stopping at the first completed answer. Both solve
+exactly the same local constraints. Summing costs over the
+polynomially many components gives the claim.
+\end{proof}
+

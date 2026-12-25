@@ -1,0 +1,137 @@
+\section{Partial Fourier transforms on the changing arguments only}
+\label{sec:conditional-fourier}
+Appendix~\ref{wq:sec:partial-fourier-full} transforms each table
+that changes under translation by $K$. How many arguments of that
+table actually change? I need only transform those arguments. This
+gives a bound on the description size over repeated eliminations.
+
+Use a binary weighted quadratic sum
+\[
+\mathcal Z=\kappa\sum_{y\in W} i^{F(y)}\prod_j g_j(L_j y),
+\qquad W=\F^d ,
+\]
+where each $L_j$ maps onto an explicit binary observation space $W_j$. Affine offsets can be incorporated in the coefficient tables. Fix a subspace $K\le W$ of dimension $k$ to eliminate. For each factor put $U_j=L_j(K)$ and choose a direct complement $T_j$ in $W_j$. Write $L_jy=(a_j(y),b_j(y))$ in the resulting coordinates, where $a_j:W\to U_j$ and $b_j:W\to T_j$. In particular $b_j|_K=0$. Define the normalized partial Fourier table
+\[
+\widetilde g_j(\xi,b)=2^{-\dim U_j}
+\sum_{a\in U_j}g_j(a,b)(-1)^{\xi(a)},
+\qquad \xi\in U_j^*,\ b\in T_j .
+\]
+When $U_j=0$ this leaves the original factor unchanged.
+
+\begin{theorem}[Partial Fourier expansion along varying coordinates]\label{thm:conditional-fourier}
+Let $t=\sum_j\dim U_j$ and $\Xi=\bigoplus_j U_j^*$. There is an exact representation on $W\oplus\Xi$ with phase
+\[
+\widetilde F(y,\xi)=F(y)+2\sum_j\xi_j(a_j(y)),
+\]
+and factors $\widetilde g_j(\xi_j,b_j(y))$. Every factor map is invariant along $K\oplus0$ and has rank at most $\dim W_j$. Eliminate that subspace by the quadratic marginalization lemma. Write $r_K=\rank(B_F|_{K\times K})$, $R_K$ for the restricted radical, and $a_K$ for the rank of the map
+\[
+(y,\xi)\longmapsto
+\big[v\mapsto y^\top B_Fv+\textstyle\sum_j\xi_j(a_j(v))\big]\in R_K^* .
+\]
+If compatibility is consistent, the reduced dimension and signed logarithmic prefactor are
+\[
+\boxed{d_{\rm new}=d-k+t-a_K,\qquad
+\Delta_{\rm new}=\Delta+t-a_K-r_K/2,}
+\quad\Delta=\log_2|\kappa|+d.
+\]
+The rank $a_K$ is the same as for a full Fourier expansion of all incident factors. Relative to that expansion, the number of auxiliary coordinates and the unnormalized logarithmic prefactor decrease by
+\[
+\sum_{j:U_j\ne0}(\dim W_j-\dim U_j).
+\]
+\end{theorem}
+\begin{proof}
+Invert the Fourier transform in the $a$ coordinate for each fixed $b$. Each new factor sees only its independent Fourier coordinate and the invariant $b_j(y)$. The phase changes by a sum of binary bilinear forms times two, which is quadratic modulo four. Apply Lemma~\ref{wq:lem:marginal} to the augmented phase with embedded $K$. The restricted radical and rank on $K$ are unchanged, and the compatibility rank on it is exactly the displayed map rank. There are $d+t-k-a_K$ free coordinates after compatibility and quotienting. The scalar magnitude changes by $2^{k-r_K/2}$; substituting gives the logarithmic identity. The full Fourier transform would also introduce characters of $T_j$, but their restrictions to $K$ (and hence to $R_K$) vanish. The image of the pairing into $R_K^*$ is therefore unchanged. Count the removed auxiliary coordinates. All constructions are polynomial in the explicit maps and tables.
+\end{proof}
+
+The Fourier tables still have at most $2^{\dim W_j}$ entries. A further reduction is available if their joint supports in $(\xi,b)$ have affine constraints.
+
+\begin{theorem}[Affine support restriction after partial Fourier expansion]\label{thm:fourier-support}
+For each factor let $H_j$ be the affine hull of the nonzero entries of $\widetilde g_j$ in $U_j^*\oplus T_j$. Impose
+\[
+(\xi_j,b_j(y))\in H_j
+\]
+as affine equations on the augmented carrier. An empty factor or inconsistent system certifies zero. Otherwise let $h$ be the codimension of the common affine solution space, and $a'_K$ the rank of the restricted compatibility map to $R_K^*$ on its direction space. All these restrictions preserve the embedded $K$. The exact reduced representation has dimension and logarithmic prefactor
+\[
+d'_{\rm new}=d+t-h-k-a'_K,\qquad
+\Delta'_{\rm new}=\Delta+t-h-a'_K-r_K/2 .
+\]
+Moreover $0\le a_K-a'_K\le h$, so this restriction cannot increase the dimension or the unnormalized logarithmic prefactor compared to Theorem~\ref{thm:conditional-fourier}. Individual observation ranks cannot increase.
+\end{theorem}
+\begin{proof}
+Every summand outside the common affine support enclosure has a zero factor. The equations are independent of translation along $K$ because the augmented observation maps vanish there. Thus the direction space of the enclosure contains $K$, and the phase and factors restrict by an affine parametrization while the scalar stays the same (a unit constant phase may be extracted). The restricted phase on $K$ has the same polarization; only the compatibility offset and the pairing with the remaining coordinates change. Apply the quadratic marginalization lemma to the restricted affine carrier. Its dimension has dropped by $h$, and the rank of the linear compatibility map drops by at most $h$ upon restriction to a codimension-$h$ space. Substitution gives the identities and monotonicity. Restricted observation maps can be expressed in bases of their images, absorbing their affine offsets into the tables.
+\end{proof}
+
+In a factor's affine hull, project $H_j$ to the invariant coordinate $b$. Its nonempty fibers over $b$ have a common direction space of dimension $f_j\le\dim U_j$ in $U_j^*$. Parametrize them by $\xi_j=\xi_j^0+L'_jb+N'_j z_j$ after choosing an affine origin and a linear section on the projected affine space. This describes the same affine enclosure with only $f_j$ free new Fourier coordinates per factor, along with linear constraints on the invariant $b$ coordinates. Substitution into the phase remains quadratic. In particular, when $f_j=0$, the affine hull is the graph of an affine frequency on its projected affine $b$-domain. No new summation coordinate is then needed for that factor: substituting this frequency absorbs its character into the collective quadratic phase, and the remaining coefficient is a function only of the invariant coordinates. Zeros within that domain remain in the coefficient table.
+
+\paragraph{Quadratic phase factors are absorbed before transformation.}
+A factor that is itself a quadratic phase need not satisfy this graph-support condition. For example, with $U=\F^2$ and no invariant coordinates,
+\[
+g(a_1,a_2)=(-1)^{a_1a_2},\qquad
+\widetilde g(\xi_1,\xi_2)=\tfrac12(-1)^{\xi_1\xi_2}.
+\]
+Its Fourier support is all four frequencies, so its affine-hull fiber has dimension two. It can instead be removed by a separate exact phase-absorption step. If an explicit table satisfies
+\[
+g_j(z)=\gamma_j i^{Q_j(z)},\qquad \gamma_j\ne0,
+\]
+where $Q_j$ is quadratic modulo four with even mixed coefficients, replace
+\[
+\kappa\longmapsto\kappa\gamma_j,\qquad
+F(y)\longmapsto F(y)+Q_j(L_jy)
+\]
+and delete this factor. Appendix~\ref{pc:app:gauss} preserves the phase class, including affine observation offsets. A supplied identity of this form can be checked against every entry of the explicit table in polynomial input work. This step introduces no summation coordinate, but its scalar must be retained and the polarization, compatibility ranks, and Gauss multiplier must be computed from the updated phase. Thus absorbable quadratic phases and affine graph support are separate sufficient mechanisms. Neither requires attenuation, and neither by itself supplies an approximation bound.
+
+
+% Source lines beginning at 598.
+\subsection{Polynomial description size along a sequence of eliminations}
+An elimination can add more coordinates than it removes. I can control the total dimension by removing directions invisible to all remaining factors.
+
+\begin{lemma}[Elimination of the common kernel]\label{lem:joint-injective}
+Let $K_0=\bigcap_j\ker L_j$ for a weighted quadratic sum on $W$. Eliminate $K_0$ using Lemma~\ref{wq:lem:marginal}. Unless the resulting target is zero by incompatibility, the induced joint observation map on the reduced domain is injective. Its dimension is therefore at most $\sum_j\rank L_j$.
+\end{lemma}
+\begin{proof}
+The reduced domain is $K_0^{\perp_B}/R_{K_0}$ (in binary notation, the orthogonal space for the polarization). A representative in $K_0^{\perp_B}$ annihilated by all observation maps lies in $K_0\cap K_0^{\perp_B}=R_{K_0}$. Hence its class is zero. The dimension bound follows from injectivity into the product of the report images.
+\end{proof}
+
+\begin{theorem}[Uniform size bound for iterated partial Fourier elimination]\label{thm:iterated-size}
+Suppose an explicit binary weighted quadratic sum has $M$ factors of initial ranks $k_j$, and all coefficients and scalar are in a common fixed-degree number field containing $i$. Starting with elimination of the common kernel, perform any sequence of the following exact operations: partial Fourier expansion and subspace elimination (Theorem~\ref{thm:conditional-fourier}), affine support restriction (Theorem~\ref{thm:fourier-support}), and elimination of the common kernel after each step. If the sequence has polynomial length and each subspace is supplied in explicit coordinates, then every intermediate description, and the total transformation work, is polynomial in the original explicit description length and the number of steps. In particular:
+\[
+\dim W_{\rm reduced}\le \sum_j k_j,\qquad
+\dim W_{\rm augmented}\le2\sum_j k_j
+\]
+after the initial common-kernel reduction, and each coefficient table has at most $2^{k_j}$ entries.
+\end{theorem}
+\begin{proof}
+Fourier expansion replaces one factor by one factor of no larger rank, and restriction and quotienting can only reduce its rank. Lemma~\ref{lem:joint-injective} bounds each reduced dimension; a partial expansion adds at most the sum of the current ranks. Thus all linear maps, quadratic phase coefficients, and factor tables have uniformly bounded polynomial descriptions in the original explicit input. The initial kernel elimination uses the original dimension and is polynomial in it.
+
+For exact bit complexity, fix a number-field basis with rational structure constants. A partial Fourier transform on $u$ bits uses at most $2^u$ signed terms and division by $2^u$, so the coefficient table can be maintained with a common rational denominator; each step increases its denominator bit length by at most $u$ and its coordinate numerator bit lengths by at most $O(u)$, plus fixed arithmetic overhead. Initial common denominators can be chosen by products of input denominators. Affine restriction selects entries without increasing their bit lengths. A quadratic Gauss multiplier is a Gaussian integer with magnitude at most $2^{\dim W_{\rm augmented}}$, computed by polynomial-time elimination; multiplying the accumulated scalar by it adds polynomially many bits per step in a fixed field (use its integer real and imaginary coefficients, with any fixed basis multiplication constants). Local unit phases from a quadratic phase constant similarly have fixed arithmetic cost. Thus polynomially many operations have polynomial bit sizes. All rank, support, consistency and Fourier operations are on the bounded descriptions, proving the work claim. This is transformation work, not the cost of the final summation.
+\end{proof}
+The description stays polynomial after polynomially many steps.
+The absolute mass can still grow exponentially. A new table can
+also have arbitrarily small positive normalized entries or several
+different unit phases, so I must recheck the hypotheses for
+summation.
+
+
+% Source lines beginning at 623.
+\subsection{Full Fourier dualization is an involution in a nondegenerate normal form}
+The phase reparameterization theorem (Theorem~\ref{wq:thm:gauge}) can leave a nonsingular binary polarization. In that case the effect of repeating the full dualization can be determined exactly.
+
+\begin{theorem}[Double Fourier elimination]\label{thm:double-fourier}
+Let $W=\F^d$ have a quadratic phase $f$ with $f(0)=0$ and nonsingular polarization $B$, and suppose the joint observation map $L:W\to\bigoplus_j W_j$ is injective. Write $\Xi=\bigoplus_j W_j^*$, $t=\dim\Xi$, and $J=L^\top:\Xi\to W^*$. A full normalized Fourier expansion followed by elimination of $W$ gives
+\[
+\mathcal Z=\kappa G(f)\sum_{\xi\in\Xi}
+i^{-f(B^{-1}J\xi)}\prod_j\widehat g_j(\xi_j),
+\qquad G(f)=\sum_{y\in W}i^{f(y)}.
+\]
+Apply full normalized Fourier expansion a second time, now to these individual Fourier tables, and eliminate $\Xi$. The resulting representation is the original one, with the same phase, scalar and factors, up to the canonical identification of a finite binary space with its bidual.
+\end{theorem}
+\begin{proof}
+The first identity follows from the nondegenerate Gauss translation formula, with $J$ onto by injectivity of $L$. Its dual phase is $f_D(\xi)=-f(B^{-1}J\xi)$ and has polarization $B_D=J^\top B^{-1}J$, with radical $\ker J$. The phase vanishes on that radical. The second Fourier index $\zeta$ must annihilate it, hence has the unique form $J^\top y$ for $y\in W$. A solution of $B_D v=J^\top y$ satisfies $Jv=By$. The twisted Gauss formula on the compatible fiber then gives phase $-f_D(v)=f(y)$. As $J$ is onto,
+\[
+G(f_D)=2^{t-d}\overline{G(f)},\qquad |G(f)|^2=2^d .
+\]
+The scalar multipliers therefore multiply to $G(f)G(f_D)=2^t$. On each factor, the normalized double Fourier transform is $2^{-\dim W_j}g_j$ since negation is identity over $\F$. Their product supplies $2^{-t}$, canceling the scalar multiplier exactly. The second Fourier variables are $\zeta_j=(J^\top y)_j=L_jy$, which recovers the original reports.
+\end{proof}
+Repeating the full transform in this case just alternates between
+two equivalent forms. To improve the cost bound I need another
+operation or a sharper error estimate.

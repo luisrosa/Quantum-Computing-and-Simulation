@@ -1,0 +1,118 @@
+\section{Introduction}
+Suppose I have to approximate $2^bT+(1-2^b)T$ for a large
+positive integer $b$. How accurately do I need to know $T$?
+Bounding the errors in the two terms separately can cost me at
+least $b$ extra bits of precision. If I add the coefficients first,
+I only have to approximate $T$ once, to the accuracy I wanted in
+the first place.
+
+In a weighted quadratic sum the two copies of $T$ can be hard to
+recognize. The first few variables may give different linear phases
+on the remaining variables. But the phases only have to agree up to
+a sign on the assignments that satisfy the remaining equations.
+When they do, I can move the sign into the coefficient and add.
+Example~\ref{wq:ex:frontier-cancellation} gives the one-bit version
+of this calculation.
+
+\paragraph{How accurately do I need the remaining sums?}
+Take rational tables on disjoint blocks and a Boolean quadratic sign.
+Fix a block order and sum the first $t$ blocks exactly. Let $a_s$ be
+the coefficients after merging proportional rows, $m_j$ the sums of
+the absolute entries of the remaining tables and $\kappa$ the
+scalar multiplying the sum. Then
+\[
+ |Z|\le B_t=|\kappa|\left(\sum_s|a_s|\right)\prod_{j>t}m_j,
+ \qquad B_{t+1}\le B_t.
+\]
+If $B_t\le\varepsilon$, I can return zero. Otherwise, if the
+remaining tables satisfy the spread condition, I divide each by
+its mass and ask for local error $\varepsilon/B_t$. The syndrome
+stays in the sum as a constraint. Conditioning the tables on it
+could destroy their independence.
+
+A small $B_t$ helps only if I can afford to get to cut $t$.
+Theorem~\ref{wq:thm:prefix-suffix} counts the transitions up to that
+cut and the approximation calls for all the rows that survive.
+
+\paragraph{How many rows do I have to keep?}
+Two prefixes with the same syndrome give proportional phase rows
+exactly when their linear phases agree on the kernel of the future
+constraints. For constraint matrices $D_P,D_F$, kernel bases
+$N_P,N_F$ and cross matrix $C$, the cut width is
+\[
+ w=\rank D_P+\rank D_F-\rank D+\rank(N_P^\top C N_F).
+\]
+For consistent equations, nonzero scalar and nonzero table entries,
+the unfolding of the complete coefficient tensor has rank $2^w$.
+A particular scalar can cost much less. In
+Proposition~\ref{trellis:prop:layout-hardness} the scalar is always
+one, even though finding a best order is NP-hard.
+
+\paragraph{Approximating a single row.}
+The phase and the affine equations can still couple the blocks.
+I look for a nonsingular minor of the polarization whose row and
+column coordinates all come from different blocks. If the minor
+is large, the sum is small under the spread hypotheses below.
+What if I run out of pivots? The failed pivot tests give the entries
+of a low-rank completion. I can then sum exactly by keeping track
+of the phase and constraint syndromes together.
+
+This part also works for quadratic phases modulo four. For blocks
+of dimension at most $k$, absolute coefficient mass at most $2^e$,
+requested error $2^{-p}$ and atom masses at least $\eta$, the
+bit-work bound is
+\[
+ 2^{O(k(e+p+1)/\eta^2)}\poly(N,e,p).
+\]
+With a lower bound $\eta$ only on the probability of each value
+of every nonzero parity, the exponent becomes $O(k^2(e+p+1)/\eta^2)$.
+
+\paragraph{What if the observations overlap?}
+I look for a collection of independent observation spaces. If
+enough of the corresponding factors attenuate the sum, I can
+discard the branch. Otherwise conditioning on a maximal collection
+reduces the remaining observation ranks. For ranks at most $k$ and
+attenuation gap $\eta$, the work is
+\[
+ 2^{O(k2^k(e+p+1)/\eta)}\poly(N,e,p).
+\]
+Here $N$ counts the full binary input, including the tables.
+Sections~\ref{wq:sec:product-model} and~\ref{wq:sec:general-packing}
+give the two definitions of $e$ and the hypotheses on $\eta$.
+For fixed local parameters, logarithmic $e$ and constant accuracy,
+both bounds are polynomial.
+
+\paragraph{Reading order.}
+For the switch in the opening example, read
+Section~\ref{trellis:sec:input} for the exact rows and
+Section~\ref{wq:sec:hybrid-frontier} for the error bound.
+The only approximation result needed there is
+Theorem~\ref{wq:thm:product-approx}. Its proof occupies
+Sections~\ref{wq:sec:product-model} and~\ref{wq:sec:completion}.
+I give the bound for a specified cut. If I try several cuts,
+I have to count the unsuccessful attempts too.
+Section~\ref{wq:sec:examples} compares a dense phase with a matching.
+Appendix~\ref{trellis:sec:structure} explains why a minimal
+representation of the whole tensor can still be unnecessarily
+large for one scalar.
+
+\paragraph{Relation to earlier work.}
+Quadratic phase arithmetic and signed weight enumerators are
+standard \cite{dehaene,knilllaflamme}. When the phase is zero,
+the two sides of a cut only have to agree on the syndrome. That
+part of the width is the familiar trellis dimension
+\cite[Section~2.2]{Kashyap2007}. With a phase I also have to
+track a character, restricted to the kernel of the remaining
+equations. The sign on a representative of the affine space still
+enters the coefficient.
+
+De Colnet et al.~\cite[Theorem~3 and Section~3.3]{decolnet}
+already give a $2^k\poly(n)$ linear-layout Fourier algorithm and
+a way to switch between width and stabilizer decompositions.
+Kuyanov and Kissinger \cite{kuyanov} contract graph-like ZX diagrams
+given a rank decomposition. The question here is how much accuracy
+I still need after an exact partial sum. An absolute mass enters
+quasiprobability sampling as well \cite{pashayan}. Here I compute
+that mass \emph{after} adding proportional rows, then use it in a
+deterministic error bound. Any comparison of costs has to include
+building the tables and choosing the order.

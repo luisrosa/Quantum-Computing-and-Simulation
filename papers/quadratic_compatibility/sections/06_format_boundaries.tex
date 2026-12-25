@@ -1,0 +1,154 @@
+\section{Normalization boundaries and an alternative certificate}\label{m4:sec:boundaries}\subsection{Normalized dual tails}
+Quadratic rank bounds are useful only after the counting coefficient is charged. Let $r_\lambda$ be the rank of the polarization of $Q+\lambda^\top\mathbf q$ and let $\mathcal O$ be any collection of omitted dual labels. Character expansion and the quadratic Gauss bound give
+\begin{equation}\label{eq:constraint-tail}
+ \left|\kappa2^{-m}\sum_{\lambda\in\mathcal O,x}
+       (-1)^{Q(x)+\lambda^\top\mathbf q(x)}\right|
+ \le \Gamma2^{-m}\sum_{\lambda\in\mathcal O}2^{-r_\lambda/2}.
+\end{equation}
+A zero Gauss sum may improve this bound. For disjoint affine cells of dimensions $e_j$ with certified rank lower bounds $r_j$, the right-hand side is at most
+$\Gamma\sum_j2^{e_j-m-r_j/2}$. The cells, their disjointness, their cardinalities, and their uniform rank bounds require constructed certificates; rank-stratum membership is not itself an efficient counting algorithm. This is an absolute tail certificate; a proposed rank stratification must come with its counting and verification cost.
+
+\begin{proposition}[Growing dual ranks with a constant promised expectation]\label{prop:rank-normalization}
+For $k\ge1$, let $q(z)=\sum_{j=1}^kz_{2j-1}z_{2j}$ and $g(c,z)=c\,q(z)$. On $2k+1$ qubits, apply chronologically
+\[
+ H^{\otimes(2k+1)},\quad D_g,\quad H^{\otimes(2k+1)},
+ \quad D_g,\quad H^{\otimes(2k+1)}
+\]
+to zero and read $Z_c$. Each $D_g$ is a product of $k$ CCZ gates. The expectation has the quadratic-constraint representation
+\begin{equation}\label{eq:constraint-stress}
+ E_k=2^{-4k}\sum_{z,w,p\in\F^{2k}}
+       (-1)^{q(w)+p\cdot w}
+       \1_{B_q(z,p)+q(p)+1=0}
+     =\frac12(1-2^{-k}).
+\end{equation}
+Its two dual quadratic ranks are $4k$ and $6k$, while its counting envelope is $\Gamma=2^{2k}$. For $k\ge2$, it satisfies the positive promise with gap $1/3$.
+\end{proposition}
+\begin{proof}
+In the paired history, write the first base coordinate as $(c,z)$, the second as $(d,w)$, and the first displacement as $(a,p)$. Summing the last base coordinate forces the second displacement to $(1,0)$. With coefficient $2^{-2(2k+1)}$, the remaining phase expands to
+\[
+ c\bigl(B_q(z,p)+q(p)+1\bigr)
+ +a\bigl(q(z)+B_q(z,p)+q(p)+d+1\bigr)
+ +q(w)+p\cdot w.
+\]
+The $d$ sum forces $a=0$ and supplies a factor two; the $c$ sum gives another factor two and the displayed constraint. This proves the chart and its coefficient.
+
+At dual label zero, the $w,p$ polarization block is nonsingular and $z$ is free, giving rank $4k$. Summing $p$ forces $w=0$, so its normalized bias is $2^{-2k}$. At dual label one, a polar-kernel vector first has $p=0$ from the $z$ equations, then $w=0$ from the $w$ equations, and then $z=0$; the rank is $6k$. Summing $z$ forces $p=0$, while $\sum_w(-1)^{q(w)}=2^k$; the constant-one term gives bias $-2^{-3k}$. Therefore
+\[
+ E_k=\frac{2^{2k}}2\left(2^{-2k}-2^{-3k}\right)
+     =\frac12(1-2^{-k}).
+\]
+\end{proof}
+Appending $X=HZH$ on the output flips the expectation without changing the unsigned rank data. Discarding both large-rank terms would lose an order-one expectation. The correctly normalized contributions have magnitudes $1/2$ and $2^{-k-1}$: retaining the first gives approximation $1/2$ with error exactly $2^{-k-1}$. The single dual bit also gives an inexpensive exact route. The example shows why a truncation rule must include the prefactor.
+
+\subsection{A promised obstruction to the mixed linear-slice bound}
+Could a better choice of linear slice rescue the bound? For
+the following pair of cube maps from the Gold family~\cite{gold}, I can
+bound the exponent for \emph{every} linear slice.
+
+\begin{proposition}[Gold constraints and the mixed-exponent obstruction]\label{prop:gold-ledger}
+Let $m\ge5$ be odd, let $F=\mathbb F_{2^m}$ in a supplied polynomial basis, and let $a\in F$. Set
+\begin{equation}\label{eq:gold-constraint}
+ Z_a=2^{-m}\sum_{x,y\in F}\1_{x^3+y^3+a=0}.
+\end{equation}
+This is a selected expectation of an explicit polynomial-size circuit over $H,Z,CZ,CCZ$ and equals one. Here $\operatorname{Tr}(z)=\sum_{j=0}^{m-1}z^{2^j}$ is the field trace to $\F$. Its $m$ coordinate constraints have independent quadratic tops and trivial common polar radical. Every nonzero element of their polarization span has rank $2(m-1)$.
+
+For every full-row-rank slice $P:\F^{2m}\to\F^h$, the mixed parameter satisfies
+\begin{equation}\label{eq:gold-mixed-bound}
+ h+\rho(P)\ge m.
+\end{equation}
+A slice with $h=m$ and $\rho(P)=0$ exists, so $\min_P(h+\rho(P))=m$ exactly. Every first nonzero one-row slice increases $h+\rho(P)$ from $m$ to $m+1$.
+\end{proposition}
+\begin{proof}
+Cubing is a permutation of $F$, since $\gcd(3,2^m-1)=1$. Its coordinates are quadratic because squaring is binary linear and multiplication is bilinear. There is one $y$ for each $x$ in~\eqref{eq:gold-constraint}, proving $Z_a=1$.
+
+For circuit provenance, implement the permutation $G(x)=x^3$ reversibly as $U_G$, with clean ancillary registers. Both $G$ and its inverse field power have polynomial-size Boolean arithmetic circuits: the inverse exponent is $(2^{m+1}-1)/3$, with $O(m)$ bits. Compute $G(x)$ into a zero register, swap the two registers, and reversibly erase $x$ by computing $G^{-1}$ from the new first register. All working bits can be uncomputed. NOT, CNOT, and Toffoli expand in the declared alphabet. The circuit $H^{\otimes m}U_GH^{\otimes m}$ preserves the zero input on its data register, and its $Z^a$ parity expectation is
+\[
+ \langle+|U_G^\dagger X^aU_G|+\rangle
+   =2^{-m}\sum_{x,y}\1_{G(x)+G(y)=a}.
+\]
+For nonzero $a$, a Clifford parity suffix converts this observable to one output bit; for $a=0$, a zero ancillary output has expectation one. This is an explicitly certified permutation-kernel representation of that circuit; no generic circuit-equivalence procedure is assumed.
+
+For $\lambda\in F$, put $f_\lambda(x)=\operatorname{Tr}(\lambda x^3)$. The trace pairing is nondegenerate, so these characters cover every binary combination of the coordinate constraints. Their polarization is
+\[
+ B_\lambda(r,s)=\operatorname{Tr}\bigl(\lambda(r^2s+rs^2)\bigr).
+\]
+Trace duality makes the radical equation
+$\lambda r^2+(\lambda r)^{2^{m-1}}=0$.
+Squaring it gives the equivalent equation
+\[
+ \lambda r(\lambda r^3+1)=0.
+\]
+For $\lambda\ne0$, there is exactly one nonzero radical vector $r_\lambda$, determined by $\lambda r_\lambda^3=1$. Thus $\rank B_\lambda=m-1$. The paired form is $\operatorname{diag}(B_\lambda,B_\lambda)$, of rank $2(m-1)$. The polar map is injective, so no nonzero test combination is affine. As $\lambda$ varies, $r_\lambda$ ranges over every nonzero field vector, and the intersection of all paired radicals is zero.
+
+To prove the bound for arbitrary slices, write $W=\ker P$, $d=\dim W=2m-h$. Define
+\[
+ S(W)=\operatorname{span}_{\F}
+ \{b^2u+bu^2+c^2v+cv^2:(b,c),(u,v)\in W\}\subseteq F,
+\]
+where $\operatorname{span}_{\F}$ means binary linear span under the convention $\F=\mathbb F_2$. The restricted forms are the trace characters of this bilinear image, hence $\rho(P)=\dim_{\F}S(W)$.
+If $d\le m$, then $h=2m-d\ge m$ already. Suppose $d>m$. The subspace $W$ contains a vector $(b,c)$ with $b,c$ nonzero and distinct. To prove this, suppose instead that $W$ is contained in the union of the two axes and the diagonal. If it lies in one of those spaces, its dimension is at most $m$. Otherwise it contains nonzero vectors from two of them. Closure under addition forces their nonzero field coordinates to agree: for example $(b,0)+(0,c)$ lies in the union only if $b=c$. The same argument for the other pairs then restricts every vector to the four-point span of $(b,0),(0,b)$, of dimension two. Both alternatives contradict $d>m$.
+
+Fix such a $(b,c)\in W$ and consider
+\[
+ T_{b,c}:F^2\longrightarrow F,\qquad
+ T_{b,c}(u,v)=b^2u+bu^2+c^2v+cv^2.
+\]
+The image of $u\mapsto b^2u+bu^2$ is $b^3\ker\operatorname{Tr}$: substitute $u=bt$, and use that $t\mapsto t+t^2$ has kernel $\{0,1\}$ and image the trace-zero hyperplane. The two component images are distinct hyperplanes. Indeed their annihilators under the trace pairing are the distinct binary lines generated by $b^{-3}$ and $c^{-3}$, since cubing is injective. Their sum is $F$, so $\rank T_{b,c}=m$ and $\dim\ker T_{b,c}=m$.
+Consequently
+\[
+ \rho(P)\ge\dim T_{b,c}(W)\ge d-m,
+ \qquad h+\rho(P)\ge(2m-d)+(d-m)=m.
+\]
+Taking $P(x,y)=x+y$ gives diagonal tangent $W=\{(u,u)\}$, on which all paired polarizations vanish, so $h=m$ and $\rho=0$. This proves both the bound and its attainment.
+Finally, every form in $a_0\wedge(\F^{2m})^*$ has rank at most two. Its intersection with the nonzero minimum-rank-$2(m-1)$ test space is therefore zero. Equation~\eqref{eq:mixed-progress} proves the stated increase for every first nonzero selector $a_0$.
+\end{proof}
+The lower bound concerns the nominal exponent in Theorem~\ref{thm:constraint-mixed}. Changing the linear slice alone cannot give a polynomial bound. Further affine propagation, adaptive pruning or a different representation could lower the cost.
+
+The rank-only tail bound is also insufficient here. The chart has $\Gamma=2^m$ and $m$ dual bits; omitting all nonzero characters using only their ranks gives
+\[
+ \Gamma2^{-m}(2^m-1)2^{-(m-1)}=2-2^{1-m}.
+\]
+In fact every one of those Gauss sums is zero: $f_\lambda(r_\lambda)=\operatorname{Tr}(1)=1$, so translation by its radical vector reverses the sign. The zero character contributes one. This establishes exact cancellation by a uniform algebraic argument, whereas the absolute rank bound loses that information.
+
+\subsection{A checked nonlinear transport that resolves the obstruction}
+The preceding family has a polynomially verifiable nonlinear change of variables. The next theorem includes nonzero phases and arbitrary exact rational coefficients.
+
+\begin{theorem}[Certified finite-field transport]\label{thm:field-transport}
+Supply an odd positive integer $m$, an irreducible monic binary polynomial $p$ of degree $m$, and maps $G,H:F\to F$ each declared to be the identity or cubing in the resulting polynomial-basis field $F$. Supply also $a\in F$, an exact rational $\kappa$, quadratic tests $q_i(x,y)$, a phase $Q(x,y)$ of degree at most four, and a quadratic image phase $R(u,v)$.
+Assume the following full polynomial identities are verified:
+\begin{enumerate}[label=(\roman*)]
+\item the binary span of the tests, including all affine and constant coefficients, equals the span of the coordinates of $G(x)+H(y)+a$;
+\item $Q(x,y)=R(G(x),H(y))$ as complete Boolean ANFs.
+\end{enumerate}
+The field validity and both properties are checkable in polynomial bit work. On acceptance,
+\begin{equation}\label{eq:field-transport}
+ \boxed{\kappa\sum_{x,y}(-1)^{Q(x,y)}\prod_i\1_{q_i(x,y)=0}
+       =\kappa\sum_{u\in\F^m}(-1)^{R(u,u+a)}.}
+\end{equation}
+One quadratic Gauss call evaluates the result exactly; its coefficient for a normalized bias routine is $\kappa2^m$.
+\end{theorem}
+\begin{proof}
+First verify irreducibility by binary polynomial arithmetic:
+\[
+ X^{2^m}=X\pmod p,\qquad
+ \gcd\bigl(p,X^{2^{m/\ell}}-X\bigr)=1
+       \quad\text{for every prime divisor }\ell\mid m.
+\]
+The first identity makes $p$ squarefree with every irreducible factor degree dividing $m$. A proper divisor degree divides $m/\ell$ for some prime divisor $\ell$, so the gcd conditions exclude every proper factor. Iterated squaring, Euclidean gcd, and even trial factorization of the dimension $m$ have polynomial cost in the explicit input dimension.
+
+Construct the cube's quadratic coordinate ANFs by expanding
+\[
+ x^3=\left(\sum_i x_i e_i^2\right)\left(\sum_jx_je_j\right)
+\]
+in the supplied field basis and using $x_i^2=x_i$. Compare the full coefficient row spaces of the tests by binary elimination. Substitution of these quadratic coordinates into $R$ has degree at most four and polynomially many explicit coefficients; compare all of them with $Q$.
+
+For the evaluation identity, both maps are bijective. Substitute $u=G(x)$ and $v=H(y)$ in counting measure. Equality of the full constraint spans preserves their common zero set, now $v=u+a$. The exact pullback identity supplies the sign $(-1)^{R(u,v)}$, proving~\eqref{eq:field-transport}. An affine substitution into quadratic $R$ stays quadratic, so ordinary Gauss elimination finishes the evaluation.
+\end{proof}
+We supply the field basis, the nonlinear maps and the image phase.
+Checking equality on the entire space may miss phases that simplify
+only on the constrained set. A general reversible circuit for a
+permutation would also require a proof of the pullback identities.
+
+For Proposition~\ref{prop:gold-ledger}, set $G=H=x^3$, $Q=R=0$, and $\kappa=2^{-m}$ to obtain one. A nontrivial quartic example takes a shift with first coordinate one and $R(u,v)=u_0v_0$. The pulled-back phase is generally quartic, but on $v=u+a$ it becomes $u_0(u_0+1)=0$. The implementation verifies this for $m=31$, with 62 binary variables, 31 constraints, and 2116 explicit phase terms, and evaluates it by one Gauss call without assignment enumeration.
+
+These quotient and transport identities preserve the scalar exactly. When used inside a larger evaluation, they add no local approximation error. Their polynomial certificate construction or verification remains part of the total work.

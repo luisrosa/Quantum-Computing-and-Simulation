@@ -1,0 +1,156 @@
+\section{Input, arithmetic, and collective Gaussian queries}
+\label{m5:sec:input}
+
+\begin{definition}[Explicit Gaussian sums]
+\label{m5:def:input}
+Fix an ordered binary register $x=(x_1,\ldots,x_n)\in\F^n$. A real
+Gaussian atom is zero or
+\[
+ g(x)=\lambda(-1)^{q(x)}\1_{Ax=c},\qquad \deg q\le2,
+\]
+where the affine equations and the squarefree Boolean polynomial $q$ are
+explicit. A Gaussian sum is $v=\sum_{j=1}^Jg_j$. Its coefficients lie in
+one fixed effective real number field $\K$, with a chosen embedding,
+exact arithmetic, equality, and order tests. The field degree is fixed.
+The rational case is included. The explicit input length $N$ counts the
+register, all atom data, and all coefficient bits. Norms and inner products
+use counting measure on $\F^n$.
+\end{definition}
+
+An atom may instead be given in injective coordinates $x=a+Bt$ on its
+support. A binary linear left inverse of $B$ extends the phase to the
+full register without increasing its degree. This argument requires
+affine coordinates. Absorb the coefficients of a sum into the scalars
+$\lambda_j$ before evaluating the sum, so that terms can cancel.
+
+I count bit operations. A rank cap $R$ contributes its numerical value,
+whereas a positive rational tolerance contributes the lengths of its
+numerator and denominator. Constants can depend on the fixed field.
+To bound the cost of determinants and linear solves, clear denominators
+in a fixed basis of $\K$, bound minors by products of the input heights,
+and invert in the fixed field. These steps take polynomial time in the
+matrix dimension and entry lengths.
+
+\begin{definition}[Fixed-order unfoldings and tensor trains]
+\label{m5:def:tt}
+At cut $1\le t<n$, let $V_t(a,b)=v(a,b)$, where $a$ is the first $t$
+bits and $b$ the remaining bits. A tensor train is an explicit product
+\[
+ v(x)=A_1(x_1)A_2(x_2)\cdots A_n(x_n),
+\]
+where $A_t(x_t)$ has dimensions $s_{t-1}\times s_t$ and $s_0=s_n=1$.
+Its bond bound is $\max_t s_t$. Put $T=\|v\|^2$ and
+\[
+ \tau_r^{(t)}=\inf_{\rank L\le r}\|V_t-L\|_F^2.
+\]
+The output cores lie in $\K$ and are rational when the input is rational.
+The order of physical bits is supplied and remains fixed.
+\end{definition}
+
+Every train of bond $s_t$ factors $V_t$ through a space of dimension $s_t$,
+so $\rank V_t\le s_t$. Section~\ref{m5:sec:exact} constructs the converse.
+This rank measures how large a bond I need to represent the whole
+array of amplitudes. Computing one expectation may be much cheaper.
+
+\begin{lemma}[Closed and open Gaussian elimination]
+\label{m5:lem:gauss}
+Summing one Gaussian atom over any subset of its coordinates gives zero
+or one Gaussian atom on the remaining coordinates. Computing the result,
+including its scalar, takes polynomial time. The same holds for products,
+affine restrictions and contractions of any fixed number of atoms.
+\end{lemma}
+\begin{proof}
+Write the summed coordinates as $u$ and retained coordinates as $y$. Binary
+elimination first finds the affine image $B$ of the support on $y$. Outside
+$B$ the result is zero. On $B$, choose an affine section $u_0(y)$ of the
+support map and a basis $C$ of its constant fiber kernel. Thus
+$u=u_0(y)+Cz$, with $z\in\F^k$ free. Substitution gives a quadratic
+Boolean polynomial in $(z,y)$.
+
+The alternating polarization of its $z$-quadratic part is independent of
+$y$. Binary symplectic elimination transforms it into $r/2$ disjoint pairs
+and a radical, with $r$ even. In the resulting coordinates the exponent is
+\[
+ q_0(y)+\sum_{i=1}^{r/2}
+   \bigl(a_ib_i+\alpha_i(y)a_i+\beta_i(y)b_i\bigr)
+   +\sum_{j=1}^{k-r}\gamma_j(y)z_j,
+\]
+where all displayed coefficients $\alpha_i,\beta_i,\gamma_j$ are affine
+in retained support coordinates and $q_0$ is quadratic. The elementary
+identities
+\[
+ \sum_{a,b\in\F}(-1)^{ab+\alpha a+\beta b}=2(-1)^{\alpha\beta},
+ \qquad
+ \sum_{z\in\F}(-1)^{\gamma z}=2\1_{\gamma=0}
+\]
+give scalar $\lambda2^{k-r/2}$, affine constraints $\gamma_j(y)=0$,
+and quadratic phase $q_0(y)+\sum_i\alpha_i(y)\beta_i(y)$. This is the
+claimed open Gaussian. Empty support and inconsistent radical constraints
+give zero. With no retained variables this is the usual exact quadratic
+Gauss sum. The linear algebra and phase substitutions take polynomial time. The
+scalar acquires at most $O(k)$ extra bits. Products add phases and concatenate
+affine equations before this same elimination.
+\end{proof}
+
+\begin{proposition}[Mass, overlap, and equality]
+\label{m5:prop:queries}
+For an affine set $D\subseteq\F^n$, the mass
+$M_v(D)=\sum_{x\in D}|v(x)|^2$ uses at most $J^2$ Gauss calls.
+A point value uses $J$ atom evaluations. An inner product of $J$- and
+$K$-atom sums uses at most $JK$ Gauss calls. Two explicit sums are equal
+if and only if their difference has zero squared norm. This test costs
+$(J+K)^2\poly(N)$. All results have polynomial bit length.
+\end{proposition}
+\begin{proof}
+The square includes every cross term, so
+\[
+ M_v(D)=\sum_{i,j}\lambda_i\lambda_j
+ \sum_{\substack{x\in D\\A_ix=c_i,\ A_jx=c_j}}
+ (-1)^{q_i(x)+q_j(x)}.
+\]
+Lemma~\ref{m5:lem:gauss} evaluates each summand. The same expansion
+with two different lists computes an overlap. Equality follows by
+testing whether the squared norm of the difference vanishes. Exact
+arithmetic in the fixed field keeps all intermediate bit lengths polynomial.
+\end{proof}
+
+To compose two open kernels, multiply out the $J K$ pairs of atoms,
+identify the contracted coordinates and sum them out. Include any
+normalization factor in the contraction. For instance, the reduced
+kernel $\rho(a,a')=\sum_b v(a,b)v(a',b)$ has at most $J^2$ atoms.
+After many compositions these list sizes can grow exponentially.
+
+\begin{proposition}[Physical cross-Gram projection]
+\label{m5:prop:gram}
+Let $X$ and $C$ be finite supplied lists of physical vectors, with synthesis
+maps denoted by the same letters, and suppose $K=X^\top X$, $G=C^\top C$,
+and $H=C^\top X$ are exactly evaluable. The equation $GB=H$ is consistent.
+Every solution has $CB=P_CX$, where $P_C$ is orthogonal projection onto
+$\operatorname{im}C$, and
+\[
+ K-H^\top G^+H=(X-CB)^\top(X-CB)\succeq0.
+\]
+With exact entries in $\K$ the work is polynomial in the size of these
+matrices and their entries, even for an ill-conditioned Gram matrix.
+\end{proposition}
+\begin{proof}
+$\ker G=\ker C$, so every vector in $\ker G$ is orthogonal to every
+column of $H$. Thus $GB=H$ is solvable and $C^\top(X-CB)=0$.
+This is the defining orthogonality of the projection. Expanding its residual
+Gram gives the formula. One may select independent columns by principal
+Gram rank tests, solve the resulting invertible system, and set unused
+coefficients to zero. Minor bounds give the bit claim.
+\end{proof}
+
+Suppose a numerical solver gives me coefficients $b$ with
+$Cb\approx Xa$. How close are the vectors? The squared residual is
+\[
+ a^\top Ka-2b^\top Ha+b^\top Gb.
+\]
+Entry errors bounded by $\epsilon_K,\epsilon_H,\epsilon_G$ change this
+quantity by at most
+$\epsilon_K\|a\|_1^2+2\epsilon_H\|a\|_1\|b\|_1+
+\epsilon_G\|b\|_1^2$, plus arithmetic rounding. This follows term by term
+from $|u^\top Ev|\le\|E\|_{\max}\|u\|_1\|v\|_1$.
+The exact constructions below do not infer equality from a floating-point
+residual or invert a rounded Gram matrix without such a certificate.

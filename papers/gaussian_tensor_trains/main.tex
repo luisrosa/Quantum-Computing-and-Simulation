@@ -1,0 +1,146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\newcommand{\DoNotLoadEpstopdf}{} % All diagrams are drawn in TeX.
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{sea}{HTML}{006B65}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Constructive conversion of Gaussian sums into tensor trains},pdfauthor={L. F. Rosario Freytes},
+  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gaussian sums and tensor trains}
+\fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Constructive conversion of Gaussian sums\\into tensor trains}
+\author{L. F. Rosario Freytes}
+\date{Research draft, 25 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \begingroup\raggedright
+  {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
+  \vspace{.7em}
+  {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+  \endgroup\vspace{.4em}}
+\makeatother
+\renewenvironment{abstract}{\small\noindent\textbf{Abstract.}\enspace}{\par\medskip}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\K}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\1}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a sum $v$ of $J$ real binary quadratic phases on affine supports,
+how do I find a low-rank tensor train without evaluating all $2^n$
+amplitudes? I fix the bit order and choose columns of the original
+unfoldings by contracting two or four terms at a time. For exact
+conversion I either construct a train within the rank cap or exhibit
+a nonsingular minor that rules it out. For approximation, suppose the
+best squared rank-$r_t$ error at each cut $t$ is at most $e_t/2$.
+I construct a train with squared error at most $\sum_t e_t$ and bonds
+$O(r_t[1+\max(0,\log(\|v\|^2/e_t))])$ for $v\ne0$. Construction and
+verification take polynomial time in the input length, ranks and
+tolerance bit lengths. I also give an exact circuit algorithm that
+switches between Gaussian sums and tensor trains as the state evolves.
+\end{abstract}
+
+\section{Introduction}
+Suppose I can evaluate any amplitude of a state efficiently. How do I
+find one that is nonzero? Even if I know the state has rank one across
+a cut, I need such an entry to recover its factors by taking a row and
+a column. A table with a single nonzero entry already illustrates the
+problem with point queries alone.
+
+Consider a sum of real binary Gaussian atoms. Each atom is a constant
+times a quadratic sign on an affine subspace, as in the real stabilizer
+formalism \cite{m5:dehaene,m5:aaronson}. A sum of these atoms is a
+familiar representation for circuit simulation \cite{m5:bravyi}.
+Cancellation can make the support of the sum much smaller than the
+support of any individual term. But I can compute the squared mass of
+the sum on any prefix by expanding the square and evaluating at most
+$J^2$ quadratic Gauss sums. Starting with positive mass, I can fix one
+bit at a time and find a nonzero entry in $n$ steps.
+
+Now fix the order of the bits. At each cut I arrange the amplitudes
+in a matrix, with one row per prefix and one column per suffix. For
+a nonzero tensor the smallest possible bond at that cut equals the
+rank of this matrix \cite{m5:oseledets}. Applying the mass test to
+a residual finds the next pivot. I can then construct the train or
+exhibit a minor that violates a proposed rank bound
+(Theorem~\ref{m5:thm:exact-tt}).
+
+How much can I save by allowing some error? In
+Example~\ref{m5:ex:rank-separation} with $m=8$ the middle matrix has
+rank $256$, yet keeping just its first diagonal entry gives a rank-one
+approximation with squared error below $1/8$. The issue is which
+column to keep. A nonzero column of the residual might capture
+almost none of its mass. A four-copy
+contraction lets me choose a column that removes a definite fraction
+while the residual exceeds the tolerance and the spectral tail is small.
+I do this independently at each cut. The difficulty is then to
+combine those choices without expanding another Gaussian sum after
+every projection.
+
+Shi, Ruth and Townsend already give the cores from neighboring
+orthonormal bases and bound the squared error by the sum of the
+original unfolding losses \cite[Theorem~3.2, (3.1)--(3.2)]{m5:shi}.
+What if even one of those basis vectors is too large to write down?
+In Theorem~\ref{m5:thm:approx-tt} I keep the addresses of the
+selected columns and compute their overlaps from the Gaussian sum.
+I can check the attained error bound even when I do not know
+the best low-rank error. Running out of columns under a smaller
+budget leaves open whether a better choice would have worked.
+
+Can I switch back? If the conversion was exact, I still have the
+same state. I can test whether it has become a single Gaussian again
+and switch representations as the circuit evolves
+(Section~\ref{m5:sec:hybrid}). After an approximate conversion the
+next gate acts on a different state. Figure~\ref{m5:fig:turn} shows
+why I can lose very little norm and still end up far from the state
+I wanted.
+
+\paragraph{What does the representation buy me?}
+TT-cross interpolation recovers a low-rank tensor from suitable
+rows and columns of its unfoldings \cite{m5:ttcross,m5:savostyanov}.
+For graph states, Van den Nest et al.\ \cite{m5:graphtrain} construct
+tree tensor networks at low Schmidt-rank width. Here I fix the
+order in advance. Even when different atoms cancel, I can search
+the \emph{sum} for the rows and columns I need, and verify a
+proposed approximation without enumerating the amplitudes.
+The costs below include the bit lengths of the coefficients.
+
+\input{papers/gaussian_tensor_trains/sections/01_model_and_queries}
+\input{papers/gaussian_tensor_trains/sections/02_recognition}
+\input{papers/gaussian_tensor_trains/sections/03_exact_tensor_trains}
+\input{papers/gaussian_tensor_trains/sections/04_collective_approximation}
+\input{papers/gaussian_tensor_trains/sections/05_physical_readout}
+\input{papers/gaussian_tensor_trains/sections/06_exact_hybrid}
+\input{papers/gaussian_tensor_trains/sections/07_implementation_scope}
+\input{papers/gaussian_tensor_trains/references}
+\end{document}

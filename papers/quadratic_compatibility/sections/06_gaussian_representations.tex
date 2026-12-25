@@ -1,0 +1,357 @@
+\section{Reusable Gaussian representations}\label{m4:sec:representations}
+Suppose I count the independent sets of a graph. Can I now tell
+how many of them contain a particular vertex? The count alone
+won't tell me. If I leave that vertex bit free while summing the
+others, I can read off both answers.
+
+In general I sum over the internal variables $x\in\F^a$ and keep
+$u\in\F^b$. I call $u$ the boundary. Put $V=\F^{a+b}$ and $z=(x,u)$.
+Instead of a scalar I want the function
+\begin{equation}\label{m4:open:eq:kernel}
+ K(u)=\kappa\sum_{x\in\F^a}(-1)^{Q(x,u)}
+              \prod_{i=1}^m\1_{q_i(x,u)=0},
+ \qquad \deg Q,\deg q_i\le2.
+\end{equation}
+I keep the counting measure, exact rational coefficients and
+input length convention of Section~\ref{sec:constraints}. In
+particular, the input includes the affine parts of the tests and
+the descriptions of any supplied maps.
+
+\begin{definition}[Gaussian boundary expansion]
+\label{m4:open:def:expansion}
+A Gaussian atom on the original boundary is
+\[
+ G(u)=\lambda(-1)^{g(u)}\1_{Du=d},\qquad \deg g\le2,
+\]
+represented by its exact scalar, quadratic ANF, and affine support
+equations. A Gaussian expansion is a finite sum of such atoms. We add these terms coherently, allowing cancellation. We require
+equality at each $u$.
+\end{definition}
+If $K(u)=\sum_\nu G_\nu(u)$ at every $u$, I can substitute the
+expansion into $\sum_u K(u)H(u)$ for any function $H$. How much
+this saves depends on $H$. Corollary~\ref{m4:open:queries} gives
+the costs for affine events and quadratic moments.
+
+\begin{lemma}[Quadratization of an explicit cubic open chart]
+\label{m4:open:cubic-lift}
+Suppose
+\[
+ K(u)=\kappa\sum_x(-1)^{F(x,u)}\1_{Ax+Bu=d},\qquad \deg F\le3,
+\]
+is explicit. It has a polynomially constructible presentation of the
+form~\eqref{m4:open:eq:kernel}, with the same retained boundary $u$ and
+the same scalar $\kappa$. For a supplied decomposition
+$F(z)=Q(z)+\sum_{j=1}^s a_j(z)b_j(z)c_j(z)$, with $Q$ quadratic and
+$a_j,b_j,c_j$ affine, at most $s$ fresh internal variables suffice.
+An arbitrary cubic ANF uses its listed cubic monomials as such a
+decomposition.
+\end{lemma}
+\begin{proof}
+For fixed $z$ the equation $y+a(z)b(z)=0$ has exactly one solution, so
+\[
+ (-1)^{a(z)b(z)c(z)}
+ =\sum_{y\in\F}(-1)^{yc(z)}\1_{y+a(z)b(z)=0}.
+\]
+Apply this identity independently to each cubic factor. The new phase
+is $Q(z)+\sum_jy_jc_j(z)$ and the new tests are
+$y_j+a_j(z)b_j(z)=0$, together with the original affine support.
+All are quadratic or lower. Every original assignment has one and
+only one auxiliary assignment, so no multiplicity or normalization
+factor is introduced. All $y_j$ are internal; the identity is pointwise
+in the original $u$. Expanding products of two affine forms and listing
+the new coefficients takes polynomial work in the explicit input.
+\end{proof}
+For a circuit history we can introduce these product variables while
+retaining all current wire values. For a prefix with
+$t$ Hadamards, convert the integer signed kernel with $\kappa=1$ and retain
+the common factor $2^{-t/2}$ outside its Gaussian expansion. This factor
+has a polynomial-size exact description in $\mathbb Q(\sqrt2)$; it is
+rational when $t$ is even and must not be passed as a rational scalar
+when $t$ is odd. The resulting equality still preserves every normalized
+boundary amplitude. The input supplies the Boolean phase and affine endpoint
+equations. With a fixed computational basis input, a Hadamard on
+a wire of value $s$ introduces a fresh output bit $w$ and adds $sw$
+to the phase. A diagonal $Z$, $CZ$ or $CCZ$ adds the product of
+its wire values and leaves the wires unchanged. This gives the
+required data for this gate set~\cite{montanaro}.
+Each added test has polarization rank at
+most two. Combinations of the tests can still have large rank.
+
+\subsection{A Gaussian sum with its boundary retained}
+\begin{lemma}[Open quadratic marginalization]
+\label{m4:open:gaussian}
+For $x\in\F^a$, $u\in\F^b$, a quadratic $Q(x,u)$ and affine
+support $Hx+Au=d$, the function
+\[
+ G(u)=\sum_x(-1)^{Q(x,u)}\1_{Hx+Au=d}
+\]
+is zero or one Gaussian atom on the original $u$ coordinates,
+constructible in polynomial bit work. If $h=\rank H$ and $r$ is
+the internal polarization rank on $\ker H$, its nonzero absolute
+coefficient is $2^{a-h-r/2}$; its support and sign are respectively
+affine and quadratic.
+\end{lemma}
+\begin{proof}
+The equations admit an $x$ precisely on the affine boundary set
+$U_0=\{u:d+Au\in\operatorname{im}H\}$, found by left-kernel equations.
+If it is empty return zero. On $U_0$, binary elimination gives an affine
+section $x_0(u)$ and a basis matrix $J$ for $\ker H$, so all solutions
+are uniquely $x=x_0(u)+Jv$, $v\in\F^{a-h}$. The restricted phase
+is quadratic jointly in $v,u$; in particular its internal polarization
+is constant. Choose a fixed symplectic basis for that form. In these
+coordinates it is
+\[
+ Q_0(u)+\sum_{j=1}^{r/2}
+   \bigl(s_jt_j+\alpha_j(u)s_j+\beta_j(u)t_j\bigr)
+   +\sum_e\ell_e(u)w_e,
+\]
+where $\alpha_j,\beta_j,\ell_e$ are affine and $Q_0$ is quadratic.
+Each radical coordinate contributes $2\1_{\ell_e(u)=0}$, while
+\[
+ \sum_{s,t}(-1)^{st+\alpha s+\beta t}=2(-1)^{\alpha\beta}.
+\]
+Thus the support is $U_0\cap\{\ell_e=0\}$, the coefficient is
+$2^{a-h-r/2}$, and the sign is
+$(-1)^{Q_0(u)+\sum_j\alpha_j(u)\beta_j(u)}$. Empty support is discarded.
+The boundary polynomial may first be represented on affine coordinates
+for $U_0$; composing with a computed affine left inverse extends it to
+the original $u$ register, with no assertion about its values off support.
+All substitutions and ranks use polynomial linear algebra and fixed-degree
+ANFs. No boundary value is summed or enumerated.
+\end{proof}
+
+\begin{theorem}[Core-complement constraint contraction]
+\label{m4:core:contraction}
+Suppose a rank-two core of the test-polarization space has defect $c$.
+For any quadratic phase $Q$ and any affine event $A$, the sum
+\[
+ \sum_{x\in A}(-1)^{Q(x)}\prod_{i=1}^m\mathbf1_{\{q_i(x)=0\}}
+\]
+is computable with at most $4\cdot2^c$ quadratic Gauss calls and
+polynomial overhead per call.  The constraint indicator has a reusable
+signed Gaussian expansion with the same term bound.  No enumeration
+of $A$ is used.
+\end{theorem}
+\begin{proof}
+Lift a basis of the core to linear combinations of the full tests,
+retaining affine and constant coefficients.  Extend it by at most
+$c$ combinations to span all test polarizations, and include a basis
+of the kernel of the polarization map, whose tests are affine.  This
+invertible change of constraint generators preserves the common zero
+set.  Corollary~\ref{m4:core:cells} gives at most four disjoint affine
+cells for the core tests; intersect them with the affine kernel tests
+and $A$.  There remain at most $c$ exceptional quadratic tests on each
+cell.  Apply the exact character identity
+\[
+ \prod_{i=1}^c\mathbf1_{\{q_i=0\}}
+ =2^{-c}\sum_{\lambda\in\mathbb F_2^c}
+                  (-1)^{\sum_i\lambda_iq_i}.
+\]
+Each resulting phase remains quadratic on an explicitly parametrized
+affine cell.  This proves the Gauss bound and retains the factor
+$2^{-c}$.  An equivalent implementation fixes the core's at most two
+selectors first, row-reduces the restricted polarization map, solves
+its affine kernel, and dualizes only its at most $c$ surviving
+polarizations.  This gives the same bound without choosing particular
+lifted core generators.  Omitting $A$ from this construction leaves a
+pointwise signed Gaussian expansion to which later event equations
+can be added.
+\end{proof}
+
+At positive defect, individual terms can be negative even though
+their sum is a constraint indicator. At zero defect we can use the
+disjoint affine cells directly.
+
+\subsection{Keeping the boundary when a slice mixes variables}
+What if a row of $P$ contains both a bit I want to keep and one
+I want to sum? I keep the slice equation as an affine constraint
+until I have summed the internal variables.
+
+\begin{theorem}[Open mixed slicing and dualization]
+\label{m4:open:mixed}
+Supply a full-row-rank map $P:V\to\F^h$, put $W=\ker P$, and define
+\[
+ \rho(P)=\dim\operatorname{span}\{B_{q_i}|_{W\times W}:1\le i\le m\}.
+\]
+There is a constructed Gaussian expansion of
+\eqref{m4:open:eq:kernel}, pointwise on the unchanged boundary $u$, with at
+most
+\begin{equation}\label{m4:open:eq:slice-count}
+ 2^{h+\rho(P)}
+\end{equation}
+atoms and $2^{h+\rho(P)}\poly(N)$ bit work. Every output atom has polynomial
+description and coefficient bit length. The slice may mix internal and
+boundary variables. No independence of the original tests is required.
+\end{theorem}
+\begin{proof}
+Put $\rho=\rho(P)$. Row-reduce the map
+\[
+ \F^m\longrightarrow\operatorname{Alt}(W),\qquad
+ \lambda\longmapsto\sum_i\lambda_iB_{q_i}|_W.
+\]
+An invertible change of the original test generators gives $m-\rho$
+tests with zero restricted polarization and $\rho$ complementary tests
+$q'_1,\ldots,q'_\rho$. Their common zero set is exactly the original one;
+the change introduces no scalar or multiplicity.
+
+Choose a linear section $R$ of $P$, a basis matrix $J$ for $W$, and a
+coordinate map $L$ satisfying $LJ=I$ and $LR=0$. Thus every point is
+uniquely $z=RPz+JLz$. For any test $q$ with zero restricted polarization,
+\[
+ q(Rt+Jv)=\alpha_q(t)+\ell_q(t)^\top v
+\]
+is affine in $v$. On $Pz=t$ it agrees with the ambient affine function
+$\widetilde\ell_{q,t}(z)=\alpha_q(t)+\ell_q(t)^\top Lz$.
+Its coefficients are obtained by bounded-degree substitution, without
+enumerating $v$ or $u$.
+
+Insert $1=\sum_{t\in\F^h}\1_{Pz=t}$. On each fiber replace the first
+$m-\rho$ tests by their affine extensions, and use
+\[
+ \prod_{e=1}^\rho\1_{q'_e(z)=0}
+ =2^{-\rho}\sum_{\lambda\in\F^\rho}
+                 (-1)^{\sum_e\lambda_eq'_e(z)}.
+\]
+Write $Q_\lambda=Q+\sum_e\lambda_eq'_e$, still quadratic jointly in
+$(x,u)$. Combine the slice equation and the affine test equations as
+$H_tx+A_tu=b_t$. Pointwise in $u$ this gives
+\begin{equation}\label{m4:open:eq:branches}
+ K(u)=\kappa2^{-\rho}
+       \sum_{t\in\F^h}\sum_{\lambda\in\F^\rho}
+       \sum_x(-1)^{Q_\lambda(x,u)}\1_{H_tx+A_tu=b_t}.
+\end{equation}
+
+Apply Lemma~\ref{m4:open:gaussian} to each inner sum while retaining
+the original $u$. Let $h_t=\rank H_t$, and let $r_{t,\lambda}$ be the rank
+of the internal polarization of $Q_\lambda$ restricted to $\ker H_t$.
+The resulting atom is zero or has scalar
+\begin{equation}\label{m4:open:eq:atom-scalar}
+ \boxed{\lambda_{t,\lambda}
+ =\kappa\,2^{a-h_t-r_{t,\lambda}/2-\rho}.}
+\end{equation}
+Its sign is retained in a quadratic boundary phase and its support is
+affine. This coefficient accounts both for the character average and
+the internal Gaussian sum. All powers have polynomially bounded integer
+exponents, so exact coefficient bit lengths stay polynomial.
+
+There are at most $2^{h+\rho}$ branches and polynomial work per branch.
+Mixed slice rows remain affine equations in $(x,u)$; the proof neither
+sums nor changes the retained boundary. If $\kappa=0$ the expansion is
+zero; contradictory affine or constant tests give zero branches.
+Zero-dimensional spaces and empty test lists obey the same formulas.
+\end{proof}
+At $h=0$ this gives at most $2^{\dim\operatorname{span}\{B_{q_i}\}}$
+atoms. At $\rho(P)=0$ it gives at most $2^h$ atoms. Setting $b=0$
+recovers the scalar bound in Theorem~\ref{thm:constraint-mixed}.
+Setting $a=0$ gives a Gaussian
+expansion of the constrained boundary function itself.
+
+\subsection{Combining a slice and a discovered core}
+\begin{corollary}[Open conversion near a rank-two space]
+\label{m4:open:core}
+Supply a rank-$h$ map $P_0:V\to\F^h$, put $W=\ker P_0$, and let
+$\mathcal S_W=\operatorname{span}\{B_{q_i}|_W\}$.
+If $c_*(\mathcal S_W)\le c$, the input kernel has a constructed
+Gaussian expansion, pointwise in the original boundary, with at most
+\begin{equation}\label{m4:open:eq:core-count}
+ 4\,2^{h+c}
+\end{equation}
+atoms. A common-factor core improves this to $2^{h+c+1}$; a zero core
+gives $2^{h+c}$. With a supplied valid core the work is
+$2^{h+c+O(1)}\poly(N)$. Including complete core discovery it is
+\[
+ \bigl(2^{2c+O(1)}+2^{h+c+2}\bigr)\poly(N).
+\]
+Thus supplied $h=O(\log N)$ and recognized $c=O(\log N)$ give a
+constructive polynomial regime.
+\end{corollary}
+\begin{proof}
+Let $\mathcal A\le\mathcal S_W$ be a rank-two core of codimension
+$c'\le c$. A common factor $\alpha$ supplies one selector killing all
+its forms on $\ker\alpha$. For a core $\mathcal A\subseteq\bigwedge^2T$,
+fix two independent coordinates of $T$; its image on their common kernel
+has dimension at most one, so every alternating restriction vanishes.
+Use no selector for the zero core. Let $k\le2$ count the selectors.
+
+Extend them from $W$ to $V$ and append them to $P_0$. They are independent
+on $W$, so the resulting map $P$ has rank $h+k$. Restriction to $\ker P$
+annihilates $\mathcal A$, and hence
+\[
+ \rho(P)\le\dim(\mathcal S_W/\mathcal A)=c'.
+\]
+Theorem~\ref{m4:open:mixed} gives at most
+$2^{h+k+\rho(P)}\le2^{h+k+c'}$ atoms. The core finder is run once:
+restricted polarizations do not depend on the affine fiber value of
+$P_0z$. Add its work to the conversion work.
+\end{proof}
+For explicit coefficient accounting, one may retain $c'$ exceptional
+test generators instead of reducing their span further after the new
+selectors. Dualizing just those tests introduces $2^{-c'}$, and a
+branch then has coefficient
+$\kappa2^{a-\rank H_t-r_{t,\lambda}/2-c'}$.
+This remains correct if some exceptions become dependent on a later
+branch. A further reduction can improve the count, but its character
+normalization must change with the number of tests actually dualized.
+
+Taking $P_0=0$ gives a complete open converter with work
+\[
+ 2^{2c_*(\mathcal S)+O(1)}\poly(N).
+\]
+When every form in the joint polarization span has rank at most two,
+at most one, two, or four atoms suffice, independently of the number
+of boundary values.
+
+\begin{corollary}[Supplied cover by rank-two spaces]
+\label{m4:open:core-cover}
+Suppose supplied rank-two subspaces
+$\mathcal A_1,\ldots,\mathcal A_t\le\mathcal S$
+have sum of codimension at most $c$ in $\mathcal S$. Let $k_i\le2$ be
+the number of selectors in their zero, common-factor, or three-dimensional-support
+descriptions. The input has an open Gaussian expansion with at most
+\[
+ 2^{H+c},\qquad H\le\sum_i k_i\le2t,
+\]
+atoms, where $H$ is the computed rank of all selected covectors
+together. Construction costs $2^{H+c}\poly(N)$. No variable-disjointness
+or component factorization is required.
+\end{corollary}
+\begin{proof}
+Combine the selectors and discard redundant ones. Their common kernel
+kills each $\mathcal A_i$ and hence their sum. The residual polarization
+image has dimension at most $c$. Apply
+Theorem~\ref{m4:open:mixed}. The supplied subspace inclusions,
+rank-two descriptions, and codimension are polynomially verifiable.
+\end{proof}
+Here we need the cover as input. Finding one optimal core need not
+produce an optimal cover.
+
+
+\subsection{What can we compute from the expansion?}
+\begin{corollary}[Affine queries and Gaussian operations]
+\label{m4:open:queries}
+An explicit expansion with $L$ atoms supports point evaluation, exact
+affine-event sums, and quadratic signed moments in $L\poly(N)$ work.
+Affine changes of boundary coordinates, affine restrictions, multiplication
+by one supplied quadratic sign, and marginalization of chosen boundary
+registers produce at most $L$ atoms with polynomial work per input atom.
+The inner product of two expansions with $L_1,L_2$ atoms takes
+$L_1L_2\poly(N)$ work.
+\end{corollary}
+\begin{proof}
+An event restricts each support by affine equations and a quadratic
+moment adds its phase. Lemma~\ref{m4:lem:gauss} evaluates a closed atom;
+Lemma~\ref{m4:open:gaussian} marginalizes an atom while retaining the
+other boundary coordinates. Multiplying two atoms intersects affine
+supports and adds quadratic phases. Distribute the finite sums and
+charge the resulting $L_1L_2$ pairs for the last claim. These exact
+pointwise identities preserve contraction against any further suffix;
+the stated work bounds apply only to the declared operations.
+\end{proof}
+
+How many observations will I make? With $h=0$, direct expansion
+uses $2^\rho$ atoms for $\rho=\dim\operatorname{span}\{B_{q_i}\}$.
+A core of defect $c$ gives at most $4\cdot2^c$ terms, but finding
+it can cost $2^{2c+O(1)}\poly(N)$ up front. For one query, include
+that cost before choosing a method. For repeated queries, the
+size of the stored expansion also matters. In particular, taking
+products can multiply the number of terms.

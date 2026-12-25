@@ -1,0 +1,33 @@
+Quantum Computing and Simulation
+Copyright © 2026 Luis Fernando Rosario Freytes
+
+The license depends on the material. Each work has one applicable license
+unless a file states otherwise.
+
+Software and formalizations
+---------------------------
+Original source code, Lean declarations and proofs, scripts, tests,
+build configuration and workflows are licensed under the Apache License,
+Version 2.0 (SPDX: Apache-2.0). This includes .py files under papers/ and
+literature/. The full terms are in LICENSES/Apache-2.0.txt.
+https://www.apache.org/licenses/LICENSE-2.0
+
+Manuscripts and documentation
+-----------------------------
+Original manuscripts (TeX and PDF), illustrations, mathematical notes,
+literature reviews and other Markdown documentation are licensed under
+Creative Commons Attribution 4.0 International (SPDX: CC-BY-4.0).
+The same terms apply to original benchmark reports and supporting tables
+to the extent that rights attach. The full terms are in LICENSES/CC-BY-4.0.txt.
+https://creativecommons.org/licenses/by/4.0/
+
+Please credit Luis Fernando Rosario Freytes, identify the work, link to
+the applicable license and indicate changes when sharing adapted text
+or figures. See CITATION.cff and papers/CITATIONS.bib for citation details.
+
+Third-party material
+--------------------
+Any separately identified third-party material, dependencies, license
+texts and quoted material retain their original terms. The licenses above
+cover only rights the licensor has authority to grant. Citing a source
+does not place the cited work under these licenses.

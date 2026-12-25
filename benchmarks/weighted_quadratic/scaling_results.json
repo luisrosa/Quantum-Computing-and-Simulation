@@ -1,0 +1,419 @@
+{
+  "python": "3.14.3",
+  "field": "Q(zeta_8), exact rational coordinates",
+  "purpose": "structural state counts and correctness on analytically evaluated families; timings are local observations, not simulator comparisons",
+  "rows": [
+    {
+      "family": "dense_rank_one",
+      "variables": 8,
+      "domain_size": "2^8",
+      "seconds": 0.003478,
+      "value": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "method": "symmetric completion and syndrome convolution"
+      },
+      "stats": {
+        "minor_rank": 1,
+        "completion_rank": 1,
+        "conditioned_bits": 2,
+        "joint_syndrome_rank": 1,
+        "max_states": 2,
+        "convolution_updates": 88,
+        "conditioned_assignments": 4,
+        "input_dimension": 8
+      }
+    },
+    {
+      "family": "matching_cancellation",
+      "variables": 8,
+      "domain_size": "2^8",
+      "seconds": 0.049804,
+      "value": [
+        "1/16",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "method": "symmetric completion and syndrome convolution",
+        "p": 1,
+        "e": 0,
+        "eta": "1/2",
+        "mass_upper": "1",
+        "regime": "full",
+        "block_dimension": 1,
+        "constraint_rank": 0
+      },
+      "stats": {
+        "minor_rank": 4,
+        "completion_rank": 0,
+        "conditioned_bits": 8,
+        "joint_syndrome_rank": 0,
+        "max_states": 1,
+        "convolution_updates": 0,
+        "conditioned_assignments": 256,
+        "input_dimension": 8
+      }
+    },
+    {
+      "family": "overlapping_star",
+      "variables": 8,
+      "domain_size": "2^8",
+      "seconds": 0.003046,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/4",
+      "certificate": {
+        "method": "recursive factor packing",
+        "e": 0,
+        "p": 2,
+        "attenuation_gap": "1"
+      },
+      "stats": {
+        "nodes": 5,
+        "pruned": 1,
+        "gauss_leaves": 2,
+        "max_conditioning_dimension": 2,
+        "initial_observation_rank": 2
+      }
+    },
+    {
+      "family": "dense_rank_one",
+      "variables": 16,
+      "domain_size": "2^16",
+      "seconds": 0.007418,
+      "value": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "method": "symmetric completion and syndrome convolution"
+      },
+      "stats": {
+        "minor_rank": 1,
+        "completion_rank": 1,
+        "conditioned_bits": 2,
+        "joint_syndrome_rank": 1,
+        "max_states": 2,
+        "convolution_updates": 216,
+        "conditioned_assignments": 4,
+        "input_dimension": 16
+      }
+    },
+    {
+      "family": "matching_cancellation",
+      "variables": 16,
+      "domain_size": "2^16",
+      "seconds": 0.001012,
+      "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/2",
+      "certificate": {
+        "p": 1,
+        "e": 0,
+        "eta": "1/2",
+        "mass_upper": "1",
+        "regime": "full",
+        "block_dimension": 1,
+        "constraint_rank": 0,
+        "method": "cross-cut smallness",
+        "minor_rank": 8,
+        "threshold": 8
+      },
+      "stats": {}
+    },
+    {
+      "family": "overlapping_star",
+      "variables": 16,
+      "domain_size": "2^16",
+      "seconds": 0.006874,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/4",
+      "certificate": {
+        "method": "recursive factor packing",
+        "e": 0,
+        "p": 2,
+        "attenuation_gap": "1"
+      },
+      "stats": {
+        "nodes": 5,
+        "pruned": 1,
+        "gauss_leaves": 2,
+        "max_conditioning_dimension": 2,
+        "initial_observation_rank": 2
+      }
+    },
+    {
+      "family": "dense_rank_one",
+      "variables": 32,
+      "domain_size": "2^32",
+      "seconds": 0.016478,
+      "value": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "method": "symmetric completion and syndrome convolution"
+      },
+      "stats": {
+        "minor_rank": 1,
+        "completion_rank": 1,
+        "conditioned_bits": 2,
+        "joint_syndrome_rank": 1,
+        "max_states": 2,
+        "convolution_updates": 472,
+        "conditioned_assignments": 4,
+        "input_dimension": 32
+      }
+    },
+    {
+      "family": "matching_cancellation",
+      "variables": 32,
+      "domain_size": "2^32",
+      "seconds": 0.001973,
+      "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/2",
+      "certificate": {
+        "p": 1,
+        "e": 0,
+        "eta": "1/2",
+        "mass_upper": "1",
+        "regime": "full",
+        "block_dimension": 1,
+        "constraint_rank": 0,
+        "method": "cross-cut smallness",
+        "minor_rank": 8,
+        "threshold": 8
+      },
+      "stats": {}
+    },
+    {
+      "family": "overlapping_star",
+      "variables": 32,
+      "domain_size": "2^32",
+      "seconds": 0.019749,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/4",
+      "certificate": {
+        "method": "recursive factor packing",
+        "e": 0,
+        "p": 2,
+        "attenuation_gap": "1"
+      },
+      "stats": {
+        "nodes": 5,
+        "pruned": 1,
+        "gauss_leaves": 2,
+        "max_conditioning_dimension": 2,
+        "initial_observation_rank": 2
+      }
+    },
+    {
+      "family": "dense_rank_one",
+      "variables": 64,
+      "domain_size": "2^64",
+      "seconds": 0.035993,
+      "value": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "method": "symmetric completion and syndrome convolution"
+      },
+      "stats": {
+        "minor_rank": 1,
+        "completion_rank": 1,
+        "conditioned_bits": 2,
+        "joint_syndrome_rank": 1,
+        "max_states": 2,
+        "convolution_updates": 984,
+        "conditioned_assignments": 4,
+        "input_dimension": 64
+      }
+    },
+    {
+      "family": "matching_cancellation",
+      "variables": 64,
+      "domain_size": "2^64",
+      "seconds": 0.0043,
+      "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/2",
+      "certificate": {
+        "p": 1,
+        "e": 0,
+        "eta": "1/2",
+        "mass_upper": "1",
+        "regime": "full",
+        "block_dimension": 1,
+        "constraint_rank": 0,
+        "method": "cross-cut smallness",
+        "minor_rank": 8,
+        "threshold": 8
+      },
+      "stats": {}
+    },
+    {
+      "family": "overlapping_star",
+      "variables": 64,
+      "domain_size": "2^64",
+      "seconds": 0.084591,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/4",
+      "certificate": {
+        "method": "recursive factor packing",
+        "e": 0,
+        "p": 2,
+        "attenuation_gap": "1"
+      },
+      "stats": {
+        "nodes": 5,
+        "pruned": 1,
+        "gauss_leaves": 2,
+        "max_conditioning_dimension": 2,
+        "initial_observation_rank": 2
+      }
+    },
+    {
+      "family": "dense_rank_one",
+      "variables": 128,
+      "domain_size": "2^128",
+      "seconds": 0.083435,
+      "value": [
+        "1/2",
+        "0",
+        "1/2",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "method": "symmetric completion and syndrome convolution"
+      },
+      "stats": {
+        "minor_rank": 1,
+        "completion_rank": 1,
+        "conditioned_bits": 2,
+        "joint_syndrome_rank": 1,
+        "max_states": 2,
+        "convolution_updates": 2008,
+        "conditioned_assignments": 4,
+        "input_dimension": 128
+      }
+    },
+    {
+      "family": "matching_cancellation",
+      "variables": 128,
+      "domain_size": "2^128",
+      "seconds": 0.010888,
+      "value": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/2",
+      "certificate": {
+        "p": 1,
+        "e": 0,
+        "eta": "1/2",
+        "mass_upper": "1",
+        "regime": "full",
+        "block_dimension": 1,
+        "constraint_rank": 0,
+        "method": "cross-cut smallness",
+        "minor_rank": 8,
+        "threshold": 8
+      },
+      "stats": {}
+    },
+    {
+      "family": "overlapping_star",
+      "variables": 128,
+      "domain_size": "2^128",
+      "seconds": 0.50421,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": false,
+      "error_bound": "1/4",
+      "certificate": {
+        "method": "recursive factor packing",
+        "e": 0,
+        "p": 2,
+        "attenuation_gap": "1"
+      },
+      "stats": {
+        "nodes": 5,
+        "pruned": 1,
+        "gauss_leaves": 2,
+        "max_conditioning_dimension": 2,
+        "initial_observation_rank": 2
+      }
+    }
+  ]
+}

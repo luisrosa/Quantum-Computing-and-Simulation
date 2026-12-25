@@ -1,0 +1,55 @@
+\section{Recursive packing for overlapping observations}\label{wq:sec:general-packing}
+Suppose every table sees the same bit $c$ and a different bit $y_j$.
+The tables overlap even though each sees only two bits. In
+Section~\ref{wq:sec:examples}, setting $c=0$ makes all these tables
+constant and setting $c=1$ leaves independent restrictions. I use
+a gap in the magnitudes of the entries to bound the contribution I
+can discard. For unphased coordinate clauses this is related to
+Trevisan's deterministic approximate counting for bounded-width
+CNF and DNF \cite{trevisan}.
+
+Assume $W=\F^d$. For every factor use a linear observation $L_j$ onto its observation space and let $U_j=\operatorname{row}L_j\le W^*$. Suppose $\dim U_j\le k$. For each nonconstant factor suppose its coefficient table takes values in
+\[
+\{1\}\ \cup\ \{z\in\mathbb C:|z|\le1-\eta\},\qquad 0<\eta\le1.
+\]
+Several entries can have modulus one provided they share a common
+phase, which I absorb into $\kappa$. Extract constant factors of
+modulus at most one. Distinct unit phases must first be reconciled,
+for instance by absorbing a quadratic phase. Restriction to an affine
+fiber preserves the resulting condition. Use the common number field
+of Section~\ref{wq:sec:quadratic-basics}, supply the binary phase and
+a rational lower bound $\eta$, and choose a known integer
+$e\ge0$ with $|\kappa|2^d\le 2^e$.
+
+Write $w(y)=\prod_j g_j(L_jy)$ after absorbing affine offsets into the tables. Let $\varphi(y)=i^{F(y)-F(0)}$ be the normalized quadratic phase, with its constant phase absorbed into $\kappa$.
+
+\begin{lemma}[Attenuation versus dimension reduction]\label{wq:lem:general-packing}
+At a stage with maximum nonconstant observation rank $r$, let $U_{j_1},\ldots,U_{j_s}$ be a direct-sum packing of nonconstant observation spaces and let $S$ be their sum. Then the absolute value of the normalized sum $2^{-d}\sum_y\varphi(y)w(y)$ is at most $(1-\eta 2^{-r})^s$. If the packing is inclusion-maximal, conditioning on any evaluation of a basis of $S$ reduces every remaining nonconstant observation rank by at least one.
+\end{lemma}
+\begin{proof}
+Apply the triangle inequality, discarding unselected factors with modulus at most one. The observations in the packing are independent and uniform under a uniform $y$ because their combined row-space basis is independent. A nonconstant table has at least one value of modulus at most $1-\eta$, with probability at least $2^{-r}$ under its uniform observation law. The product bound follows. For maximality, every nonconstant $U_j$ meets $S$ nontrivially, since otherwise it could be added. On the affine slices of the observation of $S$, the varying part of $U_j$ is its restriction to $S^\perp$, of dimension $\dim U_j-\dim(U_j\cap S)$. This proves the rank reduction. Constants are handled separately.
+\end{proof}
+
+\begin{theorem}[Recursive packing approximation]\label{wq:thm:general-packing}
+Under the above bounded-observation and attenuation hypotheses, for integer $p\ge1$ the target admits a deterministic approximation with absolute error at most $2^{-p}$ in bit work
+\[
+\boxed{
+2^{O(k2^k(e+p+1)/\eta)}\poly(N,e,p),
+}
+\]
+where $N$ is the total explicit description size. In particular for fixed $k,\eta$ and $e=O(\log N)$, constant-error evaluation is polynomial time. The algorithm may discard some restricted branches and evaluate others by exact Gauss summation.
+\end{theorem}
+\begin{proof}
+Normalize the sum by $2^d$, assigning the same normalized error budget $\varepsilon=2^{-(e+p)}$ to every recursive subproblem. Extract all constant factors (zero terminates a branch) and restrict each factor table to its image. At a node with maximum nonconstant rank $r$, greedily extend a direct-sum packing. If its size reaches
+\[
+s_r=\left\lceil 2^r(e+p+1)/\eta\right\rceil ,
+\]
+the previous lemma and $(1-u)^v\le \exp(-uv)$ show that the magnitude of the entire normalized contribution is at most $\varepsilon$, so replace it by zero. Otherwise the completed packing is maximal and its sum has dimension at most $rs_r$. Enumerate all evaluations of its basis, restrict to their affine fibers, and recurse. All fibers have equal size by surjectivity; the original normalized sum is the arithmetic average of the restricted normalized sums, with any constant multiplier of modulus at most one. Hence the same error budget on each child suffices for the parent's average. Every child has maximal nonconstant observation rank at most $r-1$ by the lemma. At rank zero there are only constant factors, and the normalized quadratic Gauss sum is computed exactly by Theorem~\ref{wq:thm:gauss}.
+
+There are at most $k$ levels and at most $2^{rs_r}$ children at a rank-$r$ node. Their product is bounded by $2^{O(k2^k(e+p+1)/\eta)}$. All restrictions of the phase remain quadratic by Lemma~\ref{wq:lem:affine-phase}; all linear-algebra and table operations have polynomial cost in the explicit description and accuracy parameters. Exact intermediate bit lengths are polynomial in $N,e,p$: each leaf uses a product of at most one entry from each original factor table and an integer Gauss sum divided by a power of two of exponent at most $d$ when expressed in the original normalized sum. In a fixed number field a common denominator can be chosen from the product of denominators of all original explicit entries and $2^d$ (with the scalar coefficient's denominator included for the final multiplication); the number of disjoint branches is at most $2^d$. Thus the arithmetic cost per node remains polynomial. A rational final approximation can be obtained with extra accuracy budget by increasing $p$ by one. Multiplication by $\kappa 2^d$ converts the normalized error to at most $2^{-p}$.
+\end{proof}
+
+One observation of rank $k$ can involve arbitrarily many input bits.
+The cost depends on $k$ and $\eta$. Eliminating variables invisible
+to all factors preserves the gap and cannot increase $\Delta$.
+Marginalizing an observed variable can raise the rank or close the gap.

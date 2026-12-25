@@ -1,0 +1,88 @@
+\section{What can I check after a conversion?}
+\label{m5:sec:scope}
+
+\subsection{Checking a proposed train}
+If I give you the cores alone, how do you check the error without
+forming all the amplitudes? For the construction in
+Theorem~\ref{m5:thm:approx-tt} I can also give you the selected
+suffix addresses at each cut. From the original sum you can
+recompute the Gram matrices, the residuals and the adjacent
+overlaps. The core formulas then identify the train to which
+the bound applies.
+
+For example, at $m=8$ in Example~\ref{m5:ex:rank-separation}, the
+rank-one candidate has squared error below $1/256$ at each cut.
+There are fifteen cuts, and $15/256<1/16$. This checks the
+hypothesis of Corollary~\ref{m5:cor:uniform} at $\varepsilon=1/8$.
+It leaves room for the construction to select more than one
+column. The rank in the hypothesis and the bond dimension returned
+by the algorithm play different roles.
+
+\subsection{Why the approximation theorem is static}
+In Theorem~\ref{m5:thm:approx-tt} I choose every column space from
+the same Gaussian sum. After another gate the projected state may
+have no short Gaussian description. Even if I can find one, how much
+error have I already accumulated?
+
+For comparison, if a unit input is evolved by unitaries and exact projection
+recodings without renormalization,
+$\widetilde v_t=P_tU_t\widetilde v_{t-1}$, put
+$e_t=\|(I-P_t)U_t\widetilde v_{t-1}\|$ and
+$\eta=1-\|\widetilde v_L\|^2$. Pythagoras and telescoping give
+\[
+ \eta=\sum_te_t^2,\qquad
+ \|v_L-\widetilde v_L\|\le\sum_te_t\le\sqrt{L\eta}.
+\]
+For a norm-one observable the unrenormalized quadratic readout error is at
+most $2\sqrt{L\eta}$. These are physical quantities after all numerator
+scales have been applied. With additional rounding, actual local residuals
+and their arithmetic errors must be charged separately.
+
+Can the total norm loss $\eta$ control the final error independently
+of $L$? In $\R^2$, start at $(1,0)$, use identity gates and project at
+step $t$ onto the line at angle $t\pi/(2L)$
+(Figure~\ref{m5:fig:turn}). The endpoint is
+$\cos^L(\pi/(2L))(0,1)$. Its norm loss tends to zero while its distance
+from the original endpoint tends to $\sqrt2$. Each projector removed
+little from the current vector. The last projector alone removes the
+entire original vector, which is the comparison used in
+Lemma~\ref{m5:lem:projection-chain}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,line join=round,line cap=round]
+  \foreach \panel/\steps in {0/3,1/12} {
+    \begin{scope}[xshift=\panel*6.35cm,x=3.65cm,y=3.65cm]
+      \draw[ink!45,densely dashed] (1,0) arc (0:90:3.65cm);
+      \draw[ink!65] (0,1.045) -- (0,0) -- (1.065,0);
+      \node[ink,above] at (.5,1.045) {$L=\steps$};
+      \node[ink,below] at (1,0) {$(1,0)$};
+      \node[ink,above left,inner sep=1pt] at (0,1) {$(0,1)$};
+      \coordinate (v0) at (1,0);
+      \foreach \t [evaluate=\t as \prev using int(\t-1)] in {1,...,\steps} {
+        \pgfmathsetmacro{\ang}{90*\t/\steps}
+        \pgfmathsetmacro{\rad}{cos(90/\steps)^\t}
+        \coordinate (v\t) at ({\rad*cos(\ang)},{\rad*sin(\ang)});
+        \draw[ink!28,thin] (0,0) -- (v\t);
+        \draw[sea,very thick] (v\prev) -- (v\t);
+        \fill[sea] (v\t) circle[radius=1.7pt];
+      }
+      \draw[ink,fill=white,thick] (v0) circle[radius=2.3pt];
+      \fill[sea] (v\steps) circle[radius=2.6pt];
+      \node[sea,left] at (v\steps) {$\widetilde v_L$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Projecting onto a rotating line. Each dark segment joins a
+vector to its projection onto the next ray. More steps bring the
+endpoint closer to the dashed unit circle, even as it moves farther
+from the starting point. With identity gates the exact vector stays
+at $(1,0)$.}
+\label{m5:fig:turn}
+\end{figure}
+
+To extend the approximate conversion to a circuit I would have to
+answer two questions. How do I find a short representation of the
+state I actually produced? How far is that state from the one I
+wanted? Exact conversion preserves every amplitude, so only the first
+question arises.

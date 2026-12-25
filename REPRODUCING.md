@@ -1,0 +1,58 @@
+# Reproducing the results
+
+Run commands from the top of the checkout unless a command explicitly changes directories. Record your Git commit, operating system, Python version and installed packages for comparisons. Use Python 3.10 or later with assertions enabled. No GPU or private inputs are needed.
+
+## First checks
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python tools/check.py
+python tools/test.py
+```
+
+[check.py](tools/check.py) uses the standard library. It checks local Markdown file targets, license files, BibTeX entries, the [SHA-256 record](papers/manifest.json) of the eight source sets and PDFs, and the statement links. It skips the Lean build. A fingerprint comparison detects changed files and cannot tell whether a PDF was built from particular sources.
+
+[test.py](tools/test.py) runs four unit-test groups, the block-phase and slice checks, an independent Gaussian recognizer on all 6,561 ternary vectors of length eight, the controlled contraction suites, the [cubic checks](research/cubic_walsh/README.md), the graph example and the [supplemental M4 test](literature/check_m4.py). The graph example should report layout counts `[2, 0]`. The supplemental test compares 22,600 decisions in four variables and 3,134 in five. The cubic runner compares its output with a tracked log. Other machine-readable reports go under `build/`. A nonzero exit indicates a failed check.
+
+These finite inputs exercise identities and algorithms on small examples. The [manuscript guides](papers/README.md) give extended checks, input restrictions and the parts implemented for each paper. See [benchmarks](benchmarks/README.md) to repeat the measured experiments separately.
+
+## Build the manuscripts
+
+Install TeX Live with pdfLaTeX, recommended fonts, LaTeX Extra, Science and Latin Modern. The [workflow](.github/workflows/checks.yml) lists Ubuntu packages. Each paper builds in its own temporary directory using just its TeX files.
+
+```sh
+python3 papers/build.py
+python3 papers/build.py hidden_layout
+```
+
+The first command compiles all eight. The second rebuilds M7 alone. The default output is `build/standalone/<folder>/main.pdf`. The builder disables shell escape, makes three passes and rejects remaining warnings, broken references and box diagnostics. TeX versions and PDF metadata can affect bytes.
+
+To update a tracked PDF after changing a source, run the following commands, substituting its folder name as needed. Inspect the new PDF and statement links before refreshing the record.
+
+```sh
+python3 papers/build.py hidden_layout --out papers
+python3 formal/audit.py --refresh --list
+python3 tools/check.py --refresh
+python3 tools/check.py
+```
+
+If statements moved between files or changed order, review [STATEMENTS.md](formal/STATEMENTS.md) by hand and correct the claim mapping before refreshing. Review the diff of the manifest, sources, index and PDFs together.
+
+## Build and audit the Lean package
+
+With elan installed and network access for the pinned toolchain, dependencies and Mathlib cache, run
+
+```sh
+cd formal
+lake exe cache get
+lake build
+python3 audit.py
+```
+
+The [Lean guide](formal/README.md) explains which assumptions remain outside the formalization. The full audit asks Lean which axioms the public theorems depend on. The `--list` option only checks imports, declarations and anchors. The [Lean workflow](.github/workflows/lean.yml) performs the full build and audit.
+
+## Interpreting a discrepancy
+
+Check that you used the same input encoding, precision and caps as the paper. A returned resource limit leaves the requested answer undecided. When reporting an issue, include the command, smallest failing input, versions, expected output and actual result. See [contributing](CONTRIBUTING.md).

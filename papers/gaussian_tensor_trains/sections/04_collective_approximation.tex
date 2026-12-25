@@ -1,0 +1,250 @@
+\section{Collective low-rank extraction and approximate trains}
+\label{m5:sec:approximation}
+
+\subsection{Which column should I keep?}
+For exact conversion any nonzero pivot made progress. Here I want
+to know how much of the matrix I can account for by projecting
+onto the line spanned by a column. A column can be small and
+still point in a direction shared by many other columns.
+
+For a real Gaussian-sum matrix $V$, put $A=VV^\top$, $T=\tr A$,
+and $P=\tr(A^2)$. If $c_b=V[:,b]$, write
+$m_b=\|c_b\|^2$ and $q_b=c_b^\top Ac_b$.
+
+With $K=V^\top V$, the ratio $q_b/m_b=(K^2)_{bb}/K_{bb}$
+for a nonzero column is the one-column nuclear score of Fornace and
+Lindsey \cite[Section~1.2.6]{m5:fornace}. I do not need a maximizer.
+The ratio $P/T$ also occurs in randomly pivoted Cholesky.
+Applied to $V^\top V$, the expected residual formula of Chen et
+al.\ \cite[Eq.~(5.3)]{m5:chen} gives this decrease in trace in
+expectation. Here I want to \emph{find} a column attaining at least
+the mean without listing the diagonal of $V^\top V$.
+
+\begin{lemma}[Conditional purity search]
+\label{m5:lem:purity}
+For nonzero $V$, a deterministic collective search finds a column $c$
+whose orthogonal projection captures at least $P/T$ squared Frobenius
+norm. On a prefix set $D$ of column addresses, the needed totals
+$m(D)=\sum_{b\in D}m_b$ and $q(D)=\sum_{b\in D}q_b$ use at most
+$J^2$ and $J^4$ Gaussian contractions respectively. Hence the search
+has polynomial bit work.
+\end{lemma}
+\begin{proof}
+The identities $\sum_bm_b=T$ and $\sum_bq_b=P$ give initial ratio
+$P/T$. Proposition~\ref{m5:prop:queries} gives the mass. For the numerator, expand
+\[
+ q(D)=\sum_{b\in D,a,a',b'}
+     V(a,b)V(a,b')V(a',b')V(a',b).
+\]
+Expanding four atoms leaves a quadratic phase and affine support on the
+combined variables, so Lemma~\ref{m5:lem:gauss} applies termwise. At a
+binary prefix split, a positive-mass parent's ratio is the mass-weighted
+average of its positive-mass children's ratios. A zero-mass child has
+zero columns and zero $q$-mass. Discard it and choose a positive child
+whose ratio is at least its parent's, using exact cross multiplication.
+After all suffix bits are fixed, the column $c$ has
+$c^\top Ac/\|c\|^2\ge P/T$. The squared norm removed by
+$cc^\top V/\|c\|^2$ is exactly that quotient.
+\end{proof}
+
+\begin{theorem}[Original-column bicriteria extraction]
+\label{m5:thm:bicriteria}
+Let $e>0$ be rational and $r\ge1$. If the best squared rank-$r$
+Frobenius error to $V$ is at most $e/2$ and $T>e$, a deterministic
+algorithm finds independent original columns spanning a space of dimension
+\[
+ s\le\lceil4r\log(T/e)\rceil+1
+\]
+whose orthogonal projection has squared residual at most $e$.
+The algorithm and all coefficients have polynomial bit complexity in
+$N,J,r$ and the tolerance encoding. If $T\le e$, return zero.
+Stopping earlier still gives the actual residual. It gives no lower bound
+on the best rank-$r$ error.
+\end{theorem}
+\begin{proof}
+Let $C$ contain the selected independent original columns and put
+$G=C^\top C$, $R=CG^{-1}C^\top$, and $W=(I-R)V$.
+For an empty selection, $W=V$. Project a best rank-$r$ approximation
+by $I-R$. Its rank stays at most $r$, and its squared error for $W$
+stays at most $e/2$.
+Thus the top $r$ squared singular values of $W$ sum to at least
+$T_W-e/2$, where $T_W=\|W\|_F^2$. While $T_W>e$,
+\[
+ \tr((WW^\top)^2)\ge (T_W-e/2)^2/r\ge T_W^2/(4r).
+\]
+Apply Lemma~\ref{m5:lem:purity} to $W$. Its selected residual column
+is nonzero and orthogonal to the old span. Adding the corresponding
+original column to $C$ captures that same new direction. Therefore
+$T_{W,\mathrm{new}}\le(1-1/(4r))T_W$.
+The displayed step bound follows from geometric decrease and
+$1-u\le e^{-u}$. An integer implementation may use the larger cap
+$4r\lceil\log_2(T/e)\rceil+1$, found by exact comparisons with powers
+of two. The exact residual test stops as soon as $T_W\le e$.
+
+To keep the list short, rebuild
+\[
+ W=V-C(C^\top C)^{-1}C^\top V
+\]
+from original columns at every step. Each column has at most $J$ atoms.
+Each row $C_i^\top V$ has at most $J^2$ atoms after open contraction.
+The residual thus has at most $J+s^2J^3$ atoms. Pair- and four-copy
+contractions of this residual have polynomial work in $s,J,N$.
+The Gram uses only original-column overlaps. Its inverse has polynomial
+bit length by minor bounds. The logarithm $\log(T/e)$ is bounded by
+polynomial input and tolerance bit lengths in the fixed field. There is
+no need to expand the previous residual.
+
+The algorithm never computes singular values. The spectral assumption
+only bounds the number of iterations. The selected columns, their Gram
+matrix and the attained residual suffice to check the result.
+\end{proof}
+
+\subsection{What happens when I combine the cuts?}
+I chose each column space by looking at the original tensor. Once
+I project at one cut, the next projector sees a different vector.
+Can I still use the errors I measured on the original tensor?
+
+\begin{lemma}[Projection-chain error]
+\label{m5:lem:projection-chain}
+Let $P_1,\ldots,P_m$ be arbitrary orthogonal projectors on a real or
+complex Hilbert space. Set $x_0=v$, $x_i=P_ix_{i-1}$,
+$S=\sum_i\|(I-P_i)v\|^2$, and
+$\eta=\|v\|^2-\|x_m\|^2$. Then
+\[
+ \|v-x_m\|^2\le2\sqrt{S\eta}-\eta
+   =S-(\sqrt\eta-\sqrt S)^2\le S,
+ \qquad 0\le\eta\le4S.
+\]
+The projectors need not commute or have nested ranges.
+\end{lemma}
+\begin{proof}
+Let $d_i=x_{i-1}-x_i$. Pythagoras gives $\sum_i\|d_i\|^2=\eta$,
+and $d_i\in\ker P_i$. With $e=v-x_m=\sum_i d_i$,
+\[
+ \|e\|^2=2\operatorname{Re}\langle v,e\rangle-\eta
+ =2\operatorname{Re}\sum_i\langle(I-P_i)v,d_i\rangle-\eta
+ \le2\sqrt{S\eta}-\eta.
+\]
+Complete the square. Nonnegativity of the left side also gives
+$\eta\le4S$, with the zero case immediate.
+\end{proof}
+
+Which losses enter this estimate? The sum $S$ tests every projector
+on $v$, as in quantum union bounds \cite{m5:gao,m5:odonnell}. Testing
+it on $x_{i-1}$ instead gives $\eta$ after summation. In
+Section~\ref{m5:sec:scope}, $\eta$ tends to zero while the final
+squared error tends to two.
+
+\subsection{Constructing the train from adjacent overlaps}
+In the construction of Shi, Ruth and Townsend \cite[Eq.~(3.1)]{m5:shi}
+the adjacent bases have orthonormal columns. I keep the selected
+columns in their original coordinates. The Gram inverses in the
+proof account for that choice and keep the cores in $\K$.
+
+\begin{theorem}[Constructive approximate tensor-train conversion]
+\label{m5:thm:approx-tt}
+Let $v$ be a $J$-atom real Gaussian sum on $n\ge2$ ordered bits and
+$T=\|v\|^2$. Supply positive rational $e_t$ and integers $r_t\ge1$
+such that
+\[
+ \tau_{r_t}^{(t)}\le e_t/2\quad(1\le t<n).
+\]
+A deterministic algorithm constructs an explicit train $\widetilde v$ with
+\[
+ \|v-\widetilde v\|^2\le\sum_{t=1}^{n-1}e_t,
+ \qquad \|\widetilde v\|\le\|v\|,
+\]
+and bond dimensions
+\[
+ s_t=O\!\left(r_t\left[1+\max(0,\log(T/e_t))\right]\right)
+\]
+when $T>0$. Work and coefficient bit lengths are polynomial in $N,J,n$,
+the numerical $r_t$, and the tolerance encoding lengths. Pair- and
+four-copy Gaussian contractions and polynomial-size exact linear algebra
+suffice. The zero case returns zero.
+
+The certificate can be checked without the tail assumption. The assumption
+guarantees completion under the stated rank caps.
+\end{theorem}
+\begin{proof}
+If $T\le e_t$ for some cut, zero already meets the total error bound.
+Otherwise apply Theorem~\ref{m5:thm:bicriteria} independently to every
+original unfolding. Let $C_t$ be its selected columns and
+\[
+ G_t=C_t^\top C_t,\qquad P_t=C_tG_t^{-1}C_t^\top.
+\]
+Lift $P_t$ to the whole register by the identity on the suffix. Then
+$\|(I-P_t)v\|^2\le e_t$. Define
+\[
+ \widetilde v=P_1P_2\cdots P_{n-1}v.
+\]
+The largest prefix acts first. Immediately after $P_t$ acts, rank at cut
+$t$ is at most $s_t$. Every subsequent $P_j$, with $j<t$, acts wholly
+on the left side of that cut and cannot increase its rank. This proves
+all final rank bounds. Lemma~\ref{m5:lem:projection-chain}, in the
+actual descending order, proves the error bound. Projection is contractive,
+so the norm bound follows as well.
+
+How do we write down the cores without expanding the projected state?
+For $2\le t<n$ and $z\in\F$ define
+\[
+ K_t(z)_{ij}=\sum_{a\in\F^{t-1}}
+             C_{t-1}(a,i)C_t((a,z),j),
+\]
+and define the terminal column
+\[
+ d_n(z)_i=\sum_{a\in\F^{n-1}}C_{n-1}(a,i)v(a,z).
+\]
+Use the explicit cores
+\begin{align*}
+ A_1(z)&=C_1(z,:),\\
+ A_t(z)&=G_{t-1}^{-1}K_t(z)\quad(2\le t<n),\\
+ A_n(z)&=G_{n-1}^{-1}d_n(z).
+\end{align*}
+Expanding their product inserts, successively, precisely the kernels
+$C_tG_t^{-1}C_t^\top$. Thus it equals the displayed descending projection
+chain, including when $n=2$ and the middle range is empty.
+
+Every $C_t$ is an original-column slice of a $J$-atom sum. Each entry of
+$G_t,K_t,d_n$ is consequently a sum of at most $J^2$ Gauss contractions.
+The number of entries is polynomial in the selected ranks and the
+number of cuts. Minor bounds on the original-column Grams control all
+coefficient lengths. Using adjacent overlaps avoids repeatedly expanding
+a projected state into a new Gaussian list.
+
+To check the result, recompute the Grams and residuals from the selected
+suffix addresses, then check the formulas for the cores. This certifies
+the total error even if computing the overlap of an arbitrary train with
+a Gaussian sum is expensive.
+\end{proof}
+
+\begin{corollary}[Uniform accuracy allocation]
+\label{m5:cor:uniform}
+If $T>\varepsilon>0$ and
+$\tau_r^{(t)}\le\varepsilon/[2(n-1)]$ at every cut, the uniform
+allocation $e_t=\varepsilon/(n-1)$ gives squared error at most
+$\varepsilon$ and bonds
+$O(r[1+\log((n-1)T/\varepsilon)])$.
+\end{corollary}
+\begin{proof}
+Substitute the allocations into Theorem~\ref{m5:thm:approx-tt}.
+\end{proof}
+
+\begin{example}[Two atoms, exponential exact rank, small approximate rank]
+\label{m5:ex:rank-separation}
+For $a,b\in\F^m$, put
+\[
+ V(a,b)=\1_{a=b=0}+2^{-m}\1_{a=b}.
+\]
+This is a two-atom input. Across $a|b$ its exact rank is $2^m$, since it
+is diagonal with nonzero entries $1+2^{-m}$ at zero and $2^{-m}$ elsewhere.
+The product vector $(1+2^{-m})\1_{a=b=0}$ has squared residual
+$(2^m-1)2^{-2m}<2^{-m}$. It has rank one at every cut in the order
+$a_1,\ldots,a_m,b_1,\ldots,b_m$, so all best rank-one tails obey that
+bound. If $(2m-1)2^{-m}\le\varepsilon/2$, Corollary~\ref{m5:cor:uniform}
+applies. At $m=8$ and $\varepsilon=1/8$, the exact middle rank is $256$
+while the stated approximate regime uses target rank one.
+\end{example}
+
+The original two atoms already allow efficient scalar readout. The
+separation here is between exact and approximate bond dimensions.

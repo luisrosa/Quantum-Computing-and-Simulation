@@ -1,0 +1,213 @@
+\section{Complete-tensor ranks, minimality, and layout limits}
+\label{trellis:sec:structure}
+How much information do I have to keep if the future weights can
+vary? I use the complete-block order and notation of
+Section~\ref{trellis:sec:rank}. The rank below measures the cost
+of preserving every linear continuation. A fixed scalar can be easy
+even at high rank.
+
+\begin{theorem}[Exact Gaussian cut rank]\label{trellis:thm:rank}
+If the affine support is nonempty, the matrix
+\[
+ G(p,f)=(-1)^{q(p,f)}\1_{D_Pp+D_Ff=0}
+\]
+has characteristic-zero rank exactly $2^w$.
+
+If $\kappa\ne0$ and every local table entry is nonzero, the complete
+coefficient unfolding
+\begin{equation}\label{trellis:eq:unfolding}
+ T(p,f)=\kappa G(p,f)
+       \prod_{j\in P}w_j(p_j)\prod_{j\in F}w_j(f_j)
+\end{equation}
+has the same exact rank. With zero table entries $2^w$ remains an upper
+bound. A zero scalar or inconsistent support gives rank zero.
+\end{theorem}
+\begin{proof}
+Every compatible row and column have a common syndrome
+\[
+ d=D_Pp=D_Ff\in I=\operatorname{im}D_P\cap\operatorname{im}D_F.
+\]
+Since $\operatorname{im}D$ is the sum of the two images,
+$\dim I=\sigma$. Grouping rows and columns by syndrome gives
+$2^\sigma$ disjoint nonzero rectangular blocks.
+
+For each $d$ choose $p_d,f_d$ and write
+$p=p_d+N_Pu$, $f=f_d+N_Fv$. Constants and within-side quadratic terms
+multiply rows or columns by nonzero signs. The remaining block is
+diagonally equivalent to
+\[
+ (-1)^{u^\top(N_P^\top C N_F)v}.
+\]
+Invertible binary changes of coordinates put its bilinear matrix into an
+identity block of size $\rho$ and zeros. Its character matrix is a Walsh
+matrix of rank $2^\rho$, with repeated rows and columns in the null
+directions. Summing ranks of the disjoint syndrome blocks gives $2^w$.
+
+When all table entries are nonzero, the weights in
+\eqref{trellis:eq:unfolding} are invertible diagonal row and column
+scalings. They preserve rank. Zero entries may delete rows or columns and
+lower it.
+\end{proof}
+
+The orthogonality argument concerns the unweighted character matrix.
+Nonconstant table magnitudes do not preserve its orthogonality or a flat
+singular-value spectrum. No approximation guarantee follows merely from
+the exact rank.
+
+
+\begin{corollary}[Minimum continuation dimensions]
+\label{trellis:cor:minimal}
+With nonempty support, nonzero scalar, and nonzero local table entries,
+the trellis's full possible row-class spaces simultaneously attain the
+minimum dimensions of an exact layered linear representation of the
+complete coefficient tensor: $2^{w_t}$ at cut $t$.
+\end{corollary}
+\begin{proof}
+If $v$ is retained as an index rather than immediately summed, the same
+rule is a linear layered representation of every coefficient-tensor
+entry. Any such representation factors the cut matrix through its state
+space. Its dimension is therefore at least the matrix rank.
+Theorem~\ref{trellis:thm:rank} makes the attained dimension $2^{w_t}$
+minimal at each cut.
+\end{proof}
+With zero local entries the same spaces remain valid upper bounds.
+Even with nonzero entries, the dictionary after coherently summing a
+particular prefix can be smaller than the complete row space.
+
+\subsection{Strict frontier improvements and presentation limits}
+\label{trellis:sec:examples}
+
+\begin{example}[Characters fixed by future constraints]
+\label{trellis:ex:quotient}
+Take active bits $p_1,\ldots,p_m,f_0,\ldots,f_m$ in that order and impose
+\[
+ f_{i-1}+f_i=0\quad(1\le i\le m),\qquad
+ q=\sum_{i=1}^m p_i(f_{i-1}+f_i).
+\]
+After the $p$-bits, the raw future character rank is $m$, but every
+character is in the future constraint row space, so the quotient width
+is zero. While the $f$-bits are processed, only their common value remains
+to be matched and the quotient width is one. The raw width peaks at
+$m+1$ immediately after $f_0$.
+
+Embed each active bit in the first coordinate of a three-bit fixed-table
+block and constrain the other two coordinates to zero. The two surviving
+weights are $3/4,1/4$, giving
+\[
+ Z=(3/4)^{m+1}+(1/4)^{m+1}.
+\]
+For $m=10$, this connected fixed-table chart has 63 coefficient bits,
+maximum quotient width 1 versus raw width 11, and exact value
+$44287/1048576$. The prototype uses 248 local transitions.
+This example starts from the tables directly.
+\end{example}
+
+\begin{example}[A connected literal family of bounded frontier]
+\label{trellis:ex:chain}
+On $b\ge3$ wires take
+\[
+ U=H^{\otimes b}
+ \left(\prod_{i=0}^{b-3}CCZ_{i,i+1,i+2}\right)H^{\otimes b},
+\]
+zero input, and target $Z_0$. Its cubic phase is
+$f(x)=\sum_i x_ix_{i+1}x_{i+2}$, and
+$\Delta_{e_0}f=x_1x_2$, so the expectation is $1/2$.
+
+A fixed Fourier assignment changes the middle layer to $Z^s$ and the
+whole branch to $X^s$. Hence
+\[
+ \langle0|X^{s_{\rm bra}}Z^aX^{s_{\rm ket}}|0\rangle
+ =(-1)^{a^\top s_{\rm ket}}\1_{s_{\rm bra}=s_{\rm ket}}.
+\]
+The Gaussian backbone matches total Fourier shifts on each wire and has
+only a linear sign. Between consecutive gate pairs only the two
+overlapping wire directions cross the cut; inside a ket/bra pair at most
+its three wire directions cross. Thus $w_t\le3$ for all $b$.
+
+For $b=48$ the compiler produces 92 blocks and 276 Fourier bits. The
+prototype uses at most eight states and 3,296 local transitions to obtain
+$1/2$ without enumerating all assignments. The one-layer
+calculation above gives the same answer directly.
+\end{example}
+
+\begin{example}[High raw width for an identity circuit]
+\label{trellis:ex:identity}
+Let $D$ be $m$ disjoint $CCZ$ gates and set
+\[
+ U=H^{\otimes3m}DDH^{\otimes3m}=I.
+\]
+Every zero-input $Z$-parity equals one. Nevertheless, in the default
+chronological gate-pair ordering the cut between the two copies of $D$
+has three shared syndrome directions per triple and zero restricted
+quadratic cross rank. Its width is $3m$.
+
+Canceling the equal diagonal layers removes the difficulty. Even without
+a physical rewrite, grouping both occurrences of each triple in the
+already compiled coefficient tensor gives maximum width three.
+For $m=3$, the prototype rejects width nine under an eight-state cap
+before any transition and returns no value; the regrouped chart has
+width three and evaluates to one. Exact rank for the original unfolding
+is therefore not an algorithmic lower bound.
+\end{example}
+
+\begin{proposition}[Hard layout identification at constant target]
+\label{trellis:prop:layout-hardness}
+Computing the optimal complete-block layout width is NP-hard already
+for fixed-table charts with $\kappa=1$, zero phase, homogeneous affine
+constraints, and scalar target identically one.
+\end{proposition}
+\begin{proof}
+Given a binary matrix $A=(a_1,\ldots,a_m)$, introduce one three-bit block
+$(t_j,u_j,v_j)$ per column, use~\eqref{wq:eq:fixed-table}, and set
+\[
+ D=(a_1,0,0,\ a_2,0,0,\ldots,a_m,0,0),\qquad q=0.
+\]
+At every complete-block cut,
+\[
+ w(P|F)=\rank A_P+\rank A_F-\rank A.
+\]
+Minimizing its maximum over block orders is exactly the pathwidth of the
+binary column matroid of $A$, with connectivity convention
+$\lambda(P)=r(P)+r(F)-r(E)$. Kashyap's Theorem~3.2 proves NP-hardness over
+every fixed field~\cite{Kashyap2007}, including $\F$. The construction is
+polynomial and preserves the optimal value.
+
+On the other hand,
+\[
+ \sum_{u,v\in\F}w(t,u,v)=\1_{t=0}.
+\]
+For $t=0$, the sum is $3/4+1/4+1/4-1/4=1$; for $t=1$, it is
+$1/4-1/4-1/4+1/4=0$. Consequently
+\[
+ Z=\sum_{t:\,At=0}\prod_j\1_{t_j=0}=1
+\]
+for every $A$.
+\end{proof}
+A proposed order and its width are still polynomially verifiable.
+Here the optimal order is hard to find even though the target
+is always one. I use fixed-table charts and make no assumption
+that the circuit compiler produces every such chart.
+
+\subsection{Implementation and checks}
+\label{trellis:sec:implementation}
+
+The prototype module \texttt{controlled\_\allowbreak trellis.py} uses the class
+\texttt{Weighted\allowbreak Gaussian\allowbreak Chart}. Its entry points are
+\texttt{compile\_\allowbreak literal}, \texttt{cut\_\allowbreak profile},
+\texttt{evaluate\_\allowbreak chart}, \texttt{evaluate\_\allowbreak circuit}, and
+\texttt{reorder\_\allowbreak blocks}.
+The literal constructor receives only gates, a basis input, and a
+physical parity. The profile constructs ranks and maps in polynomial
+work, and the two evaluators check caps before expansion.
+
+The check suite records 2,176 exhaustive three-bit sums, 8,192 exact
+cut-matrix-rank comparisons, 120 random sums, 150 further rank checks,
+120 block-permutation checks, 800 literal two-gate-word/parity comparisons,
+and 40 random four-wire circuits. It also verifies
+Examples~\ref{trellis:ex:quotient}--\ref{trellis:ex:identity} and both
+pre-expansion caps. Every production coefficient is an exact fraction.
+
+The open question is how to find a useful representation given
+a circuit. An identity can have a poor order. For unrestricted
+fixed-table inputs, optimizing that order can itself be harder
+than evaluating the scalar.

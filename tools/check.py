@@ -1,0 +1,89 @@
+"""Check repository links, source/PDF fingerprints and manuscript anchors."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+PAPERS = ROOT / "papers"
+RECORD = PAPERS / "manifest.json"
+SKIP = {".git", "build", ".lake", ".venv", "venv", "__pycache__", "node_modules"}
+
+
+def documents():
+    for here, dirs, files in os.walk(ROOT):
+        dirs[:] = sorted(d for d in dirs if d not in SKIP)
+        for name in sorted(files):
+            if name.endswith(".md"):
+                yield Path(here) / name
+
+
+def check_links():
+    failures = []
+    count = 0
+    for f in documents():
+        for link in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", f.read_text(encoding="utf-8")):
+            ref = urlsplit(link)
+            if ref.scheme in ("https", "http", "mailto"):
+                continue
+            p = (f.parent / unquote(ref.path)).resolve() if ref.path else f
+            count += 1
+            if ref.scheme or ref.netloc or not p.is_relative_to(ROOT) or not p.exists():
+                failures.append(f"{f.relative_to(ROOT)} -> {link}")
+    if failures:
+        sys.exit("Broken local links:\n" + "\n".join(failures))
+    print(f"Checked {count} local Markdown link targets.")
+
+
+def fingerprint(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def paper_record():
+    sources = sorted(PAPERS.glob("*/main.tex"))
+    bib = (PAPERS / "CITATIONS.bib").read_text(encoding="utf-8")
+    if len(sources) != 8 or len(re.findall(r"^@misc\{", bib, re.M)) != len(sources):
+        sys.exit("Expected eight manuscripts and eight citation entries.")
+    data = {}
+    for src in sources:
+        folder = src.parent
+        pdf = src.with_suffix(".pdf")
+        raw = pdf.read_bytes()
+        if not (raw.startswith(b"%PDF-") and raw.rstrip().endswith(b"%%EOF")):
+            sys.exit(f"Unexpected PDF structure: {pdf}")
+        if str(pdf.relative_to(ROOT).as_posix()) not in bib:
+            sys.exit(f"Missing BibTeX link for {pdf}")
+        tex = {f.relative_to(folder).as_posix(): fingerprint(f)
+               for f in sorted(folder.rglob("*.tex")) if not SKIP.intersection(f.relative_to(folder).parts)}
+        data[folder.name] = {"sources": tex, "main.pdf": fingerprint(pdf)}
+    return {"algorithm": "SHA-256", "papers": data}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true",
+                        help="Record new fingerprints after rebuilding and reviewing the PDFs.")
+    args = parser.parse_args()
+    for name in ("Apache-2.0", "CC-BY-4.0"):
+        if name not in (ROOT / "LICENSE").read_text(encoding="utf-8") or not (
+                ROOT / "LICENSES" / (name + ".txt")).is_file():
+            sys.exit(f"Missing license information for {name}")
+    audit = subprocess.run([sys.executable, "formal/audit.py", "--list"],
+                           check=True, cwd=ROOT, text=True, stdout=subprocess.PIPE)
+    print("\n".join(audit.stdout.splitlines()[:2]))
+    data = paper_record()
+    if args.refresh:
+        RECORD.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    if not RECORD.is_file() or data != json.loads(RECORD.read_text(encoding="utf-8")):
+        sys.exit("Manuscript fingerprints changed. See REPRODUCING.md.")
+    print("Checked source and PDF fingerprints for eight papers.")
+    check_links()
+
+
+if __name__ == "__main__":
+    main()

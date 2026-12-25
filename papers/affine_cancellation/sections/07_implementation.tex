@@ -1,0 +1,24 @@
+\section{Implementation}
+\label{M1:sec:implementation}
+Given a cubic Boolean phase in ANF, an affine endpoint map, and a
+proposed displacement, the code checks the sign identities and forms
+the quotient without a truth table. It records the endpoint offset
+and the data needed to reconstruct a fixed history. The two searches
+implement Propositions~\ref{prop:rankone} and
+\ref{M1:prop:block-finder}.
+
+The parity routine returns an exact rational number. Before drawing
+a ticket, the sampler checks normalization. This suffices for
+Theorem~\ref{M1:thm:prefix-sampling} but leaves the stronger balance
+hypothesis of the reduction theorem to the caller. If a work cap
+would be exceeded, the code stops before enumeration and returns no
+estimate.
+
+Independent checks compare circuit propagation with extracted histories,
+compare quotient amplitudes at every endpoint on small instances, and
+exhaust every ticket of small nonuniform laws. Larger checks exercise
+symbolic elimination and the separated-core finder without enumerating
+all histories. Appendix~\ref{M1:app:implementation} gives data structures,
+function specifications, adversarial checks, and measured scaling. The
+accompanying source and review packet provide the commands and raw results.
+

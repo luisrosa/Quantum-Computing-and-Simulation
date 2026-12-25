@@ -1,0 +1,110 @@
+\section{The same expectation in Fourier coordinates}\label{wq:sec:pauli-dual}
+\subsection{Grouped factors and their Fourier norms}
+What does the same Pauli expectation cost in Fourier coordinates?
+Start with the grouped sum~\eqref{wq:eq:grouped-sum} from
+Section~\ref{wq:sec:multi-profile}. Recall that $W=\F^d$,
+$\lambda=2^{-1/2}$ and $h_0$ counts the constant attenuation.
+The unbalanced forms $\ell\in\mathcal L$ have multiplicities
+$a_\ell$ and offsets $\epsilon_\ell$. The remaining three-point
+constraints lie on planes $U\in\mathcal U$. Thus
+\begin{equation}\label{wq:eq:grouped}
+E=\lambda^{h_0}\sum_{y\in W}i^{F(y)}
+\prod_{\ell\in\mathcal L}\lambda^{a_\ell(\ell(y)+\epsilon_\ell)}
+\prod_{U\in\mathcal U}I_U(L_Uy).
+\end{equation}
+The addition inside the unary exponent is binary, represented by
+zero or one. I transform the grouped factors directly. The quantity
+to compare with the earlier bound is the absolute mass after
+including the Gauss sum and the new tables.
+
+For a finite binary factor table $g$ on $\F^k$ use normalized Fourier coefficients
+\[
+\widehat g(\xi)=2^{-k}\sum_z g(z)(-1)^{\xi^\top z}.
+\]
+Let $\Xi$ be the direct sum of the Fourier index spaces of all residual tables and let $J:\Xi\to W^*$ aggregate their characters through the observation maps. Use $B_F$ for the phase polarization, $R=\ker B_F$ for its radical, and $f=F-F(0)$. On $R$, $f$ takes values zero or two and is additive; let $\rho_R=f/2$ on $R$. The twisted Gauss sum $G_\ell=\sum_y i^{F(y)+2\ell(y)}$ vanishes unless $\ell|_R=\rho_R$. This follows by translating by a radical element, and squaring the magnitude gives
+\[
+|G_\ell|^2=2^d\sum_{r\in R}(-1)^{\rho_R(r)+\ell(r)}.
+\]
+Thus compatible twists all have magnitude $2^{d-\rank B_F/2}$. For two compatible twists their difference lies in the image of $B_F$ as a linear map to $W^*$. If $\ell'=\ell+B_F v$, translation by $v$ gives
+\[
+G_{\ell'}=i^{-f(v)-2\ell(v)}G_\ell.
+\]
+This constructs a quadratic phase on the compatible affine Fourier fiber by solving for a linear lift of each direction in that fiber. A quadratic polynomial on an affine subspace extends to the whole coordinate space by choosing a linear complement and projecting onto the subspace's coordinates. Therefore the Fourier expansion of \eqref{wq:eq:grouped} has the form \eqref{pc:eq:product}, with independent coefficient blocks, affine equations $(J\xi)|_R=\rho_R$, and one common scalar of magnitude $\lambda^{h_0}2^{d-\rank B_F/2}$.
+
+The unary factor has Fourier magnitudes $(1+\lambda^{a_\ell})/2$ and $(1-\lambda^{a_\ell})/2$ and total absolute mass one. The plane indicator has magnitudes $3/4,1/4,1/4,1/4$ and mass $3/2$. All normalized atoms have probability at least $1/8$, since $(1-\lambda)/2>1/8$ and $1/6>1/8$. In particular the full-support hypothesis of Appendix~\ref{pc:app:product} holds with $k=2$ and $\eta=1/8$.
+
+\begin{corollary}[Simulation using the dual absolute-sum bound]\label{wq:cor:dual-approx}
+Let $s_2=|\mathcal U|$, and define
+\[
+\mathfrak D=d-h_0/2-\rank B_F/2,\qquad
+\mathfrak B=\mathfrak D+s_2\log_2(3/2),\qquad
+e_D=\max(0,\lceil\mathfrak B\rceil).
+\]
+Then the grouped Clifford+$T$ expectation admits deterministic additive accuracy $2^{-p}$ with bit work
+\[2^{O(e_D+p+1)}\poly(N,p),\]
+where $N$ is the explicit circuit size. An inconsistent radical equation gives exact zero. Otherwise $2^{\mathfrak B}$ is the absolute prefactor of the unrestricted product of Fourier coefficient tables after the common Gauss magnitude has been extracted.
+\end{corollary}
+\begin{proof}
+The preceding calculation identifies the exact absolute prefactor and the lower bound on the minimum parity probability. Apply Appendix~\ref{pc:app:product}. To obtain $e_D$ without computing logarithms, square the prefactor and compare the rational number $2^{2d-h_0-\rank B_F}(3/2)^{2s_2}$ with powers of four. Its numerator and denominator have polynomial bit length. The input to the independent-block calculation is constructible in polynomial time by affine restriction, binary elimination, and evaluation of a quadratic Gauss sum. The latter has an elementary polynomial algorithm: eliminate a variable in $F(z,y)=az+2z\ell(y)+f(y)$. For even $a$ the sum over $z$ imposes the linear equation $\ell(y)=a/2\bmod2$ and gives a factor two; for odd $a$ it gives $(1+i^a)i^{-a\ell(y)}$. Affine substitution preserves the phase class and at least one variable disappears per step.
+\end{proof}
+The prefactor includes incompatible Fourier words. Appendix~\ref{pc:app:compatibility}
+can reduce the bound by accounting for their exclusion. I can compare
+this estimate with the primal deficit $e=\max(0,\lceil d-h_0/2\rceil)$
+before summing any histories.
+
+\subsection{Local phase reparameterization and nondegenerate normal form}
+How much can I change the bound by moving phases between factors? For a binary form $\ell$ in a factor's observation space, the exact identity
+\[
+i^{F(y)}g(Ly)
+=i^{F(y)+\ell(y)}\,i^{-\ell(y)}g(Ly)
+\]
+transfers a phase from the coefficient table to the collective phase. The multiplier on the right is still a table on the same observation; its observation rank is unchanged. Polarization changes by $B_F\mapsto B_F+\ell\ell^\top$ when forms are written as columns.
+
+\begin{lemma}[Rank-one removal of radical directions]\label{wq:lem:gauge}
+Let $B$ be symmetric with radical $R$. If $\ell|_R\ne0$, then
+\[
+\ker(B+\ell\ell^\top)=R\cap\ker\ell .
+\]
+In particular the rank increases by exactly one.
+\end{lemma}
+\begin{proof}
+Choose $r\in R$ with $\ell(r)=1$. If $v$ is in the new radical, pairing it with $r$ shows $\ell(v)=0$. Therefore the added form vanishes on $v$ and $Bv=0$. Conversely every vector in the indicated intersection is killed by both terms. Rank--nullity gives the rank change.
+\end{proof}
+
+Let $S$ be the joint span of all residual linear observation forms in \eqref{wq:eq:grouped}. By successively choosing an observation form nonzero on the current radical, the final radical is exactly
+\[
+R'=R\cap S^\perp .
+\]
+To construct this sequence, process basis forms of each observation space in any order and retain a form when it cuts the current radical. It takes exactly $t=\rank(S\to R^*)$ steps. This is the dimension of the space of distinct observation directions restricted to the original radical. Selected forms are independent on the original radical and hence independent within each factor. The resulting phase is $F'$; a factor receiving several redistributions is multiplied by $i^{-\sum\ell(y)}$, with an ordinary integer sum of bits in the exponent. All transformations preserve the target and the pointwise magnitudes of the factors.
+
+\begin{theorem}[Decrease of the Fourier absolute-sum bound under phase reparameterization]\label{wq:thm:gauge}
+After these $t$ local phase reparameterizations, the grouped representation retains full-support Fourier blocks with minimum normalized atom at least $1/8$. Its logarithmic Fourier absolute-sum bound $\mathfrak B'$ satisfies
+\[
+\boxed{\mathfrak B'\le
+\mathfrak B-\frac t2\log_2(4/3).}
+\]
+The phase can then be made nondegenerate by quotienting the common invisible radical $R'$, or the entire target is certified zero.
+\end{theorem}
+\begin{proof}
+The collective phase rank increases by $t$, reducing the logarithmic Gauss-sum prefactor by $t/2$. For a unary factor, at most one independent form is moved. The two Fourier coefficients then have equal magnitude $\sqrt{1+\lambda^{2a_\ell}}/2$, so its mass increases by a factor at most $\sqrt{3/2}$. For a three-point plane, an invertible change of basis in its observation space makes its one or two selected forms coordinate projections. Translate the forbidden point to any convenient point: this changes the phases by an overall unit scalar, conjugation of individual coordinate twists, and character factors, which preserve Fourier magnitudes. For either one or two coordinate twists, the four unnormalized Fourier coefficients of a three-point table have magnitudes $\sqrt5,\sqrt5,1,1$ (directly sum the three unit phases against the four binary characters). Thus its mass becomes $(1+\sqrt5)/2$, compared to $3/2$ before the twist. The ratio $(1+\sqrt5)/3$ is at most $\sqrt{3/2}$; a plane with two independent selected forms costs this ratio only once. The minimum normalized atom is $1/(2(1+\sqrt5))>1/8$. Untwisted factors already satisfy that bound. Hence the total log mass increase is at most $(t/2)\log_2(3/2)$, giving the asserted decrease.
+
+All coefficient factors are invariant along $R'$. The restriction of $F'-F'(0)$ to its radical is an additive character. If this is nontrivial on $R'$, translating by that direction cancels the target. Otherwise $F'$ descends to $W/R'$ with nondegenerate polarization, as do all coefficient observations. Summation over $R'$ multiplies the scalar by $2^{\dim R'}$. The quantity $d-\rank B_{F'}/2$ decreases by $\dim R'$ under the quotient, exactly compensated by that scalar factor. Thus the Fourier absolute-sum bound does not increase at the quotient step. All steps are polynomial-time binary arithmetic and table operations.
+\end{proof}
+After this procedure the representation is either zero or has a nondegenerate phase and no linear radical constraints in its full Fourier dual. Different choices can lead to different forms. I make no
+optimality claim for the resulting bound. The squared prefactor of the transformed representation is a product of rational powers of two, rational factors $1+2^{-a_\ell}$, and factors in the fixed field $\mathbb Q(\sqrt5)$ from the plane masses; a logarithmic upper bound can therefore be certified by exact arithmetic of polynomial bit length. Appendix~\ref{pc:app:product} applies with $e_D'=\max(0,\lceil\mathfrak B'\rceil)$.
+
+\begin{corollary}[Dual phase coupling in the nondegenerate form]\label{wq:cor:dual-polar}
+If $B$ is invertible and $J:\Xi\to W^*$ is the aggregated Fourier observation map, the dual phase has polarization
+\[
+B_{\rm dual}=J^\top B^{-1}J .
+\]
+Its radical is $J^{-1}(S\cap S^{\perp_{B^{-1}}})$, where $S=\im J$ and orthogonality is in the induced bilinear form on $W^*$. If $J$ is surjective, its radical is exactly $\ker J$ and its rank equals $\dim W$.
+\end{corollary}
+\begin{proof}
+Every twist $J\xi$ has lift $v=B^{-1}J\xi$. The translation identity above gives the dual phase $-f(B^{-1}J\xi)$, whose polarization is the stated pullback (negation is trivial modulo two). The radical is the set of vectors pairing trivially with every $J\zeta$. Surjectivity and nondegeneracy give the last claim.
+\end{proof}
+The pairings of observation directions under $B^{-1}$ tell me
+which Fourier factors interact after redistribution. This gives
+the coupling matrix for Appendix~\ref{pc:app:product}.
+The example in Proposition~\ref{prop:gauge-barrier} shows a limit
+of these local changes even for an identity circuit.

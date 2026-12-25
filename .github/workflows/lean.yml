@@ -1,0 +1,26 @@
+name: Lean proofs
+on:
+  push:
+    paths: ['formal/**', 'papers/**/*.tex', '.github/workflows/lean.yml']
+  pull_request:
+    paths: ['formal/**', 'papers/**/*.tex', '.github/workflows/lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          use-mathlib-cache: "true"
+          auto-config: "false"
+          build: "true"
+          use-github-cache: "false"
+      - name: Check paper anchors and theorem dependencies
+        run: python3 formal/audit.py

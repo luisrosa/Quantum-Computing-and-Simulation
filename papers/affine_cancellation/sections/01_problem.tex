@@ -1,0 +1,221 @@
+\section{The history model and the reduction problem}
+\label{sec:setup}
+
+If two histories reach the same output with opposite signs, I can
+cross them out of the sum. What do I do with the remaining histories?
+
+Take the five bits $(a_1,a_2,b_1,b_2,w)$ in
+Example~\ref{ex:ranktwo}. I observe $(b_1,b_2,w)$, so each output
+gets four contributions, one for each value of $a=(a_1,a_2)$.
+For either value of $w$, the signs cancel unless $b=(b_1,b_2)=00$.
+At $b=00$ all four signs are positive. The amplitude there is
+$4\cdot2^{-5/2}=2^{-1/2}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.52cm,inner sep=1pt,text=ink,font=\small]
+  \fill[sea!11] (-.7,-.45) rectangle (5.95,.45);
+  \node at (0,1.15) {$b$};
+  \node at (2.65,2) {hidden bits $a$};
+  \draw[ink!55] (.75,1.62) -- (4.55,1.62);
+  \foreach \a [count=\j from 0] in {00,01,10,11}{
+    \node at (1.15+\j,1.15) {$\a$};
+    \node at (0,-\j) {$\a$};
+  }
+  \node at (5.45,1.15) {sum};
+  \draw[ink!55] (-.7,.65) -- (5.95,.65);
+  \foreach \row/\values/\total in {0/{+,+,+,+}/4,1/{+,-,-,+}/0,2/{+,+,-,-}/0,3/{+,-,+,-}/0}{
+    \foreach \sign [count=\j from 0] in \values {
+      \node at (1.15+\j,-\row) {$\sign$};
+    }
+    \node at (5.45,-\row) {$\total$};
+  }
+  \draw[->,sea,thick] (6.15,0) -- (7.1,0);
+  \node[anchor=west,text=sea] at (7.25,0) {$4\cdot 2^{-5/2}=2^{-1/2}$};
+  \node[anchor=west] at (7.25,-2) {amplitude zero};
+  \draw[ink!55] (6.15,-1)--(6.32,-1)--(6.32,-3)--(6.15,-3);
+\end{tikzpicture}
+\caption{The signs in Example~\ref{ex:ranktwo} for $w=0$. The map
+$a\mapsto a+b$ swaps opposite signs in each of the last three rows.
+It fixes all four entries of the first row.}
+\label{m1:fig:survivors}
+\end{figure}
+
+Why can't I just keep the three free bits $a_1,a_2,w$? With three
+bits the usual normalization would give $4\cdot2^{-3/2}$, twice
+the amplitude I started with. I have to get rid of the two $a$ bits
+as well. All four copies agree, so I can keep just one sign for
+each $w$ and use the one-bit normalization $2^{-1/2}$.
+
+What forces the copies to agree in general?
+Theorem~\ref{thm:balanced} derives this from a condition on translated
+signs. If the displacement has rank $r$, restricting to the fixed
+set removes $r$ bits. Grouping equal signs removes another $r$.
+
+\subsection{Inputs, normalization, and target observables}
+
+Every vector space is over $\F$ unless another field is displayed. Write
+\[
+ \mathcal B_t=\F[u_1,\ldots,u_t]/(u_1^2-u_1,\ldots,u_t^2-u_t)
+\]
+for the ring of Boolean polynomial functions. Each function has a unique
+squarefree algebraic normal form (ANF). Its degree is the largest monomial
+size in that form, with the zero function assigned degree zero. All
+polynomial identities below are identities in this ring.
+For $v\in\F^t$, the finite difference is
+$\Delta_v f(u)=f(u+v)+f(u)$.
+
+A \emph{history presentation} consists of
+\[
+ V=\F^t,\qquad f\in\mathcal B_t,\qquad
+ \pi:V\longrightarrow\F^n,\quad \pi(u)=x_0+Au,
+\]
+where $A$ is an $n\times t$ binary matrix and $x_0\in\F^n$.
+The coordinates of $u$ index histories, and $\pi(u)$ is their endpoint.
+Let $K=\ker A$, $d=\dim K$, and $b=\rank A=t-d$.
+Write $F(u)=(-1)^{f(u)}$ for the sign of history $u$. The real amplitude and
+nonnegative weight at an endpoint $y$ are
+\begin{equation}\label{eq:amplitude}
+ \psi(y)=2^{-t/2}\sum_{\pi(u)=y}F(u),\qquad p(y)=\psi(y)^2.
+\end{equation}
+An empty fiber contributes zero. For arbitrary $f$ and $\pi$, the
+weights need not sum to one.
+
+\begin{definition}[Balance]\label{def:balance}
+The pair $(f,K)$ is \emph{balanced} if
+\begin{equation}\label{eq:balance}
+ \E_{u\in V} F(u)F(u+h)=\mathbf1_{\{h=0\}}
+ \qquad\text{for every }h\in K.
+\end{equation}
+Here $\E$ denotes the uniform average over the displayed finite set.
+\end{definition}
+
+There are two uses of \emph{balanced} here. In path-sum notation
+it can mean that all paths have the same magnitude
+\cite[Eq.~(1)]{amy-balanced}. Every summand in \eqref{eq:amplitude}
+already has that property, whatever $f$ is.
+Definition~\ref{def:balance} asks for orthogonality under each
+nonzero translation that leaves the endpoint unchanged.
+
+To see why this gives normalization, expand the square in
+\eqref{eq:amplitude}. Pairs with equal endpoints have the unique form
+$(u,u+h)$ with $h\in K$, and hence
+\begin{equation}\label{M1:eq:normalization}
+ \sum_{y\in\F^n}p(y)
+ =2^{-t}\sum_{h\in K}\sum_{u\in V}F(u)F(u+h)=1.
+\end{equation}
+Normalization alone constrains the sum of the correlations. They
+can cancel one another. Balance requires each nonzero displacement
+to give zero separately. I assume balance for an abstract input.
+For the circuits below I prove it directly, then show that reduction
+preserves it.
+
+For a specified output parity $\eta^\top y$ with $\eta\in\F^n$, set
+$c=\eta^\top x_0$ and $\ell(u)=\eta^\top Au$. Thus $\ell$ is a linear
+functional vanishing on $K$. Define
+\begin{equation}\label{eq:correlation}
+ q_h(u)=\Delta_h f(u)+\ell(u),\quad
+ \mathcal A_f(h,\ell)=2^{-t}\sum_{u\in V}(-1)^{q_h(u)},\quad
+ E_{f,K,\ell}=\sum_{h\in K}\mathcal A_f(h,\ell).
+\end{equation}
+Expanding $\sum_y(-1)^{\eta^\top y}p(y)$ over the same pairs gives
+\begin{equation}\label{M1:eq:physical-parity}
+ \sum_y(-1)^{\eta^\top y}p(y)=(-1)^c E_{f,K,\ell}.
+\end{equation}
+In particular, the displacement sum has no extra factor $2^{-d}$.
+For an acceptance bit of probability $p$, the expectation is $1-2p$.
+The usual bounded-error decision promise $p\le1/3$ or $p\ge2/3$
+therefore asks for the sign under $|1-2p|\ge1/3$. Exact evaluation
+asks for more. I use exact real circuits and Boolean presentations.
+Approximating gates from another alphabet requires a separate error
+bound.
+
+For fixed phase degree $D$, an input consists of the ANF coefficient
+list, the matrix $A$, the vector $x_0$, and any specified output parity.
+Let $N$ be their total bit length together with the dimensions.
+A supplied affine certificate adds its matrix and offset to that length.
+Fixed-degree coefficient arithmetic has cost $N^{O(D)}$.
+This convention charges $n$ and $t$ separately and includes potentially
+redundant endpoint coordinates. Integer signed counts have $O(t)$ bits per
+Gauss sum and at most $O(t+d)$ bits during terminal accumulation.
+
+\subsection{Extraction from real quantum circuits}
+
+A bit string $y\in\F^n$ labels a computational basis state on $n$ wires.
+The one-wire Hadamard matrix has entries
+$\langle z|H|s\rangle=2^{-1/2}(-1)^{zs}$.
+The diagonal gates $Z$, $CZ$, and $CCZ$ multiply a basis amplitude by
+$(-1)^s$, $(-1)^{s_1s_2}$, and $(-1)^{s_1s_2s_3}$, respectively.
+Only distinct wires occur in a multiwire gate.
+
+\begin{lemma}[Circuit extraction and inherited balance]
+\label{M1:lem:extraction}
+An explicit circuit over $H,Z,CZ,CCZ$ on a specified computational basis
+input produces a balanced cubic history presentation with one history
+coordinate per Hadamard gate. Its amplitudes are
+\eqref{eq:amplitude}. The presentation is constructible in polynomial
+bit work in the circuit description.
+\end{lemma}
+\begin{proof}
+Initially $t=0$, $f=0$, and $\pi$ is the input bit string.
+The zero-dimensional hidden space satisfies balance.
+Maintain the current affine wire values $\pi_i(u)$.
+A diagonal gate adds to $f$ the corresponding product of one, two,
+or three current wire values. It leaves $\pi$ unchanged, preserves
+the degree-three bound, and has the specified action on amplitudes.
+For $h\in\ker A$, every current wire value satisfies
+$\pi_i(u+h)=\pi_i(u)$, so the added term has zero difference along $h$.
+Every balance correlation is consequently unchanged.
+
+For a Hadamard on wire $i$, introduce a fresh history bit $z$ and put
+\[
+ f'(u,z)=f(u)+z\pi_i(u),\qquad
+ \pi'_i(u,z)=z,\qquad \pi'_j(u,z)=\pi_j(u)\quad(j\ne i).
+\]
+The factor $2^{-1/2}(-1)^{z\pi_i(u)}$ is exactly the Hadamard
+matrix entry, proving the amplitude formula by induction.
+The endpoint remains affine and the phase remains cubic.
+A displacement in the new endpoint kernel has the form $(h,0)$
+with $A_jh=0$ for every $j\ne i$. Its phase difference is
+\[
+ \Delta_{(h,0)}f'(u,z)=\Delta_h f(u)+zA_ih.
+\]
+If $A_ih=1$, averaging over $z$ makes the correlation zero.
+If $A_ih=0$, then $h\in\ker A$ and the previous balance identity
+applies. This proves the new balance condition, including the value
+one at the zero displacement. Each update uses affine forms and
+degree-at-most-three ANF arithmetic, so the extraction cost is polynomial.
+\end{proof}
+
+Once I contract a pair of Hadamards, the remaining coordinates need
+no longer record the gates in chronological order. The choice of
+coordinates matters in Section~\ref{sec:cv_gold_obstruction}.
+
+\subsection{Relation to symbolic simulation}
+
+Montanaro expresses a circuit amplitude as a normalized sum of
+low-degree Boolean signs~\cite[Proposition~1]{montanaro}. Amy and
+Stinchcombe give confluent rewrites for Boolean path sums and
+apply them to hidden-shift circuits~\cite{amy}. The rank-one
+calculation in Section~\ref{sec:examples} is an instance of the
+Hadamard-pair rule once I have chosen coordinates adapted to the
+move. Their rule as written restricts the substitution
+\cite[Definition~10]{amy}. Vilmart gives more general rules and
+a complete equational theory for the Toffoli--Hadamard fragment
+\cite[Theorem~5.3]{vilmart}.
+
+What does that leave to prove? Given just the involution and
+\eqref{eq:balance}, I want to know which fixed histories have
+equal signs and why the next reduction can use the same hypothesis.
+Theorem~\ref{thm:balanced} answers both questions. The examples of
+ranks two and three rule out starting with a common-radical
+deletion. They leave open how much work it takes to reach the same
+answer by other rewrites, including any changes of coordinates.
+
+The obstruction uses the cube permutation over a binary field, the
+lowest-degree member of the classical Gold power family
+\cite{gold}. I prove the component-rank and degree statements
+directly in Section~\ref{sec:cv_gold_obstruction} and
+Appendix~\ref{M1:app:field-proofs}.
+Appendix~\ref{app:gauss} gives the quadratic sum used in both the
+obstruction and the readout algorithm.

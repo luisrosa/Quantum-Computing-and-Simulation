@@ -1,0 +1,37 @@
+\section{When a different representation helps}
+\label{m4:sec:limits}
+If I fail to find a core of small defect, what have I learned
+about the cost of the original problem? The example at the end
+of Section~\ref{m4:law:examples} has a growing defect and a point
+mass for its output law. In the other direction, each edge in
+Proposition~\ref{prop:graph} has rank two even when the full
+problem asks for an independent-set count.
+
+A sharper limitation is supplied by the paired Gold constraints
+$x^3+y^3+a=0$ over $\mathbb F_{2^m}$, $m\ge5$ odd, with normalized
+scalar one. Proposition~\ref{prop:gold-ledger}, proved in
+Appendix~\ref{m4:sec:boundaries}, shows
+\[
+ \min_P\bigl(\operatorname{rank}P+\rho(P)\bigr)=m
+\]
+over every binary linear slice. The diagonal slice attains equality.
+Theorem~\ref{thm:field-transport} verifies a supplied nonlinear cube
+transport and evaluates the same scalar by one Gauss call. The exponent measures the cost bound
+from linear slicing and dualization. The nonlinear calculation shows
+why it cannot give a lower bound for arbitrary classical algorithms.
+
+Normalization is also essential to approximate use of a representation.
+Proposition~\ref{prop:rank-normalization} gives explicit circuits with
+growing individual dual ranks and a constant promised expectation; the
+counting coefficient prevents a rank-only tail estimate. The exact
+normalized tail bound and the circuit calculation remain in
+Appendix~\ref{m4:sec:boundaries}.
+
+Finally, eliminating the larger common test radical can leave quadratic
+support with a phase of degree at most four. Appendix~\ref{m4:sec:gaussian}
+proves the full one-shot quotient and its coefficient
+$M=|\kappa|2^{n-b-r/2-c}$. An established fixed-degree pseudorandom generator
+then gives additive work polynomial in $N$ and $\max(1,M/\varepsilon)$.
+An additive approximation cannot replace the exact probabilities
+used to divide tickets in the sampler. Repeating a nonlinear
+substitution can also raise the phase degree above four.

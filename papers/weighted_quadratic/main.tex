@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\newcommand{\DoNotLoadEpstopdf}{} % All diagrams are drawn in TeX.
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{sea}{HTML}{006B65}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Exact and additive contraction of weighted quadratic sums},pdfauthor={L. F. Rosario Freytes},
+  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Weighted quadratic sums}
+\fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Exact and additive contraction\\of weighted quadratic sums}
+\author{L. F. Rosario Freytes}
+\date{Research draft, 25 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \begingroup\raggedright
+  {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
+  \vspace{.7em}
+  {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+  \endgroup\vspace{.4em}}
+\makeatother
+\renewenvironment{abstract}{\small\noindent\textbf{Abstract.}\enspace}{\par\medskip}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\poly}{\operatorname{poly}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much of a weighted quadratic sum should I evaluate exactly if I
+only need an additive estimate? Two large terms can multiply the
+same remaining sum and nearly cancel. For rational tables and
+Boolean quadratic signs, I merge prefixes that impose the same
+constraint syndrome and the same character on the kernel of the
+remaining constraints. The absolute mass left after merging never
+increases. At any cut it sets the precision needed for the remaining
+sums. I bound the work in terms of this mass, the prefix state counts,
+the block sizes and the spread of the local distributions.
+
+For independent blocks the approximation step alone also allows
+quadratic phases modulo four. A large nonsingular minor across distinct blocks
+certifies cancellation. If the search exhausts the pivots at size
+$r$, the remaining interactions have a symmetric completion of rank
+at most $2r$, which gives an exact sum. For overlapping observations
+I give a separate bound under an attenuation hypothesis. Only blocks after the chosen cut need to satisfy the spread condition.
+\end{abstract}
+\tableofcontents
+\input{papers/weighted_quadratic/sections/01_introduction.tex}
+\input{papers/weighted_quadratic/sections/02_preliminaries.tex}
+\input{papers/weighted_quadratic/sections/03_independent_blocks.tex}
+\input{papers/weighted_quadratic/sections/03b_exact_trellis.tex}
+\input{papers/weighted_quadratic/sections/03c_prefix_approximation.tex}
+\input{papers/weighted_quadratic/sections/04_recursive_packing.tex}
+\input{papers/weighted_quadratic/sections/08_examples_implementation.tex}
+\appendix
+\input{papers/weighted_quadratic/sections/A_trellis_structure.tex}
+\begingroup
+\raggedright
+\input{papers/weighted_quadratic/references.tex}
+\endgroup
+\end{document}

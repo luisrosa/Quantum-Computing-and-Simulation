@@ -1,0 +1,61 @@
+\section{Positive survivors and the exact-counting boundary}\label{M1:app:counting}
+
+Let $C$ be a Boolean circuit on $n$ inputs with one output bit.
+We keep every input and work register during reversible evaluation.
+
+\begin{theorem}[Positive survivors can retain exact counting hardness]
+\label{thm:counting}
+From a Boolean circuit $C(x)$ one can construct, in polynomial time,
+a real quantum circuit with an explicitly computable polynomial-time
+endpoint-preserving cancellation involution and entirely positive
+survivors, such that
+\[
+ p_{\rm accept}=2^{-n}\#\{x\in\F^n:C(x)=1\}.
+\]
+Exact coarse-output counting is therefore $\#\mathsf P$-hard in this
+circuit-realizable positive-survivor regime. This assertion concerns
+exact counting, not constant-additive-error evaluation.
+\end{theorem}
+\begin{proof}
+Prepare the $n$ input bits uniformly with Hadamards and reversibly
+evaluate $C$ using NOT, CNOT, and Toffoli gates. A fresh work bit for
+each intermediate result gives polynomial overhead; the input registers
+and all work records are retained. Replace each of the $r$ reversible
+gates by $H_{\rm target}DH_{\rm target}$ with $D=Z$, $CZ$, or $CCZ$.
+Let $a_j$ be the intermediate target value after the first Hadamard and
+$s_j$ its value after the second. If $o_j$ is the old target value and
+$g_j$ the Boolean control function, the gate phase is
+\[
+ a_jQ_j,\qquad Q_j=s_j+o_j+g_j.
+\]
+Here $o_j$ and the control values are earlier chronological variables
+or constants. Thus $\deg Q_j\le2$, and the equations $Q_j=0$ determine
+each $s_j$ from the input and the previous $s$ values. No later gate
+uses $a_j$: this intermediate value is overwritten by $s_j$.
+The full phase is $f(x,s,a)=\sum_{j=1}^r a_jQ_j(x,s)$, with
+$t=n+2r$, and the endpoint is independent of $a$.
+
+If all $Q_j(x,s)$ vanish, fix the history. Otherwise let $j$ be the
+least index with $Q_j(x,s)=1$ and flip $a_j$, leaving every other
+coordinate unchanged. This rule is computable in polynomial time.
+The selected index depends only on $(x,s)$ and is unchanged by the
+flip, so the map is an involution. It preserves the endpoint and changes
+the phase by $Q_j=1$ at every nonfixed point. Its fixed locus consists
+exactly of consistent classical computations, where the phase is zero.
+
+For each input $x$, there is one consistent sequence $s$ and $2^r$
+free multiplier choices $a$. Distinct inputs have distinct full
+endpoints because the input register is retained. Each surviving full
+endpoint therefore has amplitude
+$2^{-(n+2r)/2}2^r=2^{-n/2}$. Summing their probabilities over accepting
+endpoints proves the formula. The number of satisfying inputs of a
+Boolean circuit is the canonical complete counting task for
+$\#\mathsf P$; multiplication of the exact probability by $2^n$
+recovers that count. All states in the construction arise from
+normalized unitary circuits.
+\end{proof}
+
+The index of the first violated equation can depend nonlinearly
+on the history. This construction therefore lies outside the scope
+of Definition~\ref{def:affine} in general. Sampling $x$ uniformly
+and evaluating $C(x)$ still gives a constant-additive approximation.

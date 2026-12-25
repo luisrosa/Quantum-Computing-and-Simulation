@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "For a theorem or algorithm, cite the individual manuscript and section using papers/CITATIONS.bib. For the software or collection, cite this repository with the commit you used."
+title: "Quantum Computing and Simulation"
+type: software
+authors:
+  - family-names: "Rosario Freytes"
+    given-names: "Luis Fernando"
+repository-code: "https://github.com/luisrosa/Quantum-Computing-and-Simulation"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - quantum circuit simulation
+  - tensor networks
+  - stabilizer formalism
+  - computational complexity
+  - Lean 4

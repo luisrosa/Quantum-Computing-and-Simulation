@@ -1,0 +1,202 @@
+\section{Cancellation across independent blocks}\label{wq:sec:product-model}
+\subsection{Input model and minimum parity probability}
+In what sense are the blocks independent if an equation links them?
+I take absolute values and normalize each table separately. The
+resulting product law is independent. I keep the equation inside the
+expectation as an indicator.
+
+Let $V=\bigoplus_{j=1}^{s}V_j$, with $V_j=\F^{k_j}$ and $1\le k_j\le k$. Zero-dimensional blocks are extracted as scalar factors. Each $w_j:V_j\to\mathbb C$ is a finite coefficient table. The scalar target is
+\begin{equation}
+\mathcal Z=a\sum_{z\in V:\,Dz=\rho}i^{F(z)}
+\prod_jw_j(z_j),
+\label{wq:eq:product}
+\end{equation}
+where $F$ is a binary quadratic phase on $V$, $D$ is a specified binary matrix and $\rho$ a right-hand side. The coordinate partition into blocks is part of the representation. Write $d=\dim V$, $a_j=\sum_{z_j}|w_j(z_j)|$. A zero $a_j$ makes the answer zero. Otherwise define
+\[
+\mu_j(z_j)=|w_j(z_j)|/a_j,\qquad
+\theta_j(z_j)=w_j(z_j)/|w_j(z_j)|
+\]
+on the nonzero support (choose any unit value elsewhere). Then $\mu=\bigotimes_j\mu_j$ is a probability law, and
+\[
+\mathcal Z=a\prod_ja_j\,T,\quad
+T=\E_\mu\left[{\bf1}_{Dz=\rho}i^{F(z)}\prod_j\theta_j(z_j)\right].
+\]
+I bound the mass \emph{before} imposing $Dz=\rho$ by a supplied
+integer exponent $e\ge0$ with $\mathcal M=|a|\prod_j a_j\le2^e$.
+I use $\mu_j$ for the probability estimates and the original
+tables for exact arithmetic.
+
+If a block's support is contained in a proper affine space, parametrize its affine hull and rewrite its table on that hull, retaining any zeros. This is an exact bijection on the contributing assignments and preserves the quadratic phase and affine equations. Once the hull is full, every nonzero binary linear form is nonconstant on the support. Define the \emph{minimum parity probability} of a distribution $\mu_j$ by
+\[
+\sigma_j=\min_{\ell\in V_j^*\setminus\{0\},\,b\in\F}
+\Prob_{\mu_j}(\ell(z_j)=b).
+\]
+A full affine hull implies $\sigma_j>0$. A supplied common rational lower bound $\eta$ on these spreads can be found from the finite tables, for example from a certified lower bound on the smallest positive normalized mass. In the stronger full-support regime assume every block atom has mass at least $\eta$. Both regimes have $0<\eta\le1/2$ on nontrivial blocks.
+
+\begin{lemma}[Linear compatibility under product block laws]\label{wq:lem:linear-concentration}
+For $L:V\to\F^r$ of rank $r_L$, every affine fiber has probability at most $(1-\eta)^{r_L/k}$ under the minimum-parity-probability hypothesis, and at most $(1-\eta)^{r_L}$ under the full-support atom hypothesis.
+\end{lemma}
+\begin{proof}
+For the first statement use the images of the block restrictions $L_j$ and their increasing sums $S_j=\sum_{i\le j}\im L_i$. Let $t_j=\dim S_j-\dim S_{j-1}$. Processing blocks in reverse order, a solution must at step $j$ have a prescribed value of $L_jz_j$ modulo $S_{j-1}$, determined by the later block values. If $t_j>0$ this fixes at least one nonzero binary linear form of $z_j$, an event of probability at most $1-\eta$. Inductively integrate the blocks, bounding the earlier conditional completion probability by the product of the previous bounds. Since $\sum_j t_j=r_L$ and each $t_j\le k$, there are at least $r_L/k$ nonzero increments.
+
+For full support, choose $r_L$ pivot coordinates of $L$. Given all nonpivot coordinates, the equation fixes every pivot bit uniquely if it is consistent. A block containing $t$ pivot bits has at least $2^t-1$ alternative assignments with conditional mass at least $\eta$ each: each numerator is an unconditional atom of mass at least $\eta$, and the denominator is at most one. Thus its required conditional probability is at most $1-(2^t-1)\eta\le(1-\eta)^t$. Independence across the conditioned blocks gives the stronger bound.
+\end{proof}
+
+More precisely, the first proof gives a product of the maximal point probabilities of the block projections into $S_j/S_{j-1}$; they can be computed from the tables. This allows unequal spreads and heterogeneous observation ranks without changing the argument.
+
+\subsection{Cancellation across a cut}
+Partition the blocks into two disjoint collections with coordinates $X,Y$. The phase is $F_X(X)+F_Y(Y)+2X^\top B_{XY}Y$, where $B_{XY}$ is the cross-block polarization matrix. After absorbing local coefficient phases, a constant phase and linear twists into unit-modulus functions $u,v$, the unconstrained normalized expectation has the form
+\[
+T_0=\E_{X,Y}u(X)v(Y)(-1)^{X^\top B_{XY}Y}.
+\]
+The blocks remain independent on each side.
+
+\begin{definition}[Nonsingular minor with distinct blocks]\label{wq:src:12_independent_block_algorithms:L46}
+A pivot minor of size $r$ consists of row coordinates $I$ and column coordinates $J$ with $|I|=|J|=r$, one coordinate in each of $2r$ distinct blocks, such that $(B_F)_{I,J}$ is invertible. Its row blocks and column blocks lie on opposite sides of a block cut.
+\end{definition}
+
+\begin{theorem}[Cross-cut cancellation]\label{wq:thm:cut}
+Given a block-distinct pivot minor of size $r$, the unconstrained normalized expectation satisfies
+\[
+|T_0|^2\le(1-2\eta^2)^r
+\]
+in the full-support atom regime. In the general minimum-parity-probability regime,
+\[
+|T_0|^2\le
+\left(1-2\eta+2\eta(1-2\eta(1-\eta))^{1/k}\right)^r
+\le \exp(-2\eta^2r/k).
+\]
+The bounds hold with arbitrary within-side phases and arbitrary additional linear phase twists. They also hold for the constrained normalized target $T$ of \eqref{wq:eq:product}.
+\end{theorem}
+\begin{proof}
+Choose a cut separating the pivot row and column blocks; assign all other blocks to either side. Cauchy--Schwarz over $Y$ and expansion of the squared inner expectation give
+\[
+|T_0|^2\le \E_{X,X'}\left|
+\E_Y(-1)^{(X+X')^\top B_{XY}Y}\right|,
+\]
+where $X'$ is an independent copy of $X$. The inner expectation factors by column blocks. Every nonzero character of one such block has bias at most $1-2\eta$, by the definition of minimum parity probability. If the selected coordinate $j\in J$ of $B_{XY}^\top(X+X')$ is nonzero, its block character is nontrivial. Because the $r$ selected coordinates belong to distinct blocks, the inner absolute value is at most
+\[
+\prod_{j\in J}\big(1-2\eta+2\eta\,{\bf1}_{\{(B_{XY}^\top(X+X'))_j=0\}}\big).
+\]
+For any subset $J'\subseteq J$, the corresponding linear forms on $X+X'$ have rank $|J'|$, since the minor is invertible. In the full-support case, condition on $X'$ and apply Lemma~\ref{wq:lem:linear-concentration} to $X$; the joint zero probability is at most $(1-\eta)^{|J'|}$. Expanding the product and using these bounds gives $(1-2\eta+2\eta(1-\eta))^r$.
+
+In the minimum-parity-probability case the difference $X+X'$ has independent block law. For a nonzero block form whose bit-one probability is $p\in[\eta,1-\eta]$, the difference bit-one probability is $2p(1-p)\ge 2\eta(1-\eta)$, and its bit-zero probability is at least $1/2$. Thus its minimum parity probability is at least $\eta'=2\eta(1-\eta)$. Apply the first half of Lemma~\ref{wq:lem:linear-concentration} to the rank-$|J'|$ system on the difference. The expanded product is bounded by $(1-2\eta+2\eta(1-\eta')^{1/k})^r$. Use $(1-\eta')^{1/k}\le1-\eta'/k$ and $\eta'\ge\eta$ for the exponential estimate.
+
+For the constrained target, remove redundant equations after consistency testing. If $a_D=\rank D$, the indicator is an average of $2^{a_D}$ binary characters multiplied by signs depending on $\rho$. Each term is an unconstrained expectation with an additional linear twist. The uniform magnitude bound is preserved by averaging. This identity is used to prove the bound; the exact algorithm below does not need to enumerate these twists.
+\end{proof}
+
+Only the interaction across the cut enters this estimate. For full support one can use the slightly stronger atom bound of the difference law itself. If a block has $2^{k_j}$ atoms each at least $\eta$, write its law as $\eta$ on each atom plus nonnegative residual mass $1-2^{k_j}\eta$. Its self-convolution has each atom at least $2\eta-2^{k_j}\eta^2$. The previous calculation then gives $(1-2\eta\eta_{\rm diff})^r$ in place of $(1-2\eta^2)^r$, with any common lower bound $\eta_{\rm diff}$ on these difference atoms.
+
+What if I cannot find enough pivots to certify cancellation?
+The same equations that prevent me from adding a pivot will let
+me sum the remaining blocks exactly.
+
+\section{Low-rank symmetric completion and deterministic approximation}
+\label{wq:sec:completion}
+\subsection{Greedy extraction of cross-block pivots}
+For scalar blocks, the interpolation step below appears in Keil
+\cite[Lemma~4.2]{keil} and in the proof of Karam's comparison of
+disjoint and essential rank \cite[Proposition~4.1]{karam}.
+Here a pivot uses a whole block. The interpolant can fail to be
+symmetric inside each unused block. I correct those blocks over
+the binary field before using the matrix as a polarization.
+
+Write $B=B_F$ for the symmetric binary polarization of the input phase. Starting from empty sets $I,J$, maintain an invertible square minor $M=B_{I,J}$, with all its row and column coordinates in distinct blocks. Mark those $2|I|$ blocks as used. For coordinates $u,v$ in distinct unused blocks, an extension is possible precisely when
+\[
+B_{uv}-B_{u,J}M^{-1}B_{I,v}=1.
+\]
+For an empty minor the second term is zero. This is the scalar Schur-complement test for invertibility of the extended matrix. It is a polynomial-time search over pairs of coordinates, using binary elimination. The process ends after finitely many rank increases or can be stopped at a prescribed rank threshold.
+
+The Schur residual in this search need not be symmetric, even though the original polarization is symmetric. The search therefore examines both ordered orientations of a pair of unused blocks. Termination means that every such off-block residual entry is zero.
+
+\begin{theorem}[Symmetric low-rank completion after a maximal search]\label{wq:thm:completion}
+Suppose the greedy search terminates with a minor of size $r$. Let $\mathcal B_0$ be its $2r$ used blocks, and let $V_R$ be the sum of all remaining blocks. There exists a polynomial-time constructible symmetric matrix $L$ on $V_R$ of rank at most $2r$ that agrees with $B$ on every entry between distinct remaining blocks. Thus the off-block part of the phase on $V_R$ has a symmetric completion of rank at most $2r$.
+\end{theorem}
+\begin{proof}
+Let $R$ index all remaining coordinates. By termination the matrix
+\[
+L_0=B_{R,J}M^{-1}B_{I,R}
+\]
+agrees with $B$ on each pair of coordinates in distinct remaining blocks. It has rank at most $r$. If $r=0$ take $L_0=0$. The skew defect $S=L_0+L_0^\top$ is therefore block diagonal; each diagonal block is an alternating binary matrix, and $\rank S\le2r$.
+
+For any alternating matrix $S_j$ of rank $2h_j$, a symplectic basis on its nondegenerate quotient, extended by a radical basis, puts it by congruence into $h_j$ copies of $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and a zero block. In these coordinates let $T_j$ consist of $h_j$ copies of $\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ and zero elsewhere. Transform it back by the same congruence. This constructs a matrix of rank $h_j$ satisfying $T_j+T_j^\top=S_j$. Let $T$ be their block-diagonal sum. Then $\rank T=\rank S/2\le r$. The matrix $L=L_0+T$ is symmetric, agrees with $B$ between distinct blocks, and has rank at most $2r$. Each step is binary linear algebra.
+\end{proof}
+
+We have changed only within-block couplings and conditioned on no additional blocks.
+
+\begin{corollary}[Comparison with the maximum cut rank]\label{wq:cor:maxcut}
+Let $\Gamma$ be the maximum rank of $B_{X,Y}$ over all bipartitions of the blocks. If the search has terminated with size $r$, then
+\[
+r\le\Gamma\le(2k+2)r.
+\]
+Consequently the polynomial-time greedy procedure produces a constant-factor certificate for maximum block-cut rank at fixed $k$.
+\end{corollary}
+\begin{proof}
+The minor gives a cut of rank at least $r$. For any cut, delete its rows and columns belonging to the at most $2kr$ coordinates of the used blocks. The remaining cross matrix equals a submatrix of the symmetric completion of rank at most $2r$. Reinstating each deleted row or column adds at most one to rank. This proves the upper bound.
+\end{proof}
+Why maximize over cuts? One cut of sufficiently high rank can certify
+cancellation. Rank-width asks a different question. It minimizes the
+maximum rank over the cuts of a decomposition tree. A tree of low
+rank-width can help with exact evaluation.
+
+\subsection{Exact evaluation by joint phase and constraint syndromes}
+I now return to the affine equations on the low-rank branch. Let $a_D=\rank D$ and remove redundant equations, after checking consistency. Write the coordinates in used blocks as $x$ and remaining coordinates as $z$. Condition on every value of $x$; there are at most $2^{2kr}$ such values. The remaining quadratic phase $F_x(z)$ has polarization equal to the principal submatrix of $B$ on $V_R$, independent of $x$. Its compatibility equation is $D_Rz=\rho-D_0x$.
+
+Let $L$ be the symmetric completion in Theorem~\ref{wq:thm:completion}, and let $l=\rank L$. Choose a quadratic phase $F_L$ of constant zero with polarization $L$ by taking its linear coefficients to be the diagonal bits of $L$ and its mixed coefficients to be twice the upper entries. On $\ker L$, the restriction of $F_L$ is additive with values zero or two modulo four. Extend the binary character $F_L/2$ on $\ker L$ to a linear form $\ell$ on $V_R$, and replace $F_L$ by $F_L+2\ell$. This kills the radical character and preserves its polarization. The resulting phase factors exactly through the quotient $V_R/\ker L$.
+
+Choose a rank-$l$ map $H:V_R\to\F^l$ whose kernel is $\ker L$, for example a row basis of $L$. Write $F_L(z)=\overline F_L(Hz)$, where the table of $\overline F_L$ can be computed on the $2^l$ quotient values by solving linear equations. Since $F_x-F_L$ has no mixed terms between distinct remaining blocks, it has the form
+\[
+F_x(z)=F_x(0)+F_L(z)+\sum_{j\notin\mathcal B_0} f_{x,j}(z_j),
+\]
+with each $f_{x,j}(0)=0$. The phase $i^{f_{x,j}}$ is incorporated into the corresponding local coefficient table $w_j$.
+
+\begin{theorem}[Exact evaluation by syndrome convolution]\label{wq:thm:syndrome}
+For a terminated minor of size $r$, the target \eqref{wq:eq:product} is exactly computable in
+\[
+\boxed{2^{2kr+2r+a_D}\poly(N)}
+\]
+bit work, where $N$ is the explicit description length. The number $2r+a_D$ can be replaced, for the actual completion and conditioned representation, by the rank of the joint syndrome map $(H,D_R)$.
+\end{theorem}
+\begin{proof}
+For fixed $x$, associate each remaining block assignment $z_j$ with its syndrome $(H_jz_j,D_jz_j)$ in the product of the phase quotient and the constraint space. Here $H_j,D_j$ are the restrictions of $H,D_R$ to that block. Form its weighted table on syndromes, adding coefficients of assignments with the same syndrome. The weights are $w_j(z_j)i^{f_{x,j}(z_j)}$.
+
+Successively convolve these tables over the binary syndrome group, starting at the delta table at zero. By induction, the table at a partial collection of blocks gives the sum of their weights conditional on their summed syndrome. At the last block retain only entries whose constraint syndrome equals $\rho-D_0x$, and multiply each by the phase $i^{\overline F_L}$ of its phase syndrome. Sum those entries and multiply by the fixed weights and phase of $x$ and the original scalar. This is exactly the sum over the conditioned subspace. The table size is at most $2^{l+a_D}$, or $2^{\rank(H,D_R)}$ if represented on the image of the joint map. Each table update uses at most the explicit block table size times that number of states. Summing over the at most $2^{2kr}$ conditioned choices proves the operation count, since $l\le2r$.
+
+The arithmetic is in the common fixed field, with polynomial bit lengths. For each block a common denominator may be taken to be a product of all its explicit entry denominators; their product across blocks is a common denominator for every full assignment. Fixed-field multiplication and addition of at most $2^d$ terms yield numerator bit lengths polynomial in the explicit input size. The same bound holds for partial convolution tables and their sums. Thus the operation count gives the stated bit-work bound.
+\end{proof}
+
+The exact branch allows zeros and arbitrary complex entries in
+the fixed field. Spread enters only in the cancellation bound.
+
+\subsection{Uniform deterministic approximation}
+\begin{theorem}[Deterministic additive approximation for independent blocks]\label{wq:thm:product-approx}
+For the target \eqref{wq:eq:product}, let $e$ be a nonnegative integer upper bound on $\log_2\mathcal M$, let $p\ge1$, and let $k$ bound the block dimensions after affine support restriction. Given a positive rational lower bound $\eta$ on the minimum parity probability, there is a deterministic algorithm with error at most $2^{-p}$ and bit work
+\[
+\boxed{
+2^{O(k(e+p+1)/\eta^2)}\poly(N,e,p)
+}
+\]
+in the full-support atom regime, and
+\[
+\boxed{
+2^{O(k^2(e+p+1)/\eta^2)}\poly(N,e,p)
+}
+\]
+in the minimum-parity-probability regime. The algorithm either returns zero with a certified absolute bound or returns the exact algebraic scalar.
+\end{theorem}
+\begin{proof}
+Put $H_0=e+p+1$. Check the compatibility system and return zero if it is inconsistent. In the full-support case, if $a_D\ge H_0/\eta$, Lemma~\ref{wq:lem:linear-concentration} gives
+\[
+|\mathcal Z|\le2^e(1-\eta)^{a_D}\le 2^e\exp(-H_0)<2^{-p}.
+\]
+Under the minimum-parity-probability hypothesis use threshold $kH_0/\eta$. These threshold comparisons can be made by rational arithmetic.
+
+Run the greedy minor search, stopping at size at least $H_0/\eta^2$ in the full-support case, or $kH_0/\eta^2$ in the general case. By Theorem~\ref{wq:thm:cut}, attaining this size makes the same bound $|\mathcal Z|<2^{-p}$ hold. It is valid to return zero without summing any histories.
+
+If neither test succeeds, the search terminates with $a_D$ and $r$ below their thresholds. Apply Theorem~\ref{wq:thm:syndrome}. Substitution in its exponent $2kr+2r+a_D$ yields the stated two work bounds (the case of zero remaining variables is evaluated directly). The output is exact on this branch. If a rational output is required, allocate an extra bit of accuracy and approximate the exact algebraic number to the remaining error budget. All tests of rank, consistency and rational thresholds have polynomial overhead.
+\end{proof}
+For fixed $k$ and constant $\eta>0$, an exponent $e=O(\log N)$
+suffices for polynomial-time evaluation at constant accuracy. This
+allows a large compatibility fiber and a phase matrix of high rank.
+Even when all local phases have modulus one, interactions across
+blocks can still force cancellation.

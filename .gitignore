@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Retain the assertion-based Walsh regression output.
+!research/cubic_walsh/checks.log
+.DS_Store
+*.aux
+*.fls
+*.synctex.gz
+*.fdb_latexmk
+*.out
+*.toc

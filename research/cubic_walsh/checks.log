@@ -1,0 +1,36 @@
+=== mixture ===
+Sparse cancellation: exact rational row checks 300
+Five-cycle cut/control spectra: 960
+Five-bit group restrictions with cubic coefficient one: 40
+B.25 integer Walsh checks: 6 shifts with both signs
+=== complex ===
+Complex frames and dictionary tests: 352 (240 positive bounds)
+Bias identity: all 75 labelled graphs of orders 1 through 4
+=== switch ===
+80 incidence fixtures: infeasible and feasible counts [75, 5]
+Negative cases with/without radicals and noncommuting projections passed
+Path system: rank 3, rational nullity 1, unique Boolean solution
+m=1, v=0, seed=101, overlap=0.6875, valid=[(1, 0, 1, 0)]
+m=1, v=0, seed=202, overlap=0.6875, valid=[(1, 0, 1, 0)]
+m=1, v=7, seed=101, overlap=-0.6875, valid=[(1, 0, 1, 0)]
+m=1, v=7, seed=202, overlap=-0.6875, valid=[(1, 0, 1, 0)]
+m=2, v=0, seed=101, overlap=0.51953125, valid=[(1, 0, 1, 0)]
+m=2, v=0, seed=202, overlap=0.51953125, valid=[(1, 0, 1, 0)]
+m=2, v=7, seed=101, overlap=-0.51953125, valid=[(1, 0, 1, 0)]
+m=2, v=7, seed=202, overlap=-0.51953125, valid=[(1, 0, 1, 0)]
+=== hardness ===
+Graph reduction: K4 has 0 and Petersen has 5 layouts.
+40 seeded graphs matched direct edge enumeration. Feasible: 6
+Triple Walsh l1 = 5/2. The yes-instance upper bound is below 1/3.
+=== dual ===
+12 bits: all 4096 Walsh coefficients match; derivative image sizes [2, 2, 2, 4, 4, 4, 4]
+4 bits: all 32768 g; non-affine slices in 28672 cases; extremum 12 /16
+6 bits: 8 two-multiplier comparisons; sharp 3/4 pure cubic example
+1x1 matrices: 1 everywhere-invertible R; 1 matched to inversion; 0 effective 3-flats with affine inverse image (0 nonlinear label maps)
+2x2 matrices: 36 everywhere-invertible R; 1 matched to inversion; 0 effective 3-flats with affine inverse image (0 nonlinear label maps)
+3x3 matrices: 109824 everywhere-invertible R; 1 matched to inversion; 49 effective 3-flats with affine inverse image (49 nonlinear label maps)
+=== isolation ===
+All Boolean pairs, dimensions 1 through 3: 65808
+Trace cubic direct triples, fourth support misses / hits: [15456, 14784]
+Fourfold direct transport tests: 13775 halving checks: 64
+Exact inequalities and descent boundaries passed through width 10,000.

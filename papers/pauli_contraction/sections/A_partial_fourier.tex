@@ -1,0 +1,168 @@
+\section{Variable elimination by partial Fourier expansion}\label{wq:sec:partial-fourier-full}
+\subsection{The general weighted exponential sum}
+Let $W$ be a binary vector space, written additively, and let $\varphi:W\to U(1)$ satisfy $\varphi(0)=1$ and
+\[
+B(y,v)=\frac{\varphi(y+v)}{\varphi(y)\varphi(v)}.
+\]
+Assume $B$ is a symmetric bicharacter, i.e. a group character in either argument. A weighted quadratic exponential sum is
+\[
+\mathcal Z=\kappa\sum_{y\in W}\varphi(y)\prod_j g_j(L_jy),
+\]
+where $L_j:W\to W_j$ are linear maps onto binary observation spaces, $g_j$ are complex tables, and $\kappa$ is a scalar. An offset in an observation can be absorbed into its table.
+I count every entry of each table and the bits of the scalar
+in the input size. The general arithmetic assumption of
+Section~\ref{wq:sec:purified} applies throughout these appendices. Binary quadratic phases give this form by extracting their constant unit phase into $\kappa$.
+
+Eliminating a subgroup $K\le W$ directly can combine many small
+observations into one large table. I can instead expand just the
+factors that vary on $K$ in Fourier coordinates. This bounds the
+individual ranks even if the untouched observations overlap.
+
+\subsection{Quadratic elimination with invariant factors}
+Set $K^{\perp_B}=\{v:B(v,k)=1\ \forall k\in K\}$ and
+$R_K=K\cap K^{\perp_B}$. If all weights are constant on $K$-cosets,
+write $S_K(y)=\sum_{k\in K}\varphi(y+k)$.
+
+\begin{lemma}[Quadratic marginalization of a subgroup]\label{wq:lem:marginal}
+The coset sum is nonzero precisely when $B(y,r)=\varphi(r)^{-1}$ for every $r\in R_K$; its nonzero magnitude is $\sqrt{|K||R_K|}$. If the compatibility equation has solution $y_0$, the surviving cosets form an affine torsor for $K^{\perp_B}/R_K$, and
+\[
+\mathcal Z=\kappa S_K(y_0)
+\sum_{[v]\in K^{\perp_B}/R_K}
+\varphi(v)B(y_0,v)\prod_jg_j(L_j(y_0+v)).
+\]
+If the compatibility equation is inconsistent the result is zero.
+\end{lemma}
+\begin{proof}
+Squaring the absolute value of $S_K(y)$, writing one summation variable as the other plus $r$, and using character orthogonality gives
+\[
+|S_K(y)|^2=|K|\sum_{r\in R_K}\varphi(r)B(y,r).
+\]
+The latter summand is a character of $R_K$, so it sums to zero or $|R_K|$. The compatible $y$ form $y_0+R_K^{\perp_B}$. The map $k\mapsto B(k,\cdot)|_K$ from $K$ has kernel $R_K$ and image equal to the annihilator of $R_K$ in $\widehat K$, by cardinalities. Therefore $R_K^{\perp_B}=K+K^{\perp_B}$, with intersection $R_K$. Its quotient by $K$ is canonically $K^{\perp_B}/R_K$. For $v\in K^{\perp_B}$, $S_K(y_0+v)=\varphi(v)B(y_0,v)S_K(y_0)$. Compatibility makes this phase well-defined modulo $R_K$, and the factors descend by their invariance. Its polarization is the induced bicharacter. Summing the surviving cosets proves the claim.
+\end{proof}
+
+For binary $W=\F^d$, let $k=\dim K$, $r_K$ the rank of $B_F$ restricted to $K$, and $t_K$ the rank of the pairing map $W\to R_K^*$. The effective dimension is $d-k-t_K$ and the scalar magnitude is multiplied by $2^{k-r_K/2}$. Define the logarithmic normalization and phase-corrected prefactors by
+\[
+\Delta=\log_2|\kappa|+d,\qquad
+\mathfrak D=\Delta-\rank(B_F)/2.
+\]
+Then
+\begin{equation}
+\Delta_{\rm eff}=\Delta-t_K-r_K/2,\qquad
+\mathfrak D_{\rm eff}=\mathfrak D .
+\label{wq:eq:phase-ledger}
+\end{equation}
+Indeed the effective phase radical is $(R_K+\rad B_F)/R_K$, because $(K^\perp)^\perp=K+\rad B_F$ in the phase pairing. Its dimension is $\dim\rad B_F-\dim(K\cap\rad B_F)$. Since $t_K=\dim R_K-\dim(K\cap\rad B_F)$ and $\dim R_K=k-r_K$, the resulting phase rank is $\rank B_F-r_K-2t_K$. Substitution gives \eqref{wq:eq:phase-ledger}. These are representation identities for nonzero scalar normalizations and consistent marginalizations.
+
+\subsection{Fourier expansion of factors incident to the eliminated subspace}
+Choose any subgroup $K\le W$ to eliminate. Let $\mathcal J$ be a set of factor indices containing every index $j$ for which $L_j|_K\ne0$. Expand just these factors into their normalized Fourier characters:
+\[
+g_j(z)=\sum_{\xi_j\in\widehat W_j}\widehat g_j(\xi_j)\xi_j(z),
+\qquad
+\widehat g_j(\xi_j)=|W_j|^{-1}\sum_z g_j(z)\overline{\xi_j(z)} .
+\]
+Define $\Xi=\prod_{j\in\mathcal J}\widehat W_j$ and the aggregation map $J:\Xi\to\widehat W$ by $J(\xi)(y)=\prod_{j\in\mathcal J}\xi_j(L_jy)$. The expanded summation domain is $\widetilde W=W\oplus\Xi$. It has quadratic phase
+\[
+\widetilde\varphi(y,\xi)=\varphi(y)J(\xi)(y)
+\]
+with bicharacter
+\[
+\widetilde B((y,\xi),(v,\zeta))
+=B(y,v)J(\xi)(v)J(\zeta)(y).
+\]
+The new weight is the product of the untouched $g_j(L_jy)$ and the local tables $\widehat g_j(\xi_j)$ of the expanded factors. Every weight is invariant under $K$ embedded as $K\oplus\{0\}$.
+
+\begin{theorem}[Variable elimination by partial Fourier expansion]\label{wq:thm:partial-fourier}
+For any choice of $K$ and crossing family $\mathcal J$ as above, the target has an exact weighted quadratic representation on
+\[
+\boxed{(K\oplus0)^{\perp_{\widetilde B}}/R_K}
+\]
+with an affine origin, or is identically zero by the compatibility test. Here $R_K$ is the radical of the original phase restricted to $K$, embedded in the first summand. The transformed scalar magnitude is $|\kappa|\sqrt{|K||R_K|}$. Each original factor is represented by one factor on an observation that is a restriction of its original observation group or its character dual, with a possible translated offset. In particular for binary spaces no individual factor observation rank increases. The transformation is constructive in polynomial time on explicit binary representations and tables in a common fixed-degree field.
+\end{theorem}
+\begin{proof}
+Fourier expansion gives the stated augmented phase and weight exactly. Its restriction to $K\oplus0$ has the original restricted bicharacter and radical. Every untouched observation vanishes on $K$ and every transformed observation is a projection of $\xi$, so all factor maps vanish there. Lemma~\ref{wq:lem:marginal} applies. The quotient maps are the restrictions of these observations to $(K\oplus0)^{\perp_{\widetilde B}}$, factored through the radical; their images may be smaller than the original observation groups. The affine origin only translates the observed value. For binary groups, compute the Fourier tables by finite Walsh transforms, then solve the compatibility equations, find an effective quotient basis and evaluate one quadratic Gauss sum. Every operation is polynomial in the original explicit description, since the number of added coordinates is the sum of the selected observation ranks, and the transformed tables have no more entries than the original tables.
+\end{proof}
+Thus arbitrary subspace elimination is closed within the bounded individual-observation-rank class if Fourier coordinates may be introduced. This differs from direct marginalization, which condenses the eliminated sector into a single possibly high-rank boundary function. The cost is additional summation variables, modified weights, and a different scalar prefactor. Closure of observation rank alone is not a complexity guarantee.
+
+\subsection{Binary rank and normalization identities}
+Write $W=\F^d$, $F$ for its quadratic phase, $B=B_F$, and $J$ for the binary matrix whose columns are the linear observation forms of the expanded factors. Let $t=\dim\Xi$, $k=\dim K$, $r_K=\rank(B|_{K\times K})$, and $R_K$ the radical of that restriction. Choose a direct complement $V$ of $K$ in $W$. In the augmented coordinate space the polarization matrix is
+\[
+\widetilde B=
+\begin{pmatrix}B&J\\J^\top&0\end{pmatrix}.
+\]
+Before elimination, the enlarged phase is $F(y)+2y^\top J\xi$. For $(v,\xi)\in V\oplus\Xi$ the compatibility equations are
+\[
+\beta(v,r)+(J\xi)(r)=\frac{F(r)-F(0)}2
+\quad\forall r\in R_K,
+\]
+where $\beta(v,r)=v^\top Br$. The right side is an additive binary functional on $R_K$. Define $a_K$ as the rank of the left-hand linear map into $R_K^*$. These are all constraints generated by integrating out $K$. If consistent, the new affine carrier has dimension
+\[
+\boxed{d_{\rm new}=d-k+t-a_K.}
+\]
+This follows either by counting the compatible cosets or by solving the displayed system in $V\oplus\Xi$. Each compatible inner sum has magnitude $2^{k-r_K/2}$; its relative phases are quadratic, as in the translation identity for Gauss sums. In particular the exact logarithmic prefactor is
+\begin{equation}
+\boxed{\Delta_{\rm new}=\Delta+t-a_K-r_K/2.}
+\label{wq:eq:partial-delta}
+\end{equation}
+A transform may decrease $\Delta$ by the compatibility and restricted phase ranks, or increase it by introducing too many Fourier coordinates. This is a quantitative rule for selecting a crossing family.
+
+I can also determine the change in the logarithmic Gauss-sum prefactor without computing the reduced phase. Let $R=\ker B$, and let $D:\Xi\to R^*$ be the restriction $D\xi=(J\xi)|_R$. Write $a_R=\rank D$. On $K_D=\ker D$, each $J\xi$ lies in the image of $B$. Choose a linear lift $v_\xi$ with $Bv_\xi=J\xi$. Define the symmetric bilinear form
+\[
+T_D(\xi,\zeta)=(J\xi)^\top v_\zeta,\qquad \xi,\zeta\in K_D .
+\]
+This definition is independent of the lift because $J\xi$ annihilates $R$. Let $b_D=\rank T_D$.
+
+\begin{theorem}[Rank of the augmented polarization and normalization change]\label{wq:thm:rank-extension}
+The augmented polarization has rank
+\[
+\boxed{\rank\widetilde B=\rank B+2a_R+b_D.}
+\]
+For any consistent partial Fourier elimination of the above form,
+\[
+\boxed{\mathfrak D_{\rm new}=\mathfrak D+t-a_R-b_D/2.}
+\]
+In particular the logarithmic Gauss-sum prefactor does not decrease from adding the Fourier coordinates and eliminating a factor-independent subgroup, before taking account of the changed coefficient tables.
+\end{theorem}
+\begin{proof}
+Choose a complement of $R$ on which the restricted symmetric form is nondegenerate. In a basis adapted to this decomposition the matrix $B$ is the direct sum of a nonsingular matrix $B_1$ and a zero radical block. Binary congruence elimination of $B_1$ in the augmented form leaves the matrix on $R\oplus\Xi$
+\[
+\begin{pmatrix}0&D\\D^\top&J_1^\top B_1^{-1}J_1\end{pmatrix},
+\]
+where $J_1$ is the restriction of the character columns to the nondegenerate complement. Identify $D$ with its matrix in a chosen radical basis. Split $\Xi$ into $\ker D$ and a complement of dimension $a_R$, and choose $a_R$ radical coordinates paired nondegenerately with this complement. The resulting $2a_R$ paired block has matrix $\left(\begin{smallmatrix}0&I\\I&H\end{smallmatrix}\right)$ for some symmetric $H$. It is invertible; the complement's interaction with $\ker D$ is removable by congruence using the paired radical coordinates. Equivalently its inverse has zero block on the complement paired with itself, so the Schur correction on $\ker D$ vanishes. The remaining unpaired radical coordinates are zero. The surviving form on $\ker D$ is exactly $T_D$. This proves the rank formula.
+
+Fourier expansion introduces $t$ variables while leaving $\kappa$ unchanged, so its corrected logarithmic prefactor changes by $t-(2a_R+b_D)/2$. The subsequent quadratic elimination with invariant factors preserves that corrected prefactor by \eqref{wq:eq:phase-ledger} on the augmented space. Finally $b_D\le t-a_R$, so $t-a_R-b_D/2\ge0$.
+\end{proof}
+
+The increase before coefficient rescaling lies between $(t-a_R)/2$ and $t-a_R$. It is zero when every introduced Fourier direction is independently visible on the old radical, i.e. $a_R=t$. If the original phase is nondegenerate, then $a_R=0$ and $T_D=J^\top B^{-1}J$. This recovers Corollary~\ref{wq:cor:dual-polar} when the full original space is eliminated.
+
+\begin{corollary}[Full Fourier elimination as a special case]\label{wq:cor:full-dual}
+If all factors are Fourier-expanded and $K=W$, then $R_K=R$, $a_K=a_R$, the new carrier has dimension $t-a_R$, and its phase has rank $b_D$. In particular the compatible dual width is
+\[
+t-a_R=\dim\ker J+\dim(\im J\cap \im B).
+\]
+\end{corollary}
+\begin{proof}
+The reduced domain and its rank follow by \eqref{wq:eq:phase-ledger} and the rank-extension theorem. The map $J$ on $\ker D$ has kernel $\ker J$ and image exactly $\im J\cap R^\circ$, where $R^\circ$ is the annihilator of $R$ in $W^*$. Since $B$ is symmetric, $R^\circ=\im B$ by rank--nullity. The dimension identity follows from this exact sequence.
+\end{proof}
+
+\subsection{Coefficient normalization and the cost of closure}
+If every original factor is normalized so its largest modulus is one, let $m_j=\|\widehat g_j\|_\infty$ for each expanded factor. A zero $m_j$ certifies zero. Otherwise divide that Fourier table by $m_j$ and multiply the scalar by $m_j$. These magnitudes can be used purely as a resource accounting bound, without making a square root outside the fixed field a new arithmetic primitive. The resulting normalized representation has
+\[
+\Delta_{\rm norm}=\Delta+t-a_K-r_K/2+\sum_{j\in\mathcal J}\log_2 m_j,
+\]
+\[
+\mathfrak D_{\rm norm}=\mathfrak D+t-a_R-b_D/2+\sum_{j\in\mathcal J}\log_2 m_j .
+\]
+Thus Fourier coefficient decay can compensate the dimension cost in Theorem~\ref{wq:thm:rank-extension}; its required size is explicit. In a binary observation of rank $k_j$, Parseval and inversion give
+\[
+2^{-k_j/2}\|g_j\|_{2,\mathrm{avg}}
+\le \|\widehat g_j\|_\infty\le\|g_j\|_{1,\mathrm{avg}},
+\]
+where $\|g\|_{p,\mathrm{avg}}$ denotes the $p$ norm under uniform observed values. Several Fourier coefficients may attain their maximum with
+different phases. After full dualization, the estimate of
+Appendix~\ref{pc:app:product} applies if the full-support and
+mass hypotheses there hold. A partial transform can leave
+overlapping observations, so independence must be checked.
+
+Small individual ranks can survive elimination even as
+the number of Fourier coordinates or the coefficient mass grows.
+Both enter the cost of the next sum.

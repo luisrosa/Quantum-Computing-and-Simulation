@@ -1,0 +1,74 @@
+\section{Examples and executable algorithms}\label{wq:sec:examples}
+
+What do these bounds say about a sum I can evaluate by inspection?
+The first two phases below have opposite behavior. The dense one
+needs only one syndrome bit. A matching gives a small value by
+cancellation. The last example shows why one branch may be summed
+exactly even when I discard another.
+
+\subsection{Dense interactions with a small syndrome}
+For $n\ge1$, take independent fair bits and the phase
+\[
+F(x)=\sum_jx_j+2\sum_{i<j}x_ix_j\pmod4.
+\]
+The polarization is the all-ones matrix. As an integer expression, $F(x)=|x|^2\pmod4$, so its phase is one on even parity and $i$ on odd parity. Consequently
+\[
+2^{-n}\sum_x i^{F(x)}=\frac{1+i}{2}.
+\]
+For $n\ge2$ the interaction graph is complete and the greedy search terminates with a minor of size one. The remaining symmetric completion has rank at most one, with rank one when $n\ge3$. Conditioning on the two pivot bits and retaining at most one syndrome bit evaluates the scalar with tables of at most two states. The $n=1$ case is a single two-entry sum. This is a direct check of the completion parameter, independent of the number of displayed mixed coefficients.
+
+Now replace the complete graph by a matching. Take
+\[
+F(x)=2\sum_{j=1}^{n/2}x_{2j-1}x_{2j},\qquad n\text{ even}.
+\]
+Each pair contributes normalized bias $1/2$, so the full scalar is $2^{-n/2}$. The block-distinct search can find $n/2$ independent pivots. At fixed requested error it stops once the proved cancellation threshold is reached, without evaluating the complete sum.
+
+\subsection{Recursive packing can mix exact and discarded branches}
+Let $c,y_1,\ldots,y_m$ be independent fair bits and let $g_j(c,y_j)$ be one except at $(c,y_j)=(1,1)$, where it is zero. The normalized sum is
+\[
+2^{-(m+1)}\sum_{c,y}\prod_jg_j(c,y_j)=\frac12+2^{-(m+1)}.
+\]
+The observation planes all contain the $c$ direction. A maximal initial packing therefore has one plane. After conditioning on that plane, the $c=0$ branches have constant factors and are summed exactly. In the $c=1$ branch the remaining one-dimensional constraints are independent; a sufficiently large collection is discarded with its declared error bound. The returned value can be $1/2$, which is nonzero and differs from the exact answer. This illustrates precisely the mixed-pruning conclusion of Theorem~\ref{wq:thm:general-packing}.
+
+\subsection{Exact implementation and measured state counts}
+The accompanying Python implementation uses the fixed field
+\[
+\mathbb Q(\zeta_8)=\{a_0+a_1\zeta_8+a_2\zeta_8^2+a_3\zeta_8^3:a_j\in\mathbb Q\},
+\quad \zeta_8^4=-1.
+\]
+This field contains $i$ and $1/\sqrt2$. The code stores binary
+vectors and rows as integers and field coordinates as exact fractions.
+Rational enclosures of the moduli give an upper bound on mass and a
+lower bound on spread. Relative precision retains exponentially
+small scalar normalizations. No decision uses a floating-point
+comparison.
+
+The implementation checks quadratic elimination, the search for
+pivots, symmetric completion, syndrome convolution and recursive
+packing against enumeration on small inputs. A separate exact
+rational implementation constructs the rows in
+Section~\ref{trellis:sec:input} and checks its work limits before
+expanding a block (Appendix~\ref{trellis:sec:structure}).
+The combined bound in Theorem~\ref{wq:thm:prefix-suffix}
+counts calls to the two methods. The current code runs them
+separately.
+
+For $n=8,16,32,64,128$ the scaling script records the following
+counts. The timings are approximate and refer to this implementation at $n=128$.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.55\linewidth}r@{}}
+\toprule
+Family & Work observed & Seconds\\
+\midrule
+Dense & One pivot and rank one, four conditioned assignments,
+at most two syndrome states & $0.144$\\
+Overlapping & Five nodes, one discarded branch and two Gauss leaves & $0.813$\\
+Matching & Eight pivots certify error $1/2$ for $n\ge16$ & $0.018$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=128$ the dense example takes 2,008 syndrome updates on a
+domain of $2^{128}$ assignments. Constructing a different
+representation can change both the cost of the initial search and
+the eventual summation time.

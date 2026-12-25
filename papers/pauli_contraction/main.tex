@@ -1,0 +1,174 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\newcommand{\DoNotLoadEpstopdf}{} % All diagrams are drawn in TeX.
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{132E45}
+\definecolor{sea}{HTML}{006B65}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Structured contraction of Clifford+T circuit expectations},pdfauthor={L. F. Rosario Freytes},
+  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Clifford+$T$ circuit expectations}
+\fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\title{Structured contraction of\\Clifford+$T$ circuit expectations}
+\author{L. F. Rosario Freytes}
+\date{Research draft, 25 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \thispagestyle{plain}
+  \begingroup\raggedright
+  {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
+  \vspace{.7em}
+  {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+  \endgroup\vspace{.4em}}
+\makeatother
+\renewenvironment{abstract}{\small\noindent\textbf{Abstract.}\enspace}{\par\medskip}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\poly}{\operatorname{poly}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a Clifford+$T$ circuit on a basis input, how much of its
+Pauli expansion do I need for one expectation? I group constraints
+whose linear parts span the same space and count complementary
+anticommutation bits together. On the remaining $d$-dimensional
+affine space, let $2^{-h_0/2}$ be the common attenuation I can
+extract this way. For $e=\max(0,d-\lfloor h_0/2\rfloor)$ I obtain
+additive error $2^{-p}$ in $2^{O(e+p)}\poly(N,p)$ bit operations
+for an input of length $N$.
+The calculation either certifies that zero is within tolerance
+or gives the exact value. I also bound the work in Fourier
+coordinates. A code example has a connected interaction graph in
+every affine basis and only two surviving Fourier terms. An identity
+circuit shows how poor the Fourier bound can be.
+\end{abstract}
+
+\section{Introduction}
+Suppose I rotate one qubit about $X$, then $Z$, then $-Z$, then
+$-X$, each time through $\pi/4$. What is the final $Z$
+expectation if I start in $|0\rangle$? The middle rotations cancel.
+So do the outer two. The answer is one.
+
+Now take $n$ copies and ask for the product of the $Z$'s. I still
+know the answer by inspection. But if I first expand the expectation
+in Pauli paths and take absolute values in Fourier coordinates,
+the bound in Proposition~\ref{prop:gauge-barrier} is at least $2^n$
+for the indicated rotations. I can move phases between the tables
+and the quadratic phase and still have this problem. What did the
+expansion keep that I never needed for the expectation?
+
+A single rotation can leave a Pauli unchanged or split it into two
+terms of equal magnitude. So the magnitude of a path depends on
+\emph{how many} times it splits. If two of the corresponding bits
+are complementary, changing both bits leaves that count alone.
+There is a second issue. Some paths have zero weight. If two
+constraints each allow three values of the same pair of bits, their
+intersection can already force the bits to agree
+(Figure~\ref{wq:fig:plane}). I would lose that equation by taking
+the affine hull of each set separately.
+
+\paragraph{When can I stop early?}
+I first keep the path variables. Theorem~\ref{wq:thm:circuit-input}
+writes the expectation as a sum with a quadratic phase, and
+Theorem~\ref{wq:thm:resolving} gives an exact cost in terms of the
+number of linear forms I fix. If I only want an additive estimate,
+I look for factors on independent observation spaces. Enough of
+them make the entire sum small. Otherwise a maximal collection tells
+me which forms to fix. This gives Theorem~\ref{wq:thm:packing-approx}.
+Its exponent depends on the absolute mass bound after grouping.
+There is no assumption that this bound stays small for all circuits.
+
+What if the phase cancels most of the sum? In
+Section~\ref{wq:sec:pauli-dual} I change to Fourier coordinates.
+Now both the rank of the phase and the absolute mass of the
+transformed tables enter the cost (Corollary~\ref{wq:cor:dual-approx}).
+Theorem~\ref{wq:thm:gauge} quantifies how much a local choice of
+phase can improve this bound. The opening example limits what such
+a change can accomplish at fixed table magnitudes.
+
+\paragraph{Relation to earlier work.}
+I use binary Clifford arithmetic \cite{dehaene} and Pauli propagation
+\cite{rall}. In the merging breadth-first search of Rudolph
+et al.~\cite[Fig.~5, pp.~12--13]{rudolph}, two paths arriving at
+the same Pauli string contribute to one coefficient. Here I group
+constraints on the path bits. If two constraints involve the same
+row space, I intersect their allowed sets before taking an affine
+hull. These operations use different information. I make no general
+claim that one costs less than the other.
+
+Can I already express the circuit as a weighted Boolean problem?
+Mei, Bonsangue and Laarman \cite{mei} give such an encoding
+for Clifford+$T$ simulation. The point of keeping the linear maps
+here is that I can read off which constraints have the same row
+space. Likewise, Fourier duality for a sum of products is
+standard \cite{nfg}. I need the scalar left after eliminating
+variables, since it sets the accuracy I can afford.
+
+The absolute coefficient mass matters
+in quasiprobability sampling as well \cite{pashayan}. Here it enters
+a deterministic bound that retains the signed phase for exact
+summation. The direct-sum condition on the chosen observations
+plays the role of independence in deterministic approximate counting
+\cite{trevisan}.
+
+Quadratically signed weight enumerators already connect circuit
+expectations and counting \cite{knilllaflamme}. In
+Section~\ref{pc:sec:examples} I use an ordinary binary weight
+enumerator to compare two costs on the same circuit family.
+The short Fourier expansion for the even-parity code is consistent
+with code duality \cite{forneydual}. The exact counting comparison
+uses Vyalyi's result \cite{vyalyi} and requires exact answers at
+several points. A constant additive estimate supplies much less
+information.
+
+\paragraph{Reading the proofs.}
+For the grouped bound, Sections~\ref{wq:sec:purified}
+and~\ref{wq:sec:multi-profile} give the calculation.
+Appendix~\ref{wq:sec:pauli-cocycle} checks the operator order and
+signs. For the Fourier bound, Appendix~\ref{pc:app:estimates}
+collects the quadratic summation and independent-block arguments.
+Appendices~\ref{wq:sec:partial-fourier-full} and
+\ref{sec:conditional-fourier} treat changes of coordinates that
+transform only part of a table.
+
+\input{papers/pauli_contraction/sections/05_pauli_interface.tex}
+\input{papers/pauli_contraction/sections/06_grouped_pauli.tex}
+\input{papers/pauli_contraction/sections/07_pauli_fourier.tex}
+\input{papers/pauli_contraction/sections/08_examples_implementation.tex}
+\appendix
+\input{papers/pauli_contraction/sections/A_partial_fourier.tex}
+\input{papers/pauli_contraction/sections/B_conditional_fourier.tex}
+\input{papers/pauli_contraction/sections/C_quadratic_estimates.tex}
+\input{papers/pauli_contraction/sections/D_pauli_cocycle.tex}
+\begingroup
+\raggedright
+\input{papers/pauli_contraction/references.tex}
+\endgroup
+\end{document}

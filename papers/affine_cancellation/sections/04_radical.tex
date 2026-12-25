@@ -1,0 +1,196 @@
+\section{Rank one, higher ranks, and common-radical reduction}
+\label{sec:examples}
+
+\subsection{A complete characterization of rank one}
+How far can I get by removing one pair of bits at a time?
+For cubics, a single linear system answers whether I can start.
+Let
+\[
+ \mathcal T(a,b,c)=\Delta_a\Delta_b\Delta_cf(0),\qquad
+ R_{\mathcal T}=\{v:\mathcal T(v,w,z)=0\ \forall w,z\in V\}
+\]
+be the cubic polarization and its common radical. For a phase of degree
+at most three, $\mathcal T$ is an alternating trilinear form, determined
+by its values on basis triples. Contraction by a direction gives a
+quadratic polar form; its kernel in the direction variable is
+$R_{\mathcal T}$. Thus the radical is found by linear equations over $\F$.
+
+\begin{proposition}[Rank-one characterization]\label{prop:rankone}
+For a balanced cubic pair, a productive endpoint-preserving rank-one
+affine cancellation move exists exactly when $K\cap R_{\mathcal T}\ne0$.
+Complete rank-one discovery therefore uses binary linear algebra.
+\end{proposition}
+\begin{proof}
+Write such a move as $\tau(u)=u+\lambda(u)v$, where $0\ne v\in K$,
+$\lambda$ is nonconstant affine, and its linear part vanishes on $v$.
+On the half-space $\lambda=1$, sign reversal requires $\Delta_vf=1$.
+Balance at $v$ says this derivative is one on exactly half of $V$.
+Thus it vanishes on the other half and $\Delta_vf=\lambda$ everywhere.
+Its quadratic polarization is zero, so $v\in R_{\mathcal T}$.
+
+Conversely, for $0\ne v\in K\cap R_{\mathcal T}$,
+$\lambda=\Delta_vf$ is affine and nonconstant by balance.
+It is invariant under translation by $v$.
+The map $u\mapsto u+\lambda(u)v$ is an endpoint-preserving rank-one
+involution with exactly the required sign reversal.
+\end{proof}
+The rank-one rule has the usual affine Hadamard-pair elimination form.
+Choose a coordinate $a$ in direction $v$ and use $b=\lambda(u)$ as a
+second affine coordinate; the identity $\lambda(u+v)=\lambda(u)$
+makes these choices compatible. Completing them to affine coordinates
+$(a,b,z)$, the identity $\Delta_vf=b$ says exactly that
+$f=ab+g(b,z)$ for a function $g$ independent of $a$.
+The endpoint is independent of $a$ because $v\in K$.
+Summing $a$ cancels $b=1$ and contributes a factor two at $b=0$;
+the remaining phase is $g(0,z)$ with the two-coordinate normalization
+adjustment. The next two examples admit no such first step.
+
+\subsection{Rank-two and rank-three examples}
+
+\begin{example}[A five-variable rank-two reduction]\label{ex:ranktwo}
+Return to Figure~\ref{m1:fig:survivors}. In coordinates
+$(a_1,a_2,b_1,b_2,w)$, take hidden space $K=\{(a,0,0)\}$,
+endpoint $(b_1,b_2,w)$, and
+\[
+ f=a_1b_1+a_1b_2+a_2b_2+w(a_1b_2+a_2b_1).
+\]
+For fixed $w$ the phase is $a^\top R_wb$, with
+\[
+ R_0=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+ \qquad R_1=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+Both matrices are invertible, so averaging the derivative for any nonzero
+hidden displacement over $b$ gives zero; the pair is balanced.
+The shear $\tau(a,b,w)=(a+b,b,w)$ changes the phase by
+$b_1+b_2+b_1b_2$, exactly the complement indicator of $b=0$.
+Its rank is two. The balanced quotient removes four variables and leaves
+the free bit $w$ with zero phase, hence probabilities $1/2$ at each
+endpoint $(0,0,w)$.
+
+The common cubic radical is nevertheless zero.
+The cubic polarization is the alternating form corresponding to
+$w(a_1b_2+a_2b_1)$. The form in the four $a,b$ coordinates is
+nondegenerate. Testing a purported radical vector against two such
+coordinates forces its $w$ component to vanish; testing against $w$
+and an arbitrary $a,b$ direction then forces its remaining components
+to vanish. Thus rank two already strictly extends common-radical
+preprocessing. The next example attains the maximum possible cubic rank.
+\end{example}
+
+\begin{theorem}[A rank-three reduction with no cubic radical]
+\label{thm:rankthree}
+For $a,b\in\F^3$, let $K=\{(a,0)\}$, $\pi(a,b)=b$, and
+\[
+ \begin{aligned}
+ Q_1(a)&=a_1+a_2+a_3+a_2a_3,\\
+ Q_2(a)&=a_2+a_3+a_1a_3,\\
+ Q_3(a)&=a_3+a_1a_2,
+ \end{aligned}
+ \qquad f(a,b)=b^\top Q(a).
+\]
+This pair is balanced, has $R_{\mathcal T}=0$, and admits the rank-three
+cancellation $\tau(a,b)=(a+b,b)$. The quotient has amplitude one at $b=0$.
+\end{theorem}
+\begin{proof}
+With $a$ encoded as $a_1+2a_2+4a_3$, the permutation table of $Q$ is
+$[0,1,3,6,7,4,5,2]$.
+For nonzero $h$, $Q(a+h)\ne Q(a)$, so the sum over $b$ of
+$(-1)^{b^\top(Q(a+h)+Q(a))}$ is zero for each $a$.
+This proves balance.
+Direct expansion gives
+\[
+ f(a+b,b)+f(a,b)
+ =b_1+b_2+b_3+b_1b_2+b_1b_3+b_2b_3+b_1b_2b_3
+ =1+\prod_{i=1}^3(1+b_i).
+\]
+Hence every $b\ne0$ fiber cancels. The fixed set $b=0$ has eight
+positive histories and amplitude $2^{-3}8=1$.
+Theorem~\ref{thm:balanced} has $r=3$, $q=0$, and $t'=d'=b'=0$.
+
+The cubic part is $a_2a_3b_1+a_1a_3b_2+a_1a_2b_3$.
+For a direction $(p,q)$ its quadratic derivative part is
+\[
+ \begin{aligned}
+ &p_2a_3b_1+p_3a_2b_1+q_1a_2a_3\\
+ {}+{}&p_1a_3b_2+p_3a_1b_2+q_2a_1a_3\\
+ {}+{}&p_1a_2b_3+p_2a_1b_3+q_3a_1a_2.
+ \end{aligned}
+\]
+Distinct monomials force all $p_i,q_i$ to vanish if this is zero.
+Thus $R_{\mathcal T}=0$.
+\end{proof}
+The circuit is $H^{\otimes3}R_QH^{\otimes3}|000\rangle$.
+In execution order the reversible block $R_Q$ is
+\[
+ \mathrm{CNOT}_{3\to1},\
+ \mathrm{CNOT}_{2\to3},\
+ \mathrm{Toffoli}_{2,3\to1},\
+ \mathrm{Toffoli}_{1,2\to3},\
+ \mathrm{Toffoli}_{1,3\to2}.
+\]
+Retaining the reversible block gives the phase $b^\top Q(a)$.
+Compilation into $H\,CZ\,H$ and $H\,CCZ\,H$ adds temporary histories;
+local multiplier identities contract them back to this representation.
+The six-variable phase describes the contracted circuit. The raw
+chronological polynomial also includes the temporary histories.
+
+\begin{corollary}[Arbitrarily large examples beyond radical deletion]
+\label{cor:blocks}
+The direct sum of $m$ copies has $t=6m$, $d=3m$, and trivial common cubic
+radical, but admits $m$ successive rank-three affine reductions.
+\end{corollary}
+\begin{proof}
+The cubic polarization is a direct sum with zero radical. Each move acts
+on one block and removes it by Theorem~\ref{thm:balanced}.
+\end{proof}
+Applying all block involutions simultaneously would flip by the parity
+of the number of nonfixed blocks, and need not be sign reversing everywhere.
+The certificate is the sequence.
+
+
+\subsection{A constructible rank-three family}
+
+Can I find the moves in Corollary~\ref{cor:blocks} without knowing
+where the six-variable blocks are? For separated copies, the ANF
+and the endpoint matrix suffice.
+
+\begin{proposition}[Recognition of separated rank-three cores]
+\label{M1:prop:block-finder}
+Suppose a cubic phase, up to a permutation of its coordinates, is a
+sum of $m$ disjoint copies of the phase in
+Theorem~\ref{thm:rankthree}, possibly with an additional phase on disjoint
+spectator coordinates. Suppose also that the endpoint map is independent
+of the three $a$ coordinates of each core. There is a polynomial-time
+procedure that identifies and verifies all $m$ core cancellations and
+removes their $6m$ coordinates. For the product presentation of
+Corollary~\ref{cor:blocks}, it returns the exact terminal amplitude one
+at the zero endpoint, despite a zero-dimensional common cubic radical
+at the initial presentation.
+\end{proposition}
+\begin{proof}
+Form a graph whose vertices are phase coordinates, joining any two that
+occur together in an ANF monomial. No monomial joins a core to the
+spectators or to another core. The nine monomials of the displayed core
+connect all six of its coordinates, so each core is a six-vertex
+connected component. For every component of that size, test its at most
+$6!$ coordinate orderings against the nine-term core and check that the
+three candidate $a$ columns of the endpoint matrix are zero.
+These are polynomial-time coefficient and matrix checks.
+
+For each successful match, supply the shear $a\mapsto a+b$ to the
+general verifier. The local phase identity in
+Theorem~\ref{thm:rankthree} is unchanged by any disjoint spectator
+phase, and the endpoint-column check proves endpoint preservation.
+The fixed set has $b=0$, its phase is independent of $a$, and the
+quotient removes the six core coordinates. Coordinate-axis complements
+leave every remaining core in the same separated form, up to a further
+coordinate permutation. Repeating identifies and removes all $m$
+cores. If a spectator component also matches, it too is a valid
+cancellation and may be removed; this can only add successful moves.
+The amplitude statement for the product family follows by applying
+Theorem~\ref{thm:balanced} to its $m$ rank-three reductions.
+\end{proof}
+
+An invertible affine change of variables can hide these connected
+components. The procedure finds separated cores up to permutation.
+General rank-three discovery remains open.

@@ -1,0 +1,186 @@
+\section{Exact rank discovery and reversible format changes}
+\label{m5:sec:exact}
+
+Return to the rank-one matrix in the introduction. Once I know
+$V(a_0,b_0)\ne0$, I can take $V(:,b_0)$ and $V(a_0,:)/V(a_0,b_0)$
+as its two factors. What if the matrix has higher rank? I can ask
+the same question of the residual. Throughout, I am given the cut.
+Finding a good partition is a different problem.
+
+\begin{theorem}[Exact rank factorization with a rejection minor]
+\label{m5:thm:rank}
+Let $V(a,b)$ be a $J$-atom Gaussian sum on a supplied bipartition. Given
+an integer $R\ge0$, construct an exact rank factorization if $\rank V\le R$,
+or return a nonsingular $(R+1)\times(R+1)$ minor otherwise, in
+$\poly(N,J,R+1)$ bit work. The chosen row and column factors are slices
+of the original input, each with at most $J$ atoms.
+\end{theorem}
+\begin{proof}
+Maintain equal-length row and column index lists $I,K$, with
+$M=V[I,K]$ invertible and size $s$. For $s=0$ the correction below is
+zero. Otherwise form the implicit residual
+\[
+ C=V[:,K],\qquad D=V[I,:],\qquad W=V-CM^{-1}D.
+\]
+Each column of $C$ and row of $D$ is an original $J$-atom slice. Products
+of a column and row live on disjoint variable groups, so $W$ has at most
+$J+s^2J^2$ atoms. Compute $\|W\|_F^2$. If it is zero, the displayed
+factorization is exact, and its invertible minor proves rank exactly $s$.
+
+If the residual is nonzero, prefix-mass descent on the combined $(a,b)$
+address finds $W(a,b)\ne0$ without enumerating addresses. The Schur
+determinant identity gives
+\[
+ \det V[I\cup\{a\},K\cup\{b\}]=\det M\,W(a,b)\ne0.
+\]
+The new row and column were not previously selected, because $W$ vanishes
+on all previously selected rows and columns. Continue until zero residual
+or an invertible minor of order $R+1$ is obtained. The latter certifies
+rank greater than $R$.
+
+Each step rebuilds the residual from the original amplitudes.
+Substituting previous residuals would multiply the list sizes.
+Here both the atom count and the number of mass queries are polynomial
+in the cap and input length. Determinant bounds over $\K$ control the bit
+lengths of pivot inverses even for ill-conditioned minors.
+\end{proof}
+
+\begin{theorem}[Exact conversion to a tensor train]
+\label{m5:thm:exact-tt}
+For a Gaussian sum on $n\ge1$ ordered bits and cap $R\ge1$, a deterministic
+algorithm constructs an exact tensor train with bonds at most $R$, or
+certifies that no such train exists in the supplied order. Work is
+$\poly(N,J,R)$. A rejected cut carries the original-entry minor of
+Theorem~\ref{m5:thm:rank}.
+\end{theorem}
+\begin{proof}
+Handle the zero vector by a zero core, and $n=1$ by its two amplitudes.
+Otherwise apply Theorem~\ref{m5:thm:rank} to every unfolding $V_t$.
+Any rejection excludes bond $R$, because an exact train factors the
+unfolding through its bond. On success, let $I_t,K_t$ be the selected
+prefix and suffix addresses, $s_t$ their common size, and
+$M_t=V_t[I_t,K_t]$. Put $I_0$ equal to the empty prefix and set
+\begin{align*}
+ A_t(z)&=v(I_{t-1},z,K_t)M_t^{-1}\quad(1\le t<n),\\
+ A_n(z)&=v(I_{n-1},z).
+\end{align*}
+The exact cross identity
+$v(p,s)=v(p,K_t)M_t^{-1}v(I_t,s)$ holds for every prefix $p$ and
+suffix $s$. Repeated substitution shows that the product of the first
+$t$ cores is $v(x_1,\ldots,x_t,K_t)M_t^{-1}$. The final core gives
+$v(x)$. Pivot sets at neighboring cuts need not be nested. Every core
+entry uses original point values and inverses of size at most $R$,
+so its bit length is polynomial.
+\end{proof}
+
+\begin{lemma}[Queries and exact recanonicalization for trains]
+\label{m5:lem:train-access}
+An explicit real tensor train of bond $D$ supports exact point, prefix-mass,
+and product-operator quadratic queries in polynomial bit work. Under an
+exact rank cap it supports the same original-minor rank discovery and
+skeleton recanonicalization as above, with polynomial temporary bonds.
+The output core heights are bounded by the actual amplitude heights and
+the rank cap, independently of the input gauge. The input bit lengths
+still count toward the query cost.
+\end{lemma}
+\begin{proof}
+For a product operator $O=\bigotimes_t O_t$, contract the transfer
+matrices
+\[
+ E_t=\sum_{x_t,y_t\in\F}(O_t)_{x_t,y_t}
+             A_t(x_t)\otimes A_t(y_t).
+\]
+Their product gives the quadratic form. Identity operators and one-bit
+diagonal projectors give norms and prefix masses. Point amplitudes are ordinary
+products of the chosen cores. Finite sums of trains have block-direct-sum
+cores. A selected prefix or suffix gives a smaller train, and a product
+of two slices on opposite sides of a cut is their concatenation with a
+bond of one. Thus $V-CM^{-1}D$ in the rank algorithm is a sum of
+polynomially many such trains, with polynomial temporary bonds. The
+same norm test and prefix descent apply.
+
+To rebuild the cores, use the formula in Theorem~\ref{m5:thm:exact-tt}.
+If the actual amplitudes have height at most $B$, the minors and hence
+the new cores have heights polynomial in $B,n,R$. A poor input gauge
+can still increase the cost of the initial transfer contractions.
+\end{proof}
+
+Lami and Collura \cite{m5:lami} use sampling to learn the
+stabilizer group of a matrix product state. For a nonzero real train
+there is already a decision test. Stabilizer R\'enyi entropy of order
+two vanishes exactly on stabilizer states \cite{m5:leone}, and the
+replica contraction of Haug and Piroli \cite[Eq.~(3)]{m5:haug} evaluates
+the required moment. One can test equality before taking logarithms
+by clearing the norm. A real stabilizer vector has a quadratic sign
+on its affine support, up to scale \cite{m5:dehaene}. Tarabunga et
+al.\ \cite{m5:paulimps} give a matrix product representation of the
+Pauli expectations themselves.
+
+I also want the equations of the support, the sign polynomial and
+the scale. To recover them I use one parity condition at a time.
+Its conjunction with a prefix is a sum of two product operators.
+This avoids assuming efficient access to arbitrary affine restrictions
+of a train.
+
+\begin{theorem}[Complete recognition of a Gaussian from a train]
+\label{m5:thm:train-gaussian}
+An explicit real tensor train can be completely recognized as zero or one
+Gaussian and converted on success in polynomial bit work. More generally,
+it suffices to have exact polynomial-work point values, prefix masses,
+prefix masses with one parity condition, and real Hermitian Pauli-string
+quadratic forms, all with polynomial output bit lengths.
+\end{theorem}
+\begin{proof}
+Test total mass and find a support point $a$ by prefix descent. Maintain
+an affine span $a+\operatorname{im}B$ of known support points. Compute a
+basis $d_j$ for its annihilator. The support lies in this span exactly
+when every violation event $d_j\cdot(x+a)=1$ has zero mass. If a
+violation has positive mass, prefix descent with that one condition
+finds a new point and enlarges the span. At most $n$ enlargements and
+polynomially many queries recover its exact affine hull.
+
+As in Theorem~\ref{m5:thm:recognition}, the values at $a$, $a+b_i$,
+and $a+b_i+b_j$ either reject Gaussianity or determine the unique
+candidate phase
+$q(t)=\sum_i f_it_i+\sum_{i<j}m_{ij}t_it_j$ on the hull.
+Take $m$ symmetric with zero diagonal. Solve
+$\ell_i\cdot b_j=m_{ij}$, and define
+\[
+ S_j=(-1)^{d_j\cdot a}Z^{d_j},\qquad
+ T_i=(-1)^{f_i+\ell_i\cdot a}X^{b_i}Z^{\ell_i}.
+\]
+Here $X^b$ translates the binary address and $Z^\ell$ multiplies it by
+$(-1)^{\ell\cdot x}$. Since $\ell_i\cdot b_i=0$, these are real
+Hermitian involutions. Each $d_j$ annihilates every $b_i$, so $S_j$ commutes
+with $T_i$. Symmetry of $m$ gives pairwise commutation of the $T_i$.
+The candidate is fixed by them because its derivative along $b_i$
+is $f_i+\sum_jm_{ij}t_j$. The support constraints confine a common
+fixed vector to the hull, and the translations connect every address
+there to $a$, so their common fixed space is one dimensional.
+
+For each of the $n$ generators $P$, test
+$\langle v,Pv\rangle=\|v\|^2$. This is equivalent to
+$(I-P)v=0$, since
+$\|(I-P)v\|^2=2(\|v\|^2-\langle v,Pv\rangle)$.
+If every test passes, $v$ equals the candidate because their amplitudes
+at $a$ agree. Otherwise the unique candidate fails and Gaussianity is
+excluded. In a train, the parity event is a sum of two diagonal product
+operators. Each generator is itself a product operator. Lemma~\ref{m5:lem:train-access}
+therefore supplies the required queries and bit bounds.
+\end{proof}
+
+\begin{corollary}[A supplied approximate-Gaussian certificate]
+\label{m5:cor:approx-gaussian}
+If $g$ is a normalized Gaussian with the $n$ independent commuting
+generators above, then every unit vector $v$ obeys
+\[
+ 1-|\langle g,v\rangle|^2\le\frac12\sum_{i=1}^n
+       (1-\langle v,P_iv\rangle).
+\]
+\end{corollary}
+\begin{proof}
+In a simultaneous eigenbasis, the indicator of at least one violated
+generator is bounded by the sum of the violation indicators. The projector
+onto the common fixed line is $|g\rangle\langle g|$. Taking expectations
+gives the inequality. The certificate requires the candidate $g$ as input.
+\end{proof}

@@ -1,0 +1,74 @@
+\section{Exact Clifford primitives}\label{m3:sec:primitives}
+
+Two Clifford words can act identically on Pauli labels and differ by
+a global phase. Once we add their amplitudes, that phase matters.
+
+\begin{lemma}[Phase-tracked Clifford amplitude]\label{m3:lem:amplitude}
+Given a Clifford word $O$ in the declared generators and basis addresses $x,y$,
+the scalar $\langle y|O|x\rangle$ is computable exactly in polynomial time in
+the word length and $n$.  It is either zero or has the form
+$2^{a/2}\e^{\ii\pi b/4}$ with integers $a,b$ of polynomial description length.
+Conjugation of a Hermitian Pauli by $O$, multiplication of words, and conversion
+of $R_P(k\pi/4)$ to a phase-tracked Clifford word also have polynomial cost.
+\end{lemma}
+
+\begin{proof}
+Follow the circuit on computational-basis labels.  Each Hadamard introduces a
+new binary output variable and contributes a factor
+$2^{-1/2}(-1)^{uv}$, where $u$ is the previous bit and $v$ the new one.
+At every stage each current wire bit is affine in the variables introduced so
+far.  The gates $X$, controlled-$X$ and swap update these affine expressions.
+The gates $S$, $Z$ and controlled-$Z$ add, respectively, an affine bit, twice an
+affine bit, or twice a product of affine bits to an exponent modulo four.
+If the word has $h$ Hadamards, its specified amplitude is therefore
+\begin{equation}\label{m3:eq:gausspath}
+ \e^{\ii\pi b_0/4}2^{-h/2}
+ \sum_{v\in\F^h:\,Av=t}\ii^{q(v)},\qquad
+ q(v)=c+\sum_j a_jv_j+2\sum_{j<k}b_{jk}v_jv_k\pmod4,
+\end{equation}
+with $a_j,c\in\mathbb Z/4\mathbb Z$ and $b_{jk}\in\F$.
+All data have polynomial size.  Solve $Av=t$ by binary elimination.  In the
+consistent case substitute an affine parametrization of its solution space.
+This preserves the displayed quadratic form: for a parity $L$, its integer
+value modulo four is the sum of its participating bits minus twice all pair
+products.  Terms of degree at least three have coefficients divisible by four.
+A factor $2LL'$ only needs its product modulo two.
+
+It remains to sum an unrestricted quadratic form modulo four.  If a linear
+coefficient $a_j$ is odd, write the part involving $v_j$ as
+$a_jv_j+2v_jL(w)$.  Then
+\[
+ \sum_{v_j\in\F}\ii^{a_jv_j+2v_jL(w)}
+   =(1+\ii^{a_j})\ii^{-a_j L(w)}.
+\]
+The scalar is $\sqrt2\e^{\ii\pi/4}$ for $a_j=1$ and
+$\sqrt2\e^{-\ii\pi/4}$ for $a_j=3$; the remaining exponent is again quadratic.
+If every linear coefficient is even and a cross term is present, select a pair
+and write its sign exponent as
+$uv+uL(w)+vM(w)$.  Direct summation gives
+\[
+ \sum_{u,v\in\F}(-1)^{uv+uL+vM}=2(-1)^{LM}.
+\]
+This eliminates two variables.  With no cross terms, a nonzero even linear
+coefficient makes the sum zero; otherwise each remaining variable contributes
+two.  Every step reduces the variable count and uses polynomial binary or
+modulo-four algebra.  The scalar form in the statement follows.
+
+For conjugation, update binary symplectic labels and their Hermitian sign under
+each generator.  The word's global phase cancels in conjugation but is retained
+for amplitudes.  To synthesize $R_P(k\pi/4)$, absorb the sign of $P$ into $k$,
+map each $X$ axis to $Z$ by $H$ and each $Y$ axis to $Z$ by $S^\dagger$ followed
+by $H$, then use controlled-$X$ gates to map the resulting product of $Z$'s to
+one $Z$ on a pivot.  If this Clifford is $T$, then
+\[
+ R_P(k\pi/4)=T^\dagger R_Z(k\pi/4)T,
+ \qquad R_Z(k\pi/4)=\e^{-\ii k\pi/4}S^k.
+\]
+For $P=\pm I$ only the scalar phase remains.  This also proves the claimed
+phase-tracked word construction.
+\end{proof}
+
+The proof is an elementary implementation of the established Clifford/quadratic
+connection \cite{dehaene}.  Faster tableau and inner-product routines may replace
+it \cite{aaronson}.  We then need to retain each word's global phase.
+

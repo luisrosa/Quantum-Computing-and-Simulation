@@ -1,0 +1,79 @@
+\section{An explicit obstruction to global affine cancellation}
+\label{sec:cv_gold_obstruction}
+
+How much can the choice of coordinates matter? In the next example
+I can read off the output law by summing over one register. Yet in
+the given coordinates I cannot make even one nonidentity affine move.
+
+For a quadratic polynomial $q$, write
+$B_q(x,y)=q(x+y)+q(x)+q(y)+q(0)$ for its alternating polarization.
+The polar rank and radical are the rank and kernel of this form.
+
+\begin{theorem}[An infinite family with no global affine progress]
+\label{thm:cv_gold_no_affine}
+Let $m\ge5$ be odd, let $\mathbb F=\mathbb F_{2^m}$, and write $\operatorname{Tr}(z)=\sum_{j=0}^{m-1}z^{2^j}$ for the field trace.
+Use its nondegenerate pairing $(a,b)\mapsto\operatorname{Tr}(ab)$ to identify two copies of $\mathbb F$ with dual binary vector spaces.
+The phase
+\[
+ f(a,b)=\operatorname{Tr}_{\mathbb F/\mathbb F_2}(ab^3),\qquad
+ K=\mathbb F\times\{0\},\qquad \pi(a,b)=b
+\]
+is balanced and cubic, has trivial common cubic radical, and admits no
+nonidentity endpoint-preserving affine sign-reversing involution.  Its
+normalized endpoint amplitude is nevertheless exactly
+$\mathbf 1_{\{b=0\}}$.
+\end{theorem}
+\begin{proof}
+The full argument is in Appendix~\ref{M1:app:field-proofs}.
+The cube map is a quadratic permutation, and each nonzero scalar component
+has polar rank $m-1$. A necessary component-rank inequality excludes affine
+moves for $m\ge7$; the remaining case $m=5$ is excluded because the cube
+image of a two-dimensional kernel cannot be linear. The same calculation
+shows that the common cubic radical is zero.
+\end{proof}
+
+\begin{corollary}[Degree required for complete polynomial cleanup]
+\label{cor:cv_gold_cleanup_degree}
+In the coordinates of Theorem~\ref{thm:cv_gold_no_affine}, suppose an
+endpoint-preserving polynomial sign-reversing involution has fixed locus
+exactly $\{(a,b):b=0\}$.  If its algebraic degree is $D$, then
+\[
+ D\ge m-2.
+\]
+The bound is attained by the polynomial involution
+\[
+ \tau(a,b)=(a+b^{2^m-4},b),
+\]
+where the power takes value zero at $b=0$.  This map has a polynomial-size
+finite-field arithmetic description.
+\end{corollary}
+\begin{proof}
+Write the map as $\tau(a,b)=(a+h(a,b),b)$.  Its phase difference is
+$\operatorname{Tr}(h(a,b)b^3)$, of binary degree at most $D+2$.  Exact sign
+reversal away from the stated fixed locus forces this difference to equal
+$1+\prod_{i=1}^m(1+b_i)$, whose degree is $m$.  The lower bound follows.
+For the displayed map, the displacement depends only on $b$, so applying
+the map twice gives the identity.  Its fixed locus is exactly $b=0$.
+For $b\ne0$, its phase difference is
+$\operatorname{Tr}(b^{2^m-1})=\operatorname{Tr}(1)=1$.
+Finally
+$2^m-4=\sum_{j=2}^{m-1}2^j$, so $b^{2^m-4}$ is the product of $m-2$
+binary-linear Frobenius maps and has degree at most $m-2$.  The lower bound
+therefore proves equality.  Repeated squaring and field multiplication give
+the asserted succinct arithmetic description; no polynomial bound on its
+expanded algebraic normal form is asserted.
+\end{proof}
+
+\begin{remark}[Dependence on coordinates]
+Set $z=b^3$. The phase becomes $\operatorname{Tr}(az)$, and summing
+$a$ forces $z=0$. Cubing permutes the field, so the unique surviving
+output in the original coordinates is $b=0$. The substitution is
+nonlinear and hence outside the class in
+Theorem~\ref{thm:cv_gold_no_affine}.
+The degree bound also fixes the survivor set, so it says nothing
+about partial cancellation. The inverse-cube example illustrates
+why the distinction matters. Its degree grows linearly with $m$, yet
+repeated squaring gives a short arithmetic circuit regardless of the
+size of the expanded ANF.
+\end{remark}
+
