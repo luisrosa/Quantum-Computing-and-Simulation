@@ -127,3 +127,4 @@ import PvBQP.TripleGap
 import PvBQP.BooleanSearch
 import PvBQP.AffFactor
 import PvBQP.MixedReadout
+import PvBQP.AffWitness

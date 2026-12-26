@@ -148,5 +148,77 @@ theorem readout_margin (M : Bits k) (P : Bits k → Bool) (v a : Bits k)
   · rw [scalar]
     ring
 
+/-- Consecutive-coordinate swap identifies the polar of q with the dot pairing. -/
+def swapPairs (x : Bits k) : Bits k := fun j => ((x j).2, (x j).1)
+
+theorem swap_twice (x : Bits k) : swapPairs (swapPairs x) = x := rfl
+
+/-- For each first direction (a,b,0), test against S and arbitrary
+third directions. Q is the sign of the third difference of P, whose
+radical contains the unused coordinates. The only surviving switch
+term is h times the polar pairing of b with t. -/
+theorem long_space (M a b : Bits k) (Q : Bits k → Bits k → Bits k → ℝ)
+    (rad : ∀ x y z, keep M y = zeroBits → Q x y z = 1) :
+    (∀ z t w (h : Bool), keep M z = zeroBits →
+        Q a z w * (if h then dot (swapPairs b) t else 1) = 1) ↔
+      b = zeroBits := by
+  constructor
+  · intro tests
+    have eq : swapPairs b = zeroBits := by
+      apply separating
+      intro t
+      have hzero : keep M zeroBits = zeroBits := by simp [keep, zeroBits]
+      have test := tests zeroBits t zeroBits true hzero
+      simpa [rad a zeroBits zeroBits hzero] using test
+    exact (swap_twice b).symm.trans (congrArg swapPairs eq)
+  · rintro rfl z t w h hz
+    have sw : swapPairs (zeroBits : Bits k) = zeroBits := rfl
+    simp only [rad a z w hz, sw, dot_swap zeroBits t, dot_zero, ite_self, one_mul]
+
+/-- The actual polar identity on S = R × B. It contains a cross term even
+though P ignores both directions z,u. -/
+theorem polar_on_restricted (M : Bits k) (P : Bits k → Bool) (v : Bits k) (c : Bool)
+    (unused : ∀ x y, keep M x = keep M y → P x = P y)
+    (z t u s : Bits k) (hz : keep M z = zeroBits) (hu : keep M u = zeroBits) :
+    cell P v c (shift z u) (shift t s) * cell P v c zeroBits zeroBits =
+      (dot z s * dot u t) * (cell P v c z t * cell P v c u s) := by
+  have ha : keep M (shift z u) = keep M z := by rw [keep_shift, hu, shift_zero]
+  have hb : keep M zeroBits = keep M u := by rw [hu]; simp [keep, zeroBits]
+  have add (x y w : Bits k) : dot x (shift y w) = dot x y * dot x w := by
+    rw [dot_swap x, dot_shift, dot_swap y x, dot_swap w x]
+  simp only [cell_value, unused (shift z u) z ha, unused zeroBits u hb, dot_zero, dot_shift, add]
+  ring
+
+/-- Any joint reindexing into the six registers preserves the overlap.
+The term equality records the dual pairing and the two constant flips. -/
+abbrev Addresses (k : ℕ) := Bits k × Bits k × Bool × Bool × Bits k × Bits k
+
+def summand (P : Bits k → Bool) (v : Bits k) (p : Addresses k) : ℝ :=
+  term (fun x => sign (P x)) v p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2.1 p.2.2.2.2.2
+
+theorem transport {X : Type} [Fintype X] (P : Bits k → Bool) (v : Bits k)
+    (c d : Bool) (e : X ≃ Addresses k) (w : X → ℝ)
+    (terms : ∀ x, w x = sign c * sign d * summand P v (e x)) :
+    (∑ x, w x) / ((Fintype.card (Bits k) : ℝ)^3 * (2 * Real.sqrt 2)) =
+      sign c * sign d * overlap P v := by
+  have reindex : (∑ x, w x) = sign c * sign d * ∑ p, summand P v p := by
+    rw [← Equiv.sum_comp e (summand P v), mul_sum]
+    exact sum_congr rfl fun x _ => terms x
+  rw [reindex, overlap, ← mul_div_assoc]
+  simp only [Addresses, Fintype.sum_prod_type, summand, contribution]
+
+/-- With a reindexing witness, the recovered sign agrees with the original
+sum, for any ordering of its entries. -/
+theorem transported_readout {X : Type} [Fintype X] (M : Bits k)
+    (P : Bits k → Bool) (v a : Bits k) (c d : Bool)
+    (e : X ≃ Addresses k) (w : X → ℝ)
+    (terms : ∀ x, w x = sign c * sign d * summand P v (e x))
+    (unused : ∀ x y, keep M x = keep M y → P x = P y)
+    (eq : ∀ t, cell P v c a (keep M t) = cell P v c a zeroBits) :
+    1 / 3 < (cell P v c a zeroBits * sign d) *
+      ((∑ x, w x) / ((Fintype.card (Bits k) : ℝ)^3 * (2 * Real.sqrt 2))) := by
+  rw [transport P v c d e w terms]
+  exact readout_margin M P v a c d unused eq
+
 end
 end PvBQP.OneSided
