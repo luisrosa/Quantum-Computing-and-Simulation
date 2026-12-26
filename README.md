@@ -56,7 +56,7 @@ The [statement directory](papers/STATEMENTS.md) links each printed result to its
 
 [Implementations](code/README.md) · [Reproduction guide](REPRODUCING.md) · [Benchmarks](benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
 
-This revision is **QCS-2026.12.26-rc9**. Its [eight PDFs](https://github.com/luisrosa/Quantum-Computing-and-Simulation/tree/2d072dc88d79197577d7be57a27e5ff599e0ec5a/papers) are fixed by commit. For a mathematical claim, cite the individual draft and statement using [BibTeX](papers/CITATIONS.bib). For software, use [CITATION.cff](CITATION.cff) and record the commit you ran.
+This revision is **QCS-2026.12.26-rc10**. Its [eight PDFs](https://github.com/luisrosa/Quantum-Computing-and-Simulation/tree/7710ad24e1b24a1f861106ea86939a7f72b7f11a/papers) are fixed by commit. For a mathematical claim, cite the individual draft and statement using [BibTeX](papers/CITATIONS.bib). For software, use [CITATION.cff](CITATION.cff) and record the commit you ran.
 
 ## Licenses
 
