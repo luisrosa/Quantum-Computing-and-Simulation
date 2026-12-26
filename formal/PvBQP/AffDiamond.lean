@@ -2,7 +2,7 @@ import PvBQP.AffWitness
 
 /-! M1. The two branches of the local diamond are phrased in terms of
 representatives in the original history space. The paper identifies these
-representatives with the affine quotients and proves selector independence. -/
+representatives with the affine quotients. -/
 namespace PvBQP.AffDiamond
 
 open PvBQP.AffRank PvBQP.AffWitness
@@ -84,6 +84,76 @@ theorem diamond (two : ∀ x : V, x+x = 0) (f : V → Bit) (p : V → Y) (v w : 
   · exact Or.inr ⟨sectionRep f p v w (two v) hv (fun x => (swap x).trans ((same x).trans h)),
       sectionRep f p w v (two w) hw (fun x => (same x).trans h)⟩
 
+private theorem separating_bit (f : V → Bit) (K : V → Prop) (sep : Separates f K)
+    (v : V) (hid : K v) (nz : v ≠ 0) :
+    ∃ e, ∀ x, delta e (delta v f) x = 1 := by
+  obtain ⟨e,_,⟨i,hi⟩,mix⟩ := sep (fun _ : Unit => v) (fun _ => hid) ⟨(),nz⟩
+  exact ⟨e,fun x => (mix x i).trans hi⟩
+
+private theorem either_value (a : V → Bit) (e : V) (flip : ∀ x, delta e a x = 1)
+    (x : V) (b : Bit) : a x = b ∨ a (x+e) = b := by
+  have truth : ∀ i j k : Bit, j+i = 1 → i = k ∨ j = k := by decide
+  exact truth (a x) (a (x+e)) b (flip x)
+
+private theorem hit_value (f : V → Bit) (K : V → Prop) (sep : Separates f K)
+    (v : V) (hid : K v) (nz : v ≠ 0) (b : Bit) : ∃ x, delta v f x = b := by
+  obtain ⟨e,flip⟩ := separating_bit f K sep v hid nz
+  rcases either_value _ e flip 0 b with h | h
+  · exact ⟨0,h⟩
+  · exact ⟨0+e,h⟩
+
+/-- The witness for v+w toggles precisely one selector. Use a single
+direction witness to first set the other selector to its requested value. -/
+theorem independent (f : V → Bit) (K : V → Prop) (sep : Separates f K)
+    (v w : V) (hv : K v) (hw : K w) (hs : K (v+w))
+    (nv : v ≠ 0) (nw : w ≠ 0) (ns : v+w ≠ 0) (av : affine (delta v f)) :
+    ∀ a b : Bit, ∃ x, delta v f x = a ∧ delta w f x = b := by
+  intro a b
+  obtain ⟨e,flip⟩ := separating_bit f K sep (v+w) hs ns
+  have link (z : V) : delta v f (z+w) + delta w f z = delta (v+w) f z := by
+    simp only [delta, add_assoc, add_comm w v]
+    rw [← add_assoc (f (z+w)), twice, zero_add]
+  have one (x : V) : delta e (delta v f) 0 + delta e (delta w f) x = 1 := by
+    rw [← constant_cross _ av e (x+w)]
+    calc
+      _ = delta v f (x+e+w) + delta w f (x+e) + (delta v f (x+w) + delta w f x) := by
+        rw [add_right_comm x e w, add_add_add_comm (delta v f (x+w+e))] <;> rfl
+      _ = 1 := by
+        rw [link, link]
+        exact flip x
+  rcases dichotomy (delta e (delta v f) 0) with h | h
+  · have stable (x : V) : delta v f (x+e) = delta v f x :=
+      add_right_cancel (((constant_cross _ av e x).trans h).trans (twice _).symm)
+    have changes (x : V) : delta e (delta w f) x = 1 := by
+      simpa only [h,zero_add] using one x
+    obtain ⟨x,hx⟩ := hit_value f K sep v hv nv a
+    rcases either_value _ e changes x b with hy | hy
+    · exact ⟨x,hx,hy⟩
+    · exact ⟨x+e,(stable x).trans hx,hy⟩
+  · have stable (x : V) : delta w f (x+e) = delta w f x := by
+      have z : delta e (delta w f) x = 0 := by
+        have t := one x
+        rw [h] at t
+        exact add_left_cancel (t.trans (add_zero _).symm)
+      exact add_right_cancel (z.trans (twice _).symm)
+    have changes (x : V) : delta e (delta v f) x = 1 := (constant_cross _ av e x).trans h
+    obtain ⟨x,hx⟩ := hit_value f K sep w hw nw b
+    rcases either_value _ e changes x a with hy | hy
+    · exact ⟨x,hy,hx⟩
+    · exact ⟨x+e,hy,(stable x).trans hx⟩
+
+/-- Local joining for distinct nonzero hidden rank-one directions under
+the simultaneous condition. No independence hypothesis is needed. -/
+theorem separated_diamond (two : ∀ x : V, x+x = 0) (f : V → Bit) (p : V → Y)
+    (sep : Separates f (fun v => ∀ x, p (x+v) = p x)) (v w : V)
+    (hv : ∀ x, p (x+v) = p x) (hw : ∀ x, p (x+w) = p x)
+    (nv : v ≠ 0) (nw : w ≠ 0) (ne : v ≠ w) (av : affine (delta v f)) :
+    (Commute f v w ∧ Commute f w v) ∨
+      (SectionRep f p v w ∧ SectionRep f p w v) := by
+  have hs (x : V) : p (x+(v+w)) = p x := by rw [← add_assoc, hw, hv]
+  have ns : v+w ≠ 0 := fun h => ne (add_right_cancel (h.trans (two w).symm))
+  exact diamond two f p v w hv hw av (independent f _ sep v w hv hw hs nv nw ns av)
+
 /-- A single checkable hypothesis on the presentation yields the flag for
 every valid hidden displacement, including the no-move consequence. -/
 theorem all_moves [Fintype V] (two : ∀ x : V, x+x = 0) (f : V → Bit) (K : V → Prop)
@@ -92,5 +162,7 @@ theorem all_moves [Fintype V] (two : ∀ x : V, x+x = 0) (f : V → Bit) (K : V 
   PvBQP.AffFactor.factor two f h ok (as_witness f K sep h hid)
 
 #print axioms diamond
+#print axioms independent
+#print axioms separated_diamond
 #print axioms all_moves
 end PvBQP.AffDiamond

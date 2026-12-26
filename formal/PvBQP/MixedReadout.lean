@@ -220,5 +220,62 @@ theorem transported_readout {X : Type} [Fintype X] (M : Bits k)
   rw [transport P v c d e w terms]
   exact readout_margin M P v a c d unused eq
 
+abbrev Register (k : ℕ) := Bits k × Bits k × Bool
+
+/-- Group a pair of addresses ((a,b,h),(c,d,i)) in the order of the
+six sums in the evaluation of the overlap. -/
+def reorder (k : ℕ) : (Register k × Register k) ≃ Addresses k where
+  toFun p := (p.1.1, p.2.2.1, p.1.2.2, p.2.2.2, p.1.2.1, p.2.1)
+  invFun p := ((p.1, p.2.2.2.2.1, p.2.2.1), (p.2.2.2.2.2, p.2.1, p.2.2.2.1))
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem right_origin (P : Bits k → Bool) (v : Bits k) :
+    second (fun z => sign (P z)) v zeroBits zeroBits false = 1 := by
+  have sh : shift zeroBits v = v := by
+    funext j
+    simp [shift, plus, zeroBits]
+  have zero : quadratic false (zeroBits : Bits k) = 1 := by simp [quadratic, block, sign]
+  rw [second, sh, ← pow_two, sign_sq, dot_zero, zero, show sign false = 1 from rfl]
+  simp
+
+/-- Apply the certificate in the original two address spaces. The hypotheses
+are only the phase formulas in the two hidden bases, preservation of the
+pairing, invariance on unused bits and the probe observations on F. The
+algorithm uses G only at its zero address. Here F and G are signs. -/
+theorem dual_readout {X Y : Type} [Fintype X] [Fintype Y]
+    (M : Bits k) (P : Bits k → Bool) (v a : Bits k) (c d : Bool)
+    (U : X ≃ Register k) (V : Y ≃ Register k)
+    (F : X → ℝ) (G : Y → ℝ) (K : X → Y → ℝ)
+    (left : ∀ x, F x = sign c *
+      first (fun z => sign (P z)) v (U x).1 (U x).2.1 (U x).2.2)
+    (right : ∀ y, G y = sign d *
+      second (fun z => sign (P z)) v (V y).1 (V y).2.1 (V y).2.2)
+    (dual : ∀ x y, K x y =
+      pairing (U x).1 (U x).2.1 (U x).2.2 (V y).1 (V y).2.1 (V y).2.2)
+    (unused : ∀ x y, keep M x = keep M y → P x = P y)
+    (eq : ∀ t, F (U.symm (a, keep M t, false)) = F (U.symm (a, zeroBits, false))) :
+    1 / 3 < (F (U.symm (a, zeroBits, false)) * G (V.symm (zeroBits, zeroBits, false))) *
+      ((∑ x, ∑ y, F x * K x y * G y) /
+        ((Fintype.card (Bits k) : ℝ)^3 * (2 * Real.sqrt 2))) := by
+  have cf (b : Bits k) : F (U.symm (a, b, false)) = cell P v c a b := by
+    simp only [left, Equiv.apply_symm_apply, cell]
+  have cg : G (V.symm (zeroBits, zeroBits, false)) = sign d := by
+    rw [right, Equiv.apply_symm_apply]
+    exact (congrArg (sign d * ·) (right_origin P v)).trans (mul_one _)
+  let e := (Equiv.prodCongr U V).trans (reorder k)
+  let w (p : X × Y) := F p.1 * K p.1 p.2 * G p.2
+  have terms (p : X × Y) : w p = sign c * sign d * summand P v (e p) := by
+    obtain ⟨x,y⟩ := p
+    have order : summand P v (e (x,y)) = term (fun z => sign (P z)) v
+        (U x).1 (V y).2.1 (U x).2.2 (V y).2.2 (U x).2.1 (V y).1 := rfl
+    dsimp only [w]
+    rw [left, dual, right, order, term]
+    ring
+  simp only [cf] at eq
+  rw [cf, cg]
+  simpa only [Fintype.sum_prod_type, w] using
+    transported_readout M P v a c d e w terms unused eq
+
 end
 end PvBQP.OneSided
