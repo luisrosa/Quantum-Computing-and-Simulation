@@ -43,4 +43,3 @@ theorem small_bias {I : Type} [Fintype I] (w d : I → ℝ) (η : ℝ)
 
 end
 end PvBQP.HiddenEstimate
-

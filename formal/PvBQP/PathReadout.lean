@@ -65,4 +65,3 @@ theorem magnitude {X : Type} [Fintype X] [DecidableEq X]
 
 end
 end PvBQP.PathReadout
-
