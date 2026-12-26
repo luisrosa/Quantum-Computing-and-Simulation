@@ -128,3 +128,4 @@ import PvBQP.BooleanSearch
 import PvBQP.AffFactor
 import PvBQP.MixedReadout
 import PvBQP.AffWitness
+import PvBQP.AffDiamond
