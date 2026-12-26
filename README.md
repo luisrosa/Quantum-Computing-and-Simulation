@@ -44,9 +44,13 @@ In M6 the sign takes one polynomial evaluation given the graph and shift. Under 
 
 ## Evidence and attribution
 
-Luis Fernando Rosario Freytes proposed the starting conjecture and the strategy of applying it to classical emulation. He is the author of the eight research drafts. OpenAI tools assisted with mathematical exploration, formalization, implementation, drafting and literature searches.
+**Research direction.** Luis Fernando Rosario Freytes is the author of the eight papers. He proposed the [physical conjecture](MOTIVATION.md#the-conjecture) that quantum behavior can emerge when a computer, its controls and its detectors can resolve only part of their underlying dynamics. He also proposed turning the question around for classical simulation. Given a quantum experiment, can we design finer classical dynamics that reproduce every record available to the controller? He directed the investigation of which records must be preserved and what they cost to simulate.
 
-The [literature review](literature/README.md) and [public preprint chronology](literature/PREPRINTS.md) document the comparisons. The [attribution record](papers/LITERATURE.md) assigns credit for each numbered statement. The [statement directory](papers/STATEMENTS.md) joins the printed theorem numbers to stable keys, sources, credit and proof scope. The [Lean index](formal/STATEMENTS.md) identifies the parts of each proof checked so far. Formal coverage is partial.
+**Mathematical development and writing.** Working from that direction, OpenAI’s GPT-6.3 Astra developed constructions and proof arguments and drafted much of the text. In [M6](papers/mixed_representation/README.md), for example, Astra developed the sparse elimination argument that controls cancellation between a stabilizer sum and a tensor network. Astra and other OpenAI tools also searched the literature, wrote implementations and tests, and formalized parts of the proofs in Lean. Each paper describes the division of work for its results.
+
+**What has been checked.** The papers take their circuit and measurement rules as inputs. The physical conjecture remains open. The tests cover finite instances. The [Lean index](formal/STATEMENTS.md) lists the steps checked by the proof assistant, their hypotheses and the steps that remain on paper. For example, [M6’s local measurement bound](papers/mixed_representation/local_measurements.tex) has a paper proof and finite tests. Its proof uses the quantitative CCZ bound of [Labib and Russo, Theorem 1, public preprint](https://arxiv.org/abs/2612.22763v1).
+
+The [statement directory](papers/STATEMENTS.md) links each printed result to its source and proof coverage. The [attribution record](papers/LITERATURE.md) distinguishes the results claimed here from prior work, derivations and examples. See the [literature review](literature/README.md) and [public preprint chronology](literature/PREPRINTS.md) for the comparisons.
 
 [Implementations](code/README.md) · [Reproduction guide](REPRODUCING.md) · [Benchmarks](benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
 

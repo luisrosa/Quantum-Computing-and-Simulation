@@ -2,7 +2,7 @@
 
 L. F. Rosario Freytes · Research drafts · 26 December 2026
 
-[Why we study these questions](../MOTIVATION.md) · [Run the two machines](../examples/README.md) · [Citations](CITATIONS.bib) · [Literature and priority](../literature/README.md) · [Reproduction](../REPRODUCING.md)
+[Why we study these questions](../MOTIVATION.md) · [Author and AI contributions](../README.md#evidence-and-attribution) · [Run the two machines](../examples/README.md) · [Citations](CITATIONS.bib) · [Literature and priority](../literature/README.md) · [Reproduction](../REPRODUCING.md)
 
 The same circuit can pose very different problems. A detector might have to produce a sample, a controller might need the probability of its next observation, or we might only want the sign of one expectation. The cost depends on which distinctions the next operation can use.
 

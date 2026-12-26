@@ -1,6 +1,6 @@
 # What we prove and what we use
 
-[Eight papers](README.md) · [Evidence and search methods](../literature/README.md) · [Preprint chronology](../literature/PREPRINTS.md) · [Statement index](../formal/STATEMENTS.md)
+[Eight papers](README.md) · [Author and AI contributions](../README.md#evidence-and-attribution) · [Evidence and search methods](../literature/README.md) · [Preprint chronology](../literature/PREPRINTS.md) · [Statement index](../formal/STATEMENTS.md)
 
 We separate the mathematical result from the particular proof we use to obtain it. For example, earlier work already implies a polynomial decision test for a stabilizer state given tensor cores. The input in M5 can instead be a signed list with cancellations. Computing a train from that list, producing a rank witness when a cap fails, and reconstructing a Gaussian under restricted queries each require their own arguments.
 
