@@ -56,84 +56,88 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Given a sum $v$ of $J$ real binary quadratic phases on affine supports,
-how do I find a low-rank tensor train without evaluating all $2^n$
-amplitudes? I fix the bit order and choose columns of the original
-unfoldings by contracting two or four terms at a time. For exact
-conversion I either construct a train within the rank cap or exhibit
-a nonsingular minor that rules it out. For approximation, suppose the
-best squared rank-$r_t$ error at each cut $t$ is at most $e_t/2$.
-I construct a train with squared error at most $\sum_t e_t$ and bonds
-$O(r_t[1+\max(0,\log(\|v\|^2/e_t))])$ for $v\ne0$. Construction and
-verification take polynomial time in the input length, ranks and
-tolerance bit lengths. I also give an exact circuit algorithm that
-switches between Gaussian sums and tensor trains as the state evolves.
+We convert a sum of $J$ real quadratic signs on binary affine supports
+into a tensor train in a prescribed bit order. To locate pivots after
+cancellation we evaluate the squared mass of entire blocks of the
+residual. We either construct an exact train within a given bond cap
+or return a nonsingular minor that certifies failure. For approximation
+we use four copies of the residual to select columns of the original
+unfoldings. If the best squared rank-$r_t$ error at each cut $t$ is
+at most $e_t/2$, the train has squared error at most $\sum_t e_t$ and,
+for $v\ne0$, bonds $O(r_t[1+\max(0,\log(\|v\|^2/e_t))])$.
+Over a fixed real number field, construction and verification take
+polynomial bit work in the input length, numerical ranks and tolerance
+bit lengths. We also give an exact circuit algorithm that detects when
+to switch between the two representations.
 \end{abstract}
 
 \section{Introduction}
-Suppose I can evaluate any amplitude of a state efficiently. How do I
-find one that is nonzero? Even if I know the state has rank one across
-a cut, I need such an entry to recover its factors by taking a row and
-a column. A table with a single nonzero entry already illustrates the
-problem with point queries alone.
+A matrix with just one nonzero entry has rank one. We can recover
+it from a single row and column, provided we know which ones to use.
+With point queries alone, we may have to inspect every entry to find
+that pivot. A matrix obtained by splitting $n$ binary coordinates
+into a row and a column index has $2^n$ entries.
 
-Consider a sum of real binary Gaussian atoms. Each atom is a constant
-times a quadratic sign on an affine subspace, as in the real stabilizer
-formalism \cite{m5:dehaene,m5:aaronson}. A sum of these atoms is a
-familiar representation for circuit simulation \cite{m5:bravyi}.
-Cancellation can make the support of the sum much smaller than the
-support of any individual term. But I can compute the squared mass of
-the sum on any prefix by expanding the square and evaluating at most
-$J^2$ quadratic Gauss sums. Starting with positive mass, I can fix one
-bit at a time and find a nonzero entry in $n$ steps.
+We study a representation that lets us search entire blocks at once.
+Our input is a sum $v$ of $J$ real binary Gaussian atoms. An atom is a
+constant times a quadratic sign on an affine subspace, as in the real
+stabilizer formalism \cite{m5:dehaene,m5:aaronson}. Such sums arise in
+circuit simulation \cite{m5:bravyi}. Even if two atoms have full support,
+their sum can vanish on half the register. To find a surviving entry
+we compute the squared mass of the \emph{sum} on each successive prefix.
+Expanding the square costs at most $J^2$ quadratic Gauss sums and
+retains every interference term. Starting from positive mass, we fix
+one bit at a time and reach a nonzero amplitude in $n$ steps.
 
-Now fix the order of the bits. At each cut I arrange the amplitudes
-in a matrix, with one row per prefix and one column per suffix. For
-a nonzero tensor the smallest possible bond at that cut equals the
-rank of this matrix \cite{m5:oseledets}. Applying the mass test to
-a residual finds the next pivot. I can then construct the train or
-exhibit a minor that violates a proposed rank bound
+\paragraph{Exact conversion.}
+We fix the bit order. At each cut we arrange $v$ in a matrix with
+prefixes as rows and suffixes as columns. For a nonzero tensor the
+smallest possible bond at this cut equals the matrix rank
+\cite{m5:oseledets}. TT-cross interpolation reconstructs a train from
+suitable rows and columns \cite{m5:ttcross,m5:savostyanov}. For graph
+states, Van den Nest et al.\ \cite{m5:graphtrain} construct tree
+networks at low Schmidt-rank width. Our task is to \emph{find} the
+rows and columns for the whole signed sum. We search successive Schur
+residuals by squared mass. Each pivot enlarges a nonsingular minor of
+the original matrix. We therefore obtain either the train or a short
+certificate that a proposed cap fails in this order
 (Theorem~\ref{m5:thm:exact-tt}).
 
-How much can I save by allowing some error? In
-Example~\ref{m5:ex:rank-separation} with $m=8$ the middle matrix has
-rank $256$, yet keeping just its first diagonal entry gives a rank-one
-approximation with squared error below $1/8$. The issue is which
-column to keep. A nonzero column of the residual might capture
-almost none of its mass. A four-copy
-contraction lets me choose a column that removes a definite fraction
-while the residual exceeds the tolerance and the spectral tail is small.
-I do this independently at each cut. The difficulty is then to
-combine those choices without expanding another Gaussian sum after
-every projection.
+\paragraph{Approximate conversion.}
+A small tail can change the answer dramatically. Consider the two atoms
+\[
+ V(a,b)=\1_{a=b=0}+2^{-m}\1_{a=b},\qquad a,b\in\F^m.
+\]
+At $m=8$ the matrix has rank $256$. Keeping only its first diagonal
+entry gives squared error $255/65536<1/256$. A pivot at any other
+diagonal entry would leave almost all the mass in the residual.
+We need a rule that measures how much a column removes.
 
-Shi, Ruth and Townsend already give the cores from neighboring
-orthonormal bases and bound the squared error by the sum of the
-original unfolding losses \cite[Theorem~3.2, (3.1)--(3.2)]{m5:shi}.
-What if even one of those basis vectors is too large to write down?
-In Theorem~\ref{m5:thm:approx-tt} I keep the addresses of the
-selected columns and compute their overlaps from the Gaussian sum.
-I can check the attained error bound even when I do not know
-the best low-rank error. Running out of columns under a smaller
-budget leaves open whether a better choice would have worked.
+We use the greedy column score of Farahat, Ghodsi and Kamel
+\cite{m5:farahat}, also called a nuclear score \cite{m5:fornace},
+and the mean decrease from randomly pivoted Cholesky \cite{m5:chen}.
+Two- and four-copy Gaussian contractions let us find a column attaining
+at least this mean without scanning the columns. At each step we rebuild
+the residual from original slices, so the list length grows polynomially
+with the number of selected columns.
 
-Can I switch back? If the conversion was exact, I still have the
-same state. I can test whether it has become a single Gaussian again
-and switch representations as the circuit evolves
-(Section~\ref{m5:sec:hybrid}). After an approximate conversion the
-next gate acts on a different state. Figure~\ref{m5:fig:turn} shows
-why I can lose very little norm and still end up far from the state
-I wanted.
+Shi, Ruth and Townsend \cite[Theorem~3.2, (3.1)--(3.2)]{m5:shi}
+assemble a train from adjacent orthonormal bases and bound its squared
+error by the sum of the original unfolding losses. Here a single
+basis vector can have exponentially many entries. We store only column
+addresses and compute all required overlaps in the input field.
+Theorem~\ref{m5:thm:approx-tt} combines the search, assembly and
+verification. The tail promise bounds the work needed to succeed.
+We can verify the attained error bound without knowing the optimal error.
 
-\paragraph{What does the representation buy me?}
-TT-cross interpolation recovers a low-rank tensor from suitable
-rows and columns of its unfoldings \cite{m5:ttcross,m5:savostyanov}.
-For graph states, Van den Nest et al.\ \cite{m5:graphtrain} construct
-tree tensor networks at low Schmidt-rank width. Here I fix the
-order in advance. Even when different atoms cancel, I can search
-the \emph{sum} for the rows and columns I need, and verify a
-proposed approximation without enumerating the amplitudes.
-The costs below include the bit lengths of the coefficients.
+\paragraph{Switching during a circuit.}
+Exact conversion preserves every amplitude. We can therefore test for
+a return to a single Gaussian even while storing a train.
+Section~\ref{m5:sec:hybrid} turns that observation into a circuit
+algorithm that tracks both budgets at every prefix. Approximate conversion
+has a different guarantee. It controls the error on the state used to
+select the columns. Figure~\ref{m5:fig:turn} shows how successive small
+losses on changing states can lead to an almost orthogonal final vector.
 
 \input{papers/gaussian_tensor_trains/sections/01_model_and_queries}
 \input{papers/gaussian_tensor_trains/sections/02_recognition}

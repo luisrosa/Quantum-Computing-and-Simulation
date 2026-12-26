@@ -4,22 +4,22 @@
 
 L. F. Rosario Freytes · Research draft
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Questions for reviewers](REVIEW.md)
+[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Attribution and proof guide](REVIEW.md)
 
-What do I have to keep if I only want one Pauli expectation? Two paths can differ in which rotations split and agree on how many did. Two constraints on the same pair of bits can each allow three values but force an equality when taken together. Figure 1 shows what disappears if I take their affine hulls separately.
+Two constraints on the same pair of bits can each allow three values yet force equality together. We use this observation to simplify a path expansion for one Pauli expectation. Theorem 3.8 either certifies $|E|\le2^{-p}$ or gives the exact answer in $2^{O(e+p)}$ times polynomial bit work. The deficit $e$ is computed from the circuit representation.
 
-## Reading the paper
+## Reading the argument
 
-| Question | Where to look |
+| Result | What we establish |
 |---|---|
-| Where do the signs and coefficients come from? | Theorem 2.1 gives the expansion. Appendix D keeps the Pauli product in gate order. |
-| When can I sum exactly? | Theorem 3.5 counts the linear forms fixed before quadratic summation. |
-| When does an additive tolerance help? | Theorem 3.8 uses the absolute bound after grouping. Its exponent depends on the circuit representation and the requested accuracy. |
-| What changes in Fourier coordinates? | Corollary 4.1 and Theorem 4.3 include the absolute mass of the transformed tables. Appendix C supplies the estimates. |
-| When can those bounds mislead me? | Section 5 compares an even-parity code and a circuit that cancels to the identity. |
-| What if I transform only some arguments? | Appendices A and B track the size, constraints and normalization of the transformed sum. |
+| Theorem 2.1 and Appendix D | The ordered Pauli product fixes the signs, endpoint equation and split indicators. |
+| Theorem 3.2 | We intersect constraints on each common row space before taking their affine hull. Figure 1 shows why the order matters. |
+| Theorems 3.5 and 3.8 | Independent observations bound the magnitude. If that bound fails to certify a small answer, fixing the selected observations leaves exact quadratic sums. |
+| Corollary 4.1 and Theorem 4.3 | We account for both Gauss magnitude and Fourier table masses. Appendix C supplies the independent-block estimate. |
+| Section 5 | An even-parity code and a circuit that cancels to the identity show how strongly the cost depends on the chosen expansion. |
+| Appendices A and B | We track the size, constraints and normalization when only some arguments change under a Fourier transform. |
 
-The input is a Clifford+T gate list, a computational basis input and a signed Hermitian Pauli output. The paper bounds the cost for the representation it constructs. An equivalent circuit or a different expansion can have different costs. The examples compare representations of a selected scalar. They establish no general advantage over other simulators.
+The theorem starts from an explicit Clifford+T circuit, a computational basis input and a signed Hermitian Pauli output. Rewriting the circuit can change the parameters even when the requested expectation stays fixed.
 
 ## Reproducing the draft
 
@@ -45,4 +45,4 @@ In this repository, the existing weighted-sum tests cover the signed-axis implem
 python3 -m unittest discover -s tests/weighted_quadratic -v
 ```
 
-The Python routines start from signed Pauli axes. The elementary-gate conversion and the general partial transforms are mathematical results outside the implemented interface. Small direct comparisons check software behavior on those inputs. They leave the general proofs for review.
+The Python routines start from signed Pauli axes. The elementary-gate conversion and the general partial transforms are mathematical results outside the implemented interface. The tests compare small instances against operator propagation and enumeration.

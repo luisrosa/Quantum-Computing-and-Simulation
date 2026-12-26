@@ -1,8 +1,9 @@
 \section{Grouping constraints and bounding the expectation}\label{wq:sec:multi-profile}
 \subsection{Common observation spaces}
-If two constraints see the same pair of bits, why relax them
-separately? Each can permit three of the four values. Together
-they might permit only two (Figure~\ref{wq:fig:plane}).
+Two rotations can use different pairs of affine forms to describe
+the same plane. We put both pairs in a common basis and include
+their offsets before comparing the allowed values. The equality
+in Figure~\ref{wq:fig:plane} then becomes visible.
 
 Assume the endpoint fiber of Section~\ref{wq:sec:purified} is nonempty. At a given stage of affine refinement, parametrize it by
 \[
@@ -17,9 +18,10 @@ U_j=\operatorname{span}_{\F}\{\bar\alpha_j,\bar\gamma_j\}\le W^*.
 \]
 Its dimension is at most two. Group all indices with exactly the same subspace $U_j=U$, irrespective of their constant terms or which generators describe that subspace. Choose a basis $(u_1,\ldots,u_k)$ of $U$, where $k=\dim U$, and define the surjective observation $L_U:W\to\F^k$ by $L_U(y)=(u_1(y),\ldots,u_k(y))$. Let $D_U\subseteq\F^k$ be the set of observed values satisfying every admissibility constraint in that group.
 \end{definition}
-Computing $D_U$ takes at most four tests of observed values, however
-many events share the same space. I intersect the allowed sets before
-taking their affine hull.
+There are at most four candidate values for $D_U$. For each one
+we check every event in the group. Intersecting the allowed sets
+therefore takes linear work in the group size once we have the
+affine coordinates. We take the affine hull only after intersection.
 
 \begin{figure}[htbp]
 \centering
@@ -115,19 +117,18 @@ For construction, initialize $S=L_{\rm unbal}$. For any remaining plane that mis
 Optimization over other choices of the hitting forms can reduce the width further. The stated bound needs no optimal search. The relevant geometry consists of one-dimensional weight directions and two-dimensional obstruction spaces, not all of the original commutation coordinates.
 
 \subsection{Additive approximation of Pauli expectations}
-When is it worth fixing a basis of $S$? In the previous subsection
-I paid for every assignment to that basis. Here each independent
-observation also bounds the magnitude of the sum. If that bound is
-small enough, I can stop before enumerating any assignments.
+Fixing a basis of $S$ costs one quadratic sum per assignment.
+We first test whether the very same observations certify a small
+value. A successful test saves the entire enumeration.
 
-Retain the grouped representation \eqref{wq:eq:grouped-sum}. Before taking account of the remaining factors, I have $2^d$
+Retain the grouped representation \eqref{wq:eq:grouped-sum}. Before taking account of the remaining factors, we have $2^d$
 assignments, each with common weight $\lambda^{h_0}$. This gives
-the absolute bound $2^d\lambda^{h_0}=2^{d-h_0/2}$. I call the
+the absolute bound $2^d\lambda^{h_0}=2^{d-h_0/2}$. We call the
 following integer the \emph{deficit}
 \[
 e=\max\{0,d-\lfloor h_0/2\rfloor\}.
 \]
-Thus $2^d\lambda^{h_0}\le 2^e$. I refer to $h_0\ge2d$ as the normalized regime, equivalently $e=0$.
+Thus $2^d\lambda^{h_0}\le 2^e$. We refer to $h_0\ge2d$ as the normalized regime, equivalently $e=0$.
 
 A one-dimensional factor subspace is $\operatorname{span}(\ell)$ for some $\ell\in\mathcal L$, with its weight factor from \eqref{wq:eq:grouped-sum}. A two-dimensional factor subspace is $U\in\mathcal U$, with its indicator. A \emph{packing} is a selected family of such factor subspaces whose sum in $W^*$ is direct. Repeated or overlapping subspaces cannot both be selected unless the direct-sum condition holds. Write $S$ for their sum, $t_S=\dim S$, and $\mathcal P_1,\mathcal P_2$ for the selected weight forms and constraint planes respectively.
 

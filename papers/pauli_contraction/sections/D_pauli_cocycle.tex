@@ -1,7 +1,6 @@
 \section{Signed Pauli cocycles and baseline refinements}
 \label{wq:sec:pauli-cocycle}
-Where do the signs in \eqref{wq:eq:phase-explicit} come from?
-I keep the ordered Pauli product until I take its matrix element
+To derive the signs in \eqref{wq:eq:phase-explicit}, we keep the ordered Pauli product until we take its matrix element
 on the input. Each coefficient depends on at most two affine forms,
 but the phase also remembers the order of the rotations.
 
@@ -54,7 +53,7 @@ Q,&PQ=QP,\\
 (Q+iPQ)/\sqrt{2},&PQ=-QP.
 \end{cases}
 \end{equation}
-This is the local backward Pauli transfer in the common frame. I retain the branch record before summing histories that reach equal labels.
+This is the local backward Pauli transfer in the common frame. We retain the branch record before summing histories that reach equal labels.
 
 \begin{definition}[Pauli path and ordered anticommutation pattern]\label{wq:src:07_backward_paths:L56}
 Let $b=(b_1,\ldots,b_m)\in\F^m$ be a branch word. The coordinate $b_j=1$ requests the second term $iP_jQ/\sqrt2$ at rotation $j$; $b_j=0$ requests the unshifted term. During backward propagation the label just before pulling back through rotation $j$ is
@@ -96,7 +95,7 @@ The endpoint condition for a nonzero input contribution is
 \begin{equation}\label{wq:eq:endpoint}
 Ab=u_a .
 \end{equation}
-The aggregate label determines this condition. I must still check which branch words producing the label are admissible.
+The aggregate label determines this condition. We must still check which branch words producing the label are admissible.
 
 \begin{definition}[Affine space of endpoint-compatible paths]\label{wq:src:07_backward_paths:L98}
 Let $K=\ker A$ and let $\mathcal F=\{b:Ab=u_a\}$. If $\mathcal F\ne\varnothing$, choose any solution $b_0$; then $\mathcal F=b_0+K$. This affine space retains all candidate branch words, including inadmissible ones. It is a binary affine solution space, not a nonnegative integer basis-multiset fiber.
@@ -128,7 +127,7 @@ By Proposition~\ref{wq:prop:branch-admissibility}, every admissible word has its
 Every individual surviving path is Hermitian after incorporating its phase factor, so the full scalar is real. It is nevertheless convenient to compute the sums in complex exact arithmetic.
 
 \subsection{Polarization of the Pauli phase}
-I retain the ordered rotation normal form, axis labels $(u_j,z_j)$, phase exponents $\eta_j$, affine pattern $c(b)=s+Cb$ and endpoint map $A$ of Section~\ref{wq:sec:purified}. Write $Z_*=(z_1,\ldots,z_m)$ for the matrix of $Z$ parts, so $A=(u_1,\ldots,u_m)$ and both have $n$ rows. The polynomial $Q(b)$ is given by \eqref{wq:eq:phase-explicit}; this is the phase of the signed ordered product, including the basis input. The resulting scalar formula is \eqref{wq:eq:expectation}.
+We retain the ordered rotation normal form, axis labels $(u_j,z_j)$, phase exponents $\eta_j$, affine pattern $c(b)=s+Cb$ and endpoint map $A$ of Section~\ref{wq:sec:purified}. Write $Z_*=(z_1,\ldots,z_m)$ for the matrix of $Z$ parts, so $A=(u_1,\ldots,u_m)$ and both have $n$ rows. The polynomial $Q(b)$ is given by \eqref{wq:eq:phase-explicit}; this is the phase of the signed ordered product, including the basis input. The resulting scalar formula is \eqref{wq:eq:expectation}.
 The shared circuit origin couples the quadratic phase to the ordered anticommutation matrix. An arbitrary weighted quadratic sum need not satisfy this relation.
 
 \begin{theorem}[Coupled polarization and admissibility identity]\label{wq:thm:coupled}

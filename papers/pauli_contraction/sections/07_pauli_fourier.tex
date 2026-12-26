@@ -1,7 +1,6 @@
 \section{The same expectation in Fourier coordinates}\label{wq:sec:pauli-dual}
 \subsection{Grouped factors and their Fourier norms}
-What does the same Pauli expectation cost in Fourier coordinates?
-Start with the grouped sum~\eqref{wq:eq:grouped-sum} from
+We transform the grouped sum~\eqref{wq:eq:grouped-sum} from
 Section~\ref{wq:sec:multi-profile}. Recall that $W=\F^d$,
 $\lambda=2^{-1/2}$ and $h_0$ counts the constant attenuation.
 The unbalanced forms $\ell\in\mathcal L$ have multiplicities
@@ -13,7 +12,7 @@ E=\lambda^{h_0}\sum_{y\in W}i^{F(y)}
 \prod_{U\in\mathcal U}I_U(L_Uy).
 \end{equation}
 The addition inside the unary exponent is binary, represented by
-zero or one. I transform the grouped factors directly. The quantity
+zero or one. The quantity
 to compare with the earlier bound is the absolute mass after
 including the Gauss sum and the new tables.
 
@@ -48,12 +47,14 @@ where $N$ is the explicit circuit size. An inconsistent radical equation gives e
 The preceding calculation identifies the exact absolute prefactor and the lower bound on the minimum parity probability. Apply Appendix~\ref{pc:app:product}. To obtain $e_D$ without computing logarithms, square the prefactor and compare the rational number $2^{2d-h_0-\rank B_F}(3/2)^{2s_2}$ with powers of four. Its numerator and denominator have polynomial bit length. The input to the independent-block calculation is constructible in polynomial time by affine restriction, binary elimination, and evaluation of a quadratic Gauss sum. The latter has an elementary polynomial algorithm: eliminate a variable in $F(z,y)=az+2z\ell(y)+f(y)$. For even $a$ the sum over $z$ imposes the linear equation $\ell(y)=a/2\bmod2$ and gives a factor two; for odd $a$ it gives $(1+i^a)i^{-a\ell(y)}$. Affine substitution preserves the phase class and at least one variable disappears per step.
 \end{proof}
 The prefactor includes incompatible Fourier words. Appendix~\ref{pc:app:compatibility}
-can reduce the bound by accounting for their exclusion. I can compare
+can reduce the bound by accounting for their exclusion. We can compare
 this estimate with the primal deficit $e=\max(0,\lceil d-h_0/2\rceil)$
 before summing any histories.
 
 \subsection{Local phase reparameterization and nondegenerate normal form}
-How much can I change the bound by moving phases between factors? For a binary form $\ell$ in a factor's observation space, the exact identity
+A local phase can raise the rank of the quadratic form. We need to
+compare the resulting decrease in the Gauss magnitude with the
+increase in absolute Fourier mass. For a binary form $\ell$ in a factor's observation space, the exact identity
 \[
 i^{F(y)}g(Ly)
 =i^{F(y)+\ell(y)}\,i^{-\ell(y)}g(Ly)
@@ -90,8 +91,7 @@ The collective phase rank increases by $t$, reducing the logarithmic Gauss-sum p
 
 All coefficient factors are invariant along $R'$. The restriction of $F'-F'(0)$ to its radical is an additive character. If this is nontrivial on $R'$, translating by that direction cancels the target. Otherwise $F'$ descends to $W/R'$ with nondegenerate polarization, as do all coefficient observations. Summation over $R'$ multiplies the scalar by $2^{\dim R'}$. The quantity $d-\rank B_{F'}/2$ decreases by $\dim R'$ under the quotient, exactly compensated by that scalar factor. Thus the Fourier absolute-sum bound does not increase at the quotient step. All steps are polynomial-time binary arithmetic and table operations.
 \end{proof}
-After this procedure the representation is either zero or has a nondegenerate phase and no linear radical constraints in its full Fourier dual. Different choices can lead to different forms. I make no
-optimality claim for the resulting bound. The squared prefactor of the transformed representation is a product of rational powers of two, rational factors $1+2^{-a_\ell}$, and factors in the fixed field $\mathbb Q(\sqrt5)$ from the plane masses; a logarithmic upper bound can therefore be certified by exact arithmetic of polynomial bit length. Appendix~\ref{pc:app:product} applies with $e_D'=\max(0,\lceil\mathfrak B'\rceil)$.
+After this procedure the representation is either zero or has a nondegenerate phase and no linear radical constraints in its full Fourier dual. The bound holds for every sequence of the prescribed rank increases. The squared prefactor of the transformed representation is a product of rational powers of two, rational factors $1+2^{-a_\ell}$, and factors in the fixed field $\mathbb Q(\sqrt5)$ from the plane masses; a logarithmic upper bound can therefore be certified by exact arithmetic of polynomial bit length. Appendix~\ref{pc:app:product} applies with $e_D'=\max(0,\lceil\mathfrak B'\rceil)$.
 
 \begin{corollary}[Dual phase coupling in the nondegenerate form]\label{wq:cor:dual-polar}
 If $B$ is invertible and $J:\Xi\to W^*$ is the aggregated Fourier observation map, the dual phase has polarization
@@ -103,7 +103,7 @@ Its radical is $J^{-1}(S\cap S^{\perp_{B^{-1}}})$, where $S=\im J$ and orthogona
 \begin{proof}
 Every twist $J\xi$ has lift $v=B^{-1}J\xi$. The translation identity above gives the dual phase $-f(B^{-1}J\xi)$, whose polarization is the stated pullback (negation is trivial modulo two). The radical is the set of vectors pairing trivially with every $J\zeta$. Surjectivity and nondegeneracy give the last claim.
 \end{proof}
-The pairings of observation directions under $B^{-1}$ tell me
+The pairings of observation directions under $B^{-1}$ tell us
 which Fourier factors interact after redistribution. This gives
 the coupling matrix for Appendix~\ref{pc:app:product}.
 The example in Proposition~\ref{prop:gauge-barrier} shows a limit

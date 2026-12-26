@@ -1,17 +1,17 @@
 \section{Closed quadratic preprocessing}\label{m4:sec:closed}
-Before expanding a single test, what can I eliminate by linear
-algebra? Replacing the tests by any basis of their span preserves
-the common zero set. I first find every combination in this span
-whose quadratic part vanishes. A constant one certifies emptiness.
-Otherwise I solve the affine equations, substitute an injective
-affine parametrization and repeat. Each nontrivial restriction
-lowers the dimension. I call this \emph{affine saturation}.
+Linear algebra can remove variables before we expand any
+constraint. Replacing the tests by any basis of their span
+preserves the common zero set. We first compute a basis of the
+combinations whose quadratic part vanishes. If their span contains
+the constant one, the system is inconsistent. Otherwise we solve
+these affine equations, substitute an injective affine parametrization
+and repeat. Each nontrivial restriction lowers the dimension.
+We call this procedure \emph{affine saturation}.
 
-There is a second place to look. Along a direction in the radical
-of every polarization, both the tests and the phase vary at most
-linearly. I can sum those directions while keeping the remaining
-problem quadratic.
-
+A second reduction sums over directions in the common radical of
+all polarizations. Along those directions the tests and the phase
+vary linearly up to constants. Their slopes determine both the
+surviving constraints and the normalization.
 \begin{theorem}[Quadratic closure under joint-radical elimination]\label{thm:constraint-joint}
 Let
 \[

@@ -1,6 +1,6 @@
 # Quantum Computing and Simulation
 
-**When can I compute one observable without finding a small description of the state?**
+**When can we compute one observable without finding a small description of the state?**
 
 For a concrete example, start with [M6, Proposition 3](papers/mixed_representation/main.pdf). On a specified family of cubic phases, evaluating a single Boolean polynomial at a known point gives the sign of a quantum overlap. Yet approximating the state to fixed error in the paper’s model can require exponentially many resources. The two parts of the approximation can even cancel each other. The lower bound has to handle that cancellation.
 
@@ -34,7 +34,7 @@ See the [implementations](code/README.md), [small benchmarks](benchmarks/README.
 
 ## Evidence and attribution
 
-These are research drafts. The [priority review](literature/README.md) identifies earlier results, deductions from them and narrower claims for outside review. The [statement index](formal/STATEMENTS.md) links paper statements to specific declarations and records hypotheses and outstanding steps. A checked lemma can cover just one part of a paper proof.
+These are research drafts. The [attribution record](papers/LITERATURE.md) distinguishes established results, derivations, contributions and examples for every numbered statement. The [statement index](formal/STATEMENTS.md) links paper statements to specific declarations and records hypotheses and outstanding steps. A checked lemma can cover just one part of a paper proof.
 
 OpenAI tools assisted with mathematical exploration, drafting, implementation, formalization and literature searches. Corrections, independent replications and earlier references are welcome. [How to contribute](CONTRIBUTING.md)
 

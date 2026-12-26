@@ -1,24 +1,27 @@
 \section{Collective low-rank extraction and approximate trains}
 \label{m5:sec:approximation}
 
-\subsection{Which column should I keep?}
-For exact conversion any nonzero pivot made progress. Here I want
-to know how much of the matrix I can account for by projecting
-onto the line spanned by a column. A column can be small and
-still point in a direction shared by many other columns.
+\subsection{Finding a column that removes enough mass}
+Every nonzero residual pivot enlarges an exact skeleton. For approximation
+we need to measure progress. A short column may point in a direction
+shared by many others, so we measure the mass removed by projecting
+the \emph{whole matrix} onto the column.
 
 For a real Gaussian-sum matrix $V$, put $A=VV^\top$, $T=\tr A$,
 and $P=\tr(A^2)$. If $c_b=V[:,b]$, write
 $m_b=\|c_b\|^2$ and $q_b=c_b^\top Ac_b$.
 
 With $K=V^\top V$, the ratio $q_b/m_b=(K^2)_{bb}/K_{bb}$
-for a nonzero column is the one-column nuclear score of Fornace and
-Lindsey \cite[Section~1.2.6]{m5:fornace}. I do not need a maximizer.
-The ratio $P/T$ also occurs in randomly pivoted Cholesky.
-Applied to $V^\top V$, the expected residual formula of Chen et
-al.\ \cite[Eq.~(5.3)]{m5:chen} gives this decrease in trace in
-expectation. Here I want to \emph{find} a column attaining at least
-the mean without listing the diagonal of $V^\top V$.
+for a nonzero column is the greedy Nystr\"om criterion of Farahat,
+Ghodsi and Kamel \cite[Eq.~(17)]{m5:farahat}, called a nuclear score
+by Fornace and Lindsey \cite[Section~3.1, (13)--(15)]{m5:fornace}.
+Those algorithms maximize the score. We need only a column at least
+as good as the weighted mean. Indeed, sampling $b$
+with probability $m_b/T$ gives expected decrease $P/T$, the trace
+decrease in randomly pivoted Cholesky applied to $K$
+\cite[Eq.~(5.3)]{m5:chen}. We implement the method of conditional
+expectations with a pair of prefix sums. Even the diagonal of $K$
+can remain implicit.
 
 \begin{lemma}[Conditional purity search]
 \label{m5:lem:purity}
@@ -76,8 +79,9 @@ Apply Lemma~\ref{m5:lem:purity} to $W$. Its selected residual column
 is nonzero and orthogonal to the old span. Adding the corresponding
 original column to $C$ captures that same new direction. Therefore
 $T_{W,\mathrm{new}}\le(1-1/(4r))T_W$.
-The displayed step bound follows from geometric decrease and
-$1-u\le e^{-u}$. An integer implementation may use the larger cap
+After $s$ such steps the squared residual is at most
+$T\exp(-s/(4r))$. This gives the stated bound, with $\log$ denoting
+the natural logarithm. An integer implementation may use the larger cap
 $4r\lceil\log_2(T/e)\rceil+1$, found by exact comparisons with powers
 of two. The exact residual test stops as soon as $T_W\le e$.
 
@@ -94,15 +98,16 @@ bit length by minor bounds. The logarithm $\log(T/e)$ is bounded by
 polynomial input and tolerance bit lengths in the fixed field. There is
 no need to expand the previous residual.
 
-The algorithm never computes singular values. The spectral assumption
-only bounds the number of iterations. The selected columns, their Gram
+We use singular values only to bound the number of iterations. The selected columns, their Gram
 matrix and the attained residual suffice to check the result.
 \end{proof}
 
-\subsection{What happens when I combine the cuts?}
-I chose each column space by looking at the original tensor. Once
-I project at one cut, the next projector sees a different vector.
-Can I still use the errors I measured on the original tensor?
+\subsection{Combining the cuts}
+We select each column space using the original tensor. Applying the
+first projection changes the input to every later projection. The
+following form of the quantum union bound \cite{m5:gao,m5:odonnell}
+keeps all losses on the same original vector. We include the short
+argument to make the normalization explicit.
 
 \begin{lemma}[Projection-chain error]
 \label{m5:lem:projection-chain}
@@ -129,15 +134,13 @@ Complete the square. Nonnegativity of the left side also gives
 $\eta\le4S$, with the zero case immediate.
 \end{proof}
 
-Which losses enter this estimate? The sum $S$ tests every projector
-on $v$, as in quantum union bounds \cite{m5:gao,m5:odonnell}. Testing
-it on $x_{i-1}$ instead gives $\eta$ after summation. In
-Section~\ref{m5:sec:scope}, $\eta$ tends to zero while the final
-squared error tends to two.
+The quantity $S$ tests each projector on $v$. Testing it on $x_{i-1}$
+instead gives $\eta$ after summation. Section~\ref{m5:sec:scope} gives
+a sequence with $\eta$ tending to zero and squared error tending to two.
 
 \subsection{Constructing the train from adjacent overlaps}
 In the construction of Shi, Ruth and Townsend \cite[Eq.~(3.1)]{m5:shi}
-the adjacent bases have orthonormal columns. I keep the selected
+the adjacent bases have orthonormal columns. We keep the selected
 columns in their original coordinates. The Gram inverses in the
 proof account for that choice and keep the cores in $\K$.
 
@@ -185,7 +188,7 @@ all final rank bounds. Lemma~\ref{m5:lem:projection-chain}, in the
 actual descending order, proves the error bound. Projection is contractive,
 so the norm bound follows as well.
 
-How do we write down the cores without expanding the projected state?
+To write the cores we need only overlaps between adjacent cuts.
 For $2\le t<n$ and $z\in\F$ define
 \[
  K_t(z)_{ij}=\sum_{a\in\F^{t-1}}
@@ -246,5 +249,7 @@ applies. At $m=8$ and $\varepsilon=1/8$, the exact middle rank is $256$
 while the stated approximate regime uses target rank one.
 \end{example}
 
-The original two atoms already allow efficient scalar readout. The
-separation here is between exact and approximate bond dimensions.
+The example separates exact and approximate bond dimensions. Its two
+atoms also make a selected parity easy to compute directly. The next
+section quantifies what we retain about such measurements when we use
+an approximate train.

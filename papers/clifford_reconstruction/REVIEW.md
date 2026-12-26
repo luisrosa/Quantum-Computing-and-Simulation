@@ -4,7 +4,7 @@
 
 [Manuscript](main.pdf) · [Source](main.tex) · [Reproduction](README.md)
 
-**Where the contribution lies.** I would present Theorem 2.2 as a synthesis. Rotation folding, Taylor expansion about Clifford points and interpolation from distinct samples all have close precedents. The question here is whether a supplied circuit can produce enough certified data for a given error budget once failed evaluations and precision count. A useful comparison has to include both sample production and reconstruction.
+**Theorem 2.2 combines sample production and verification.** We count the cost of producing every attempted value and derivative, including failures. We certify the final error on the actual surviving data. We credit rotation folding, Taylor expansion at Clifford points, trigonometric interpolation and inverse Vandermonde bounds to their established sources.
 
 ## Exact main theorem and input
 
@@ -39,21 +39,28 @@ For `D>0` and `r=0`, Theorem 5.5 uses any `d` distinct structurally successful g
 
 ## Closest primary comparisons
 
-| Primary result | Established input/output | Difference to assess |
+| Primary result | Established input/output | Attribution in this paper |
 |---|---|---|
 | [Dehaene and De Moor, Clifford quadratic representations](https://arxiv.org/abs/quant-ph/0304125) and [Aaronson and Gottesman, stabilizer simulation](https://arxiv.org/abs/quant-ph/0406196) | Efficient exact Clifford/stabilizer primitives | The fold must track global Clifford-word phases because they contribute to the summed expectation. |
-| [Amy and Gheorghiu, rotation folding](https://arxiv.org/pdf/1912.06070#page=8) | Clifford conjugation and merging of rotations | Theorem 3.1 keeps a chosen Clifford target, its global phase and explicit residual terms. Compare after ordinary merging. |
+| [Amy and Gheorghiu, rotation folding](https://arxiv.org/pdf/1912.06070#page=8) | Clifford conjugation and merging of rotations | Theorem 3.1 specializes this operation to a chosen Clifford term of a propagated observable, keeping the phase and residual angles. |
 | [Begušić, Hejazi and Chan](https://doi.org/10.1063/5.0269149) | Truncated Heisenberg Pauli expansions for expectation values | The evaluator returns the complete requested derivative list within the error budget or erases the entire node. |
 | [Meyer et al., p. 3](https://arxiv.org/pdf/2507.06344#page=3) | Taylor coefficients at Clifford points for local approximation | Theorem 4.1 also allows capped non-Clifford residuals. Section 5 uses the derivatives for reconstruction across nodes. |
 | [Wierichs et al., §3.1](https://arxiv.org/pdf/2107.12390#page=5) | A degree-`D` response is determined by any `2D+1` distinct values in one period | Theorem 5.5 charges precision for an arbitrary successful subset of a finite grid. Exact identifiability is already known. |
 | [Simon et al.](https://doi.org/10.1137/23M1609543) | Trigonometric interpolation from black-box circuit evaluations | Theorem 2.2 includes the supplied circuit and the cost of every attempted evaluation. |
-| [Berrut and Welscher](https://doi.org/10.1016/j.acha.2007.01.004) | Trigonometric Hermite interpolation with equidistant values and slopes | Theorem 5.3 allows higher derivatives and missing whole nodes under a sufficient conditioning bound. |
+| [Berrut and Welscher](https://doi.org/10.1016/j.acha.2007.01.004) | Trigonometric Hermite interpolation with equidistant values and slopes | We specialize the classical sampling argument to finite circuit data. |
+| [Poghosyan](https://arar.sci.am/Content/46387/file_0.pdf), [Del Prete](https://arxiv.org/abs/0811.0149), [Brianzi and Del Prete](https://arxiv.org/abs/1009.2028) | Higher equal derivative orders on equidistant grids and missing-sample theory for band-limited functions on the line | We bound the effect of removing entire nodes on a finite periodic grid. |
+| [Gautschi, Theorem 1](https://www.cs.purdue.edu/homes/wxg/selected_works/section_01/016.pdf#page=3) | Inverse Vandermonde row norm via separated nodes | The alias-class bound in Theorem 5.3 and chord estimate in Theorem 5.5 specialize this classical inequality. |
 
-## Strongest example
+## Scope of the example
 
 Example 6.1 has an unbounded displayed non-Clifford gate count but effective degree two and relative defect at most one. Perturbing `t` paired angles gives defect at most `2t+1` while retaining degree two. The existing benchmark includes 65 qubits and certified rational intervals without a dense state representation.
 
-These examples also have elementary symbolic solutions. Their role is to test the relative-fold mechanism and its charged work, rather than establish a performance separation from an existing simulator. The raw-angle incidence proposition bounds only the declared raw-gate anchoring strategy; it does not bound every equivalent circuit or deformation.
+These examples also have elementary symbolic solutions. They test the cost accounting for relative folding. The raw-angle incidence bound concerns individual rotations in the displayed circuit.
+
+Two observations limit the sample-count claim.
+
+- Integer slopes imply $E(\theta+\pi)=E(\theta)$. Rescaling to $E(\phi/2)$ permits three values for this degree-two response. The rescaled sample points can have different evaluation costs.
+- If $b\ge1$, the Hermite condition implies $M\ge2bd$. Hence the surviving values alone meet the stable value-only test. The general derivative bound saves locations on complete grids.
 
 ## Reproduction
 
@@ -65,13 +72,4 @@ python3 code/clifford_reconstruction/demo.py --pairs 8 --order 1
 python3 papers/build.py clifford_reconstruction
 ```
 
-The twelve groups compare exact Clifford primitives and jets with independent finite or high-precision dense calculations, check erasures and degree zero, and reverify serialized rational certificates. The runtime uses the standard library; `mpmath` is confined to the independent dense oracle.
-
-A useful benchmark would simplify the same circuit first, then compare against Pauli propagation or a stabilizer simulator for the same observable and target error. Include failed evaluations, retries and precision. The theorem takes the deformation and resource parameters as supplied. Finding enough affordable nodes for a general circuit remains open.
-
-## Proof questions
-
-1. Are distinct grid denominators bounded below before inversion, with all products, rational bit lengths, and weight-construction precision charged?
-2. Does the success premise concern structural defect caps, while numerical and term caps may still erase nodes?
-3. Does the common certificate use global boundedness of the deformation and the correct transformed real derivatives?
-4. Are stable fixed-noise reconstruction and arbitrary-node bit-precision reconstruction kept distinct?
+The tests compare exact Clifford primitives and derivatives with independent dense calculations. They also check erasures, degree zero and serialized rational certificates. Only the independent dense oracle uses `mpmath`. The theorem takes the deformation and cap as inputs. It charges failed attempts and higher-precision retries whenever they occur.

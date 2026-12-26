@@ -1,10 +1,10 @@
 \section{Complete output laws from quadratic history fibers}\label{m4:sec:laws}
 
-Suppose a measurement gives $000$ half the time. The other half
-is split equally among $100,101,110,111$. How many fair bits do I
-need to sample this law exactly? I can give four of the eight
-three-bit strings to $000$ and one to each of the other outcomes.
-Two fair bits could never produce an event of probability $1/8$.
+Consider a measurement that gives $000$ half the time and splits
+the remaining probability equally among $100,101,110,111$.
+We can assign four three-bit strings to $000$ and one to each
+other outcome. Two fair bits cannot produce an event of
+probability $1/8$, so three bits are optimal.
 
 \begin{figure}[htbp]
 \centering
@@ -30,11 +30,11 @@ phase that produces this law.}
 \label{m4:fig:tickets}
 \end{figure}
 
-The issue for a large register is how to assign tickets without
-listing all the outputs. At each step I only need the mass of an
-output prefix. A prefix is an affine event, exactly the kind of
-query in Corollary~\ref{m4:open:queries}. Where do the quadratic
-tests come from?
+For a large register we must assign tickets without listing
+the outcomes. A prefix of the output specifies an affine event,
+so its probability is exactly the query handled by
+Corollary~\ref{m4:open:queries}. We now derive the quadratic
+tests whose common zeros determine these probabilities.
 
 \subsection{Input, polarization, and squared-fiber masses}
 \label{m4:law:setup}
@@ -64,12 +64,12 @@ Expanding the square in \eqref{m4:law:amplitude} and writing the
 two hidden histories as $k,k+h$ shows that the sum of the left
 side over $h$ equals $\sum_z p(z)$. Hence balance is sufficient.
 For a unitary circuit, the squared amplitudes already sum to one.
-The sampler uses only the total mass, so I need no separate
+The sampler uses only the total mass, so we need no separate
 assumption on translated histories.
 
 Write $q_z(k)=f(k,z)+f(0,z)$, so $q_z(0)=0$, and let $B(z)$
 be its polarization matrix on $K$. Each hidden quadratic coefficient
-is affine in $z$. I call this family of alternating matrices a pencil.
+is affine in $z$. We call this family of alternating matrices a pencil.
 Its radical is $\operatorname{rad}B(z)=\ker B(z)$.
 
 \begin{lemma}[Quadratic-fiber masses]\label{m4:law:fiber}
@@ -132,7 +132,7 @@ parity-weighted-event queries. On unit total mass it returns a probability
 law; otherwise it reports a normalization failure for the sampling interface.  Its construction work is
 \begin{equation}\label{m4:law:construction-work}
  \operatorname{poly}(N)\left(2^s+
-                   \sum_j2^{2c_j+O(1)}\right),
+                   \sum_j2^{c_j+O(1)}\right),
 \end{equation}
 and each subsequent query costs
 \begin{equation}\label{m4:law:query-work}
@@ -157,7 +157,7 @@ This supplies an exact symbolic indicator in the local coordinates.
 If the defect is not supplied, successive capped core searches terminate
 at the minimum defect because the zero core is available by the full
 polarization-space dimension.  Summing the bounds of the earlier
-searches is a geometric sum of order $2^{2c_j+O(1)}$.
+searches is a geometric sum of order $2^{c_j+O(1)}$.
 
 For an affine endpoint event, pull every equation back through the
 retained affine embedding.  An endpoint parity also pulls back to
@@ -179,11 +179,11 @@ hidden in the arithmetic.  Multiple adaptive queries reuse the same
 constructed data and pay their individual displayed costs.
 \end{proof}
 
-I can choose the method separately on each slice. For a
+We can choose the method separately on each slice. For a
 test-polarization space of dimension $a_j$, direct expansion gives
 $2^{a_j}$ terms and avoids the core search. The implementation
 uses a common cap $C$ when searching for cores. Its worst-case
-search cost per attempted slice is $2^{2C+O(1)}\poly(N)$ even
+search cost per attempted slice is $2^{C+O(1)}\poly(N)$ even
 if it finds a better core.
 
 \begin{corollary}[Explicit affine-cell law at zero defect]
@@ -220,9 +220,10 @@ For sampling, sample $z$ and compute $y_0+Az$.
 \subsection{Exact sampling and the optimal bounded fair-bit budget}
 \label{m4:law:sampling}
 
-I use the usual sequential sampling from prefix masses, reviewed
-in~\cite{bgl}. Here the point probabilities are dyadic. This lets
-me ask a more specific question about the number of fair bits.
+We use standard sequential sampling from prefix masses~\cite{bgl}.
+The dyadic weights allow one initial random integer to drive
+the entire sequence. For the binary decision-tree formulation
+see~\cite[Theorem~2.1 and Example~2.2]{saad}.
 
 \begin{theorem}[Bounded-work exact sampling]
 \label{m4:law:sampler}
@@ -256,10 +257,10 @@ of two, the conditional distribution can be non-dyadic and a
 uniformly bounded fair-bit guarantee is not claimed.
 \end{proof}
 
-The three bits in Figure~\ref{m4:fig:tickets} were necessary
-because some outputs got a single ticket. If every output gets an
-even number, I can divide every count by two. How many times can
-I do this?
+In Figure~\ref{m4:fig:tickets} some outputs receive a single
+ticket. Whenever all counts are even we can halve every count
+without changing the law. The largest rank on a positive-mass
+slice determines exactly how many such divisions are possible.
 
 \begin{theorem}[Exact minimum worst-case fair-bit budget]
 \label{m4:law:minimal-randomness}
@@ -348,10 +349,12 @@ are the components $\operatorname{Tr}(\lambda z^3)=0$ for basis
 elements $\lambda$. As shown in the proof of
 Proposition~\ref{prop:gold-ledger}, each nonzero combination has
 polar rank $m-1$. Thus the only rank-two core is zero and its
-defect is $m$. In this example a large defect tells me I chose
-an expensive way to describe a point mass.
+defect is $m$. The defect thus measures the expense of representing
+a point mass by these particular tests.
 
-Finally, why stop at diagonal observations? The states
-$\lvert+\rangle$ and $\lvert-\rangle$ give the same
-computational-basis law. One more Hadamard sends them to different
-deterministic outcomes.
+The distinction between laws and amplitudes persists even with
+a single output bit. The states $\lvert+\rangle$ and
+$\lvert-\rangle$ have identical computational-basis laws. A
+Hadamard sends them to distinct deterministic outcomes. For a
+later coherent operation we retain the pointwise amplitude
+representation of Section~\ref{m4:sec:representations}.

@@ -1,9 +1,8 @@
 \section{Cancellation across independent blocks}\label{wq:sec:product-model}
 \subsection{Input model and minimum parity probability}
-In what sense are the blocks independent if an equation links them?
-I take absolute values and normalize each table separately. The
-resulting product law is independent. I keep the equation inside the
-expectation as an indicator.
+We take absolute values and normalize each table separately. This
+makes the blocks independent under the resulting product law. We
+retain every equation as an indicator inside the expectation.
 
 Let $V=\bigoplus_{j=1}^{s}V_j$, with $V_j=\F^{k_j}$ and $1\le k_j\le k$. Zero-dimensional blocks are extracted as scalar factors. Each $w_j:V_j\to\mathbb C$ is a finite coefficient table. The scalar target is
 \begin{equation}
@@ -21,9 +20,9 @@ on the nonzero support (choose any unit value elsewhere). Then $\mu=\bigotimes_j
 \mathcal Z=a\prod_ja_j\,T,\quad
 T=\E_\mu\left[{\bf1}_{Dz=\rho}i^{F(z)}\prod_j\theta_j(z_j)\right].
 \]
-I bound the mass \emph{before} imposing $Dz=\rho$ by a supplied
+We bound the mass \emph{before} imposing $Dz=\rho$ by a supplied
 integer exponent $e\ge0$ with $\mathcal M=|a|\prod_j a_j\le2^e$.
-I use $\mu_j$ for the probability estimates and the original
+We use $\mu_j$ for the probability estimates and the original
 tables for exact arithmetic.
 
 If a block's support is contained in a proper affine space, parametrize its affine hull and rewrite its table on that hull, retaining any zeros. This is an exact bijection on the contributing assignments and preserves the quadratic phase and affine equations. Once the hull is full, every nonzero binary linear form is nonconstant on the support. Define the \emph{minimum parity probability} of a distribution $\mu_j$ by
@@ -50,6 +49,16 @@ Partition the blocks into two disjoint collections with coordinates $X,Y$. The p
 T_0=\E_{X,Y}u(X)v(Y)(-1)^{X^\top B_{XY}Y}.
 \]
 The blocks remain independent on each side.
+
+Gowers and Karam \cite[Propositions~1.8 and~4.6]{bias} study
+the bias of multilinear forms under alphabet restrictions.
+Their mapped-alphabet result in Proposition~4.6 assumes odd
+characteristic. Here each binary block has its own law, which
+can correlate the bits within it. Our estimate uses one pivot
+per selected block and tolerates arbitrary phases $u$ and $v$.
+The role of $k$ is explicit because a block of dimension $k$
+can account for $k$ independent equations in
+Lemma~\ref{wq:lem:linear-concentration}.
 
 \begin{definition}[Nonsingular minor with distinct blocks]\label{wq:src:12_independent_block_algorithms:L46}
 A pivot minor of size $r$ consists of row coordinates $I$ and column coordinates $J$ with $|I|=|J|=r$, one coordinate in each of $2r$ distinct blocks, such that $(B_F)_{I,J}$ is invertible. Its row blocks and column blocks lie on opposite sides of a block cut.
@@ -87,9 +96,9 @@ For the constrained target, remove redundant equations after consistency testing
 
 Only the interaction across the cut enters this estimate. For full support one can use the slightly stronger atom bound of the difference law itself. If a block has $2^{k_j}$ atoms each at least $\eta$, write its law as $\eta$ on each atom plus nonnegative residual mass $1-2^{k_j}\eta$. Its self-convolution has each atom at least $2\eta-2^{k_j}\eta^2$. The previous calculation then gives $(1-2\eta\eta_{\rm diff})^r$ in place of $(1-2\eta^2)^r$, with any common lower bound $\eta_{\rm diff}$ on these difference atoms.
 
-What if I cannot find enough pivots to certify cancellation?
-The same equations that prevent me from adding a pivot will let
-me sum the remaining blocks exactly.
+When the minor stays small, every failed extension gives an
+equation for a remaining matrix entry. We use those equations to
+construct a low-rank polarization.
 
 \section{Low-rank symmetric completion and deterministic approximation}
 \label{wq:sec:completion}
@@ -98,7 +107,7 @@ For scalar blocks, the interpolation step below appears in Keil
 \cite[Lemma~4.2]{keil} and in the proof of Karam's comparison of
 disjoint and essential rank \cite[Proposition~4.1]{karam}.
 Here a pivot uses a whole block. The interpolant can fail to be
-symmetric inside each unused block. I correct those blocks over
+symmetric inside each unused block. We correct those blocks over
 the binary field before using the matrix as a polarization.
 
 Write $B=B_F$ for the symmetric binary polarization of the input phase. Starting from empty sets $I,J$, maintain an invertible square minor $M=B_{I,J}$, with all its row and column coordinates in distinct blocks. Mark those $2|I|$ blocks as used. For coordinates $u,v$ in distinct unused blocks, an extension is possible precisely when
@@ -132,15 +141,15 @@ r\le\Gamma\le(2k+2)r.
 Consequently the polynomial-time greedy procedure produces a constant-factor certificate for maximum block-cut rank at fixed $k$.
 \end{corollary}
 \begin{proof}
-The minor gives a cut of rank at least $r$. For any cut, delete its rows and columns belonging to the at most $2kr$ coordinates of the used blocks. The remaining cross matrix equals a submatrix of the symmetric completion of rank at most $2r$. Reinstating each deleted row or column adds at most one to rank. This proves the upper bound.
+The minor gives a cut of rank at least $r$. For any cut, delete its rows and columns belonging to the at most $2kr$ coordinates of the used blocks. The remaining cross matrix agrees with a submatrix of $L_0$ from the preceding proof, even before symmetrization, and so has rank at most $r$. Reinstating a deleted row or column adds at most one to the rank. This gives the slightly sharper $\Gamma\le(2k+1)r$ and hence the stated bound. We need the symmetric matrix $L$ for the phase calculation below.
 \end{proof}
-Why maximize over cuts? One cut of sufficiently high rank can certify
+One cut of sufficiently high rank can certify
 cancellation. Rank-width asks a different question. It minimizes the
 maximum rank over the cuts of a decomposition tree. A tree of low
 rank-width can help with exact evaluation.
 
 \subsection{Exact evaluation by joint phase and constraint syndromes}
-I now return to the affine equations on the low-rank branch. Let $a_D=\rank D$ and remove redundant equations, after checking consistency. Write the coordinates in used blocks as $x$ and remaining coordinates as $z$. Condition on every value of $x$; there are at most $2^{2kr}$ such values. The remaining quadratic phase $F_x(z)$ has polarization equal to the principal submatrix of $B$ on $V_R$, independent of $x$. Its compatibility equation is $D_Rz=\rho-D_0x$.
+We now return to the affine equations on the low-rank branch. Let $a_D=\rank D$ and remove redundant equations, after checking consistency. Write the coordinates in used blocks as $x$ and remaining coordinates as $z$. Condition on every value of $x$; there are at most $2^{2kr}$ such values. The remaining quadratic phase $F_x(z)$ has polarization equal to the principal submatrix of $B$ on $V_R$, independent of $x$. Its compatibility equation is $D_Rz=\rho-D_0x$.
 
 Let $L$ be the symmetric completion in Theorem~\ref{wq:thm:completion}, and let $l=\rank L$. Choose a quadratic phase $F_L$ of constant zero with polarization $L$ by taking its linear coefficients to be the diagonal bits of $L$ and its mixed coefficients to be twice the upper entries. On $\ker L$, the restriction of $F_L$ is additive with values zero or two modulo four. Extend the binary character $F_L/2$ on $\ker L$ to a linear form $\ell$ on $V_R$, and replace $F_L$ by $F_L+2\ell$. This kills the radical character and preserves its polarization. The resulting phase factors exactly through the quotient $V_R/\ker L$.
 

@@ -55,29 +55,32 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-If I cancel opposite signs at each output of a quantum circuit, can
-I write the remaining sum with fewer history bits and the usual
-normalization? For an affine involution that pairs histories this way,
-a translation orthogonality condition called balance suffices. A
-displacement of rank $r$ removes $2r$ bits, preserves every endpoint
-amplitude and balance, and never increases the phase degree.
+Canceling opposite signs in a quantum path sum leaves a second
+problem. The surviving paths must carry the normalization of a
+smaller sum. We prove that a supplied affine sign-reversing
+involution preserving endpoints solves both problems when the
+signs are orthogonal under nonzero endpoint-preserving translations.
+If the displacement has rank $r$, restriction to the fixed set
+removes $r$ history bits and grouping equal signs removes another
+$r$. The quotient preserves every normalized amplitude and inherits
+translation orthogonality without increasing the phase degree.
 
-The rank is at most the degree. For cubics, rank one recovers
-common-radical reduction. I give examples of ranks two and three
-with zero common cubic radical. Conversely, $\Tr(ab^3)$ over a binary
-field of odd dimension $m\ge5$ gives a point mass at $b=0$ but admits
-no productive global affine move in these coordinates. An
-endpoint-preserving polynomial cancellation fixing exactly this
-fiber has minimum degree $m-2$.
+The rank is bounded by the degree. For cubics we characterize
+rank one by a linear system and exhibit rank-two and rank-three
+moves with no possible rank-one first step. In the opposite
+direction, the phase $\Tr(ab^3)$ over a binary field of odd
+dimension $m\ge5$ has a point mass at $b=0$ and admits no productive
+affine move. Complete polynomial cancellation fixing exactly that
+fiber requires and attains degree $m-2$.
 
-At fixed degree I can verify a proposed move and construct its
-quotient in polynomial time. For cubics I can also compute the space of rank-one
-directions and recognize separated copies of a rank-three block.
-With $d$ hidden bits left, exact parity evaluation and exact sampling
-each take $2^d$ times polynomial work.
+At fixed degree we verify a proposed move and construct its
+quotient in polynomial time. We also recognize separated copies
+of a rank-three block. With $d$ hidden bits left in a cubic
+presentation, exact parity evaluation and exact sampling each
+take $2^d$ times polynomial work.
 \end{abstract}
 
-\tableofcontents
+
 
 \input{papers/affine_cancellation/sections/01_problem.tex}
 \input{papers/affine_cancellation/sections/02_affine.tex}
@@ -93,7 +96,7 @@ each take $2^d$ times polynomial work.
 \input{papers/affine_cancellation/sections/10_counting_boundary.tex}
 \input{papers/affine_cancellation/sections/11_implementation_details.tex}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \raggedright
 \bibitem{montanaro}
 A. Montanaro,
@@ -102,6 +105,16 @@ Journal of Physics A: Mathematical and Theoretical
 \textbf{50}, 084002 (2017).
 \href{https://arxiv.org/abs/1607.08473}{arXiv:1607.08473};
 \href{https://doi.org/10.1088/1751-8121/aa565f}{doi:10.1088/1751-8121/aa565f}.
+
+\bibitem{amy-hh}
+M. Amy, \emph{Towards large-scale functional verification of universal
+quantum circuits}, 2018.
+\href{https://arxiv.org/abs/1805.06908}{arXiv:1805.06908}.
+
+\bibitem{carlet}
+C. Carlet, \emph{Boolean Functions for Cryptography and Coding Theory},
+Cambridge University Press (2021), Section~6.1.21.
+\href{https://doi.org/10.1017/9781108606806}{doi:10.1017/9781108606806}.
 
 \bibitem{amy}
 M. Amy and L. S. Stinchcombe,

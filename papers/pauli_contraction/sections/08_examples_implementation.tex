@@ -1,18 +1,19 @@
 \section{A code family and an identity circuit}\label{pc:sec:examples}
-Can the Fourier expansion be short when the factors stay connected
-under every affine change of coordinates? I start with the circuit
-family in Theorem~\ref{thm:code-embedding}. Its even-parity case
-gives two surviving terms. I then return to the one-qubit rotations
-from the introduction.
+We use a single family of circuits to compare the deficit, the
+width of the path representation and the number of surviving
+Fourier terms. Its even-parity case stays connected in every
+affine basis but has just two Fourier terms. The identity circuit
+from the introduction then shows how large the Fourier bound can
+remain even for a trivial expectation.
 
 \subsection{Circuit encoding of binary code weight enumerators}
 Put $\lambda=2^{-1/2}$. Let $M\in\F^{s\times d}$ be any explicit binary matrix, with $s,d\ge1$, and define its binary linear code $\mathcal C_M=\im M\subseteq\F^s$. Denote the code's dimension by $r_M=\rank M$ and its Hamming-weight enumerator by
 \[
 W_{\mathcal C_M}(z)=\sum_{v\in\mathcal C_M}z^{|v|}.
 \]
-I use the same family below to compare two requests. Can I
-approximate one value of the enumerator? Can I recover its
-coefficients from exact values?
+For this family, one normalized value admits an efficient
+additive approximation. Exact values for several related matrices
+recover every coefficient.
 
 \begin{theorem}[Code weight-enumerator construction]\label{thm:code-embedding}
 A uniform Clifford+$T$ circuit on $s+d$ qubits can be constructed with $s+2d$ signed Pauli rotations and polynomial elementary-gate size. Its designated Pauli expectation on the zero basis input is
@@ -63,8 +64,8 @@ same presentation. Rewriting the circuit could change both costs.
 
 
 \subsection{Hardness of exact evaluation versus additive approximation}
-How much information do I gain by asking for exact values? Here
-a polynomial number of them determines the whole enumerator. Recall that $\mathsf{\#P}$ consists of functions counting accepting paths of nondeterministic polynomial-time machines; $\mathsf{GapP}$ consists of differences of two such counting functions. Hardness under a polynomial-time Turing reduction means that an oracle for exact scalar evaluation can be queried polynomially many times on polynomial-size instances to compute these counting functions.
+We recover the enumerator by varying the row multiplicities of
+$M$ and evaluating the resulting circuits exactly. Recall that $\mathsf{\#P}$ consists of functions counting accepting paths of nondeterministic polynomial-time machines; $\mathsf{GapP}$ consists of differences of two such counting functions. Hardness under a polynomial-time Turing reduction means that an oracle for exact scalar evaluation can be queried polynomially many times on polynomial-size instances to compute these counting functions.
 
 \begin{corollary}[Exact evaluation can encode hard counting]\label{cor:weight-hard}
 A polynomial-time oracle that exactly evaluates the designated expectations of all circuits of Theorem~\ref{thm:code-embedding}, with outputs in exact algebraic-number representation, suffices to recover every coefficient of the weight enumerator of an arbitrary binary linear code in polynomial time. In particular the exact scalar evaluation problem for this family is $\mathsf{GapP}$-hard under polynomial-time Turing reductions.
@@ -78,7 +79,7 @@ Let a code of length $s$ be given by a generator matrix in the column convention
 These are $s+1$ distinct rational interpolation points for a polynomial of degree at most $s$. Rational Vandermonde interpolation recovers its integer coefficients in polynomial bit time: the point denominators have $O(s)$ bits, the evaluated polynomial denominators divide $2^{js}$, and all coefficients have at most $r_M+1$ bits. The weight-enumerator coefficient oracle is $\mathsf{GapP}$-hard under the stated reduction by Vyalyi's Theorem 1 \cite{vyalyi}. Composition proves the claim.
 \end{proof}
 
-By contrast, every circuit in this same family has $e=0$, so Theorem~\ref{wq:thm:packing-approx} gives a deterministic polynomial-time approximation scheme for its normalized expectation (polynomial in the circuit size and inverse additive accuracy). There is also a simpler independent proof for this family: choose $r_M$ linearly independent rows of $M$. Under uniform $y$ these outputs are independent uniform bits, and the remaining factors only decrease the nonnegative value. Consequently
+Every circuit in this same family has $e=0$, so Theorem~\ref{wq:thm:packing-approx} gives a deterministic polynomial-time approximation scheme for its normalized expectation (polynomial in the circuit size and inverse additive accuracy). A direct proof for this family starts by choosing $r_M$ linearly independent rows of $M$. Under uniform $y$ these outputs are independent uniform bits, and the remaining factors only decrease the nonnegative value. Consequently
 \[
 0\le E(M)\le\left(\frac{1+\lambda}{2}\right)^{r_M}.
 \]
@@ -109,7 +110,7 @@ Canceling adjacent inverses solves this circuit immediately.
 Yet even with $E=1$, local phase changes alone cannot reduce the
 logarithmic Fourier bound below $n$ in this representation.
 
-\subsection{Which calculations does the code perform?}
+\subsection{Implementation and checks}
 The accompanying Python implementation uses the fixed field
 \[
 \mathbb Q(\zeta_8)=\{a_0+a_1\zeta_8+a_2\zeta_8^2+a_3\zeta_8^3:a_j\in\mathbb Q\},
@@ -134,3 +135,13 @@ For small inputs, the tests compare Pauli calculations with direct
 operator propagation and explicit sums with independent enumeration.
 They also check quadratic substitution and Gauss sums. A resource
 cap can raise an exception before an answer is available.
+
+\paragraph{What the parameters measure.}
+In the code family a growing rank can itself certify a small
+expectation, even when the interaction graph stays connected.
+In the identity family a single gate simplification removes an
+exponential overestimate. We therefore attach each cost to its
+explicit path representation. The grouped algorithm uses that
+representation twice, first to test whether zero meets the
+tolerance and then, if necessary, to identify the exact affine
+sums that remain.

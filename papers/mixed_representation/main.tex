@@ -49,43 +49,49 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Suppose neither a short sum of stabilizers nor a tensor network
-with small bonds approximates a state well. Can I do better by
-adding the two?
-I construct pairs of $n$-qubit cubic phase states for which either state requires
-$\max\{J,D\}\ge 2^{\Omega(n)}$ at any fixed Euclidean error below one.
-Here $J$ counts the stabilizers, and $D$ is the largest bond of a tensor
-train in any order or a binary tree tensor network. All coefficients can
-be complex, with no bound on their magnitudes. For the same pairs, the
-Walsh overlap has magnitude above $1/3$. Given the graph and shift,
-I can find its sign in $O(n)$ word operations. The proof uses sparse vectors
-in the kernel of a network flattening to apply a stabilizer-rank bound
-of Labib and Russo to the same slices that witness large cut rank.
+A short sum of stabilizers and a tensor network of small bond
+dimension can each fail to approximate a state. Their sum presents a
+further difficulty. Two large vectors can nearly cancel. We construct
+pairs of cubic phase states for which every approximation of either
+state by a sum of $J$ stabilizers and one network of maximum bond $D$
+requires $\max\{J,D\}\ge 2^{\Omega(n)}$ at any fixed Euclidean error
+below one. We allow complex coefficients of arbitrary size and any
+physical qubit order for a train or any binary tree. We eliminate the
+network by sparse kernel vectors and apply the stabilizer bound of
+Labib and Russo on the same slices that have large cut rank.
+For the same pairs, the signed Walsh overlap has magnitude at least
+$1/(2\sqrt2)$. Given the graph and shift, we compute its sign in
+$O(n)$ word operations.
 \end{abstract}
 
 \section{The approximation question}
-Suppose I want to approximate $\psi$ by $G+T$, where $G$ is a
-sum of stabilizer states and $T$ is a tensor network. How much
-does it help to have both?
+Suppose we can store two vectors. The first, $G$, is a sum of $J$
+stabilizer states. The second, $T$, is a tensor network with bonds
+of dimension at most $D$. We want their sum to approximate a unit
+vector $\psi$. How small can we make both budgets?
 
-A single stabilizer can have exponential Schmidt rank across a cut.
-A product of small nonstabilizer states can have small bond dimension
-and large stabilizer rank. Even if I can rule out each approximation
-separately, I still have to deal with cancellation. I can have
-$\|G+T\|$ close to one with both $\|G\|$ and $\|T\|$ arbitrarily
-large.
+Separate estimates on the two representations cannot answer this
+question. A single stabilizer can have exponential Schmidt rank across
+a cut, and a product of small nonstabilizer states can have large
+stabilizer rank. More importantly, the two vectors can cancel. For
+instance, we can add any multiple of $\ket{0}^{\otimes n}$ to $G$ and
+subtract it from $T$ at a cost of one extra stabilizer and at most one
+extra unit of bond dimension. Both norms can grow without limit while
+the sum stays fixed. Our bound must hold for every such decomposition.
 
-A related question arises when I only need one bit from two states.
-For a Boolean polynomial $f$ on $n$ bits define
-$\ket{\psi_f}=2^{-n/2}\sum_{x\in\F^n}(-1)^{f(x)}\ket{x}$.
-Consider the signed overlap
+We compare this cost of approximating a state with the cost of extracting
+one bit from a pair of states. For a Boolean polynomial $f$ on $n$ bits
+define $\ket{\psi_f}=2^{-n/2}\sum_{x\in\F^n}(-1)^{f(x)}\ket{x}$.
+The signed Walsh overlap, or Forrelation of the two sign functions
+\cite{m6:AA}, is
 \[
  \Phi(f,g)=\langle\psi_f\vert H_2^{\otimes n}\vert\psi_g\rangle
  =2^{-3n/2}\sum_{x,y}(-1)^{f(x)+x\cdot y+g(y)},
  \qquad H_2=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
 \]
-How hard is it to get the sign of $\Phi$ if both states are hard to
-approximate?
+We give pairs for which a direct evaluation of a sparse polynomial
+determines this sign, even though approximating either state requires
+an exponential budget.
 
 \begin{theorem}[Main result]\label{th:main}
 There is an explicit infinite family of pairs of degree-three Boolean
@@ -109,18 +115,22 @@ A stabilizer state is a Clifford image of $\ket{0}^{\otimes n}$.
 The coefficients and network entries may be complex, and the network can
 depend on the stabilizers and the error tolerance.
 
-How do I get rid of $T$ without making $G$ expensive to describe?
-Fix a cut and write $T$ as a matrix of rank $d$. A vector in its
-kernel kills $T$, but it might mix every column of $G$. In
-Lemma~\ref{lem:sparse} I use cofactors to get vectors supported on
-at most $d+1$ columns each. On a restricted slice I then have at
-most $J(d+1)$ dictionary elements to deal with. Summing over
-these vectors recovers the projected error in Theorem~\ref{th:cut}.
+\paragraph{How we control cancellation.}
+At a cut, write the network as a matrix of rank $d$. Any vector in its
+right kernel eliminates the network. A dense kernel vector can also
+combine exponentially many columns of $G$, leaving us with no useful
+bound on the stabilizer count. In Lemma~\ref{lem:sparse} we use a
+family of kernel vectors supported on at most $d+1$ columns each.
+The contracted stabilizer term on a restricted slice then costs at
+most $J(d+1)$ dictionary elements. Summing the resulting inequalities
+recovers the entire projected error.
 
-The sign calculation is independent of this argument.
-Section~\ref{sec:example} gives the pair and computes the overlap.
-Sections~\ref{sec:cut} and~\ref{sec:trees} explain why approximating
-either state is expensive even if I get to choose the order or tree.
+The construction in Section~\ref{sec:example} serves two purposes.
+Its translated phases give the sign by a short Walsh calculation.
+Its disjoint groups of cubic terms let us apply two distance bounds
+on the same slices in Theorem~\ref{th:cut}. Finally we choose an
+expander graph so that every order and every tree supplies a useful cut
+(Section~\ref{sec:trees}).
 
 \section{What the existing bounds control}\label{sec:prior}
 
@@ -148,10 +158,10 @@ the proof through Labib and Russo's reduction from a noisy tensor power of
 the three-qubit state $\CCZ\ket{+++}$ to an approximate identity
 \cite{LR}. Parallel exponential bounds of Lu and Ding \cite{LD}
 and Liu and Zhou \cite{LZa} concern powers of $T$.
-Why use the $\CCZ$ estimate? Fixing two bits in each five-bit
+We use the $\CCZ$ estimate because fixing two bits in any five-bit
 group below leaves one cubic monomial on the other three bits.
-Lower-degree terms only change the state by a Clifford. The required
-bound appears in \eqref{eq:LR}.
+The remaining lower-degree terms act by a Clifford. We use the
+all-length inequality in \eqref{eq:LR} for our finite bound.
 
 \subsection{Cuts, graph states and hybrid representations}
 Vidal's simulation theorem \cite{Vidal} uses controlled Schmidt ranks along a
@@ -175,15 +185,23 @@ purified distance below one. Their cutwidth argument gives
 $2^{\Omega(n/\log n)}$ for bounded-degree Clifford-augmented trees with
 $O(n)$ tensors.
 
-Why does a lower bound for Clifford-augmented networks leave my
-question open? The density matrix of a coherent sum contains
-cross terms between $G$ and $T$. A convex mixture of the two
-projectors omits them. In the other direction, a global Clifford
-can destroy the low-rank physical cut I use below. I make no claim
-that either lower bound subsumes the other.
+Coherent addition changes the admissible approximants. The outer
+product of $G+T$ includes the terms $GT^*+TG^*$, which are absent from a
+convex mixture of the separate projectors. Moreover, a global Clifford
+can destroy the low-rank physical cut that we use below. These
+differences prevent us from applying the preceding network bounds
+directly to our class.
 
-Deger et al.\ \cite{Deger} simulate circuits with large physical
-resource measures by changing the encoding. Here only the sign of one overlap has a linear word-operation bound.
+\subsection{Computing the overlap}
+Bravyi et al.\ \cite[Theorem~5]{m6:BGGS} give a randomized additive
+estimate for graph-based Forrelation with two-local factors. Their
+running time is linear in $n$ at fixed accuracy when the graph splits
+into two induced subgraphs of bounded treewidth. Our phases include
+three-bit interactions. We exploit the relation between the two
+polynomials to compute the sign deterministically. Deger et al.\
+\cite{Deger} give examples of efficient simulation despite large
+physical resource measures by changing the encoding. Here we evaluate
+one specified overlap from the graph and shift.
 
 \subsection{The linear algebra behind the comparison}
 Squared minors appear in volume sampling for column selection
@@ -194,13 +212,13 @@ by taking first minors for the kernel and using complementary minors.
 The reason to keep the individual cofactors is that each touches at
 most $d+1$ columns. That controls the dictionary cost after contraction.
 
-There is a closer comparison than entrywise sparse-plus-low-rank
-recovery \cite{RPCA}. Rambhatla, Li and Haupt \cite{m6:dict}
-ask when one can recover a low-rank matrix and a second component
-sparse in a known dictionary. They bound the total sparsity.
-In Lemma~\ref{lem:sparse} each fiber has its own allowance of $J$
-terms. I want a lower bound on the distance to \emph{every} such
-sum, including pairs with large norms that nearly cancel.
+Robust principal component analysis separates a low-rank matrix
+from a sparse component \cite{RPCA}. Rambhatla, Li and Haupt
+\cite{m6:dict} extend this recovery problem to sparsity in a known
+dictionary under a global budget. We instead allow a separate
+expansion of at most $J$ terms on each fiber. From the cofactor
+identity we derive a lower bound on the distance to \emph{every}
+such sum, including pairs of large vectors that nearly cancel.
 
 \begin{center}
 \small
@@ -278,7 +296,7 @@ of $d_s$ gives the last inequality.
 \end{proof}
 
 \paragraph{Why the support bound matters.}
-Why not contract with $\Pi$ directly? A dense column of $\Pi$ can
+A dense column of $\Pi$ can
 mix arbitrarily many dictionary expansions. Each $z_S$ touches only
 $d+1$ columns. Equation~\eqref{eq:frame} accounts for the entire
 projection even if individual minors are ill-conditioned.
@@ -311,11 +329,11 @@ For each group, at least three bits lie on one side of any cut. The
 side may differ from group to group. Varying the edge controls changes
 the graph while leaving those triples fixed.
 
-Why use the same $P$ twice? I want its translated copy to cancel in
-part of the overlap. Proposition~\ref{prop:scalar} separates that
-cancellation from the part that depends on the graph.
+We use $P$ twice so that its translated copy cancels in part of the
+overlap. Two switch bits $h,i$ select the terms that cancel and those
+that retain the bias of $P$.
 Take $n=2r+1$, a shift $v_0\in\F^r$,
-$q(b)=\sum_{j=1}^{r/2}b_{2j-1}b_{2j}$, and bits $h,i$. Set
+and $q(b)=\sum_{j=1}^{r/2}b_{2j-1}b_{2j}$. Set
 \begin{equation}\label{eq:pair}
  \begin{aligned}
  f(a,b,h)&=P(a)+(a+v_0)\cdot b+hq(b),\\
@@ -370,8 +388,7 @@ takes $O(m+|E_H|)$ word operations. A fixed graph gives a Boolean circuit
 of that size. For an input graph, the list of binary vertex indices alone
 can take $\Theta(|E_H|\log m)$ bits.
 
-How much harder is an additive estimate of the overlap?
-Dropping $\beta^2$ incurs error at most
+We also obtain a deterministic additive estimate. Dropping $\beta^2$ incurs error at most
 $(3/8)^{2m}/(2\sqrt2)$. If this exceeds a requested tolerance
 $0<\eta<1$, then $m=O(\log(1/\eta))$ and one may enumerate all $2^m$
 subsets to evaluate $I(H)$. This gives work polynomial in $n$ and
@@ -379,11 +396,13 @@ $1/\eta$ with output in $\mathbb Q(\sqrt 2)$.
 
 \section{The two obstructions on the same slice}\label{sec:cut}
 
-I need the same restriction to do two jobs. It has to leave enough
-cubic terms to make the stabilizer approximation expensive and
-enough edges across the cut to make the matrix approximation
-expensive. This is why \eqref{eq:cubic} uses separate bits for
-the five-bit groups and for the graph.
+We now fix a physical cut. One restriction must leave enough cubic
+terms to force many stabilizers and enough crossing edges to force
+high matrix rank. The variables in \eqref{eq:cubic} separate the two
+tasks. We keep selected triples from the five-bit groups and all
+vertex bits. Fixing the edge controls then gives a graph state on
+the vertices and a product of $\CCZ$ states, up to Clifford gates, on
+the triples.
 
 Let $b_*=\lceil m/2\rceil$ and $\gamma=0.013612$. For $b\ge1$ write
 $C_b=(\CCZ\ket{+++})^{\otimes b}$, where
@@ -472,9 +491,10 @@ These estimates are unchanged if each component of the approximation
 has norm much larger than one.
 
 \section{Choosing an order or tree}\label{sec:trees}
-So far the cut was fixed. What if I choose the network after seeing
-the graph? I only need one edge of that network to separate two
-large sets of vertex qubits. The other qubits can fall on either side.
+The approximating network may depend on the graph. We find one edge
+of that network separating two large sets of \emph{vertex} qubits.
+Counting only those leaves lets the other qubits fall on either side.
+
 \begin{proof}[Proof of Theorem~\ref{th:main}]
 Choose a family of bounded-degree edge expanders, with maximum degree
 $\Delta$ and at least $h_0|S|$ edges leaving every vertex set of size
@@ -513,8 +533,8 @@ Conversion from $m$ to $n$ proves the theorem.
 \end{proof}
 
 \section{Scope and reproducibility}
-Which other summands does the bound cover? A real Gaussian atom
-has the form
+\paragraph{Extensions.}
+A real Gaussian atom has the form
 $\lambda(-1)^{Q(z)}\mathbf1_{Bz=c}$ with $\deg Q\le2$.
 Each nonzero atom is a scaled stabilizer. Prepare uniform free bits,
 apply an invertible affine change to produce the prescribed support,
@@ -530,23 +550,41 @@ scaling, and the minimum squared error on the line through $u$ is one
 minus that fidelity. This also gives a quantitative statement at
 subexponential budgets.
 
-What if I add two trains with different wire orders? The preceding
-argument needs a single cut where the entire network contribution
-has low rank. Each train can have its own balanced cut, and these
-cuts need not agree. The case of two independent orders remains open
-here. The proof also leaves open global changes of Clifford basis
-and the cost of evaluating other observables directly.
+\paragraph{The role of a shared cut.}
+The argument needs a single cut where the entire network contribution
+has low rank. Two trains in independent orders may have different
+balanced cuts. Our bound applies to their sum only when we can also
+bound its rank on a common cut with a large induced matching. A global
+change of Clifford basis likewise requires separate control of the
+physical rank.
 
 \paragraph{Finite checks.}
 The script \texttt{check\_complex.py} checks \eqref{eq:frame} and
 Lemma~\ref{lem:sparse} for 352 complex examples with coordinate
 dictionaries, including zero and full row rank. It tests the bias
 identity on all 75 labelled simple graphs of orders one through four.
-These checks use a coordinate dictionary. The stabilizer
-estimate in \eqref{eq:LR} comes from \cite[Theorem~1]{LR}.
+The numerical tests cover the linear algebra and the graph bias.
+The all-length stabilizer inequality in \eqref{eq:LR} is an external
+input from \cite[Theorem~1]{LR}.
+
+\paragraph{Conclusion.}
+For the constructed pairs we can read off the sign by evaluating
+$P$ at the supplied shift. Approximating either phase state requires
+a different calculation. On the same restricted slices, eliminating
+a rank-$d$ network costs a factor of at most $d+1$ in the number of
+stabilizer terms. This is why even arbitrary cancellation cannot make
+both budgets small. The distinction concerns the cost of these
+representations and this particular observable.
 
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{.21em}
+\bibitem{m6:AA} S. Aaronson and A. Ambainis.
+Forrelation: A problem that optimally separates quantum from classical computing.
+\arx{1411.5729} (2014).
+
+\bibitem{m6:BGGS} S. Bravyi, D. Gosset, D. Grier and L. Schaeffer.
+Classical algorithms for Forrelation. \arx{2102.06963v2} (2021).
+
 \bibitem{m6:bk} A. M. Bloch and S. N. Karp.
 \emph{Gradient flows, adjoint orbits, and the topology of totally
 nonnegative flag varieties}. \arx{2109.04558}.

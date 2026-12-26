@@ -1,4 +1,4 @@
-"""Finite check of the supplemental M4 search. Standard library, Python 3.10+.
+"""Finite check of the M4 one-plane search. Standard library, Python 3.10+.
 
 Compare against every rank-at-most-two subspace in four variables. Also test
 five variables against an oracle that constructs all stars and all tops.
@@ -8,6 +8,8 @@ from collections import Counter
 from functools import lru_cache
 from itertools import combinations
 from random import Random
+from pathlib import Path
+import sys
 
 
 def reduce_by(x, rows):
@@ -92,6 +94,40 @@ def accepts(rows, n, c):
     return False
 
 
+def check_production(rows, n, c, expected):
+    """Independently decode both coordinate and geometric witnesses."""
+    from controlled_rerepresentation import find_rank_two_core
+    monomials = [(1 << i) | (1 << j) for i, j in combinations(range(n), 2)]
+    polars = tuple(frozenset(m for k, m in enumerate(monomials) if x >> k & 1)
+                   for x in rows)
+    result = find_rank_two_core(polars, n, c)
+    assert result.found == expected
+    assert result.searched_forms <= (1 << (c + 1)) - 1
+    assert result.tested_candidates <= (3 + int(len(rows) - c == 3)) * result.searched_forms
+    if not expected:
+        assert not result.coordinates and not result.core_basis
+        return
+    witnesses = [sum(1 << k for k, m in enumerate(monomials) if m in p)
+                 for p in result.core_basis]
+    assert len(basis(witnesses)) == len(witnesses) == len(result.coordinates)
+    assert len(rows) - len(witnesses) == result.actual_defect <= c
+    for x, mask in zip(witnesses, result.coordinates):
+        assert mask < 1 << len(rows)
+        for j, v in enumerate(rows):
+            if (mask >> j) & 1:
+                x ^= v
+        assert x == 0
+    if result.kind == "star":
+        a, = result.support
+        assert set(witnesses) <= {wedge(a, x, n) for x in range(1 << n)}
+    elif result.kind == "top":
+        assert len(basis(result.support)) == 3
+        assert basis(witnesses) == basis(wedge(a, b, n)
+                                         for a, b in combinations(result.support, 2))
+    else:
+        assert result.kind == "zero" and not witnesses
+
+
 def check_space(space, n, maximum, rng):
     rows = basis(sorted(space))
     assert frozenset(span(rows)) == space
@@ -104,6 +140,8 @@ def check_space(space, n, maximum, rng):
         expected = len(rows) - c <= maximum
         for ordered in (rows, alt):
             assert accepts(ordered, n, c) == expected, (n, ordered, c, maximum)
+            if "--repo" in sys.argv:
+                check_production(ordered, n, c, expected)
     return 2 * (len(rows) + 1)
 
 
@@ -116,6 +154,10 @@ def candidates(n):
 def main():
     if not __debug__:
         raise SystemExit("Run without -O so the checks are active.")
+    if "--repo" in sys.argv:
+        root = Path(__file__).resolve().parents[1]
+        sys.path.insert(0, str(root / "code" / "controlled_contraction"))
+        print("Checking both the independent decision test and the implementation witnesses.")
     rng = Random(20261225)
     spaces = list(all_spaces(6))
     assert len(spaces) == 2825

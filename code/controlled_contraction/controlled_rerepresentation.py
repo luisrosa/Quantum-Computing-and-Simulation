@@ -4,10 +4,10 @@
 The boundary is never enumerated or relabeled.  A supplied global linear slice
 gives at most 2**(h+rho) real Gaussian terms.  A complete fixed-parameter search
 finds rank-two polarization cores of codimension at most c.  Search and output
-caps are checked before their exponential candidate lists are expanded.
+caps are checked before enumeration. Only one probe form is kept at a time.
 
 Arithmetic is rational.  This is a bounded reference implementation, not a
-universal representation finder.  See the accompanying derivation note.
+universal representation finder. See M4, Theorem 5.4.
 """
 from __future__ import annotations
 
@@ -47,34 +47,38 @@ def _basis(vectors):
     return tuple(pivots[p] for p in sorted(pivots))
 
 
-def _span(vectors):
-    out = [0]
-    for vector in vectors:
-        out += [x ^ vector for x in out]
-    return out
+def _reduce_row(row, pivots):
+    """Return the quotient representative and a mask of input rows subtracted."""
+    mask = 0
+    for k in sorted(pivots, reverse=True):
+        if (row >> k) & 1:
+            v, label = pivots[k]
+            row ^= v
+            mask ^= label
+    return row, mask
 
 
-def _intersection(left, right):
-    """Intersection basis by dependencies among two explicit spanning lists."""
-    left, right = _basis(left), _basis(right)
-    pivots, answers = {}, []
-    for i, original in enumerate(left + right):
-        row, witness = original, 1 << i
-        while row:
-            p = row.bit_length() - 1
-            if p not in pivots:
-                pivots[p] = row, witness
-                break
-            previous, combination = pivots[p]
-            row ^= previous
-            witness ^= combination
-        if not row:
-            vector = 0
-            for j in bits(witness & ((1 << len(left)) - 1)):
-                vector ^= left[j]
-            if vector:
-                answers.append(vector)
-    return _basis(answers)
+def _tracked_span(rows):
+    """Echelon basis, retaining coordinates even when the input is redundant."""
+    pivots = {}
+    for j, v in enumerate(rows):
+        row, label = _reduce_row(v, pivots)
+        if row:
+            pivots[row.bit_length() - 1] = row, label ^ (1 << j)
+    return pivots
+
+
+def _wedge_preimage(columns):
+    """Kernel of one or more stacked wedge maps, given by their columns."""
+    pivots, preimage = {}, []
+    for j, col in enumerate(columns):
+        row, label = _reduce_row(col, pivots)
+        label ^= 1 << j
+        if row:
+            pivots[row.bit_length() - 1] = row, label
+        else:
+            preimage.append(label)
+    return tuple(preimage)
 
 
 def _pairs(n):
@@ -112,6 +116,8 @@ class CoreResult:
     kind: str
     searched_forms: int
     tested_candidates: int
+    coordinates: tuple[int, ...] = ()  # Each mask selects input polarizations to XOR.
+    support: tuple[int, ...] = ()  # A common factor or a basis of the supporting three-space.
 
 
 def find_rank_two_core(polars: tuple[Poly, ...], n: int, c: int, *,
@@ -120,49 +126,64 @@ def find_rank_two_core(polars: tuple[Poly, ...], n: int, c: int, *,
 
     The parameter is the codimension inside the supplied polarization span.
     c>=r returns the zero core.  An over-cap call raises before enumeration.
-    A negative result excludes this parameter condition, not tractability.
+    The cap counts form probes and candidate tests. Each uses polynomial work.
+    Coordinates refer to the homogeneous quadratic parts of the supplied list.
     """
     if not isinstance(c, int) or c < 0 or not isinstance(max_search_work, int) or max_search_work < 0:
         raise ValueError("nonnegative integer defect and search cap required")
     validate_phase(frozenset(), n)
     for p in polars:
         validate_phase(p, n)
-    space = _basis(_encode(p, n) for p in polars)
+    pivots = _tracked_span(_encode(p, n) for p in polars)
+    space = tuple(row for row, label in pivots.values())
     r, required = len(space), len(space) - c
     if required <= 0:
         return CoreResult(True, n, r, c, (), r, "zero", 0, 0)
-    large = r > c + 3
-    dimension = c + 1 if large else r
-    count = (1 << dimension) - 1
-    bound = count + 3 * count + (0 if large else count * (count - 1) // 2)
-    if bound > max_search_work:
+    # Each probe costs one rank test, three star tests, and (only when
+    # required == 3) one simultaneous preimage test for a full top.
+    count = (1 << (c + 1)) - 1
+    if (4 + int(required == 3)) * count > max_search_work:
         raise WorkCapExceeded("rank-two-core candidate search exceeds its cap")
-    forms = _span(space[:dimension])[1:]
-    planes = [p for v in forms if (p := _plane(v, n)) is not None]
-    tested = 0
-    seen_stars = set()
-    for a, b in planes:
-        for u in (a, b, a ^ b):
-            if u in seen_stars:
-                continue
-            seen_stars.add(u)
+
+    def finish(core, kind, support):
+        coordinates = []
+        for v in core:
+            residue, label = _reduce_row(v, pivots)
+            if residue:
+                raise ArithmeticError("core witness escaped the input span")
+            coordinates.append(label)
+        return CoreResult(True, n, r, c, tuple(_decode(v, n) for v in core),
+                          r - len(core), kind, searched, tested,
+                          tuple(coordinates), support)
+
+    def columns(u):
+        return tuple(_reduce_row(_wedge(u, 1 << j, n), pivots)[0] for j in range(n))
+
+    width = n * (n - 1) // 2
+    tested = form = 0
+    for searched in range(1, count + 1):
+        # Enumerate the nonzero members of a (c+1)-space in Gray-code order.
+        form ^= space[(searched & -searched).bit_length() - 1]
+        plane = _plane(form, n)
+        if plane is None:
+            continue
+        a, b = plane
+        ca, cb = columns(a), columns(b)
+        for u, cols in ((a, ca), (b, cb), (a ^ b, (x ^ y for x, y in zip(ca, cb)))):
             tested += 1
-            core = _intersection(space, (_wedge(u, 1 << i, n) for i in range(n)))
-            if len(core) >= required:
-                return CoreResult(True, n, r, c, tuple(_decode(v, n) for v in core),
-                                  r - len(core), "star", count, tested)
-    if not large:
-        seen_tops = set()
-        for first, second in combinations(planes, 2):
-            support = _basis(first + second)
-            if len(support) != 3 or support in seen_tops:
-                continue
-            seen_tops.add(support)
+            kernel = _wedge_preimage(cols)
+            # The map x -> u wedge x loses exactly the line spanned by u.
+            if len(kernel) - 1 >= required:
+                core = _basis(_wedge(u, x, n) for x in kernel)
+                return finish(core, "star", (u,))
+        if required == 3:
             tested += 1
-            core = _intersection(space, (_wedge(a, b, n) for a, b in combinations(support, 2)))
-            if len(core) >= required:
-                return CoreResult(True, n, r, c, tuple(_decode(v, n) for v in core),
-                                  r - len(core), "top", count, tested)
+            # Both new wedges must lie in the supplied span. Stack two
+            # quotient maps and extend the plane by a single common solution.
+            joint = _wedge_preimage(x | (y << width) for x, y in zip(ca, cb))
+            if len(joint) > 2:
+                z = next(x for x in joint if x not in (a, b, a ^ b))
+                return finish((form, _wedge(a, z, n), _wedge(b, z, n)), "top", (a, b, z))
     return CoreResult(False, n, r, c, (), None, "not_found", count, tested)
 
 

@@ -40,6 +40,32 @@ def check_links():
     print(f"Checked {count} local Markdown link targets.")
 
 
+def check_attribution():
+    """Require one credit decision per manuscript row, using the index ordinals."""
+    index = (ROOT / "formal" / "STATEMENTS.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| \[([1-7][AB]?\.\d+) · ", index, re.M)
+    record = (PAPERS / "LITERATURE.md").read_text(encoding="utf-8")
+    seen = []
+    counts = {}
+    for line in record.splitlines():
+        if not re.match(r"^\| \d", line):
+            continue
+        match = re.fullmatch(r"\| ([1-7][AB]?)\.(\d+)(?:–([1-7][AB]?)\.(\d+))? "
+                             r"\| (Background|Derivation|Contribution|Example) \| .+ \|", line)
+        if not match:
+            sys.exit(f"Unrecognized credit decision: {line[:70]}")
+        paper, first, last_paper, last, decision = match.groups()
+        end = int(last or first)
+        if (last_paper and last_paper != paper) or end < int(first):
+            sys.exit(f"Invalid statement range: {line[:45]}")
+        for j in range(int(first), end + 1):
+            seen.append(f"{paper}.{j}")
+            counts[decision] = counts.get(decision, 0) + 1
+    if not rows or rows != seen:
+        sys.exit("Check attribution coverage and order against formal/STATEMENTS.md.")
+    print(f"Checked attribution for {len(seen)} statements: {counts}.")
+
+
 def check_chronology():
     """Compare normalized arXiv identifiers, leaving version history to the review."""
     lit = ROOT / "literature"
@@ -109,6 +135,7 @@ def main():
     print("Checked source and PDF fingerprints for eight papers.")
     check_links()
     check_chronology()
+    check_attribution()
 
 
 if __name__ == "__main__":

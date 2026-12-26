@@ -55,24 +55,27 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How much of a weighted quadratic sum should I evaluate exactly if I
-only need an additive estimate? Two large terms can multiply the
-same remaining sum and nearly cancel. For rational tables and
-Boolean quadratic signs, I merge prefixes that impose the same
-constraint syndrome and the same character on the kernel of the
-remaining constraints. The absolute mass left after merging never
-increases. At any cut it sets the precision needed for the remaining
-sums. I bound the work in terms of this mass, the prefix state counts,
-the block sizes and the spread of the local distributions.
+Two large terms can nearly cancel when they multiply the same
+remaining sum. We turn that cancellation into a precision bound
+for weighted Boolean quadratic sums with affine constraints.
+For rational tables on disjoint blocks, we sum a prescribed prefix
+exactly. We merge rows by their constraint syndrome and their
+character on the kernel of the remaining constraints, retaining
+the sign on each translated fiber. The absolute mass $B_t$ after
+merging decreases or stays fixed at every cut. For target error
+$\varepsilon<B_t$, each surviving normalized sum needs accuracy
+only $\varepsilon/B_t$. We bound deterministic bit work by the
+prefix transitions and the cost of these residual calls.
 
-For independent blocks the approximation step alone also allows
-quadratic phases modulo four. A large nonsingular minor across distinct blocks
-certifies cancellation. If the search exhausts the pivots at size
-$r$, the remaining interactions have a symmetric completion of rank
-at most $2r$, which gives an exact sum. For overlapping observations
-I give a separate bound under an attenuation hypothesis. Only blocks after the chosen cut need to satisfy the spread condition.
+Only the remaining blocks need a lower bound on atom or parity
+probabilities. For these blocks we also allow quadratic phases
+modulo four. A large invertible minor across distinct blocks
+certifies a small value. If the search stops at size $r$, we
+construct a symmetric completion of rank at most $2r$ on the
+untouched blocks and evaluate the sum exactly. For overlapping
+observations we give a separate algorithm under an attenuation
+hypothesis.
 \end{abstract}
-\tableofcontents
 \input{papers/weighted_quadratic/sections/01_introduction.tex}
 \input{papers/weighted_quadratic/sections/02_preliminaries.tex}
 \input{papers/weighted_quadratic/sections/03_independent_blocks.tex}

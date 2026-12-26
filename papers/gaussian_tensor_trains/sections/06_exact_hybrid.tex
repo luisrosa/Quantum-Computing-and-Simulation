@@ -1,10 +1,11 @@
 \section{An exact adaptive circuit application}
 \label{m5:sec:hybrid}
 
-A circuit can reach its largest unfolding rank long before it takes
-its longest excursion away from a single Gaussian. Can I switch
-representations without knowing the switch times in advance? Here
-I use only exact conversions.
+A circuit can reach its largest unfolding rank long before its longest
+excursion away from a single Gaussian. We exploit this separation by
+testing both descriptions at every step. Every change of representation
+in this section is exact, so we can discover the switch times from the
+states themselves.
 
 Fix a basis-input circuit of length $L$ over the indexed alphabet
 $H,Z,CZ,CCZ$, on $n\ge1$ ordered wires. Let $v_t$ be its normalized
@@ -57,7 +58,7 @@ every return, including a return from train-only mode. Between returns
 the count only increases at $CCZ$. A list is available throughout each
 excursion of length at most $k$, and every return restarts it. Complete
 rank construction detects every prefix with $\chi_t\le R$ from an
-available previous mode. Both modes therefore disappear precisely at
+available previous mode. We therefore lose both representations precisely at
 the first violation of \eqref{m5:eq:cover}. The rank algorithm supplies
 the stated minor.
 
@@ -126,8 +127,8 @@ maps. The cap scales are not multiplied.
 \end{theorem}
 \begin{proof}
 The basis input factors, and each gate updates one factor, so induction
-preserves the product. Gates on distinct factors commute, so their separate
-chronological subsequences are therefore valid. Apply
+preserves the product. Gates on distinct factors commute, so we can process their
+chronological subsequences independently. Apply
 Theorem~\ref{m5:thm:adaptive} independently. The parity observable
 factors, so multiply the normalized component expectations. For sampling,
 split a uniform $h$-bit ticket into independent segments of sizes $h_B$,
@@ -159,7 +160,9 @@ observable. Its guarantee concerns only the specified expectation.
 
 \begin{example}[Changing regimes and simultaneous independent costs]
 \label{m5:ex:hybrid}
-Prepare $m$ Bell pairs whose halves straddle a cut. This state is Gaussian
+Prepare $m$ Bell pairs whose halves straddle a cut using Hadamards
+and controlled-$Z$ gates (a target Hadamard on either side of a
+controlled-$Z$ implements a controlled-$X$). This state is Gaussian
 but has rank $2^m$ at that cut. Undo the pairs and then prepare disjoint
 contiguous three-wire factors $CCZ|+\rangle^{\otimes3}$. After the
 first such factor, the sign on the free coordinates has a nonzero cubic

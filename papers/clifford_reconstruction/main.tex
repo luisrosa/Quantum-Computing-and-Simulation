@@ -53,102 +53,100 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How much does the number of non-Clifford rotations tell me about the
-cost of computing one expectation? I give a circuit with $9s+1$ such
-rotations at zero for which the response has Fourier degree two.
-Conjugation by the propagated observable exchanges pairs of axes,
-so equal angles cancel. At most one non-Clifford expansion per branch
-remains. More generally, for Clifford circuits with $m$ affine-angle
-Pauli rotations, I bound the cost of computing the value and derivatives
-through order $r$ at $M$ grid points. With a cap of $K$ expansions per
-branch, the cost is $M2^{K+1}\binom{2m+r}{r}$ times polynomial bit
-work, including failed attempts. I reconstruct the expectation at zero
-from the surviving data. At fixed sample accuracy a Hermite grid
-tolerates a bounded number of missing nodes. At Fourier degree
-$D\ge1$, any $2D+1$ distinct successful grid values suffice for error
-$\varepsilon$ if I can request
-$O(D\log M+\log(D/\varepsilon))$ bits of accuracy. In both cases I
-certify the error using the weights actually computed.
+We bound the work of recovering one circuit expectation from
+values and derivatives that we compute from the gates. At
+each point we propagate the observable backwards. Conjugation
+by a current Clifford operator can exchange commuting Pauli
+axes, so rotations with equal angles can cancel in pairs.
+For a circuit with $m$ affine-angle rotations we cap the number
+of residual non-Clifford expansions at $K$ per branch. Computing
+derivatives through order $r$ at $M$ attempted grid points costs
+$M2^{K+1}\binom{2m+r}{r}$ times polynomial bit work, including
+failed attempts.
+
+A failed branch removes the entire point. We give a sufficient
+condition for stable reconstruction from the surviving data.
+At Fourier degree $D\ge1$, we can also use any $2D+1$ distinct
+successful grid values if the evaluator supplies
+$O(D\log M+\log(D/\varepsilon))$ accuracy bits for target
+error $\varepsilon$. We certify the reconstruction by checking
+the computed weights on each Fourier mode.
 \end{abstract}
 
 \section{Introduction}
 
-Suppose I want one number, $\langle x|U^\dagger ZU|x\rangle$.
-How much of the circuit do I need to simulate? If the last rotation
-commutes with $Z$, its two copies cancel. Now suppose I have moved
-$Z$ backwards through part of the circuit and obtained a Clifford
-operator $O$. What if conjugation by $O$ exchanges two commuting
-Pauli axes? Neither rotation need commute with $O$. Still, their
-product drops out if the angles agree. Otherwise only the difference
-matters.
+A pair of rotations can disappear from an expectation even
+when neither rotation commutes with the observable. Suppose the
+operator $O$ exchanges two commuting Pauli axes $P$ and $Q$ by
+conjugation. In the product
+\[
+   V^\dagger O V,\qquad V=R_P(\alpha)R_Q(\beta),
+\]
+moving $O$ to the right exchanges the axes. The two residual
+angles are $\beta-\alpha$ and $\alpha-\beta$. At equal angles
+we recover $O$ itself.
 
-In Example~\ref{m3:ex:cosine} the two axes are $X_u$ and $X_u Z_v$.
-I can add as many such pairs on fresh qubits as I like. At zero the
-circuit has $9s+1$ non-Clifford rotations for $s$ pairs, yet the
-expectation as a function of the angle parameter is a single cosine,
-up to a sign. What should I count instead? As I move the observable
-backwards it can become a sum of Clifford operators. I test for
-cancellation separately on each term and count the non-Clifford
-expansions left on the most expensive branch. In this example there
-is at most one.
+In Example~\ref{m3:ex:cosine} the two axes are $X_u$ and
+$X_uZ_v$. With $s$ pairs, the displayed circuit contains
+$9s+1$ non-Clifford rotations at the target angle, yet its
+expectation is a single cosine up to sign. More generally,
+propagating an observable backwards produces a sum of Clifford
+operators. We test for cancellation separately on each term.
+We count how many non-Clifford expansions remain on the most
+expensive branch. In the example there is at most one.
 
-Now let each angle depend affinely on $\theta$, with integer slope.
-If the calculation at zero is expensive, can I use values at other
-angles? I have to produce enough samples of the same function
-$E(\theta)$ and know them accurately enough to recover $E(0)$.
-A low Fourier degree says little about the cost of a single sample.
-Set every slope to zero. I now have a constant function and repeat
-the original calculation at every node.
+\paragraph{The cost of a sample.}
+Let each rotation angle vary affinely with a parameter $\theta$,
+with integer slope. We want $E(0)$ and can attempt to compute
+$E(\theta)$ elsewhere. A low Fourier degree alone tells us little
+about the cost of a sample. Setting every slope to zero gives a
+constant response and repeats the original calculation at every
+point. We therefore treat the angle family as an input and count
+what it takes to produce the data.
 
-Theorem~\ref{m3:thm:combined} puts the two costs together.
-If even one required branch exceeds the cap, I discard that node
-and count the work already spent there. I call the missing sample an
-\emph{erasure}. For the cosine, five values suffice. If I also compute
-the slope at each node, three nodes suffice
-(Figure~\ref{m3:fig:cosine}). Whether that saves work depends on what
-it costs to compute the slopes.
+In Theorem~\ref{m3:thm:combined} we abandon a grid point as soon
+as one required branch exceeds its cap. We charge the work already
+spent and call the missing point an \emph{erasure}. We can also
+compute derivatives at a successful point. For a general response
+of degree two, five values suffice. Three points with slopes
+also suffice (Figure~\ref{m3:fig:cosine}). The cost of those
+slopes determines whether fewer points save work.
 
-\paragraph{Where does the circuit enter?}
-Sections~\ref{m3:sec:fold} and~\ref{m3:sec:jets} give the degree
-bound and the cost of a sample. If I already have samples and a
-degree bound, I can start in Section~\ref{m3:sec:reconstruction}.
-There the question is how much the interpolation amplifies errors
-at the nodes that survived.
+Sections~\ref{m3:sec:fold} and~\ref{m3:sec:jets} derive the
+degree and evaluation bounds. Section~\ref{m3:sec:reconstruction}
+starts with certified samples and a degree bound. There we measure
+how much the surviving data amplify errors at the target.
 
 \paragraph{Relation to established methods.}
 Clifford simulation and binary quadratic forms for stabilizer
-amplitudes are standard~\cite{dehaene,aaronson}. I keep the global
+amplitudes are standard~\cite{dehaene,aaronson}. We keep the global
 phase of each term because it affects the sum.
 Appendix~\ref{m3:sec:primitives} gives the arithmetic.
 Conjugating Pauli axes through Clifford gates and merging
 rotations are familiar compiler operations, for example in
-\texttt{staq}~\cite{staq}. Here I apply them to $V^\dagger O V$
+\texttt{staq}~\cite{staq}. Here we apply them to $V^\dagger O V$
 separately for each Clifford term $O$ of one propagated observable.
 The cost depends on what remains on each branch.
 
 Begu\v{s}i\'c, Hejazi and Chan truncate a growing Pauli expansion
 in the Heisenberg picture~\cite{begusic}. Meyer et al.\ compute
 Taylor coefficients at Clifford points to approximate a nearby
-response~\cite{meyer}. In my calculation a node can have
-non-Clifford residuals. If a branch exceeds the cap, I discard
-the whole node. Otherwise I retain every term through the requested
-derivative order at that node. I do not evaluate the truncated
-Taylor series at the target.
+response~\cite{meyer}. We allow a bounded number of non-Clifford
+residuals per branch. A successful calculation returns the full
+requested list of derivatives at the sample point. We use these
+local data for global Fourier reconstruction.
 
-Suppose I already have the samples. Wierichs et al.\ show how to
-recover the full response from $2D+1$ distinct values for integer
-frequencies bounded by $D$~\cite[Section~3.1]{wierichs}.
-Simon et al.\ study interpolation from black-box circuit
-evaluations~\cite{simon}. Using values and slopes on a uniform
-grid is also classical~\cite{berrut}. Poghosyan~\cite{poghosyan}
-treats higher derivatives on an equidistant grid. Del Prete~\cite{delprete}
-studies missing data in oversampling formulas on the real line.
-Here the grid is finite and periodic, and an unsuccessful circuit
-evaluation erases all the derivatives at that node.
-The question here is whether
-the data I can afford to produce still determine $E(0)$ to the
-requested accuracy. Theorem~\ref{m3:thm:combined} includes the
-failed evaluations and the precision needed at the surviving nodes.
+For integer frequencies bounded by $D$, Wierichs et al.\
+\cite[Section~3.1]{wierichs} recover the response from $2D+1$
+distinct values. Simon et al.\ study interpolation from black-box
+circuit evaluations~\cite{simon}. Equidistant trigonometric
+Hermite interpolation uses values and slopes~\cite{berrut} or
+higher derivatives~\cite{poghosyan}. Del Prete~\cite{delprete}
+and Brianzi and Del Prete~\cite{brianzi} analyze missing data and
+stability in derivative oversampling on the real line. Our grid
+is finite and periodic. Theorem~\ref{m3:thm:combined} connects
+the cost of the circuit attempts to a finite-precision guarantee
+for the particular sample points that survive.
 
 \section{Input model and the combined guarantee}\label{m3:sec:model}
 
@@ -162,7 +160,7 @@ On $n$ qubits write a Hermitian Pauli as
 where the exponent $x\cdot z$ in this display is the integer overlap count.
 Two labels commute exactly when $x\cdot z'+z\cdot x'=0$ in $\F$.
 For $\alpha\in\R$, set $R_P(\alpha)=\exp(-\ii\alpha P)$.
-I absorb a Pauli sign into both angle parameters using
+We absorb a Pauli sign into both angle parameters using
 $R_{-P}(\alpha+\nu\theta)=R_P(-\alpha-\nu\theta)$. Thus every rotation axis
 $P_l$ below is canonical ($s=0$). The designated observable may retain its sign.
 A Clifford word is an explicit product of $H,S,X,Z$, controlled-$X$,
@@ -176,7 +174,7 @@ The input is
 \end{equation}
 Here $C,C_{\rm in}$ are supplied Clifford words, each $I_j$ is a consecutive
 commuting block, $\alpha_l/\pi\in\Q$, and $\nu_l\in\mathbb Z$.
-I check commutation within each block using the binary labels.
+We check commutation within each block using the binary labels.
 One can always take singleton blocks or group consecutive commuting gates
 greedily.  The number of rotations is $m=\sum_j|I_j|$.
 The input also supplies a basis address $x\in\F^n$ and a designated Hermitian
@@ -215,8 +213,15 @@ Proposition~\ref{m3:prop:bandwidth}.  For either valid bound,
 \end{equation}
 The last inequality follows from
 $c_k=(2\pi)^{-1}\int_0^{2\pi}E(\theta)\e^{-\ii k\theta}\,d\theta$.
-This degree claim requires affine angles and integer frequencies.  It does not
-hold for arbitrary parameter functions.
+The integer slopes give a further simplification. Shifting
+$\theta$ by $\pi$ multiplies rotation $l$ by $(-1)^{\nu_l}$.
+These global signs cancel in the expectation, so $E$ has period
+$\pi$ and only even Fourier modes. We state the reconstruction
+theorems for the full degree-$D$ space. To exploit this symmetry,
+one may instead interpolate $E(\phi/2)$ at degree $\lfloor D/2\rfloor$,
+evaluate the circuit at $\theta=\phi/2$, and multiply the order-$q$
+derivative by $2^{-q}$ before normalizing in $\phi$. This changes
+the attempted angles and can change which points meet the cap.
 
 \subsection{The output and resource cap}
 
@@ -239,7 +244,7 @@ also produce erasures.
 For $D>0$, the \emph{jet of order $r$} at $\theta_*$ in the next theorem
 is the list $E^{(q)}(\theta_*)/D^q$ for $0\le q\le r$, with $\theta$
 in radians. At order zero this is just a value. Increasing $r$ gives
-more data at one point. Increasing the cap $K$ lets me follow more
+more data at one point. Increasing the cap $K$ lets us follow more
 expansions on each branch. These choices enter the work bound
 differently.
 
@@ -311,7 +316,7 @@ For a promised sign decision $|E(0)|\ge\gamma$, choose the right side of
 the checked input regime.  If a circuit is synthesized approximately into
 this input model, its separately proved expectation error must be added.
 
-\paragraph{What enters the cost?}
+\paragraph{Accounting for the work.}
 The table separates the work of producing samples from the work of
 combining them.
 \begin{center}
@@ -341,9 +346,9 @@ several choices requires counting all the attempts.
 
 \section{Relative contraction and effective bandwidth}\label{m3:sec:fold}
 
-What cancels when I move a block $V$ past a Clifford operator $O$?
+We move a commuting block $V$ past a Clifford operator $O$.
 The axes in $V$ commute with each other. So do the axes in
-$OVO^\dagger$. To collect the two lists by axis I also check
+$OVO^\dagger$. To collect the two lists by axis we also check
 commutation \emph{between} the lists.
 
 \begin{theorem}[Relative Clifford block fold]\label{anchor:thm:fold}
@@ -386,12 +391,12 @@ There are at most two choices per such factor.  The constant case needs no
 expansion and retains no parameter dependence.
 \end{proof}
 
-I repeat the test for each current Clifford word. When it fails,
-I process one rotation at a time and expand the two sides of
+We repeat the test for each current Clifford word. When it fails,
+we process one rotation at a time and expand the two sides of
 $R_P(-\alpha)OR_P(\alpha)$ separately.
 
 An angle can be Clifford at one value of $\theta$ and vary with
-$\theta$. To lower the degree bound I need to track the dependence
+$\theta$. To lower the degree bound we need to track the dependence
 on $\theta$ even at such a point.
 
 \begin{proposition}[Certified effective bandwidth]\label{m3:prop:bandwidth}
@@ -426,8 +431,9 @@ Changing the observable can change the degree bound even for the same circuit.
 
 \section{Capped values and Taylor jets}\label{m3:sec:jets}
 
-Knowing that a rotation is Clifford at the sampling point tells me
-how to handle its constant term. What happens when I differentiate it?
+A rotation that is Clifford at one point can still have nonzero
+derivatives there. We treat its constant term and its variation
+separately.
 
 Fix an anchor $\theta_*$ that is a rational multiple of $\pi$ and put
 $z=\theta-\theta_*$.  Let $B_*$ be the bit length of the supplied rational
@@ -499,15 +505,14 @@ normalized derivative, with polynomial additional bit cost.
 \end{proof}
 
 For fixed $r$ and logarithmic $K$ the list has polynomial size.
-A higher derivative order can save grid points, but I pay the
+A higher derivative order can save grid points, but we pay the
 binomial factor in \eqref{m3:eq:jetcost} at every attempted point.
 
 \section{Certified reconstruction in two precision regimes}\label{m3:sec:reconstruction}
 
 \subsection{One dual certificate for values, jets, and erasures}
 
-Suppose someone hands me interpolation weights. How can I check
-them? At $\theta=0$ every Fourier basis function equals one. I can
+At $\theta=0$ every Fourier basis function equals one. We can
 therefore test how closely the proposed combination reproduces one
 on each frequency. The next two propositions turn those discrepancies
 into a single error interval for $E(0)$.
@@ -618,7 +623,10 @@ separation at least $M/D$.  The coefficients of the Lagrange polynomials
 \[
  L_i(X)=\prod_{j\ne i}\frac{X-x_j}{x_i-x_j}
 \]
-have absolute sum at most $(2D/M)^{\ell-1}$.
+have absolute sum at most $(2D/M)^{\ell-1}$. This is the
+inverse Vandermonde estimate of Gautschi \cite[Theorem~1]{gautschi}.
+Each numerator factor has coefficient sum in absolute value at most
+two and each denominator has magnitude at least $M/D$.
 For $\ell=1$ this bound is one.  For all classes it is bounded by
 $C_r=(r+1)^r$, since $2D/M<r+1$ and $\ell-1\le r$.
 The inverse Frobenius norm is therefore at most $\sqrt{r+1}C_r$, whether the
@@ -678,8 +686,16 @@ its value estimates $E(0)$ to error at most $\eta$, with the stated
 additional rounding allowance.
 \end{proof}
 
-The sampled signs alone can be misleading. I use the values,
-including their error bounds, to recover the value at zero.
+The condition for losing entire nodes is conservative.
+If $b\ge1$, the Hermite test implies
+\[
+        M\ge 2b(r+1)d/\kappa_r^2\ge 2bd.
+\]
+So the successful values alone already meet the preceding
+corollary. With one missing node and $r=1$ the Hermite test even
+requires $M\ge32d$. The reduction to $\lceil d/(r+1)\rceil$
+grid points applies to a complete grid. The erasure estimate
+supplies a stability guarantee, with no such saving.
 
 \input{papers/clifford_reconstruction/sections/precision_reconstruction.tex}
 
@@ -766,7 +782,7 @@ nonconstant and has a constant sign gap at zero.
 \end{tikzpicture}
 \caption{Three sampling grids for the same $E(\theta)$ in
 Example~\ref{m3:ex:cosine}, with $\varphi=\pi/8$ and $u=v=0$.
-The open circle marks $E(0)$. At each filled point I use the value
+The open circle marks $E(0)$. At each filled point we use the value
 alone (left), the value and slope (middle), or the value and its
 first two derivatives (right). All three grids assume no erasures.}
 \label{m3:fig:cosine}
@@ -790,18 +806,21 @@ $Z_a$ to $-Z_a$, so the final one-qubit fold introduces at most one further
 defect.  Taylor order does not change this constant-factor count.
 \end{proof}
 
-As a check, I can evaluate the perturbed example directly on
-these basis inputs. I get
+As a check, we can evaluate the perturbed example directly on
+these basis inputs. We get
 \[
  (-1)^{\sum_j u_jv_j}
  \left(\prod_{j\ \mathrm{perturbed}:\,v_j=1}\cos(2\epsilon_j)\right)
  \cos(2(\varphi+\theta)).
 \]
-A symbolic simplifier could exploit this formula too.
+This formula also gives a direct symbolic evaluation. Even without
+it, the period-$\pi$ reduction in Section~\ref{m3:sec:model}
+allows three values on a rescaled grid. The figure illustrates
+sufficient sample counts for general degree two.
 
-Could I have found enough cheap nodes just by looking for angles at
-which most of the original rotations become Clifford? The next bound
-concerns this particular way of choosing nodes.
+A different strategy seeks points at which most of the original
+rotations become Clifford. We can bound how often this occurs
+before any folding.
 
 \begin{proposition}[Raw-angle anchor-incidence bound]\label{m3:prop:incidence}
 Suppose $m_*$ original rotations are non-Clifford at $\theta=0$.  On a
@@ -833,8 +852,7 @@ $m_*-k\le4D_{\rm raw}/M<2(r+1)$.
 The proposition concerns individual original rotations and the raw degree.
 It does not bound relative residual angles, equivalent circuit presentations,
 or other parameter families.  Example~\ref{m3:ex:cosine} evades its premise:
-the original rotations remain non-Clifford while their relative residuals
-cancel.  Increasing derivative order also has the explicit cost in
+the paired rotations cancel even at points where they remain non-Clifford.  Increasing derivative order also has the explicit cost in
 \eqref{m3:eq:jetcost}.
 
 \section{Implementation and reproducibility}\label{m3:sec:implementation}
@@ -893,28 +911,32 @@ checks support the implementation; the asymptotic bounds are proved above.
 To reproduce the checks with the implementation, run these commands
 from the directory containing \texttt{code/} and \texttt{tests/}.
 \begin{verbatim}
-python -m unittest discover -s tests/clifford_reconstruction -v
-python code/clifford_reconstruction/demo.py --pairs 8 --order 1
-python benchmarks/clifford_reconstruction/run_benchmark.py
+python3 -m unittest discover -s tests/clifford_reconstruction -v
+python3 code/clifford_reconstruction/demo.py --pairs 8 --order 1
+python3 benchmarks/clifford_reconstruction/run_benchmark.py
 \end{verbatim}
 Only the independent dense tests require \texttt{mpmath}. The
 benchmark records the circuit parameters and the work done by this
 implementation.
 
-\section{Scope and further comparisons}
+\section{What the reconstruction certifies}
 
-Which deformations make enough nodes cheap?  The circuit in
-Example~\ref{m3:ex:cosine} has both a small relative defect and a
-small effective degree.  Either property alone leaves a cost
-uncontrolled. I have no general algorithm for finding a deformation
-with both properties.
+The cosine family admits direct symbolic evaluation. It shows
+why counting rotations in the displayed circuit can overstate
+the work for one observable. It also separates two resources.
+The residual expansions determine the cost of each sample, while
+the degree and the surviving angles determine how much information
+the samples provide.
 
-For an empirical comparison I would first simplify the same gate list,
-hold the observable and final error fixed, and compare the branch count
-with the work of Pauli propagation and stabilizer simulation.  Then,
-on the same surviving nodes, I would measure how much extra precision
-arbitrary-node interpolation needs and how much the Euclidean residual
-test saves.  Both comparisons have to include the failed evaluations.
+For a supplied deformation we count all attempted points, check
+the surviving data and certify the final interval. The grid with
+derivatives can reduce the number of points when all succeed.
+With arbitrary losses, requesting more bits can rescue a set of
+distinct values whose interpolation amplifies noise. Neither
+route guarantees that a general circuit produces enough usable
+samples. A cost comparison must include direct evaluation on the
+same simplified circuit, failed attempts and any higher-precision
+reruns for the same final error.
 
 \appendix
 \input{papers/clifford_reconstruction/sections/A_clifford_primitives.tex}
@@ -978,5 +1000,14 @@ Reports of the National Academy of Sciences of Armenia \textbf{110}(1), 2010.
 V.~Del Prete, \emph{Recovery of Missing Samples in Oversampling Formulas for Band Limited Functions}.
 \href{https://arxiv.org/abs/0811.0149}{arXiv:0811.0149}.
 
+\bibitem{brianzi}
+P.~Brianzi and V.~Del Prete,
+\emph{Stability of the recovery of missing samples in derivative oversampling}.
+\href{https://arxiv.org/abs/1009.2028}{arXiv:1009.2028} (2010).
+
+\bibitem{gautschi}
+W.~Gautschi,
+\href{https://www.cs.purdue.edu/homes/wxg/selected_works/section_01/016.pdf}{\emph{On inverses of Vandermonde and confluent Vandermonde matrices}},
+Numerische Mathematik \textbf{4}, 117--123 (1962).
 \end{thebibliography}
 \end{document}

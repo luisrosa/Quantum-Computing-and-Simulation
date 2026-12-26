@@ -1,9 +1,9 @@
 \section{Quadratic sums and the independent Fourier tables}
 \label{pc:app:estimates}
 The grouped calculation needs only the first subsection. For the
-Fourier estimate I also need an additive bound on a product of
+Fourier estimate we also need an additive bound on a product of
 small tables coupled by affine equations and a quadratic phase.
-I include the full-support case used here. None of the estimates
+We include the full-support case used here. None of the estimates
 in this appendix requires a circuit realization.
 
 \subsection{Affine substitution and Gauss sums}\label{pc:app:gauss}
@@ -64,9 +64,9 @@ on the nonzero support (choose any unit value elsewhere). Then $\mu=\bigotimes_j
 \mathcal Z=a\prod_ja_j\,T,\quad
 T=\E_\mu\left[{\bf1}_{Dz=\rho}i^{F(z)}\prod_j\theta_j(z_j)\right].
 \]
-I bound the mass \emph{before} imposing $Dz=\rho$ by a supplied
+We bound the mass \emph{before} imposing $Dz=\rho$ by a supplied
 integer exponent $e\ge0$ with $\mathcal M=|a|\prod_j a_j\le2^e$.
-I use $\mu_j$ for the probability estimates and the original
+We use $\mu_j$ for the probability estimates and the original
 tables for exact arithmetic.
 
 Assume every value in every block has probability at least
@@ -78,7 +78,7 @@ returns the exact sum or certifies $|\mathcal Z|\le 2^{-p}$ in
 bit operations. Here $N$ counts the explicit input in the fixed
 field of Section~\ref{wq:sec:purified}, including every table
 entry. In Section~\ref{wq:sec:pauli-dual}, $k=2$ and $\eta=1/8$
-suffice. The next three subsections give the proof. I check the
+suffice. The next three subsections give the proof. We check the
 affine restrictions first, then cancellation across a cut. The last
 step covers the case in which neither test suffices.
 
@@ -120,7 +120,7 @@ For scalar blocks, the interpolation step below appears in Keil
 \cite[Lemma~4.2]{keil} and in the proof of Karam's comparison of
 disjoint and essential rank \cite[Proposition~4.1]{karam}.
 Here a pivot uses a whole block. The interpolant can fail to be
-symmetric inside each unused block. I correct those blocks over
+symmetric inside each unused block. We correct those blocks over
 the binary field before using the matrix as a polarization.
 
 Write $B=B_F$ for the symmetric binary polarization of the input phase. Starting from empty sets $I,J$, maintain an invertible square minor $M=B_{I,J}$, with all its row and column coordinates in distinct blocks. Mark those $2|I|$ blocks as used. For coordinates $u,v$ in distinct unused blocks, an extension is possible precisely when
@@ -142,7 +142,7 @@ agrees with $B$ on each pair of coordinates in distinct remaining blocks. It has
 For any alternating matrix $S_j$ of rank $2h_j$, a symplectic basis on its nondegenerate quotient, extended by a radical basis, puts it by congruence into $h_j$ copies of $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and a zero block. In these coordinates let $T_j$ consist of $h_j$ copies of $\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ and zero elsewhere. Transform it back by the same congruence. This constructs a matrix of rank $h_j$ satisfying $T_j+T_j^\top=S_j$. Let $T$ be their block-diagonal sum. Then $\rank T=\rank S/2\le r$. The matrix $L=L_0+T$ is symmetric, agrees with $B$ between distinct blocks, and has rank at most $2r$. Each step is binary linear algebra.
 
 \paragraph{Exact summation.}
-I now return to the affine equations on the low-rank branch. Let $a_D=\rank D$ and remove redundant equations, after checking consistency. Write the coordinates in used blocks as $x$ and remaining coordinates as $z$. Condition on every value of $x$; there are at most $2^{2kr}$ such values. The remaining quadratic phase $F_x(z)$ has polarization equal to the principal submatrix of $B$ on $V_R$, independent of $x$. Its compatibility equation is $D_Rz=\rho-D_0x$.
+We now return to the affine equations on the low-rank branch. Let $a_D=\rank D$ and remove redundant equations, after checking consistency. Write the coordinates in used blocks as $x$ and remaining coordinates as $z$. Condition on every value of $x$; there are at most $2^{2kr}$ such values. The remaining quadratic phase $F_x(z)$ has polarization equal to the principal submatrix of $B$ on $V_R$, independent of $x$. Its compatibility equation is $D_Rz=\rho-D_0x$.
 
 Let $L$ be the symmetric completion just constructed, and let $l=\rank L$. Choose a quadratic phase $F_L$ of constant zero with polarization $L$ by taking its linear coefficients to be the diagonal bits of $L$ and its mixed coefficients to be twice the upper entries. On $\ker L$, the restriction of $F_L$ is additive with values zero or two modulo four. Extend the binary character $F_L/2$ on $\ker L$ to a linear form $\ell$ on $V_R$, and replace $F_L$ by $F_L+2\ell$. This kills the radical character and preserves its polarization. The resulting phase factors exactly through the quotient $V_R/\ker L$.
 

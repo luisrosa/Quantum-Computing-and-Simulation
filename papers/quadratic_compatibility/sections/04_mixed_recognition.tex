@@ -22,8 +22,8 @@ An invertible change of test generators replaces the original zero system by an 
 On any affine fiber $Px=a$, the first tests are affine functions of its free coordinates. Solve them simultaneously, discarding inconsistent fibers and parametrizing the others injectively. The remaining tests and the restricted phase remain quadratic. Dualize only those remaining tests and apply quadratic Gauss elimination. There are $2^h$ primal fibers and at most $2^{\rho(P)}$ characters on each; further affine saturation can only lower this count. All substitutions are affine and all exact numerator and denominator lengths are polynomially bounded.
 \end{proof}
 At $h=0$ this is direct dualization. At $\rho(P)=0$ all tests
-are affine on each fiber. When does fixing one more bit improve
-the bound? Append to $P$ any extension of a nonzero linear form
+are affine on each fiber. To measure the gain from fixing one more bit,
+append to $P$ any extension of a nonzero linear form
 $a\in W^*$ and let $\mathcal B_W=\operatorname{span}\{B_{q_i}|_W\}$.
 Then
 \begin{equation}\label{eq:mixed-progress}
@@ -33,9 +33,9 @@ Then
 \end{equation}
 An alternating form vanishes on $\ker a\times\ker a$ exactly when
 it is $a\wedge v$ for some $v$. Rank--nullity gives the first
-identity. Fixing the bit doubles the number of fibers, so I have
-to remove at least two independent polarization directions to
-improve the exponent. I can check this for a proposed bit. The
+identity. Fixing the bit doubles the number of fibers, so we must
+remove at least two independent polarization directions to
+improve the exponent. We can test any proposed bit. The
 identity alone gives no general efficient way to find such a bit.
 
 \subsection{Recognizing a space of rank at most two}

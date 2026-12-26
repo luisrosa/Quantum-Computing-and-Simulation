@@ -1,10 +1,8 @@
 \section{Complete discovery of a large rank-two core}\label{m4:sec:cores}
-Suppose the test in Theorem~\ref{thm:constraint-rank-two} returns
-a form of rank four. That rules out the whole span. How much of it
-can I keep? I want a subspace of the smallest possible codimension
-in which every form has rank at most two. The zero space always
-qualifies. I first isolate the part of the classification that
-makes a search possible.
+A form of rank at least four rules out the full polarization
+span. A large part of that span can still have upper rank two.
+We search for such a subspace of minimum codimension. We first
+record how much we can infer from one of its nonzero forms.
 
 \begin{lemma}[Core structure and its polynomial witness]
 \label{m4:core:structure}
@@ -67,78 +65,80 @@ Given an explicit basis of $\mathcal S\le\operatorname{Alt}(V)$ and an
 integer $c\ge0$, a deterministic algorithm decides whether
 $c_*(\mathcal S)\le c$ in
 \[
- 2^{2c+O(1)}\poly(N)
+ 2^{c+O(1)}\poly(N)
 \]
 work. On acceptance it returns a polynomial-size core basis, its
 coordinates in $\mathcal S$, and a common factor or a supporting
 three-dimensional dual space, with a separate zero-core case. These
 data are polynomially verifiable. Trying increasing $c$ finds the
-actual minimum in $2^{2c_*(\mathcal S)+O(1)}\poly(N)$ work.
+actual minimum in $2^{c_*(\mathcal S)+O(1)}\poly(N)$ work.
 \end{theorem}
 \begin{proof}
-Write $r=\dim\mathcal S$ and $d=r-c$. If $d\le0$, return the zero core.
-Suppose $d>0$.
-
-\emph{Large-dimension branch: $r>c+3$.}
-Choose any $(c+1)$-dimensional subspace $\mathcal T_0\le\mathcal S$,
-for example from the first $c+1$ basis forms. Enumerate its nonzero
-members. For every rank-two member $B$, compute its row plane and test
-each of that plane's three nonzero covectors $\alpha$. Construct
+Write $r=\dim\mathcal S$, $d=r-c$ and $U=V^*$. For $d\le0$,
+return the zero core. Otherwise choose any $(c+1)$-dimensional
+subspace $\mathcal C\le\mathcal S$, for instance the span of the
+first $c+1$ basis forms. Every qualifying core $\mathcal A$ satisfies
 \[
- \mathcal A_\alpha=\mathcal S\cap(\alpha\wedge V^*)
+ \dim(\mathcal C\cap\mathcal A)
+ \ge (c+1)+(r-c)-r=1.
 \]
-by Lemma~\ref{m4:core:intersection}. Accept if its dimension is
-at least $d$, and otherwise reject after all candidates fail.
+Enumerate $0\ne B\in\mathcal C$ and retain only rank-two forms.
+For each such $B$, choose a basis $\alpha,\beta$ of its row plane
+$R$. Over the binary field $B=\alpha\wedge\beta$, since the
+one-dimensional space $\bigwedge^2R$ has just one nonzero element.
 
-This search is sound because every accepted intersection is a rank-two
-space contained in $\mathcal S$. For completeness, suppose a qualifying
-core $\mathcal A$ exists. Its dimension is at least $d\ge4$, so
-Lemma~\ref{m4:core:structure} supplies a common factor $\alpha$.
-Dimension counting gives
+\emph{Common factor.}
+For each of $\ell=\alpha,\beta,\alpha+\beta$ compute
+$\mathcal S\cap(\ell\wedge U)$ by
+Lemma~\ref{m4:core:intersection}. Return that intersection if its
+dimension is at least $d$. This finds every feasible common-factor
+case, since the factor of a core containing $B$ must lie in $R$.
+A rank-two space of dimension one or two has a common factor.
+In dimension two the two basis row planes meet in a line, which
+supplies the factor. Dimensions at least four force a common factor
+by Lemma~\ref{m4:core:structure}.
+
+\emph{Three-dimensional support.}
+Only $d=3$ needs one more test per retained form. By the same
+classification, a qualifying core without a common factor is then
+the full $\bigwedge^2T$ of a three-dimensional $T$. For the current
+$B$ compute the kernel
 \[
- \dim(\mathcal T_0\cap\mathcal A)
- \ge(c+1)+(r-c)-r=1.
+ W_B=\ker\!\left(
+ U\longrightarrow(\textstyle\bigwedge^2 U/\mathcal S)^2,\qquad
+ x\longmapsto
+ (\alpha\wedge x\bmod\mathcal S,\ \beta\wedge x\bmod\mathcal S)
+ \right).
 \]
-A nonzero form in that intersection is rank two and has $\alpha$ in
-its row plane. The algorithm therefore tests the correct factor, and
-$\mathcal A\subseteq\mathcal A_\alpha$ makes the dimension test pass.
+We have $R\le W_B$. If $\dim W_B>2$, choose $x\in W_B\setminus R$.
+Then $B,\alpha\wedge x,\beta\wedge x$ are three independent members
+of $\mathcal S$. They span $\bigwedge^2\langle\alpha,\beta,x\rangle$,
+so we return that core. Conversely, if $B\in\bigwedge^2 T\le\mathcal S$,
+then $R\le T$ and all wedges of $\alpha,\beta$ with any element
+of $T$ belong to $\mathcal S$. Thus $T\le W_B$ and the test succeeds.
+This covers all possible cores meeting $\mathcal C$.
 
-\emph{Small-dimension branch: $r\le c+3$.}
-Here $1\le d\le3$. Enumerate all forms of $\mathcal S$, retaining the
-rank-two forms and their row planes. Test every nonzero covector in
-those planes as a common-factor candidate by the same intersection
-procedure. If no candidate succeeds and $d=3$, enumerate pairs of
-distinct retained forms whose row planes span a three-dimensional space
-$T$. Construct the three basis wedges of $\bigwedge^2T$ and test that
-all belong to $\mathcal S$. Accept this space if found; otherwise reject.
-
-Every common-factor core is found because any of its nonzero members
-supplies its factor among the enumerated covectors. Every rank-two
-space of dimension one or two has a common factor: for dimension two,
-its independent forms have row planes meeting in a line, and their
-span shares that line. Thus when $d\le2$ the common-factor search
-already covers all positive instances. When $d=3$, a qualifying core
-without a common factor must be the full $\bigwedge^2T$ of a
-three-dimensional space. Any two independent forms in that space have
-distinct row planes meeting in a line and spanning $T$. Their pair is
-enumerated, so that space is found. This exhausts the possibilities for $d=3$.
-
-The large branch enumerates at most $2^{c+1}-1$ forms and three
-candidates per rank-two form. The small branch enumerates at most
-$2^{c+3}$ forms and $2^{2c+6}$ ordered pairs. All remaining operations
-are polynomial linear algebra, proving the bound. A returned basis
-and its preimages use polynomially many coefficients; membership,
-independence, dimension, and the common-factor or three-dimensional-support containment certify the
-positive answer in polynomial work. No polynomial-size rejection
-certificate for arbitrary $c$ is asserted.
-
-Finally try $c=0,1,\ldots$ until acceptance. Completeness makes the
-first successful value $c_*(\mathcal S)$; the geometric sum of the work
-bounds has the claimed order.
+\emph{Cost and certificates.}
+Reject if no test succeeds. We examine at most $2^{c+1}-1$ forms,
+each requiring one rank test, at most three factor tests and, if
+$d=3$, at most one extension test. Each test takes polynomial
+binary linear algebra. Elimination expresses the returned core
+basis in the supplied coordinates. A verifier checks membership,
+independence, dimension and containment in the indicated space.
+The bound for minimum defect follows by trying $c=0,1,\ldots$
+until success and summing the geometric series.
 \end{proof}
-The proof gives no $2^c\poly(N)$ search bound. The choice
-of an initial slice, if we use one, is a separate optimization problem.
 
+\paragraph{Comparison with exhaustive search.}
+For $1\le d\le3$ one could enumerate all $2^r\le2^{c+3}$ forms,
+test their row planes for common factors and, at $d=3$, try every
+pair of distinct rank-two forms. Two independent forms of a full
+$\bigwedge^2T$ have distinct planes spanning $T$, so enumerating
+pairs and testing the three basis wedges of each proposed $T$ is
+complete. It costs up to $2^{2c+6}$ pair tests. The kernel $W_B$
+finds the third direction from one plane, removing that second
+enumeration. The search optimizes the core in a fixed span.
+Choosing an initial slice is a separate optimization problem.
 
 \begin{corollary}[Disjoint affine cells for a rank-two test space]
 \label{m4:core:cells}

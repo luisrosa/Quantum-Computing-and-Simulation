@@ -1,10 +1,10 @@
 \section{Examples and executable algorithms}\label{wq:sec:examples}
 
-What do these bounds say about a sum I can evaluate by inspection?
-The first two phases below have opposite behavior. The dense one
-needs only one syndrome bit. A matching gives a small value by
-cancellation. The last example shows why one branch may be summed
-exactly even when I discard another.
+We compare two sums we can evaluate by inspection. The dense
+phase uses only one syndrome bit. The sparse matching has many
+independent pivots and a small value. A third example shows why
+the recursion for overlapping observations can evaluate one branch
+exactly and discard another.
 
 \subsection{Dense interactions with a small syndrome}
 For $n\ge1$, take independent fair bits and the phase
@@ -72,3 +72,12 @@ At $n=128$ the dense example takes 2,008 syndrome updates on a
 domain of $2^{128}$ assignments. Constructing a different
 representation can change both the cost of the initial search and
 the eventual summation time.
+
+\paragraph{Choosing where to stop.}
+The first-bit example saves precision, the dense phase admits a
+short exact calculation and the matching admits a quick bound on
+the whole sum. These are three different reasons to stop. At a
+specified cut we can read off the exact work already done, the
+number of rows left and the precision each requires. A smaller
+$B_t$ helps only to the extent that the reduction in future work
+pays for the extra transitions.

@@ -29,9 +29,9 @@ Solve the affine equations or return zero if they are inconsistent. In free coor
 \subsection{Multiplier elimination and its counting boundary}
 
 
-Where do quadratic tests come from if I start with a signed sum
-and no constraints? Suppose the phase is given as
-$F(x,y)=Q(x)+\sum_i y_iq_i(x)$, a condition I can check from its
+Quadratic tests arise naturally when a phase has linear
+multipliers. We can read the decomposition
+$F(x,y)=Q(x)+\sum_i y_iq_i(x)$ directly from its
 ANF coefficients. Each multiplier $y_i$ contributes two when
 $q_i(x)=0$ and zero otherwise.
 \begin{equation}\label{eq:multiplier-elimination}
@@ -61,4 +61,4 @@ Each factor has the distinct coordinate rows $x_e,u_i,u_j$. Its cubic monomial c
 \end{proof}
 Thus quadratic constraints already contain a standard exact counting problem. Each test $u_i u_j=0$ has rank-two polarization; their entire polarization span need not have rank at most two. Counting independent sets is equivalent by complementation to counting vertex covers, or satisfying assignments of positive two-CNF; Valiant's counting theorem makes this problem $\#\mathrm P$-complete under polynomial-time oracle reductions~\cite{valiant}. One exact value in~\eqref{eq:graph-count}, followed by multiplication by $2^{|V|}$, recovers that count. Isolated vertices can be removed and their known factor restored. Consequently exact evaluation of unrestricted quadratic constraint charts is $\#\mathrm P$-hard in this sense.
 
-This is a statement about generic \emph{exact} constraint-chart evaluation. It supplies neither hardness of identifying any one favorable certificate nor a hardness reduction to the promised constant-gap circuit decision problem. In particular, constant additive error in $Z_G$ need not recover its exponentially fine integer count. 
+This is a statement about generic \emph{exact} constraint-chart evaluation. It supplies neither hardness of identifying any one favorable certificate nor a hardness reduction to the promised constant-gap circuit decision problem. In particular, constant additive error in $Z_G$ need not recover its exponentially fine integer count.

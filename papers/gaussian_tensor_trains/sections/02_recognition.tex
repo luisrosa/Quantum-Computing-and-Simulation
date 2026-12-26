@@ -1,17 +1,18 @@
 \section{Recovering one Gaussian from collective access}
 \label{m5:sec:recognition}
 
-Even the two terms in $(|+\rangle+|-\rangle)/\sqrt2$ have full
-support, while their sum is $|0\rangle$. If someone gives me a much
-longer list, how do I tell whether it too reduces to one Gaussian?
-I first recover the affine hull of the support of the \emph{sum}.
-A few amplitudes then determine the only possible quadratic phase.
+Both terms in $(|+\rangle+|-\rangle)/\sqrt2$ have full support.
+Their sum is $|0\rangle$. We can detect the same kind of simplification
+in a long signed list without guessing which terms cancel. First we
+recover the affine hull of the support of the sum. Then a quadratic
+number of amplitudes fixes the only possible phase, and one overlap
+tests the resulting atom on the whole register.
 
 \begin{theorem}[Complete single-Gaussian recognition]
 \label{m5:thm:recognition}
-Given an explicit $J$-atom Gaussian sum, a deterministic algorithm decides
-whether it is zero or one Gaussian in the supplied coordinates, and constructs
-the atom on success. It uses $O((n+1)^2)$ affine-mass queries,
+Given an explicit $J$-atom sum, a deterministic algorithm distinguishes
+zero, a single nonzero Gaussian, and all other cases in the supplied
+coordinates. In the second case it constructs the atom. It uses $O((n+1)^2)$ affine-mass queries,
 $O((n+1)^2)$ point queries, and one candidate overlap. Its bit work is
 polynomial in the explicit input, with
 $O((n+1)^2(J+1)^2)$ Gauss calls.
@@ -57,8 +58,8 @@ same equality test. An arbitrarily small perturbation can change
 the support hull, so finding the nearest Gaussian would require
 another argument.
 
-When does it pay to run this test during a circuit? The next lemma
-identifies the gates that can grow the list.
+We use this recognition step to reset a growing list during a circuit.
+Only one gate in the following set can force an expansion.
 
 \begin{lemma}[Literal gate updates]
 \label{m5:lem:gates}
@@ -88,8 +89,7 @@ root in each update. Replace every Hadamard by its integer kernel and count
 the processed Hadamards $h$. The represented numerator is
 $w=2^{h/2}\psi$, and all its actual amplitudes are integers, with
 $\|w\|^2=2^h$ for a normalized basis-input circuit. A physical probability
-or expectation numerator is divided by $2^h$. The convention does not alter
-support, Gaussianity, or exact matrix rank.
+or expectation numerator is divided by $2^h$. This global rescaling preserves support, Gaussianity and exact matrix rank.
 
 \begin{corollary}[Gaussian return discovery]
 \label{m5:cor:returns}
@@ -108,9 +108,10 @@ After $j$ successive $CCZ$ updates without a reset, the list has at most
 $2^j$ atoms. Each recognition costs $4^j\poly(N)$. There are at most $N$ gates. Parity
 readout inserts a linear sign in the pairwise Gauss calculation.
 
-At a cap $K$, process and recognize the $K$th gate after a reset. If a
-further $CCZ$ remains before another recognized return, stop before
-expanding it. The preceding complete negative tests show that the next
+At cap $K$ allow up to $K$ applications of $CCZ$ since a reset,
+testing for a return after each one. Stop just before any $CCZ$ that
+would raise the count to $K+1$. This includes stopping at the first
+$CCZ$ when $K=0$. The preceding complete negative tests show that the next
 return, or final tail, has gap at least $K+1$. Conversely $k\le K$
 precludes this stop. Exceeding the cap leaves the parity undecided.
 

@@ -20,5 +20,13 @@ exhaust every ticket of small nonuniform laws. Larger checks exercise
 symbolic elimination and the separated-core finder without enumerating
 all histories. Appendix~\ref{M1:app:implementation} gives data structures,
 function specifications, adversarial checks, and measured scaling. The
-accompanying source and review packet provide the commands and raw results.
+accompanying source provides the commands and recorded results.
 
+\paragraph{Conclusion.}
+The gain from an affine cancellation has two equal parts.
+Sign reversal removes the nonfixed histories, and translation
+orthogonality forces the surviving copies to agree. This second
+step restores the normalization and permits iteration. The
+remaining hidden dimension controls our exact readout cost.
+The point-mass example shows why that cost can still overstate
+the intrinsic difficulty of evaluating a particular output.

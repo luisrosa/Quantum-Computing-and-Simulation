@@ -1,18 +1,18 @@
 \section{Reusable Gaussian representations}\label{m4:sec:representations}
-Suppose I count the independent sets of a graph. Can I now tell
-how many of them contain a particular vertex? The count alone
-won't tell me. If I leave that vertex bit free while summing the
-others, I can read off both answers.
+Counting independent sets gives one number. To count those
+containing a specified vertex as well, we can keep that vertex
+bit free while summing the others. Both counts follow from the
+resulting two values.
 
-In general I sum over the internal variables $x\in\F^a$ and keep
-$u\in\F^b$. I call $u$ the boundary. Put $V=\F^{a+b}$ and $z=(x,u)$.
-Instead of a scalar I want the function
+In general we sum over internal variables $x\in\F^a$ and retain
+boundary coordinates $u\in\F^b$. Put $V=\F^{a+b}$ and $z=(x,u)$.
+We seek a pointwise representation of
 \begin{equation}\label{m4:open:eq:kernel}
  K(u)=\kappa\sum_{x\in\F^a}(-1)^{Q(x,u)}
               \prod_{i=1}^m\1_{q_i(x,u)=0},
  \qquad \deg Q,\deg q_i\le2.
 \end{equation}
-I keep the counting measure, exact rational coefficients and
+We keep the counting measure, exact rational coefficients and
 input length convention of Section~\ref{sec:constraints}. In
 particular, the input includes the affine parts of the tests and
 the descriptions of any supplied maps.
@@ -27,7 +27,7 @@ represented by its exact scalar, quadratic ANF, and affine support
 equations. A Gaussian expansion is a finite sum of such atoms. We add these terms coherently, allowing cancellation. We require
 equality at each $u$.
 \end{definition}
-If $K(u)=\sum_\nu G_\nu(u)$ at every $u$, I can substitute the
+If $K(u)=\sum_\nu G_\nu(u)$ at every $u$, we can substitute the
 expansion into $\sum_u K(u)H(u)$ for any function $H$. How much
 this saves depends on $H$. Corollary~\ref{m4:open:queries} gives
 the costs for affine events and quadratic moments.
@@ -163,9 +163,9 @@ their sum is a constraint indicator. At zero defect we can use the
 disjoint affine cells directly.
 
 \subsection{Keeping the boundary when a slice mixes variables}
-What if a row of $P$ contains both a bit I want to keep and one
-I want to sum? I keep the slice equation as an affine constraint
-until I have summed the internal variables.
+A slice can mix internal and boundary bits. To preserve the
+original boundary coordinates we keep the slice equation as
+an affine constraint until we have summed the internal bits.
 
 \begin{theorem}[Open mixed slicing and dualization]
 \label{m4:open:mixed}
@@ -260,7 +260,7 @@ atoms. A common-factor core improves this to $2^{h+c+1}$; a zero core
 gives $2^{h+c}$. With a supplied valid core the work is
 $2^{h+c+O(1)}\poly(N)$. Including complete core discovery it is
 \[
- \bigl(2^{2c+O(1)}+2^{h+c+2}\bigr)\poly(N).
+ \bigl(2^{c+O(1)}+2^{h+c+2}\bigr)\poly(N).
 \]
 Thus supplied $h=O(\log N)$ and recognized $c=O(\log N)$ give a
 constructive polynomial regime.
@@ -280,9 +280,10 @@ annihilates $\mathcal A$, and hence
  \rho(P)\le\dim(\mathcal S_W/\mathcal A)=c'.
 \]
 Theorem~\ref{m4:open:mixed} gives at most
-$2^{h+k+\rho(P)}\le2^{h+k+c'}$ atoms. The core finder is run once:
-restricted polarizations do not depend on the affine fiber value of
-$P_0z$. Add its work to the conversion work.
+$2^{h+k+\rho(P)}\le2^{h+k+c'}$ atoms. One search suffices because
+the restricted polarizations are independent of the value of
+$P_0z$. Including that search therefore preserves the overall
+$2^{h+c+O(1)}\poly(N)$ bound.
 \end{proof}
 For explicit coefficient accounting, one may retain $c'$ exceptional
 test generators instead of reducing their span further after the new
@@ -295,7 +296,7 @@ normalization must change with the number of tests actually dualized.
 
 Taking $P_0=0$ gives a complete open converter with work
 \[
- 2^{2c_*(\mathcal S)+O(1)}\poly(N).
+ 2^{c_*(\mathcal S)+O(1)}\poly(N).
 \]
 When every form in the joint polarization span has rank at most two,
 at most one, two, or four atoms suffice, independently of the number
@@ -326,7 +327,7 @@ Here we need the cover as input. Finding one optimal core need not
 produce an optimal cover.
 
 
-\subsection{What can we compute from the expansion?}
+\subsection{Queries and further contraction}
 \begin{corollary}[Affine queries and Gaussian operations]
 \label{m4:open:queries}
 An explicit expansion with $L$ atoms supports point evaluation, exact
@@ -348,10 +349,11 @@ pointwise identities preserve contraction against any further suffix;
 the stated work bounds apply only to the declared operations.
 \end{proof}
 
-How many observations will I make? With $h=0$, direct expansion
-uses $2^\rho$ atoms for $\rho=\dim\operatorname{span}\{B_{q_i}\}$.
-A core of defect $c$ gives at most $4\cdot2^c$ terms, but finding
-it can cost $2^{2c+O(1)}\poly(N)$ up front. For one query, include
-that cost before choosing a method. For repeated queries, the
-size of the stored expansion also matters. In particular, taking
-products can multiply the number of terms.
+With $h=0$, direct expansion uses $2^\rho$ atoms for
+$\rho=\dim\operatorname{span}\{B_{q_i}\}$. Finding a core of
+defect $c$ and producing at most $4\cdot2^c$ atoms both cost
+$2^{c+O(1)}\poly(N)$. The exponents agree, though search and
+conversion involve different polynomial factors. Direct expansion
+avoids search altogether and can be cheaper on small spans.
+Repeated queries reuse the terms, while multiplying two expansions
+can incur the full product of their sizes.

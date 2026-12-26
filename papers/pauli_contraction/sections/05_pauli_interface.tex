@@ -5,21 +5,21 @@
 Fix $n$ qubits, a basis input $|x\rangle$ and a signed Hermitian
 Pauli observable $P_{\rm out}$. For a circuit $U$ of $L$ elementary
 $H,S,\mathrm{CNOT},T$ gates with $m$ occurrences of $T$, the
-quantity I want is
+quantity we want is
 \[
  E=\langle x|U^\dagger P_{\rm out}U|x\rangle .
 \]
-I use $S=\diag(1,i)$ and $T=\diag(1,e^{i\pi/4})$. Up to a global
-phase I can move the Clifford gates to the left, retaining the
+We use $S=\diag(1,i)$ and $T=\diag(1,e^{i\pi/4})$. Up to a global
+phase we can move the Clifford gates to the left, retaining the
 sign of every transported Pauli. Write
 \[
  U=D R_m\cdots R_1,\qquad R_j=\exp(-i\pi P_j/8),
  \qquad P_a=D^\dagger P_{\rm out}D.
 \]
-Here $D$ is Clifford. The labels $u,z$ in $X^u Z^z$ tell me on
+Here $D$ is Clifford. The labels $u,z$ in $X^u Z^z$ tell us on
 which qubits to apply each operator, with all $X$'s on the left.
 Labels, vector spaces and ranks are over $\F=\mathbb F_2$ unless
-specified otherwise. I keep the exponents of $i$ modulo four.
+specified otherwise. We keep the exponents of $i$ modulo four.
 
 Indices increase chronologically.  Write
 $P_j=i^{\eta_j}X^{u_j}Z^{z_j}$ and
@@ -49,11 +49,11 @@ The bit $c_j$ records whether the current Pauli anticommutes with
 the axis at that step. In the backward calculation, only choices
 at later indices can affect $c_j$. This is why $C$ is triangular.
 
-I count bit operations. Coefficients lie in one fixed effective
+We count bit operations. Coefficients lie in one fixed effective
 number field containing $i$, with rational coordinates in a fixed
 basis. Here $\mathbb Q(i,\sqrt2)$ suffices for the path sum.
 Explicit tables count in full. In a binary quadratic phase modulo
-four, mixed terms have even coefficients. I write $B_F$ for the
+four, mixed terms have even coefficients. We write $B_F$ for the
 binary polarization of $F$, so for $f=F-F(0)$,
 \[
  f(x+y)=f(x)+f(y)+2x^\top B_Fy\pmod4 .

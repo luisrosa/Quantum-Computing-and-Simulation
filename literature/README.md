@@ -1,34 +1,34 @@
-# Literature and priority review
+# Literature and priority decisions
 
-**25 December 2026 · Eight research drafts**
+25 December 2026 · Eight research drafts
 
-What would an earlier result need to do to subsume each claim? I compared the inputs it has access to, the field and promises, the output it constructs, the error measure and the work it charges. I also checked whether a short combination of known results already does the job. The [short assessments](../papers/LITERATURE.md) summarize the claims. The three detailed comparisons below contain the sources, derivations, search terms and remaining challenges.
+**What changes if we give the algorithm the answer to one of its intermediate problems?** Give it a low-rank basis, and several conversion formulas are standard. Give it only the circuit or a list of coefficients, and it still has to discover that basis or explain why it cannot. We use that distinction throughout the comparisons.
 
-[Preprint chronology](PREPRINTS.md) lists 75 arXiv records by first submission date, with a cross-reference to each paper. The versions cited below determine the actual comparisons.
+The [statement-by-statement record](../papers/LITERATURE.md) assigns credit for all 146 numbered results. The [preprint chronology](PREPRINTS.md) separates first arXiv submission dates from the versions used in the comparisons. The [proof index](../formal/STATEMENTS.md) records what Lean verifies. Each answers a different question.
 
-## What changed after comparison
+## Decisions by paper
 
-| Paper and evidence | What the literature already supplies | Narrow question for priority review |
+| Paper | Established work we use | What we claim here |
 |---|---|---|
-| [M1](M1-M4-M7.md#theorem-31-and-the-rank-one-case) | Hadamard-pair elimination, equal-magnitude paths and permutation phases | Does an earlier block elimination preserve every normalized endpoint amplitude **and** the translation identities needed for iteration? The all-ranks obstruction concerns a fixed presentation. |
-| [M2A](M2A-M2B-M3.md#what-a-cut-knows) | Code trellises, rank-based contraction and disjoint-minor interpolation | Does an earlier deterministic bound charge the residual absolute mass after affine merging, including the cost of the requested precision? |
-| [M2B](M2A-M2B-M3.md#from-pauli-paths-to-a-small-constraint-system) | Pauli paths, weighted model counting, constraint propagation and Fourier duality | Does an earlier method construct the same grouped parameter from a circuit and return an exact answer or a certified small value at that cost? Shared quadratic estimates count once across M2A and M2B. |
-| [M3](M2A-M2B-M3.md#interpolating-the-data) | Rotation folding, trigonometric interpolation, derivative data and missing-sample recovery | Does a prior certificate include the work spent on failed evaluations, the surviving nodes and the precision needed at those nodes? |
-| [M4](M1-M4-M7.md#classifying-the-whole-span-versus-finding-a-core) | The star/top classification of decomposable spaces, Gaussian marginalization and dyadic sampling | Can an earlier algorithm **find** a bounded-codimension core inside the supplied span and turn it into reusable open sums with the stated costs? |
-| [M5](M5-M6.md#recognizing-a-return-to-one-gaussian) | Exact skeleton formulas, the residual score and a polynomial decision test for stabilizer states given train cores | Can an earlier algorithm construct the train or a rank witness from a succinct signed list with the same access and bit cost? Which queries suffice for reconstruction? |
-| [M6](M5-M6.md#from-the-frame-to-a-distance-bound) | A complex projection formula and the imported quantitative CCZ estimate | Does an earlier inequality cover dictionary terms **plus** one low-rank term, coherently and at fixed error, allowing arbitrary complex cancellation on the required physical cut? |
-| [M7](M1-M4-M7.md#theorem-61-and-the-scope-of-hardness) | Uniqueness of indecomposable summands over arbitrary fields, constraint algorithms and efficient edge domination | Does an earlier reduction preserve dual pairing, the binary field and lower-degree exclusions? The hardness construction concerns recognition without a sign promise. |
+| [M1](M1-M4-M7.md) | Circuit polynomials, Hadamard elimination, coset averaging and permutation phases | The quotient preserves every normalized endpoint amplitude and the translation identities needed for iteration. A specific family excludes all affine first moves. |
+| [M2A](M2A-M2B-M3.md) | Code trellises, disjoint-minor interpolation, low-rank contraction and cancellation before taking absolute values | We account for deterministic precision after merging proportional rows on an affine fiber, including the cost of the suffix calls. |
+| [M2B](M2A-M2B-M3.md) | Pauli propagation, weighted model counting, factor-graph duality and the packing recurrence shared with M2A | The grouped constraint system yields an exact answer or a smallness certificate for the entire expectation. We count the common additive exponent once. |
+| [M3](M2A-M2B-M3.md) | Rotation folding, Hermite interpolation and recovery of missing derivative samples | We charge failed circuit evaluations and certify the answer using the actual surviving nodes and precision. |
+| [M4](M1-M4-M7.md) | The star and top classification, quadratic marginalization and dyadic sampling | We find a bounded-codimension core from a basis of the supplied span and compile the resulting sums for repeated probability queries. |
+| [M5](M5-M6.md) | Skeleton formulas, residual scores, projection bounds and stabilizer recognition with access to the cores | We construct a train or rank witness from a succinct signed sum. Separate guarantees specify the queries used to recover a Gaussian and the cost of checking every switch. |
+| [M6](M5-M6.md) | A complex projection identity, graph-state cut ranks and an exponential CCZ estimate | We prove a joint fixed-error obstruction that allows cancellation between the stabilizer sum and one physical network. The designated overlap sign remains easy on the same family. |
+| [M7](M1-M4-M7.md) | Uniqueness of indecomposable summands, constraint algorithms and efficient edge domination | We enforce the dual pairing and lower-degree exclusions in characteristic two, and prove NP-completeness for exact recognition without the sign promise. |
 
-## Read the comparisons
+## Three comparisons worth reading in full
 
-1. [M1, M4 and M7](M1-M4-M7.md) trace the distinction between using a witness and discovering it. A [supplemental M4 argument](M1-M4-M7.md#supplemental-observation-pending-review) replaces an enumeration of pairs with linear systems. It includes [finite checks](check_m4.py) and remains separate from the bound in the manuscript.
-2. [M2A, M2B and M3](M2A-M2B-M3.md) compare the intermediate representations, the exact work and the cost of a reliable additive answer. Each section proposes a matched comparison.
-3. [M5 and M6](M5-M6.md) give the fourth-moment deduction, identify the preexisting residual score and projection identity, and distinguish approximation classes by the cancellation and cuts they allow.
+The [M1, M4 and M7 comparison](M1-M4-M7.md) explains how to tell whether knowing a classification suffices to construct the required witness. For M4, the [independent test](check_m4.py) and the [implementation](../code/controlled_contraction/controlled_rerepresentation.py) use different computations to check the same search rule.
 
-## How to read a priority judgment
+The [M2A, M2B and M3 comparison](M2A-M2B-M3.md) tracks what changes when the algorithm must pay for precision, unsuccessful work and the actual representation of its input. In particular, it separates a packing argument shared by two papers from the output guarantee peculiar to the Pauli constraints.
 
-A direct precedent gets credit even when the notation differs. An elementary deduction from earlier work is weaker evidence of originality than a theorem that needs a new argument. For the remaining questions I found no equivalent end-to-end result in the sources compared. This is a scoped negative search result. It cannot establish first discovery, correctness or priority of public disclosure. A dated draft or private commit alone supplies no public priority record.
+The [M5 and M6 comparison](M5-M6.md) derives an earlier stabilizer decision procedure from two results, gives a second reconstruction method with access to the tensor cores and identifies the projection identity used in the joint lower bound.
 
-The reviews identify primary statements and versions where available. Abstract-only comparisons are flagged. Search dates apply to the review, and a preprint’s first posting may precede the version containing a particular theorem. New papers, different terminology and unindexed proceedings can change the assessment.
+## Method
 
-For independent review I would start with **M6, Lemma 2 and Theorem 1**, and **M7, Theorems 3.1 and 6.1**. An earlier inequality or reduction answering either question above would materially change the claim. Please include the precise statement and the translation of hypotheses in a [report](../CONTRIBUTING.md).
+For each comparison we matched the field, promise, input access, output, accuracy and cost. We credit a prior result if it gives the step directly or by a short specialization, including when it uses different terminology. The individual reviews list sources, versions and search terms. We also checked original titles and authors for earlier public copies of these drafts.
+
+Our contribution claims concern the differences stated above. We do not claim worldwide first discovery or infer public disclosure from a private document date. If an earlier result supplies the same guarantee, a [precise reference and translation of its assumptions](../CONTRIBUTING.md) lets us correct the record.

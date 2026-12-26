@@ -53,26 +53,25 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Consider the quadratic tests $x_ix_j=0$ on the edges of a graph.
-Counting their common zeros amounts to counting independent sets.
-What if every linear combination of the tests has polarization
-rank at most two? I can
-then partition the common zero set into at most four affine cells.
+Every edge constraint $x_ix_j=0$ has rank two, yet counting their
+common zeros counts independent sets. We show how the rank of
+\emph{linear combinations} controls an exact alternative.
+In the binary span of the constraint polarizations, let $c$ be
+the least codimension of a subspace of upper rank two. We find
+such a subspace in $2^{c+O(1)}\poly(N)$ work. A single nonzero
+form in it reveals either a common factor or the starting plane
+for a linear extension test.
 
-More generally, let $c$ be the least codimension of a subspace
-of the polarization span on which this rank bound holds. I find
-one in $2^{2c+O(1)}\poly(N)$ work. Expanding the remaining tests in
-characters gives at most $4\cdot2^c$ quadratic signs on affine
-supports. The expansion holds at each value of the variables I keep,
-so I can use it for several observations.
-
-For a cubic phase quadratic in its hidden variables, the same
-construction gives exact endpoint probabilities, affine event
-queries and conditional sampling. If the smallest positive endpoint
-probability is $2^{-B}$, exactly $B$ fair bits are necessary and
-sufficient in the worst case for sampling the original law.
+We turn this subspace into at most $4\cdot2^c$ quadratic signs
+on affine supports, with exact coefficients and equality at every
+retained boundary value. At $c=0$ the feasible set splits into at
+most four disjoint affine cells. For a cubic phase quadratic on each
+hidden fiber, we use the same construction on constant-polarization
+slices to compute the output law, query affine events and sample
+conditionally. We also compute and attain the minimum worst-case
+number of fair bits for sampling the unconditioned endpoint law.
 \end{abstract}
-\tableofcontents
+
 \input{papers/quadratic_compatibility/sections/01_introduction.tex}
 \input{papers/quadratic_compatibility/sections/02_model.tex}
 \input{papers/quadratic_compatibility/sections/03_closed_preprocessing.tex}

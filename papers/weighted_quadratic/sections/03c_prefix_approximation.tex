@@ -1,9 +1,9 @@
 \section{Where to switch from exact summation to approximation}
 \label{wq:sec:hybrid-frontier}
 
-If two prefix coefficients cancel, why pay to approximate their common
-suffix twice? I take the absolute mass after merging rows. It tells me
-how accurately to evaluate the remaining sums at a given cut.
+We add the signed prefix coefficients before we estimate the
+remaining sums. This order matters twice. It can eliminate rows
+entirely, and it can lower the precision needed on every surviving row.
 
 In \eqref{trellis:eq:target}, translate the origin as in
 Section~\ref{trellis:sec:input}. If the scalar or any table vanishes
@@ -123,8 +123,13 @@ for every $T_s$.  For the resulting estimates $\widetilde T_s$,
                       \sum_s a_s\widetilde T_s\right|
  \le B_t\,2^{-p_t}\le\varepsilon .
 \]
-Each local call returns an exact value or certified zero; their
-weighted sum need not equal either zero or the exact whole scalar.
+Each call returns an exact value or a certified zero. In fact,
+we can use the same pivot order in every call. The rank tests
+then agree across all surviving rows because neither a new
+right-hand side nor a linear twist changes the two matrices.
+All those right-hand sides are compatible by construction.
+With this choice we either evaluate every row exactly or certify
+$|Z|\le B_t 2^{-p_t}$ for the entire sum.
 The number of calls and their full precision cost give
 \eqref{wq:eq:hybrid-cost}.  Exact rational comparison with powers of
 two computes $p_t$, so no unverified logarithm is required.  The
@@ -185,7 +190,19 @@ Adding the weights first leaves a single call at accuracy $\varepsilon$.}
 \label{wq:fig:single-call}
 \end{figure}
 
-In Figure~\ref{wq:fig:single-call} I knew which bit to sum first. In general the
-theorem prices a given cut. A search for a good one must also count
-the states visited on unsuccessful attempts. The implementation
+For comparison, the same cut also gives a sampling algorithm.
+When $B_t>0$, choose a row with probability proportional to $|a_s|$
+and sample each suffix block from $\mu_j$. Multiply $B_t$ by the
+signs of $\kappa$, $a_s$ and the sampled entries, the Boolean phase
+sign and the constraint indicator. The displayed identity for $Z$
+shows that this random variable has mean $Z$ and magnitude at most
+$B_t$. Hoeffding's inequality gives
+$O((B_t/\varepsilon)^2\log(2/\delta))$ independent draws for
+failure probability at most $\delta$. This alternative uses the
+same prefix work and requires no spread bound. It trades a
+deterministic guarantee for a probability of error.
+
+In Figure~\ref{wq:fig:single-call} the first bit is specified.
+Searching for a useful cut also costs the work of unsuccessful
+attempts. The implementation
 provides the two evaluators separately.

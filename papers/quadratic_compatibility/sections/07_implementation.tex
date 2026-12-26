@@ -1,6 +1,7 @@
 \section{Implementation and checks}
 \label{m4:sec:implementation}
-I choose a method before running the calculation. The modules
+We expose the methods separately so that the caller can choose
+the search and branch budgets. The modules
 use squarefree Boolean polynomials, binary matrices, integers and
 exact rational \texttt{Fraction} values.
 
@@ -41,6 +42,19 @@ dimension zero recovers a closed scalar. The function
 with a supplied defect cap, while \texttt{convert\_near\_rank\_two}
 combines it with the selectors and open conversion. The initial slice is an input.
 
+For positive target dimension $d=r-c$, the search budgets
+\[
+ (4+\mathbf1_{\{d=3\}})(2^{c+1}-1)
+\]
+rank and candidate tests before enumeration. The four account for
+one rank test and up to three common factors. When $d=3$ the fifth
+covers the linear extension of a single row plane. This is an
+upper bound on probes, with polynomial work per probe. The
+implementation returns the core coordinates as bit masks of the
+input polarizations and the supporting covectors. The exhaustive
+pair count in Section~\ref{m4:sec:cores} serves only as a comparison.
+
+
 The function \texttt{compile\_fiber\_law} accepts the explicit phase in
 hidden/endpoint coordinates and returns a reusable law object.
 It stores the affine embeddings into the original endpoint register,
@@ -56,7 +70,7 @@ The sampler first checks the total mass. On unnormalized data it
 allows only mass diagnostics. This check suffices for sampling
 and leaves the stronger history-balance question open. The code
 uses one defect cap $C$ on every slice, at a cost of
-$2^{2C+O(1)}\poly(N)$ per attempt. The proof also allows a search
+$2^{C+O(1)}\poly(N)$ per attempt. The proof also allows a search
 with increasing caps, starting at zero.
 
 The branch cap charges planned Fourier branches over all slices, including
@@ -68,7 +82,7 @@ the full span. Rejecting an arbitrary core cap may require completing
 the entire search. We give no polynomial-size rejection certificate
 in that case.
 
-\subsection{Exact checks and remaining comparison}
+\subsection{Exact checks and scope}
 The constraint suites compare small outputs with independent counts,
 enumerate small alternating spaces for recognition, replay accepted and
 deliberately corrupted certificates, and check affine substitutions and
@@ -94,9 +108,12 @@ Corollary~\ref{cor:constraint-approx} only in the complexity analysis.
 For the nonlinear field calculation we supply the field coordinates
 and image phase, then verify both.
 
-For a timing comparison I would start with direct dualization and
-the exact mixed converter. How many queries does it take to recover
-the cost of finding a core? Do the savings persist against methods
-for quadratic systems or for bounded width? That comparison requires
-the same input, normalization, output and accuracy. It also has to
-include the cost of failed searches.
+\paragraph{Cost of a reusable answer.}
+A complete comparison counts pencil enumeration, failed searches,
+conversion and all subsequent queries. Theorems~\ref{m4:core:finder}
+and~\ref{m4:law:full-law} put search and expansion on the same
+exponential scale in the defect. This makes it possible to
+construct the representation within the stated bound starting
+from the test coefficients alone. The linear slice, if used, is
+still an input. Our bounds give a criterion for tractability,
+without a claim about elapsed time relative to other solvers.

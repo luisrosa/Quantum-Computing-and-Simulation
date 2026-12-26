@@ -4,7 +4,9 @@
 
 **Constructive Gaussian Representations and Exact Output Laws**
 
-A list of rank-two tests can hide a rank-four sum. The [opening example](main.pdf) shows why the span matters. Section 5 asks how many directions we must discard before every remaining form has rank at most two. Sections 6–7 turn a witness into a signed Gaussian expansion and use it to answer many queries about the same output law. See the [source](main.tex) and [literature comparisons and review questions](REVIEW.md).
+The tests $ab,ac$ become affine as soon as we fix $a$. The pair $ab,cd$ looks equally simple, yet its sum has rank four. The [opening example](main.pdf) explains why linear combinations control the cost.
+
+We find a largest subspace of the supplied polarization span whose forms all have rank at most two. If its codimension is $c$, the search costs $2^{c+O(1)}\operatorname{poly}(N)$. We turn that subspace into at most $4\cdot 2^c$ signed quadratic terms and reuse the result across output queries. See the [source](main.tex) and [results and attribution](REVIEW.md).
 
 ## Main results and their costs
 
@@ -14,19 +16,23 @@ The input chart is `κ sum_x (-1)^Q(x) product_i 1[q_i(x)=0]`, with explicit qua
 |---|---|---|
 | Closed preprocessing | Explicit quadratic chart | Affine saturation and joint phase/test-radical reduction terminate polynomially; exactness and counting-envelope changes are retained. |
 | Mixed direct baseline | Supplied rank-h slice P | At most `2**(h+rho(P))` Gaussian terms/calls. The slice can mix internal and boundary coordinates. |
-| Complete core discovery | Defect cap c for the entire test-polarization space | Decide and construct in `2**(2*c+O(1))*poly(N)`; return a core basis and zero/common-factor/three-dimensional-support description. |
+| Complete core discovery | Defect cap c for the entire test-polarization space | Decide and construct in `2**(c+O(1))*poly(N)`; return a core basis and zero/common-factor/three-dimensional-support description. |
 | Core-complement expansion | Verified core of defect c | At most `4*2**c` terms, or `4*2**(h+c)` after a supplied initial rank-h slice. All affine parts and character factors are retained. |
 | Reusable queries | An L-term Gaussian expansion | Affine-event sums and quadratic moments cost `L*poly(N)` per query; products of independent expansions charge the pair count. |
-| Complete quadratic-fiber law | Cubic f(k,z), quadratic on each hidden fiber | With pencil rank s and slice defects c_j, setup is `poly(N)*(2**s + sum_j 2**(2*c_j+O(1)))`; query work is `poly(N)*sum_j 4*2**c_j`. |
+| Complete quadratic-fiber law | Cubic f(k,z), quadratic on each hidden fiber | With pencil rank s and slice defects c_j, setup is `poly(N)*(2**s + sum_j 2**(c_j+O(1)))`; query work is `poly(N)*sum_j 4*2**c_j`. |
 | Exact sampling | Unit total squared-fiber mass checked | One b-bit ticket and b event queries; the optimal worst-case budget is `B*=b-d+r_*`. Positive-mass affine conditioning has expected work independent of inverse event probability. |
 
 Direct dualization remains an available fallback. A smaller repeated-query bound does not imply smaller setup cost for every instance. The law constructor's runtime uses one cap C across slices; the capped search is charged in C, even if the accepted actual defect is smaller. Incremental minimum-defect search is proved separately.
 
 The signed Gaussian expansion is not a probability mixture. Full-law positivity comes from the squared-fiber identity; normalization is checked exactly. That scalar check does not verify every displacement balance identity. Terminal output laws preserve diagonal observables, not arbitrary coherent continuations. The minimum-bit theorem applies to the raw injective endpoint law; merged observations may need fewer bits.
 
-## Further check
+## Search and certificates
 
-A [supplemental argument](../../literature/M1-M4-M7.md#supplemental-observation-pending-review) reduces the proposed search cost to `2**(c+O(1))*poly(N)` by solving for an extension of one row plane. It has a [separate finite test](../../literature/check_m4.py). The table above follows the manuscript and its implementation.
+For target dimension $d=r-c>0$, the search inspects at most $2^{c+1}-1$ forms, allowing a rank test, three factor tests and, only at $d=3$, a linear extension test for each. The [proof](sections/05_rank_two_cores.tex) includes the exhaustive pair search as a cost comparison. The implemented extension test starts with a single row plane.
+
+The returned `coordinates` are bit masks selecting the original input polarizations for each basis vector. The `support` field gives a common factor or three independent covectors spanning a supporting space. Both fields are empty for the zero core. A work-cap exception interrupts the search before enumeration and gives no decision.
+
+The [independent checker](../../literature/check_m4.py) verifies decisions, probe counts and positive witnesses against direct enumeration in four variables and a separate star-and-top oracle in five. The [formal scope](../../formal/STATEMENTS.md) lists the common-factor argument. The extension test and the complexity bound are proved in the manuscript.
 
 ## Reading route
 
@@ -44,6 +50,7 @@ Run from the repository root with Python 3.10 or later. Runtime code uses the st
 
 ```bash
 python3 papers/build.py quadratic_compatibility
+python3 literature/check_m4.py --repo
 python3 code/controlled_contraction/controlled_constraints_checks.py --output-dir papers/quadratic_compatibility/verification
 python3 code/controlled_contraction/controlled_structure_checks.py
 python3 code/controlled_contraction/controlled_rerepresentation_checks.py --exhaustive-cores --output papers/quadratic_compatibility/verification_core_open.json
@@ -54,6 +61,6 @@ python3 code/controlled_contraction/controlled_field_transport.py --self-test --
 
 The main entry points are `evaluate_constraints`, `find_rank_two_core`, `convert_open`, `convert_near_rank_two`, and `compile_fiber_law`, in the corresponding modules under `code/controlled_contraction/`. The closed dispatcher does not automatically optimize over the separate open/core conversion APIs. The returned law exposes exact `mass`, `mass_numerator`, `parity_expectation`, `sample_ticket`, `sample_minimal_ticket`, `sample_conditioned`, and `minimum_random_bits` interfaces.
 
-Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 13 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. These validate implementation mechanisms; they are not proofs of external novelty or comparative speed.
+Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 13 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. The separate witness checker compares 22,600 decisions in four variables and 3,134 in five. The checks cover overlapping test populations.
 
 The constrained quartic quotient is symbolic and retains its support equations. Its witness reports the coefficient before any later affine saturation. The PRG estimator remains a theorem-level imported backend, not a runtime estimator. Field frames and image phases are supplied certificate data. Exceeded caps or rejected structural hypotheses provide no approximate scalar answer.

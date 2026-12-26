@@ -2,8 +2,9 @@
 
 Suppose only $2D+1$ values survive and they all lie in a short arc.
 The interpolant is unique, but small errors can grow exponentially.
-When the cost is polynomial in the number of accuracy bits, we can
-afford to ask for correspondingly smaller errors.
+With a bit-cost evaluator we can ask for smaller errors.
+The key quantity is how many additional bits the clustered
+samples require.
 
 \begin{theorem}[Arbitrary erasures on a finite Fourier grid]
 \label{m3:thm:arbitrary-erasures}
@@ -39,8 +40,10 @@ at most $d-1$ with $d$ distinct roots, so it is zero.  At $z=1$,
  E(0)=\sum_jw_jE(\theta_j),\qquad
  w_j=z_j^D\prod_{\ell\ne j}\frac{1-z_\ell}{z_j-z_\ell}.
 \end{equation}
-Distinct grid points satisfy $|z_j-z_\ell|\ge2/M$, while
-$|1-z_\ell|\le2$.  Therefore $|w_j|\le B:=M^{d-1}$.
+For $M\ge2$ the shortest chord between grid points has length
+$2\sin(\pi/M)\ge4/M$, by concavity of sine on $[0,\pi/2]$.
+We use the weaker lower bound $2/M$ for a simple rounding
+estimate. Since $|1-z_\ell|\le2$, we have $|w_j|\le B:=M^{d-1}$.
 
 Approximate
 every $z_j$ by a Gaussian rational $\widehat z_j$ with complex

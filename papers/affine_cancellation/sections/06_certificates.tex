@@ -3,9 +3,8 @@
 
 \subsection{Verification, application, and terminal evaluation}
 
-Suppose I have a list of moves. Each matrix $M$ and offset $\beta$
-refers to the coordinates left by the previous move. To check and
-apply one step, I proceed as follows.
+We check each matrix $M$ and offset $\beta$ in the coordinates
+left by the previous move. Each step has four parts.
 \begin{enumerate}
  \item Check $M^2=0$, $M\beta=0$, $AM=0$, and $A\beta=0$.
        Solve $Mu_0=\beta$ and require $1\le\rank M\le D$.
@@ -59,21 +58,19 @@ and the full sum has at most $O(t_*+d_*)$ bits before normalization.
 There are $2^{d_*}$ polynomial-cost evaluations.
 \end{proof}
 
-How small is $d_*$ after reduction? A short sequence can leave
-it large. The extreme $d_*=0$ also constrains the output. Each
+A short sequence can leave a large hidden dimension $d_*$. The extreme $d_*=0$ also constrains the output. Each
 endpoint in the affine image then has one history and probability
 $2^{-t_*}$, ruling out any nonuniform law on that image.
 
 \subsection{Exact prefix masses and bounded-work sampling}
 
-Suppose I want an output string instead of a parity. The usual
-sequential sampler uses prefix probabilities, as reviewed by
-Bravyi, Gosset and Liu~\cite{bgl}. Their alternative circuit sampler
-uses amplitudes of successive subcircuits. Here I keep the prefix
-queries. Each prefix is an affine event, so I can bound the cost of every
-query in the final history coordinates. All the probabilities have
-a common dyadic denominator, which lets me use one random integer
-for the whole string.
+To sample an entire output we use the standard prefix method
+reviewed by Bravyi, Gosset and Liu~\cite{bgl}. Their alternative
+algorithm uses amplitudes of successive subcircuits. Here each
+prefix is an affine event in the final coordinates. We compute
+its exact mass by the same displacement sum as for a parity.
+The common dyadic denominator allows one random integer to drive
+all prefix choices.
 
 \begin{theorem}[Exact prefix masses and output sampling]
 \label{M1:thm:prefix-sampling}
@@ -135,23 +132,25 @@ every endpoint amplitude by Theorem~\ref{thm:sequence}, so sampling its
 terminal presentation produces the original law.
 \end{proof}
 
-The prefix method replaces an expected $2^{2d}\poly(N)$ rejection
-cost by a worst-case $2^d\poly(N)$ bound. The interval endpoints
-are exact integers. An additive estimate of a parity would not
-supply them.
+For comparison, draw a uniform history and propose its endpoint
+$y$. Accept with probability $S_y^2/2^{2d}$, computing $S_y$ by
+enumerating that fiber. The proposal is uniform on $2^b$ endpoints,
+and $\sum_y S_y^2=2^t$, so the acceptance probability is $2^{-d}$.
+This direct rejection method costs $2^{2d}\poly(N)$ in expectation.
+The prefix method costs $2^d\poly(N)$ in the worst case and requires
+exact integer interval endpoints.
 
-\subsection{What remains after cancellation?}
+\subsection{The cost left after cancellation}
 
-Even when every surviving sign is positive, how many survivors
-satisfy a given output condition? In Appendix~\ref{M1:app:counting},
+Positive surviving signs can still encode an exact counting
+problem. In Appendix~\ref{M1:app:counting},
 Theorem~\ref{thm:counting} constructs a polynomial-time nonlinear
 cancellation for which the exact accepting probability is
-$2^{-n}\#\{x:C(x)=1\}$. Sampling a classical input estimates this
-quantity to constant accuracy.
+$2^{-n}\#\{x:C(x)=1\}$. Sampling a classical input estimates
+this quantity to constant accuracy.
 
 For affine moves, Proposition~\ref{prop:rankone} settles rank-one
 discovery and Proposition~\ref{M1:prop:block-finder} handles separated
-rank-three cores. How can I find a productive rank-two or rank-three
-solution of Proposition~\ref{prop:parameters} whenever one exists?
-Even a complete finder would stop on the family in
-Theorem~\ref{thm:cv_gold_no_affine}.
+rank-three cores. General efficient discovery at ranks two and
+three remains open. Even a complete finder would stop on the
+family in Theorem~\ref{thm:cv_gold_no_affine}.

@@ -1,19 +1,22 @@
 \section{Exact rank discovery and reversible format changes}
 \label{m5:sec:exact}
 
-Return to the rank-one matrix in the introduction. Once I know
-$V(a_0,b_0)\ne0$, I can take $V(:,b_0)$ and $V(a_0,:)/V(a_0,b_0)$
-as its two factors. What if the matrix has higher rank? I can ask
-the same question of the residual. Throughout, I am given the cut.
-Finding a good partition is a different problem.
+For a rank-one matrix a single nonzero entry gives
+\[
+ V=V(:,b_0)\,V(a_0,:)/V(a_0,b_0).
+\]
+For higher ranks, cross interpolation \cite{m5:ttcross,m5:savostyanov}
+replaces this entry by an invertible submatrix. We construct it one
+pivot at a time. The essential step is to search the residual on a
+supplied cut at a cost polynomial in the input list and the rank cap.
 
 \begin{theorem}[Exact rank factorization with a rejection minor]
 \label{m5:thm:rank}
 Let $V(a,b)$ be a $J$-atom Gaussian sum on a supplied bipartition. Given
 an integer $R\ge0$, construct an exact rank factorization if $\rank V\le R$,
 or return a nonsingular $(R+1)\times(R+1)$ minor otherwise, in
-$\poly(N,J,R+1)$ bit work. The chosen row and column factors are slices
-of the original input, each with at most $J$ atoms.
+$\poly(N,J,R+1)$ bit work. The selected rows and columns in the cross factorization are original
+input slices, each with at most $J$ atoms.
 \end{theorem}
 \begin{proof}
 Maintain equal-length row and column index lists $I,K$, with
@@ -105,27 +108,44 @@ the new cores have heights polynomial in $B,n,R$. A poor input gauge
 can still increase the cost of the initial transfer contractions.
 \end{proof}
 
-Lami and Collura \cite{m5:lami} use sampling to learn the
-stabilizer group of a matrix product state. For a nonzero real train
-there is already a decision test. Stabilizer R\'enyi entropy of order
-two vanishes exactly on stabilizer states \cite{m5:leone}, and the
-replica contraction of Haug and Piroli \cite[Eq.~(3)]{m5:haug} evaluates
-the required moment. One can test equality before taking logarithms
-by clearing the norm. A real stabilizer vector has a quadratic sign
-on its affine support, up to scale \cite{m5:dehaene}. Tarabunga et
-al.\ \cite{m5:paulimps} give a matrix product representation of the
-Pauli expectations themselves.
+\paragraph{From a train back to a Gaussian.}
+A nonzero real vector is a single Gaussian exactly when its ray is a
+stabilizer state \cite{m5:dehaene}. Existing results already give a
+polynomial decision procedure for a train. Stabilizer R\'enyi entropy
+of order two vanishes exactly on stabilizer states \cite{m5:leone}.
+The replica contraction of Haug and Piroli \cite[Eq.~(3)]{m5:haug}
+therefore lets us test
+\[
+ \sum_P|\langle v,Pv\rangle|^4=2^n\|v\|^8
+\]
+over unsigned Hermitian Pauli strings $P$, without taking logarithms.
 
-I also want the equations of the support, the sign polynomial and
-the scale. To recover them I use one parity condition at a time.
-Its conjunction with a prefix is a sum of two product operators.
-This avoids assuming efficient access to arbitrary affine restrictions
-of a train.
+With access to the cores we can also deduce deterministic reconstruction.
+Lami and Collura \cite{m5:lami} learn stabilizers by sampling.
+Tarabunga et al.\ \cite[Fig.~1]{m5:paulimps} represent the Pauli
+expectations themselves by a train of bond at most $D^2$.
+To see the deduction, form the binary span $H$ of the labels with
+nonzero expectation. Conjugation by a Pauli changes only the signs of
+Pauli coefficients. By uniqueness of the Pauli expansion, a label lies
+in the symplectic orthogonal $H^{\perp_s}$ exactly when its Pauli
+commutes with $vv^*$, or equivalently preserves the ray of $v$.
+We can find $H$ by searching for positive squared mass outside the
+current span, one violated parity at a time as in the proof below.
+These are contractions on \emph{Pauli labels}. At most $2n$ new labels
+suffice. If $\dim H^{\perp_s}=n$, generator expectations fix the signs,
+and the usual binary stabilizer description gives the affine support
+and relative phases \cite{m5:dehaene}. A nonzero amplitude fixes the scale.
+
+Our next result uses a different set of queries. We search directly on
+\emph{computational addresses} and evaluate only individual Pauli
+expectations. A prefix and one parity condition together require just two
+product contractions. The resulting procedure applies even when we have
+no access to the cores or to a train of Pauli expectations.
 
 \begin{theorem}[Complete recognition of a Gaussian from a train]
 \label{m5:thm:train-gaussian}
-An explicit real tensor train can be completely recognized as zero or one
-Gaussian and converted on success in polynomial bit work. More generally,
+In polynomial bit work we can decide whether an explicit real tensor
+train is zero or a single Gaussian, and construct its atom on success. More generally,
 it suffices to have exact polynomial-work point values, prefix masses,
 prefix masses with one parity condition, and real Hermitian Pauli-string
 quadratic forms, all with polynomial output bit lengths.
@@ -168,6 +188,10 @@ excluded. In a train, the parity event is a sum of two diagonal product
 operators. Each generator is itself a product operator. Lemma~\ref{m5:lem:train-access}
 therefore supplies the required queries and bit bounds.
 \end{proof}
+
+When a proposed Gaussian is already available, the same generators give
+a fidelity certificate. We record the pure-state specialization of
+Kalev, Kyrillidis and Linke \cite[Proposition~1]{m5:kalev}.
 
 \begin{corollary}[A supplied approximate-Gaussian certificate]
 \label{m5:cor:approx-gaussian}

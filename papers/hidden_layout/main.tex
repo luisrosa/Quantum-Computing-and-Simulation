@@ -42,32 +42,36 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Suppose I split the variables of a Boolean cubic into three groups.
-The dual basis gives me three groups for a second cubic. Can I put
-both cubics in rectangular form with the same choice of basis?
-I prove that recognizing a rectangular layout is $\mathsf{NP}$-complete,
-even when the cubic terms on each side are disjoint triples and only
-one side has quadratic terms. Those quadratic terms matter. Deleting
-them changes the answer on an explicit 20-vertex graph.
-When both third differences have zero radical, I reduce recognition
-to integer equations on bits and short Boolean clauses. The search is
-polynomial if either the rational nullity or the constraint graph's
-treewidth is logarithmic. Every nonempty yes-instance in the reduction has overlap
-of magnitude below $1/3$. The hardness argument leaves the
-large-overlap case open.
+Two Boolean cubics may each split into disjoint triples while their
+pairing prevents a common choice of registers. We study rectangular
+layouts, which prescribe which mixed terms may occur in dual bases.
+We prove that recognition is $\mathsf{NP}$-complete even for disjoint
+cubic triples on each side and a matching of quadratic terms on one
+side. On a 20-vertex example, deleting only that matching reverses
+the answer. When both third differences have zero radical, we
+characterize all layouts by integer equations on bits and Boolean
+clauses of arity at most four. Recognition takes polynomial time if
+either the rational nullity or the treewidth of the constraint graph
+is logarithmic. The hardness result concerns exact recognition.
+Every nonempty yes-instance in the reduction has Forrelation
+magnitude below $1/3$.
 \end{abstract}
 
 \section{One choice of basis for two polynomials}
-Suppose I have simplified one polynomial by changing coordinates.
-How much freedom do I have left to simplify the other?
+A change of coordinates can make a cubic polynomial sparse. In a
+Fourier sum the same choice fixes a dual change of coordinates
+for the second polynomial. We show that compatibility can be
+hard to decide even when both cubic parts already split into
+the smallest possible nonzero blocks.
 
 Let $X=\mathbb F_2^n$, $Y=X^*$, and let $f$ and $g$ be Boolean
 polynomials of degree at most three on $X$ and $Y$. In the sum
 \[
  \Phi=2^{-3n/2}\sum_{x\in X,\,y\in Y}(-1)^{f(x)+y(x)+g(y)},
 \]
-the pairing $y(x)$ fixes the basis of $Y$ as soon as I choose one
-for $X$. Here is the form I want in those two bases.
+we preserve the dot product by changing the two bases dually.
+Our target separates the coordinates carrying unrestricted cubic
+phases from those carrying only specified mixed terms.
 
 A \emph{rectangular layout} consists of dual bases giving registers
 $x=(a,b,h)$ and $y=(c,d,i)$ of widths $(r,s,k)$ with
@@ -84,39 +88,47 @@ Thus $a$ can couple bilinearly to $b$ but cannot couple directly
 to $h$. Likewise $d$ can couple to $c$ but not to $i$. The widths
 are free and can be zero.
 
-Given just the two coefficient lists, can I find such bases, or
-decide that none exist? The question makes sense even when
-$\Phi=0$. One might instead ask for the sign of $\Phi$ when
-$|\Phi|\ge1/3$. Here a successful answer consists of the bases
-themselves. I impose no condition on the overlap when looking
-for them.
+We ask for the bases from the two coefficient lists, allowing
+any value of $\Phi$, including zero. A solution specifies actual
+coordinate subspaces. In particular, computing the sign of a
+promised large overlap would give a different output.
 
-The difficulty already appears when the cubic terms on each side
-are disjoint triples. Group the directed edges of a cubic graph
-by tail on one side and by head on the other. What changes if I
-couple each edge to its reverse by a quadratic term? On the graph in
-Figure~\ref{fig:reversal}, a layout exists without those terms
-and none exists with them. Theorem~\ref{thm:swhard} uses these
-couplings to encode efficient edge domination. Theorem~\ref{thm:swcsp}
-gives the general recognition test when both radicals vanish.
+\paragraph{The role of the quadratic terms.}
+Give each directed edge of a cubic graph one coordinate. The
+outgoing triples define the first cubic, and the incoming triples
+define the second. In Figure~\ref{fig:reversal} the two lists admit
+a layout. Adding a quadratic term for each edge and its reverse
+destroys every layout while leaving the cubic parts unchanged.
+We use these couplings to encode efficient edge domination
+(Theorem~\ref{thm:swhard}).
+
+To see why the reduction covers arbitrary changes of basis, we
+first prove Theorem~\ref{thm:swcsp}. When both radicals vanish,
+the possible long registers reduce to selections of whole blocks.
+Counting the slots of each surviving cubic term and checking
+mixed second differences then suffice to recover the bases.
 
 \input{switch_review}
 \input{recognition}
 \input{switch_hardness}
 
-\section{What does a failed search tell me?}
-Suppose the tests of Section~5 return no assignment. If both
-radicals vanish, Theorem~\ref{thm:swcsp} excludes every rectangular
-layout, even in bases that mix the original coordinates.
-If either radical is nonzero, the theorem gives no such conclusion.
+\section{What the decision procedure certifies}
+When the two radicals vanish, the constraints cover every dual
+change of basis. An unsatisfiable system therefore rules out a
+layout even if the original coordinates hide all three registers.
+A satisfying assignment provides the three projections and hence
+a choice of bases. With a nonzero radical, a complement can change
+a mixed second difference, so this certificate of nonexistence no
+longer applies.
 
-What if I know that $|\Phi|\ge1/3$? By
-Corollary~\ref{cor:swnopromise}, every nonempty yes-instance
-in the reduction violates that promise. So the reduction leaves
-open the complexity of recognizing a layout under the promise.
-In particular, I do not know whether the promise restricts the
-nullity or the treewidth of the resulting constraints. Deciding
-the sign of the overlap is a separate question.
+The graph example separates two sources of information. The
+third differences determine which blocks we may select, while
+the lower-degree terms decide which selections can coexist.
+Corollary~\ref{cor:swnopromise} also sets a quantitative boundary.
+All nonempty yes-instances in our reduction violate
+$|\Phi|\ge1/3$. The complexity of layout recognition under that
+promise remains open, as does the effect of the promise on the
+nullity and treewidth of the constraints.
 
 \begin{thebibliography}{99}\small\raggedright
 \input{switch_bib}

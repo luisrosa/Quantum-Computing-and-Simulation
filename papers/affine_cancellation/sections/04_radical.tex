@@ -2,8 +2,8 @@
 \label{sec:examples}
 
 \subsection{A complete characterization of rank one}
-How far can I get by removing one pair of bits at a time?
-For cubics, a single linear system answers whether I can start.
+For a cubic phase, one binary linear system decides whether we
+can remove a pair of bits by a rank-one move.
 Let
 \[
  \mathcal T(a,b,c)=\Delta_a\Delta_b\Delta_cf(0),\qquad
@@ -44,6 +44,15 @@ The endpoint is independent of $a$ because $v\in K$.
 Summing $a$ cancels $b=1$ and contributes a factor two at $b=0$;
 the remaining phase is $g(0,z)$ with the two-coordinate normalization
 adjustment. The next two examples admit no such first step.
+
+\paragraph{Comparison with branching.}
+For a supplied rank-$r$ shear $(a,b,z)\mapsto(a+b,b,z)$ we
+can also condition on all $2^r$ values of $b$. On each nonzero
+branch, translation of $a$ by that fixed $b$ pairs opposite signs.
+On the zero branch Theorem~\ref{thm:balanced} gives independence
+of $a$. For fixed degree the rank bound makes this a constant
+number of branches. The separation below concerns the existence
+of a single rank-one move on the unsplit history.
 
 \subsection{Rank-two and rank-three examples}
 
@@ -150,9 +159,9 @@ The certificate is the sequence.
 
 \subsection{A constructible rank-three family}
 
-Can I find the moves in Corollary~\ref{cor:blocks} without knowing
-where the six-variable blocks are? For separated copies, the ANF
-and the endpoint matrix suffice.
+For the separated copies in Corollary~\ref{cor:blocks}, we
+can locate the six-variable blocks directly from the ANF and the
+endpoint matrix, even after permuting the coordinates.
 
 \begin{proposition}[Recognition of separated rank-three cores]
 \label{M1:prop:block-finder}

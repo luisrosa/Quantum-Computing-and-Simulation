@@ -1,28 +1,25 @@
-# Which part of the estimate needs a new argument?
+# Weighted quadratic sums · Attribution and proof guide
 
 [All eight papers](../README.md) · [Priority review](../../literature/M2A-M2B-M3.md) · [Formal scope](../../formal/STATEMENTS.md)
 
 [Manuscript](main.pdf) · [Source](main.tex) · [Build and checks](README.md)
 
-The first place I would look is Theorem 6.2. I want the precision for each remaining sum to depend on the cancellations I have already obtained. Proposition 6.1 gives the decreasing absolute bound. Theorem 6.2 shows why the remaining tables still satisfy the required spread condition and counts both the prefixes and the approximation calls.
+We locate the main contribution in **Theorem 6.2**. At a specified cut we use the absolute mass remaining after signed row merging to choose a deterministic precision for each surviving sum. We charge the exact transitions, including those that cancel, and the residual calls. The statement depends on the actual surviving rows and the spread of the suffix alone.
 
-## What I would claim
+## Attribution by step
 
-The strongest candidate is the combination of a signed row test on an affine fiber, an exact accounting of the mass after merging and a deterministic approximation cost on the residual product tables. The independent-block cancellation and completion estimates in Sections 3–4 merit a separate check. The triangle inequality used to compose the errors is elementary.
-
-| Earlier result | What still needs comparison |
+| Step | Attribution |
 |---|---|
-| [Kashyap, Section 2.2 and Theorem 3.2](https://arxiv.org/abs/0705.1384) relates trellis width to matroid pathwidth. | Check the extra character rank on the two kernels. The layout example keeps the scalar fixed. |
-| [De Colnet et al., Theorem 3 and Section 3.3](https://arxiv.org/pdf/2605.29944v2) already give linear-layout evaluation and switches to a stabilizer method. [Kuyanov and Kissinger](https://arxiv.org/abs/2603.06764) contract ZX diagrams given a rank decomposition. | Start from the same explicit inputs. Charge any conversion to local factors, order selection, construction work and all failed attempts. A base-two dependence on linear width is known. |
-| [Pashayan, Wallman and Bartlett](https://arxiv.org/abs/1503.07525) use quasiprobability mass to control sampling cost. | Distinguish the probability of a sampling failure from a deterministic absolute error. Compare masses after the same exact simplifications. |
-| [Trevisan](https://eccc.weizmann.ac.il/report/2002/069/) gives deterministic approximate counting for bounded-width formulas. | Check the change from coordinate clauses to overlapping linear observations with complex weights and a residual quadratic phase. |
+| Sections 3–4, cancellation | [Gowers and Karam, Propositions 1.8 and 4.6](https://arxiv.org/pdf/2209.04932) study restricted multilinear bias. Our quantitative estimate takes independent binary blocks with arbitrary internal dependence, a common atom or parity lower bound and arbitrary phases on the two sides of the cut. |
+| Section 4, completion | [Keil, Lemma 4.2](https://arxiv.org/pdf/1308.6680) and [Karam, Proposition 4.1](https://arxiv.org/pdf/2207.08030v3) supply the scalar interpolation. The block extension repairs the alternating defect within untouched blocks to produce a symmetric completion of rank at most $2r$. |
+| Section 5 and Appendix A | [Kashyap](https://arxiv.org/abs/0705.1384), [Fattal et al.](https://arxiv.org/abs/quant-ph/0406168) and [de Colnet et al.](https://arxiv.org/pdf/2605.29944v2) supply trellis, stabilizer and Fourier precedents. We specialize these ideas to joint constraint and character coordinates. Full tensor rank measures all continuations. |
+| Section 6, mass and cost | [Pashayan et al.](https://arxiv.org/abs/1503.07525) use absolute mass in sampling. [Koukoulekidis et al., Eq. (35)](https://arxiv.org/pdf/2202.12114v2) account for cancellations before sampling. The deterministic suffix guarantee and explicit prefix cost distinguish Theorem 6.2. |
+| Section 7 | We extend [Trevisan’s disjoint-clause argument](https://eccc.weizmann.ac.il/report/2002/069/) to direct sums of linear observation spaces with attenuating complex tables and a residual quadratic phase. |
 
-## Proof checks
+## Three details that control the result
 
-1. Does the maximal search test both orientations and give the claimed symmetric completion? Count the conditioned blocks as well as the final rank.
-2. In Section 5, keep the sign on the chosen representative when dropping a character that vanishes on the kernel. Try nonzero affine right-hand sides.
-3. In Section 6, leave the equations inside the sum. Replacing the product law with a conditional distribution could invalidate the spread argument.
-4. Check that the exact rank statement concerns all continuations of the coefficient tensor. One requested scalar may cost much less.
-5. At a common error tolerance, compare summing to the end, estimating from the beginning and stopping at an intermediate cut. The example in Figure 1 proves a precision saving. A speedup needs a comparison of total work.
+1. **Signs on affine fibers.** If $x_1+x_2=1$, then $(-1)^{x_1}$ and $(-1)^{x_2}$ differ by a minus sign. They induce the same kernel character. Merging without the sign changes the answer.
+2. **Independence.** We normalize each suffix table separately and keep the syndrome equation inside the sum. Replacing the product law with its conditional distribution would remove the basis for the cancellation estimate.
+3. **The two stopping rules.** In Theorem 6.2 a common pivot order gives identical rank tests on every compatible residual row. In Section 7 the restricted observations can differ across branches. The shared-bit example in Section 8 exhibits a mixture of exact and discarded contributions.
 
-I found no matching theorem in the sources above. Priority and a uniform improvement over other simulation methods remain unestablished.
+Figure 1 establishes a precision saving. A comparison of runtime also includes the cost of reaching the cut, any attempted orders and the alternative of sampling with the same reduced mass.

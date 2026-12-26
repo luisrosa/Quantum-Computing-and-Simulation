@@ -2,17 +2,17 @@
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Formal scope](../../formal/STATEMENTS.md)
 
-[Paper](main.pdf) · [Source](main.tex) · [Review questions](REVIEW.md) · [Bibliography](switch_bib.tex)
+[Paper](main.pdf) · [Source](main.tex) · [Results and attribution](REVIEW.md) · [Bibliography](switch_bib.tex)
 
-Suppose I have a cubic on a binary vector space and another on its dual. Can I choose paired bases in which both lists of monomials have the required form?
+We classify when a pair of binary cubics can share a prescribed register structure in dual bases. Even for disjoint cubic triples, a matching of quadratic terms can change a yes-instance into a no-instance.
 
-| Question | Where to look |
+| Result | Where to look |
 |---|---|
-| Which mixed terms are allowed? | [Section 1](main.tex) gives the definition. The three register widths are free. |
-| How does this differ from decomposing each form separately? | [Section 2](switch_review.tex) compares center methods, simultaneous direct sums and isotropy. |
-| What can I recover if both radicals vanish? | [Sections 3–5](recognition.tex) give the constraints and reconstruct the bases. |
-| What can change if I delete just the quadratic terms? | [Section 6](switch_hardness.tex) gives a 20-vertex example. The vector printed after Figure 1 certifies that no choice works when those terms are present. |
-| What is NP-complete? | Theorem 6.1 concerns layout recognition with no promise on the overlap. Corollary 6.2 explains why the same reduction misses the large-overlap case. |
+| Allowed mixed terms and free register widths | [Section 1](main.tex) defines the layout and the paired sum. |
+| Earlier decomposition methods | [Section 2](switch_review.tex) separates established center and isotropy results from the simultaneous constraints. |
+| Exact reconstruction when both radicals vanish | [Sections 3–5](recognition.tex) derive the integer equations and quadratic exclusions, then recover paired bases. |
+| NP-completeness of exact recognition | [Section 6](switch_hardness.tex) reduces efficient edge domination. Figure 1 and its integer certificate show what deleting quadratic terms changes. |
+| Limits of the reduction | Corollary 6.2 shows that every nonempty yes-instance produced by the reduction has overlap magnitude below one third. |
 
 ## Rebuild the PDF
 

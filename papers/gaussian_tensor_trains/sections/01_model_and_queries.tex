@@ -23,7 +23,7 @@ full register without increasing its degree. This argument requires
 affine coordinates. Absorb the coefficients of a sum into the scalars
 $\lambda_j$ before evaluating the sum, so that terms can cancel.
 
-I count bit operations. A rank cap $R$ contributes its numerical value,
+We count bit operations. A rank cap $R$ contributes its numerical value,
 whereas a positive rational tolerance contributes the lengths of its
 numerator and denominator. Constants can depend on the fixed field.
 To bound the cost of determinants and linear solves, clear denominators
@@ -49,8 +49,8 @@ The order of physical bits is supplied and remains fixed.
 
 Every train of bond $s_t$ factors $V_t$ through a space of dimension $s_t$,
 so $\rank V_t\le s_t$. Section~\ref{m5:sec:exact} constructs the converse.
-This rank measures how large a bond I need to represent the whole
-array of amplitudes. Computing one expectation may be much cheaper.
+These ranks measure the cost of storing the full array as a train.
+A single expectation may be much cheaper to compute.
 
 \begin{lemma}[Closed and open Gaussian elimination]
 \label{m5:lem:gauss}
@@ -114,6 +114,7 @@ testing whether the squared norm of the difference vanishes. Exact
 arithmetic in the fixed field keeps all intermediate bit lengths polynomial.
 \end{proof}
 
+We call an array with uncontracted indices an \emph{open kernel}.
 To compose two open kernels, multiply out the $J K$ pairs of atoms,
 identify the contracted coordinates and sum them out. Include any
 normalization factor in the contraction. For instance, the reduced
@@ -122,8 +123,7 @@ After many compositions these list sizes can grow exponentially.
 
 \begin{proposition}[Physical cross-Gram projection]
 \label{m5:prop:gram}
-Let $X$ and $C$ be finite supplied lists of physical vectors, with synthesis
-maps denoted by the same letters, and suppose $K=X^\top X$, $G=C^\top C$,
+Let $X$ and $C$ have the supplied physical vectors as columns. Suppose $K=X^\top X$, $G=C^\top C$,
 and $H=C^\top X$ are exactly evaluable. The equation $GB=H$ is consistent.
 Every solution has $CB=P_CX$, where $P_C$ is orthogonal projection onto
 $\operatorname{im}C$, and
@@ -142,15 +142,16 @@ Gram rank tests, solve the resulting invertible system, and set unused
 coefficients to zero. Minor bounds give the bit claim.
 \end{proof}
 
-Suppose a numerical solver gives me coefficients $b$ with
-$Cb\approx Xa$. How close are the vectors? The squared residual is
+For numerical work we can certify a proposed coefficient vector $b$
+directly in the physical norm. Given a target $Xa$, the squared
+distance to $Cb$ is
 \[
- a^\top Ka-2b^\top Ha+b^\top Gb.
+ \|Xa-Cb\|^2=a^\top Ka-2b^\top Ha+b^\top Gb.
 \]
 Entry errors bounded by $\epsilon_K,\epsilon_H,\epsilon_G$ change this
 quantity by at most
 $\epsilon_K\|a\|_1^2+2\epsilon_H\|a\|_1\|b\|_1+
 \epsilon_G\|b\|_1^2$, plus arithmetic rounding. This follows term by term
 from $|u^\top Ev|\le\|E\|_{\max}\|u\|_1\|v\|_1$.
-The exact constructions below do not infer equality from a floating-point
-residual or invert a rounded Gram matrix without such a certificate.
+In the proofs below we solve in the exact field. This distinction
+matters when the selected columns are nearly dependent.

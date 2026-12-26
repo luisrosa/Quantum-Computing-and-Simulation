@@ -2,7 +2,7 @@
 
 [Claim comparisons and search record](README.md) · Checked 25 December 2026
 
-This index covers the 75 distinct arXiv identifiers cited in the eight manuscripts, their guides and the three detailed comparisons. The paper column maps each record to the discussion where the identifier occurs. Follow the detailed comparison for the version, theorem or equation that matters. Journal articles, proceedings and other sources cited only by DOI or publisher URL appear in those comparisons.
+This index covers the 78 distinct arXiv identifiers cited in the eight manuscripts, their guides and the three detailed comparisons. The paper column maps each record to the discussion where the identifier occurs. Follow the detailed comparison for the version, theorem or equation that matters. Journal articles, proceedings and other sources cited only by DOI or publisher URL appear in those comparisons.
 
 **How to use the dates.** Each date is the first arXiv submission date. The title can reflect a later revision. An earlier conference paper may predate the deposit, as can a journal article. For instance, the 2006 Belitskii–Sergeichuk paper appears here with a 2007 arXiv date. A lemma added later cannot automatically inherit the preprint’s original date. The dates in our own manuscripts identify revisions. We found no earlier public copies of these drafts in a targeted title and author search. That search cannot exclude circulation under different titles.
 
@@ -11,7 +11,7 @@ This index covers the 75 distinct arXiv identifiers cited in the eight manuscrip
 | First submission | arXiv | Title | Papers | Metadata |
 |---|---|---|---|---|
 | 1999-09-30 | [quant-ph/9909094](https://arxiv.org/abs/quant-ph/9909094) | Quantum Computation and Quadratically Signed Weight Enumerators | M2A, M2B | Record |
-| 2003-04-18 | [quant-ph/0304125](https://arxiv.org/abs/quant-ph/0304125) | The Clifford group, stabilizer states, and linear and quadratic operations over GF(2) | M3, M6 | Record |
+| 2003-04-18 | [quant-ph/0304125](https://arxiv.org/abs/quant-ph/0304125) | The Clifford group, stabilizer states, and linear and quadratic operations over GF(2) | M3, M5 | Record |
 | 2003-04-30 | [cs/0304044](https://arxiv.org/abs/cs/0304044) | Hardness of approximating the weight enumerator of a binary linear code | M2B | Record |
 | 2003-07-18 | [quant-ph/0307130](https://arxiv.org/abs/quant-ph/0307130) | Multi-party entanglement in graph states | M6 | Record |
 | 2004-06-23 | [quant-ph/0406168](https://arxiv.org/abs/quant-ph/0406168) | Entanglement in the stabilizer formalism | M2A | Record |
@@ -22,7 +22,7 @@ This index covers the 75 distinct arXiv identifiers cited in the eight manuscrip
 | 2007-10-03 | [0710.0834](https://arxiv.org/abs/0710.0834) | Congruence of multilinear forms | M7 | Record |
 | 2007-10-26 | [0710.5161](https://arxiv.org/abs/0710.5161) | Decomposable Subspaces, Linear Sections of Grassmann Varieties, and Higher Weights of Grassmann Codes | M4 | Record |
 | 2008-11-02 | [0811.0149](https://arxiv.org/abs/0811.0149) | Recovery of Missing Samples in Oversampling Formulas for Band Limited Functions | M3 | Record |
-| 2010-04-23 | [1004.4057](https://arxiv.org/abs/1004.4057) | Efficient volume sampling for row/column subset selection | M5, M6 | Record |
+| 2010-04-23 | [1004.4057](https://arxiv.org/abs/1004.4057) | Efficient volume sampling for row/column subset selection | M5 | Record |
 | 2010-05-11 | [1005.1744](https://arxiv.org/abs/1005.1744) | Binary Matroids and Quantum Probability Distributions | M2B | Record |
 | 2010-09-10 | [1009.2028](https://arxiv.org/abs/1009.2028) | Stability of the recovery of missing samples in derivative oversampling | M3 | PDF |
 | 2011-02-01 | [1102.0316](https://arxiv.org/abs/1102.0316) | Partition Functions of Normal Factor Graphs | M2B | Record |
@@ -31,12 +31,13 @@ This index covers the 75 distinct arXiv identifiers cited in the eight manuscrip
 | 2013-07-29 | [1307.7430](https://arxiv.org/abs/1307.7430) | Holographic Algorithms Beyond Matchgates | M4 | Record |
 | 2013-08-30 | [1308.6680](https://arxiv.org/abs/1308.6680) | Translation invariant quadratic forms in dense sets | M2A, M2B | Record |
 | 2014-10-21 | [1410.5688](https://arxiv.org/abs/1410.5688) | Quantum union bounds for sequential projective measurements | M5 | Record |
-| 2014-11-21 | [1411.5729](https://arxiv.org/abs/1411.5729) | Forrelation: A Problem that Optimally Separates Quantum from Classical Computing | M7 | Record |
+| 2014-11-21 | [1411.5729](https://arxiv.org/abs/1411.5729) | Forrelation: A Problem that Optimally Separates Quantum from Classical Computing | M6, M7 | Record |
 | 2015-03-25 | [1503.07525](https://arxiv.org/abs/1503.07525) | Estimating outcome probabilities of quantum circuits using quasiprobabilities | M2A | Record |
 | 2016-03-28 | [1603.08560](https://arxiv.org/abs/1603.08560) | Large spaces of symmetric or alternating matrices with bounded rank | M4 | Record |
 | 2016-06-01 | [1606.00087](https://arxiv.org/abs/1606.00087) | Codes on Linear Sections of Grassmannians | M4 | Record |
 | 2016-07-28 | [1607.08473](https://arxiv.org/abs/1607.08473) | Quantum circuits and low-degree polynomials over F_2 | M1, M4 | Record |
 | 2018-05-17 | [1805.06908](https://arxiv.org/abs/1805.06908) | Towards Large-scale Functional Verification of Universal Quantum Circuits | M1 | Record |
+| 2018-08-31 | [1808.10786](https://arxiv.org/abs/1808.10786) | Validating and Certifying Stabilizer States | M5 | Record |
 | 2018-11-14 | [1811.05919](https://arxiv.org/abs/1811.05919) | Matrix rigidity and the ill-posedness of Robust PCA and matrix completion | M6 | Record |
 | 2019-01-25 | [1901.09070](https://arxiv.org/abs/1901.09070) | Simulation of Qubit Quantum Circuits via Pauli Propagation | M2B | Record |
 | 2019-02-21 | [1902.08171](https://arxiv.org/abs/1902.08171) | A Dictionary Based Generalization of Robust PCA | M6 | Record |
@@ -45,7 +46,7 @@ This index covers the 75 distinct arXiv identifiers cited in the eight manuscrip
 | 2019-12-12 | [1912.06070](https://arxiv.org/abs/1912.06070) | staq -- A full-stack quantum processing toolkit | M3 | Record |
 | 2020-03-08 | [2003.03830](https://arxiv.org/abs/2003.03830) | The Fast Loaded Dice Roller: A Near-Optimal Exact Sampler for Discrete Probability Distributions | M4 | Record |
 | 2020-10-19 | [2010.10029](https://arxiv.org/abs/2010.10029) | Connecting Weighted Automata, Tensor Networks and Recurrent Neural Networks through Spectral Learning | M5 | Record |
-| 2021-02-13 | [2102.06963](https://arxiv.org/abs/2102.06963) | Classical algorithms for Forrelation | M7 | Record |
+| 2021-02-13 | [2102.06963](https://arxiv.org/abs/2102.06963) | Classical algorithms for Forrelation | M6, M7 | Record |
 | 2021-03-14 | [2103.07827](https://arxiv.org/abs/2103.07827) | The Quantum Union Bound made easy | M5 | Record |
 | 2021-06-23 | [2106.12587](https://arxiv.org/abs/2106.12587) | Stabilizer Rényi entropy | M5 | Record |
 | 2021-07-26 | [2107.12390](https://arxiv.org/abs/2107.12390) | General parameter-shift rules for quantum gradients | M3 | Record |
@@ -74,6 +75,8 @@ This index covers the 75 distinct arXiv identifiers cited in the eight manuscrip
 | 2025-03-03 | [2503.01205](https://arxiv.org/abs/2503.01205) | Simultaneous direct sum decompositions of several multivariate polynomials | M7 | Record |
 | 2025-05-27 | [2505.21606](https://arxiv.org/abs/2505.21606) | Pauli Propagation: A Computational Framework for Simulating Quantum Systems | M2B | Record |
 | 2025-07-08 | [2507.06344](https://arxiv.org/abs/2507.06344) | Gradient Scalability and Taylor Surrogation of Quantum Cost Landscapes | M3 | Record |
+| 2025-12-04 | [2512.05215](https://arxiv.org/abs/2512.05215) | Detecting Direct Sums of Tensors and Their Limits | M7 | Record |
+| 2026-02-03 | [2602.04080](https://arxiv.org/abs/2602.04080) | q-Polymatroids associated with restricted rank-metric codes | M4 | Record |
 | 2026-02-07 | [2602.07653](https://arxiv.org/abs/2602.07653) | An Efficient Projection Enhanced Interpolation Based Tensor Train Decomposition | M5 | Record |
 | 2026-03-06 | [2603.06764](https://arxiv.org/abs/2603.06764) | Efficient Classical Simulation of Low-Rank-Width Quantum Circuits Using ZX-Calculus | M2A | Record |
 | 2026-04-16 | [2604.15248](https://arxiv.org/abs/2604.15248) | IQP circuits for 2-Forrelation | M7 | Record |

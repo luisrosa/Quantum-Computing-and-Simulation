@@ -33,5 +33,5 @@ if __name__ == "__main__":
     if logs != (ROOT / "research/cubic_walsh/checks.log").read_text(encoding="utf-8"):
         raise SystemExit("Unexpected output from the cubic Walsh checks.")
     run("research/cubic_walsh/check_reversal.py", "--repo")
-    run("literature/check_m4.py")
+    run("literature/check_m4.py", "--repo")
     print("All finite checks passed.")

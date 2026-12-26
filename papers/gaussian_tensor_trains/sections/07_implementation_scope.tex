@@ -1,14 +1,14 @@
-\section{What can I check after a conversion?}
+\section{Verifying a conversion and tracking its error}
 \label{m5:sec:scope}
 
 \subsection{Checking a proposed train}
-If I give you the cores alone, how do you check the error without
-forming all the amplitudes? For the construction in
-Theorem~\ref{m5:thm:approx-tt} I can also give you the selected
-suffix addresses at each cut. From the original sum you can
-recompute the Gram matrices, the residuals and the adjacent
-overlaps. The core formulas then identify the train to which
-the bound applies.
+The certificate for Theorem~\ref{m5:thm:approx-tt} consists of the
+selected suffix addresses at each cut, alongside the proposed cores.
+From the original sum we recompute the Gram matrices, projection
+residuals and adjacent overlaps. Checking the core formulas then ties
+the error bound to the supplied train. This verification uses the
+construction history and avoids a general contraction between a train
+and a Gaussian sum.
 
 For example, at $m=8$ in Example~\ref{m5:ex:rank-separation}, the
 rank-one candidate has squared error below $1/256$ at each cut.
@@ -19,10 +19,11 @@ column. The rank in the hypothesis and the bond dimension returned
 by the algorithm play different roles.
 
 \subsection{Why the approximation theorem is static}
-In Theorem~\ref{m5:thm:approx-tt} I choose every column space from
-the same Gaussian sum. After another gate the projected state may
-have no short Gaussian description. Even if I can find one, how much
-error have I already accumulated?
+In Theorem~\ref{m5:thm:approx-tt} we choose every column space from
+the same Gaussian sum. After another gate the approximate state may
+lack a short Gaussian description. Even if a new description is
+available, each projection now acts on a state that already carries
+error.
 
 For comparison, if a unit input is evolved by unitaries and exact projection
 recodings without renormalization,
@@ -38,8 +39,8 @@ most $2\sqrt{L\eta}$. These are physical quantities after all numerator
 scales have been applied. With additional rounding, actual local residuals
 and their arithmetic errors must be charged separately.
 
-Can the total norm loss $\eta$ control the final error independently
-of $L$? In $\R^2$, start at $(1,0)$, use identity gates and project at
+The dependence on $L$ is essential. In $\R^2$, start at $(1,0)$,
+use identity gates and project at
 step $t$ onto the line at angle $t\pi/(2L)$
 (Figure~\ref{m5:fig:turn}). The endpoint is
 $\cos^L(\pi/(2L))(0,1)$. Its norm loss tends to zero while its distance
@@ -81,8 +82,10 @@ at $(1,0)$.}
 \label{m5:fig:turn}
 \end{figure}
 
-To extend the approximate conversion to a circuit I would have to
-answer two questions. How do I find a short representation of the
-state I actually produced? How far is that state from the one I
-wanted? Exact conversion preserves every amplitude, so only the first
-question arises.
+\paragraph{What the certificates establish.}
+For exact conversion, we can exhibit the first cut at which a proposed
+bond cap fails. For approximate conversion, we certify how much mass
+our chosen spaces miss on a common input. The rotating line shows why
+this last qualification matters. A circuit that repeatedly compresses
+its state must account for error relative to the intended evolution
+as well as the cost of representing each new state.

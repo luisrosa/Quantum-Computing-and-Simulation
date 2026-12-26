@@ -2,9 +2,8 @@
 \label{sec:affine}
 
 In Figure~\ref{m1:fig:survivors} the displacement $b$ depends on
-the row. More generally, I allow the displacement to depend affinely
-on the history. Applying the same rule twice must return the history
-I started with.
+the row. We now allow the displacement to depend affinely on
+all history coordinates. The second application must undo the first.
 
 \begin{definition}[Affine cancellation involution]\label{def:affine}
 For $f:V\to\F$, an affine cancellation involution is
@@ -68,4 +67,3 @@ a fixed point and require $\rank M>0$. Otherwise the identity always
 passes. Verification by coefficient comparison leaves this nonlinear
 search open. In canonical coordinates every square-zero rank-$r$
 move with a fixed point is the shear $(a,b,c)\mapsto(a+b,b,c)$.
-

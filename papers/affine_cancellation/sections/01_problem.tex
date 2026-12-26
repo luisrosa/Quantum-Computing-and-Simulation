@@ -1,11 +1,13 @@
 \section{The history model and the reduction problem}
 \label{sec:setup}
 
-If two histories reach the same output with opposite signs, I can
-cross them out of the sum. What do I do with the remaining histories?
+Two histories with opposite signs at the same endpoint contribute
+zero. The challenge is to turn the surviving histories into a
+smaller sum with the correct normalization. A five-bit example
+shows why simply deleting the canceled paths falls short.
 
-Take the five bits $(a_1,a_2,b_1,b_2,w)$ in
-Example~\ref{ex:ranktwo}. I observe $(b_1,b_2,w)$, so each output
+Take $(a_1,a_2,b_1,b_2,w)$ from Example~\ref{ex:ranktwo}.
+We observe $(b_1,b_2,w)$, so each output
 gets four contributions, one for each value of $a=(a_1,a_2)$.
 For either value of $w$, the signs cancel unless $b=(b_1,b_2)=00$.
 At $b=00$ all four signs are positive. The amplitude there is
@@ -41,16 +43,18 @@ It fixes all four entries of the first row.}
 \label{m1:fig:survivors}
 \end{figure}
 
-Why can't I just keep the three free bits $a_1,a_2,w$? With three
-bits the usual normalization would give $4\cdot2^{-3/2}$, twice
-the amplitude I started with. I have to get rid of the two $a$ bits
-as well. All four copies agree, so I can keep just one sign for
-each $w$ and use the one-bit normalization $2^{-1/2}$.
+Keeping just the three free bits $a_1,a_2,w$ would assign the
+surviving row amplitude $4\cdot2^{-3/2}$, twice its original value.
+But the four entries agree. We can replace them by one sign per
+$w$ and use the one-bit normalization $2^{-1/2}$. Thus a rule
+whose fixed set imposes two equations removes four bits.
 
-What forces the copies to agree in general?
-Theorem~\ref{thm:balanced} derives this from a condition on translated
-signs. If the displacement has rank $r$, restricting to the fixed
-set removes $r$ bits. Grouping equal signs removes another $r$.
+Theorem~\ref{thm:balanced} explains the second pair of bits.
+Orthogonality under translations forces every surviving row to
+have constant sign. For a displacement of rank $r$ we first
+restrict to the fixed set, losing $r$ bits, then quotient out
+equal copies, losing another $r$. The same orthogonality holds
+afterward, so the argument can be repeated.
 
 \subsection{Inputs, normalization, and target observables}
 
@@ -106,8 +110,8 @@ $(u,u+h)$ with $h\in K$, and hence
 \end{equation}
 Normalization alone constrains the sum of the correlations. They
 can cancel one another. Balance requires each nonzero displacement
-to give zero separately. I assume balance for an abstract input.
-For the circuits below I prove it directly, then show that reduction
+to give zero separately. We assume balance for an abstract input.
+For the circuits below we prove it directly, then show that reduction
 preserves it.
 
 For a specified output parity $\eta^\top y$ with $\eta\in\F^n$, set
@@ -126,7 +130,7 @@ In particular, the displacement sum has no extra factor $2^{-d}$.
 For an acceptance bit of probability $p$, the expectation is $1-2p$.
 The usual bounded-error decision promise $p\le1/3$ or $p\ge2/3$
 therefore asks for the sign under $|1-2p|\ge1/3$. Exact evaluation
-asks for more. I use exact real circuits and Boolean presentations.
+asks for more. We use exact real circuits and Boolean presentations.
 Approximating gates from another alphabet requires a separate error
 bound.
 
@@ -187,35 +191,42 @@ one at the zero displacement. Each update uses affine forms and
 degree-at-most-three ANF arithmetic, so the extraction cost is polynomial.
 \end{proof}
 
-Once I contract a pair of Hadamards, the remaining coordinates need
+Once we contract a pair of Hadamards, the remaining coordinates need
 no longer record the gates in chronological order. The choice of
 coordinates matters in Section~\ref{sec:cv_gold_obstruction}.
 
 \subsection{Relation to symbolic simulation}
 
 Montanaro expresses a circuit amplitude as a normalized sum of
-low-degree Boolean signs~\cite[Proposition~1]{montanaro}. Amy and
-Stinchcombe give confluent rewrites for Boolean path sums and
-apply them to hidden-shift circuits~\cite{amy}. The rank-one
-calculation in Section~\ref{sec:examples} is an instance of the
-Hadamard-pair rule once I have chosen coordinates adapted to the
-move. Their rule as written restricts the substitution
-\cite[Definition~10]{amy}. Vilmart gives more general rules and
-a complete equational theory for the Toffoli--Hadamard fragment
-\cite[Theorem~5.3]{vilmart}.
+low-degree Boolean signs~\cite[Proposition~1]{montanaro}. The
+rank-one summation in Section~\ref{sec:examples} is the standard
+Hadamard-pair rule~\cite[Section~3.2]{amy-hh}. We choose affine
+coordinates that reduce its substitution to setting a bit to zero,
+which also fits the restricted rule of Amy and
+Stinchcombe~\cite[Definition~10]{amy}. They prove confluence
+for a symbolic rewrite system and apply it to hidden-shift
+circuits. Vilmart proves equational completeness for the
+Toffoli--Hadamard fragment~\cite[Theorem~5.3]{vilmart}.
 
-What does that leave to prove? Given just the involution and
-\eqref{eq:balance}, I want to know which fixed histories have
-equal signs and why the next reduction can use the same hypothesis.
-Theorem~\ref{thm:balanced} answers both questions. The examples of
-ranks two and three rule out starting with a common-radical
-deletion. They leave open how much work it takes to reach the same
-answer by other rewrites, including any changes of coordinates.
+Our result concerns the structure of the resulting history.
+Given a sign-reversing involution, we derive constancy on the
+surviving displacement cosets and identify the translations for
+which orthogonality descends. For comparison, when $K=V$ the
+orthogonality condition is bentness. A normal bent function is
+constant on a half-dimensional affine flat and balanced on its
+other translates~\cite[Section~6.1.21]{carlet}. Our argument
+starts from cancellation off the fixed set, allows $K$ to be a
+proper subspace, and proves the constancy needed to iterate.
 
-The obstruction uses the cube permutation over a binary field, the
-lowest-degree member of the classical Gold power family
-\cite{gold}. I prove the component-rank and degree statements
-directly in Section~\ref{sec:cv_gold_obstruction} and
-Appendix~\ref{M1:app:field-proofs}.
+The examples in Section~\ref{sec:examples} separate larger affine
+moves from a first common-radical deletion. We make no claim of
+a lower bound on derivation length in a complete rewrite system.
+In Section~\ref{sec:cv_gold_obstruction} we use a classical
+permutation phase~\cite[Proposition~1]{amy} built from the cube
+map of the Gold family~\cite{gold}. The point mass follows from
+character orthogonality. The obstruction to every productive
+affine move and the sharp degree for polynomial cleanup concern
+the allowed transformations of that presentation.
+Appendix~\ref{M1:app:field-proofs} proves the field calculations.
 Appendix~\ref{app:gauss} gives the quadratic sum used in both the
 obstruction and the readout algorithm.

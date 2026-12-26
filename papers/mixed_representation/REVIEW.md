@@ -2,13 +2,17 @@
 
 [All eight papers](../README.md) · [Priority review](../../literature/M5-M6.md) · [Formal scope](../../formal/STATEMENTS.md)
 
-**Status on 25 December 2026** — Research draft. The proof has not received independent peer review. The main theorem depends quantitatively on a recent preprint. This manuscript makes no claim of priority.
+[Manuscript](main.pdf) · [Build instructions](README.md) · [Source](main.tex)
 
-## Claim to check
+## Contribution and attribution
 
-For a fixed graph and shift, either input state is expensive to approximate as the sum of a stabilizer combination and one physical low-bond tree network. The tree may be chosen after seeing the state. For bounded-degree edge expanders the larger of the two budgets grows exponentially at every fixed Euclidean error below one. The signed observable nevertheless has a linear-time sign from the construction.
+We prove a product lower bound for the distance to a **coherent sum** of arbitrary stabilizers and one physical network across a specified cut. We then construct explicit cubic phase pairs for which every train order or binary tree yields a useful cut. The sign of the same pair's Forrelation is easy to compute given the graph and shift.
 
-## Proof dependencies and possible failure points
+- **Lemma 2** applies an established complex projection identity, [Bloch and Karp, Lemma 4.11](https://arxiv.org/pdf/2109.04558v3#page=27), to a separate dictionary budget on every fiber. [Rambhatla, Li and Haupt](https://arxiv.org/pdf/1902.08171) study recovery with a global sparsity budget. We use a uniform distance bound that allows unrestricted cancellation.
+- **Proposition 3** evaluates [Forrelation](https://arxiv.org/abs/1411.5729) for the translated pair. [Bravyi et al., Theorem 5](https://arxiv.org/pdf/2102.06963v2#page=6) give randomized estimates for two-local graph factors. Here a direct identity for cubic phases gives the exact sign.
+- **Theorems 4 and 1** combine [the all-length CCZ inequality](https://arxiv.org/pdf/2612.22763v1#page=2) with graph-state cut ranks on the same slices. The bound addresses coherent addition. A mixture of projectors would lose the cross terms.
+
+## Proof details
 
 1. **Lemma 2.** Use a row-orthonormal basis of the *actual* cut rank. Cofactor contraction uses ordinary matrix multiplication over complex numbers. Only the squared-modulus sum introduces conjugation. The vectors need no normalization or inverse minors, even for vanishing determinants. Sum the inequalities for all column subsets before comparing to the singular-value tail. The lemma permits different dictionary expansions on each fiber.
 2. **Proposition 3.** Check the four contributions for the two switch bits, including the signs of the off-diagonal terms and the final normalization. The first equality holds for any Boolean polynomial in the displayed pair. The graph-specific bias follows by averaging the edge controls. Exact evaluation of the independent-set count is unnecessary for the sign. No claim is made about recognizing the family after an unknown change of coordinates.
@@ -16,13 +20,9 @@ For a fixed graph and shift, either input state is expensive to approximate as t
 4. **Theorem 1.** Count vertex leaves when selecting the balanced edge. Network bonds upper-bound flattening rank. A maximal induced matching is large by bounded degree and edge expansion. At fixed error, use a strict exponent smaller than both thresholds in Section 6. The statement applies to the constructed infinite sequence of dimensions.
 5. **Outside the claim.** An unrestricted Clifford applied to a network, multiple trains with no shared low-rank cut, and direct scalar algorithms fall outside this argument.
 
-## Which part appears distinctive?
+## External inputs
 
-The candidate contribution is the product bound for a *coherent addition* on the same restricted slices. Allowing one physical tree plus an independent stabilizer sum changes what must be ruled out. There is no bound on the separate norms of the summands.
-
-The cofactor identity itself follows from Cauchy–Binet. [Deshpande and Rademacher](https://arxiv.org/abs/1004.4057) use squared minors in volume sampling. [Rambhatla, Li and Haupt](https://arxiv.org/pdf/1902.08171) consider recovery from a low-rank term plus a component sparse in a known dictionary. The latter is a closer comparison than entrywise sparsity. The question for Lemma 2 is whether a prior distance bound already allows a separate dictionary budget on every fiber, with arbitrary complex cancellation.
-
-| Source | What to verify |
+| Source | Role in the proof |
 | --- | --- |
 | [Labib and Russo, v1](https://arxiv.org/abs/2612.22763v1) | The second part of Theorem 1 supplies exponent 0.013612 per CCZ triple at every length. The fixed-error asymptotic part alone cannot justify the finite estimate. |
 | [Arithmetic tensor geometry, December 11 edition](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/README.md) | The planar approximation result enters through Labib and Russo. The geometric theorem and its reduction have not been independently reproduced here. |
@@ -33,7 +33,3 @@ The cofactor identity itself follows from Cauchy–Binet. [Deshpande and Rademac
 ## Reproducible checks
 
 The [local check](check_complex.py) covers 352 numerical frame and dictionary cases, 240 with a positive lower bound, and tests the graph bias over all 75 labelled simple graphs of orders 1–4. It uses a coordinate dictionary and checks the graph and triple factors separately. It does not optimize over arbitrary stabilizer sums or certify the external CCZ bound.
-
-## Review priorities
-
-Check the projected-residual inequality in Lemma 2 independently of the quantum application. Then compare Theorem 4 with the precise class of approximants in the cited network results. The all-length CCZ inequality is an external input to Theorems 4 and 1. The scalar identity in Proposition 3 is proved here without it.

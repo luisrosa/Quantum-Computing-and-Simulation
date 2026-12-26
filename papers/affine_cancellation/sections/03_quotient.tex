@@ -1,10 +1,10 @@
 \section{Balance forces a normalized Boolean quotient}
 \label{M1:sec:quotient}
 
-There are two sets to keep track of. The fixed points tell me which
-histories survive. The possible displacements tell me which survivors
-I can group together. Why should the signs of two fixed points agree
-just because their difference occurs as a displacement elsewhere?
+The fixed set determines which histories survive. The image
+of the linear displacement determines how to group the survivors.
+We connect these two spaces by computing the squared norm of the
+sign averaged over each displacement coset.
 
 \begin{theorem}[Balanced affine cancellation reduction]\label{thm:balanced}
 Assume $(f,K)$ is balanced and $\tau(u)=u+Mu+\beta$ is an endpoint-preserving
@@ -75,9 +75,9 @@ The equality case in \eqref{eq:saturation} is essential. Without balance,
 restricting to fixed points need not leave an invariant Boolean phase
 that can be quotiented with the new normalization.
 
-\paragraph{What do I need to know in advance?}
-The theorem starts with a proposed move. How do I find one, and
-how much work remains once I use it?
+\paragraph{Discovery and use.}
+The quotient theorem takes a move as input. Finding that move
+and evaluating the final history require separate bounds.
 \begin{center}
 \begin{tabular}{@{}p{0.29\linewidth}p{0.65\linewidth}@{}}
 \toprule
@@ -131,4 +131,3 @@ Apply Theorem~\ref{thm:degree}.
 \end{proof}
 The bound applies to one global affine matching. Successive moves
 can remove more than six hidden bits.
-

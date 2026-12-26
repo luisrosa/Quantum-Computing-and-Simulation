@@ -51,13 +51,11 @@ ticket on small examples verifies the exact output multiplicities.
 The normalization test suffices for this sampling construction but
 does not certify the stronger balance property of Definition~\ref{def:balance}.
 
-What if I cannot establish balance? The code also checks directly
+Even without a proof of balance, the code checks directly
 that the phase on the fixed set is independent of the image
 coordinates. If this check and the matrix, sign-reversal and
 fixed-point checks all pass, the same pair cancellation and $2^r$
-multiplicity prove the normalized amplitude identity. I can only
-conclude that the quotient inherits balance when the input is
-balanced.
+multiplicity prove the normalized amplitude identity. To infer inherited balance we also need the input balance hypothesis.
 
 \subsection{Verification and measured scaling}
 
@@ -115,6 +113,7 @@ equals $m$ in each row.}
 \label{M1:tab:scaling}
 \end{table}
 
-To compare this implementation with symbolic rewriters I would
-also test independent circuit families and time the entire calculation
-through the final readout.
+The timings in Table~\ref{M1:tab:scaling} measure discovery and
+reduction on a specified family. A comparison with symbolic
+rewriters requires common circuit inputs and the cost of the full
+calculation, including readout.

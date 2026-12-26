@@ -2,13 +2,13 @@
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Formal scope](../../formal/STATEMENTS.md)
 
-What survives when opposite signs cancel in pairs? [Theorem 3.1](main.pdf) starts with an affine involution that preserves the output and reverses signs away from its fixed points. If the phase has zero correlation with every nonzero shift in the endpoint kernel, a displacement of rank `r` removes `2r` history variables. The quotient keeps every normalized amplitude and inherits the correlation condition.
+We reduce a history twice with one affine involution. First we restrict to the fixed points, then we identify surviving copies that must carry the same sign. [Theorem 3.1](main.pdf) starts with an affine involution that preserves the output and reverses signs away from its fixed points. If the phase has zero correlation with every nonzero shift in the endpoint kernel, a displacement of rank `r` removes `2r` history variables. The quotient keeps every normalized amplitude and inherits the correlation condition.
 
 ## Reading route
 
-Sections 2–3 give the model and the quotient. Section 4 asks how to find the involution. The five-variable example shows why looking for a single common-radical direction can miss a valid reduction. Section 5 gives a limit in the other direction. For `Tr(a b³)` in odd field dimension at least five, the output is a point mass but no productive global affine move exists in the displayed coordinates.
+Sections 1–3 give the model and the quotient. Section 4 characterizes rank one and gives a recognizer for separated rank-three blocks. The five-variable example shows why looking for a single common-radical direction can miss a valid reduction. Section 5 gives a limit in the other direction. For `Tr(a b³)` in odd field dimension at least five, the output is a point mass but no productive global affine move exists in the displayed coordinates.
 
-Section 6 uses exact prefix masses to sample a normalized cubic history. With hidden dimension `d`, one `t`-bit draw and at most `(rank(A)+1) * 2**d` quadratic Gauss calls suffice, including the normalization check. The appendices cover Gauss sums, field calculations, an exact-counting example, and implementation details. See the [source](main.tex) and [literature comparison and review questions](REVIEW.md).
+Section 6 uses exact prefix masses to sample a normalized cubic history. With hidden dimension `d`, one `t`-bit draw and at most `(rank(A)+1) * 2**d` quadratic Gauss calls suffice, including the normalization check. The appendices cover Gauss sums, field calculations, an exact-counting example, and implementation details. See the [source](main.tex) and [results and attribution](REVIEW.md).
 
 ## Read and reproduce
 
@@ -45,7 +45,7 @@ The manuscript assigns degree zero to the zero polynomial. `BooleanPolynomial.de
 
 The mathematical quotient theorem applies at any fixed phase degree `D`; the public cancellation/history implementation currently accepts cubic phases. An arbitrary coefficient list is **not** automatically certified balanced. For such an input, passing the direct descent check still certifies the amplitude identity, while balance inheritance requires the stated hypothesis.
 
-Ranks two and three strictly extend **common-radical deletion**, as shown by explicit examples whose common cubic radical is zero. This is not a separation from every symbolic path-sum rewrite system. The Gold obstruction is to a rule in fixed coordinates, not a lower bound for quantum simulation. Its output is elementary, and a polynomial-size nonlinear arithmetic map performs complete cleanup.
+Ranks two and three strictly extend **common-radical deletion**, as shown by explicit examples whose common cubic radical is zero. The comparison concerns a first rank-one step before any branching. A supplied rank-`r` shear can also be handled in at most `2**r` branches. The Gold obstruction applies to the affine cancellation rule and survives affine relabelings of the history with the endpoint map transported along them. Its output is elementary, and a polynomial-size nonlinear arithmetic map performs complete cleanup.
 
 The code verifies supplied affine certificates and discovers two precisely stated kinds of moves. It does not search all rank-two or rank-three candidates and does not promise an efficient terminal readout for arbitrary circuits. Positive survivors alone can still encode exact Boolean counting. Exact probability evaluation and constant-gap decision are kept separate throughout.
 
@@ -53,4 +53,4 @@ The code verifies supplied affine certificates and discovers two precisely state
 
 The [current verification record](verification.json) reports **26 successful test groups**, including four exact sampling groups. The separated-family benchmark reaches 16 blocks, 96 history variables, and 48 hidden variables. It discovers and verifies all 16 rank-three moves and returns exact final parity one. Independent small examples compare every endpoint amplitude before and after quotienting; finite Gold tests check field dimensions five and seven. A separate exact Gauss test handles 80 variables by elimination.
 
-These finite computations check normalization, signs, offsets, code paths, and explicit examples. The manuscript supplies the mathematical proofs. The examples leave open how much work other path-sum rewriters need to obtain the same reductions.
+These finite computations check normalization, signs, offsets, code paths, and explicit examples. The manuscript supplies the mathematical proofs. The timings measure discovery and reduction on the stated family. They give no relative speed ranking of symbolic path-sum rewriters.

@@ -55,98 +55,104 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Given a Clifford+$T$ circuit on a basis input, how much of its
-Pauli expansion do I need for one expectation? I group constraints
-whose linear parts span the same space and count complementary
-anticommutation bits together. On the remaining $d$-dimensional
-affine space, let $2^{-h_0/2}$ be the common attenuation I can
-extract this way. For $e=\max(0,d-\lfloor h_0/2\rfloor)$ I obtain
-additive error $2^{-p}$ in $2^{O(e+p)}\poly(N,p)$ bit operations
-for an input of length $N$.
-The calculation either certifies that zero is within tolerance
-or gives the exact value. I also bound the work in Fourier
-coordinates. A code example has a connected interaction graph in
-every affine basis and only two surviving Fourier terms. An identity
-circuit shows how poor the Fourier bound can be.
+We give a deterministic algorithm for one Pauli expectation $E$
+of a Clifford+$T$ circuit on a basis input. Each rotation imposes
+a constraint on at most two linear observations of the path.
+We intersect constraints that share a row space before taking
+their affine hull. We then pair complementary anticommutation
+bits to extract a common weight $2^{-h_0/2}$. If $d$ free bits
+remain, put $e=\max(0,d-\lfloor h_0/2\rfloor)$.
+
+In $2^{O(e+p)}\poly(N,p)$ bit operations for input length $N$,
+we either certify $|E|\le 2^{-p}$ or evaluate $E$ exactly.
+The same family of independent observations supplies the
+magnitude bound and the coordinates to fix for exact summation.
+In Fourier coordinates we quantify how moving local phases
+changes the bound. A code family has a connected interaction
+graph in every affine basis and just two surviving Fourier
+terms. An identity circuit has an exponential Fourier mass
+bound even after local phase changes.
 \end{abstract}
 
 \section{Introduction}
-Suppose I rotate one qubit about $X$, then $Z$, then $-Z$, then
-$-X$, each time through $\pi/4$. What is the final $Z$
-expectation if I start in $|0\rangle$? The middle rotations cancel.
-So do the outer two. The answer is one.
+Two constraints on a pair of bits each allow three values.
+One excludes $01$, the other excludes $10$. Taken separately,
+each spans the whole binary plane. Together they force equality.
+In a circuit expansion these two constraints may look quite
+different until we solve the equations imposed by the input and
+the measured Pauli. Our first step is to find the common pair
+of observations on which to compare them
+(Figure~\ref{wq:fig:plane}).
 
-Now take $n$ copies and ask for the product of the $Z$'s. I still
-know the answer by inspection. But if I first expand the expectation
-in Pauli paths and take absolute values in Fourier coordinates,
-the bound in Proposition~\ref{prop:gauge-barrier} is at least $2^n$
-for the indicated rotations. I can move phases between the tables
-and the quadratic phase and still have this problem. What did the
-expansion keep that I never needed for the expectation?
+There is a similar saving in the weights. A rotation about a
+Pauli axis leaves a commuting Pauli unchanged and splits an
+anticommuting Pauli into two terms of magnitude $1/\sqrt2$.
+The magnitude of a path therefore records how many rotations
+split. If two split indicators are complementary, they contribute
+one to that count whichever path we take. We can extract their
+common factor without fixing either bit.
 
-A single rotation can leave a Pauli unchanged or split it into two
-terms of equal magnitude. So the magnitude of a path depends on
-\emph{how many} times it splits. If two of the corresponding bits
-are complementary, changing both bits leaves that count alone.
-There is a second issue. Some paths have zero weight. If two
-constraints each allow three values of the same pair of bits, their
-intersection can already force the bits to agree
-(Figure~\ref{wq:fig:plane}). I would lose that equation by taking
-the affine hull of each set separately.
+\paragraph{One set of observations, two outcomes.}
+Theorem~\ref{wq:thm:circuit-input} gives the signed path sum.
+After grouping, each nonconstant factor either attenuates one
+value of a bit or rules out one point of a binary plane.
+We select factors whose row spaces form a direct sum.
+If enough independent directions accumulate, their product
+bounds the entire expectation by the requested tolerance.
+If the selection becomes maximal first, fixing those directions
+makes every weight constant on each slice and cuts each remaining
+plane down to at most a line. We can then sum the quadratic phase
+exactly by Theorem~\ref{wq:thm:resolving}.
 
-\paragraph{When can I stop early?}
-I first keep the path variables. Theorem~\ref{wq:thm:circuit-input}
-writes the expectation as a sum with a quadratic phase, and
-Theorem~\ref{wq:thm:resolving} gives an exact cost in terms of the
-number of linear forms I fix. If I only want an additive estimate,
-I look for factors on independent observation spaces. Enough of
-them make the entire sum small. Otherwise a maximal collection tells
-me which forms to fix. This gives Theorem~\ref{wq:thm:packing-approx}.
-Its exponent depends on the absolute mass bound after grouping.
-There is no assumption that this bound stays small for all circuits.
+This gives the two outcomes of Theorem~\ref{wq:thm:packing-approx}.
+When $|E|\ge1/3$, taking $p=2$ forces the exact outcome.
+The work still depends exponentially on the deficit $e$, which
+compares the remaining dimension with the extracted attenuation.
 
-What if the phase cancels most of the sum? In
-Section~\ref{wq:sec:pauli-dual} I change to Fourier coordinates.
-Now both the rank of the phase and the absolute mass of the
-transformed tables enter the cost (Corollary~\ref{wq:cor:dual-approx}).
-Theorem~\ref{wq:thm:gauge} quantifies how much a local choice of
-phase can improve this bound. The opening example limits what such
-a change can accomplish at fixed table magnitudes.
+\paragraph{The cost of a representation.}
+Rotate a qubit through $\pi/4$ about each of $X,Z,-Z,-X$ in
+order. Both inverse pairs cancel. On $n$ copies of $|0\rangle$
+the product of the $Z$ observables has expectation one.
+Yet the Fourier absolute-sum bound for the displayed path
+expansion is at least $2^n$, even after we redistribute phases
+at fixed local magnitudes (Proposition~\ref{prop:gauge-barrier}).
+Section~\ref{wq:sec:pauli-dual} explains how the Gauss sum and
+the transformed tables contribute to this discrepancy.
+Theorem~\ref{wq:thm:gauge} quantifies a reduction available
+when a local phase changes the rank.
 
 \paragraph{Relation to earlier work.}
-I use binary Clifford arithmetic \cite{dehaene} and Pauli propagation
-\cite{rall}. In the merging breadth-first search of Rudolph
-et al.~\cite[Fig.~5, pp.~12--13]{rudolph}, two paths arriving at
-the same Pauli string contribute to one coefficient. Here I group
-constraints on the path bits. If two constraints involve the same
-row space, I intersect their allowed sets before taking an affine
-hull. These operations use different information. I make no general
-claim that one costs less than the other.
+We use binary Clifford arithmetic \cite{dehaene} and Pauli
+propagation \cite{rall}. Mei, Bonsangue and Laarman
+\cite[Section~3.2]{mei} give a weighted Boolean encoding of
+Clifford+$T$ simulation. Rudolph et al.\
+\cite[Figure~5]{rudolph} merge paths at equal Pauli strings
+by adding coefficients. We group constraints on the path bits.
+Intersecting allowed relations is familiar from constraint
+processing \cite{relational}. Our construction recognizes the
+same row space under different affine maps and recomputes these
+groups each time the fiber shrinks.
 
-Can I already express the circuit as a weighted Boolean problem?
-Mei, Bonsangue and Laarman \cite{mei} give such an encoding
-for Clifford+$T$ simulation. The point of keeping the linear maps
-here is that I can read off which constraints have the same row
-space. Likewise, Fourier duality for a sum of products is
-standard \cite{nfg}. I need the scalar left after eliminating
-variables, since it sets the accuracy I can afford.
+Trevisan's disjoint-clause argument \cite{trevisan} supplies
+the counting principle. Its direct-sum version gives the same
+additive exponent for bounded-rank factors with a constant
+attenuation gap. Here the residual planes and unary weights
+give the stronger alternative of exact evaluation after a
+single conditioning step. Absolute mass also enters
+quasiprobability sampling \cite{pashayan}. We use it for a
+deterministic error certificate. In the Fourier calculation
+we specialize factor-graph duality \cite{nfg} and retain the
+scalar from quadratic elimination.
 
-The absolute coefficient mass matters
-in quasiprobability sampling as well \cite{pashayan}. Here it enters
-a deterministic bound that retains the signed phase for exact
-summation. The direct-sum condition on the chosen observations
-plays the role of independence in deterministic approximate counting
-\cite{trevisan}.
-
-Quadratically signed weight enumerators already connect circuit
-expectations and counting \cite{knilllaflamme}. In
-Section~\ref{pc:sec:examples} I use an ordinary binary weight
-enumerator to compare two costs on the same circuit family.
-The short Fourier expansion for the even-parity code is consistent
-with code duality \cite{forneydual}. The exact counting comparison
-uses Vyalyi's result \cite{vyalyi} and requires exact answers at
-several points. A constant additive estimate supplies much less
-information.
+Knill and Laflamme \cite{knilllaflamme} relate signed weight
+enumerators to quantum computation. Shepherd
+\cite[Theorems~1--2]{shepherd} relates commuting circuits to
+binary code weights and parity correlations. Our construction
+in Section~\ref{pc:sec:examples} realizes an ordinary weight
+enumerator at $1/\sqrt2$ with zero deficit. The even-parity
+example uses code duality \cite{forneydual}. We also apply
+Vyalyi's counting result \cite{vyalyi} to exact answers at
+several points.
 
 \paragraph{Reading the proofs.}
 For the grouped bound, Sections~\ref{wq:sec:purified}

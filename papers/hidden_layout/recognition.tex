@@ -20,24 +20,35 @@ $2^{O(w)}$ times a polynomial in the input and decomposition sizes.
 \end{theorem}
 
 \section{Why the problem becomes discrete}
-Why can I search over bits when I started with two bases?
-The cubic terms force me to take entire blocks. To see which
-blocks, use the finest direct summands $V_j$ of $T_f$ and $W_l$ of $T_g$.
+The choice of a long register is discrete because no cubic term
+mixes that register with its complement. Its projection must
+select whole blocks in the finest direct decomposition. Write
+$V_j$ for the resulting summands of $T_f$ and $W_l$ for those of $T_g$.
 Let $E_j$ be the corresponding projections on $X$, and $D_l$ the
 \emph{transposes} on $X$ of the projections on $Y$. To compute them, solve
 the linear equations for a centroid map $C$,
 \[
  T(Cx,y,z)=T(x,Cy,z)=T(x,y,Cz).
 \]
-Two such maps commute. Move them to different slots, interchange
-the order in which they act, then move them back and use the zero
-radical. Products also lie in the centroid. Since its elements
-commute, squaring is linear over $\mathbb F_2$. Solve $C^2=C$
-and split successively into the zero and one eigenspaces of a basis
-of solutions. The nonzero simultaneous eigenspaces give the finest
-blocks. A separating idempotent kills mixed terms by moving between
-slots. Conversely every direct summand projection is a centroid
-idempotent, so it selects entire blocks.
+For centroid maps $C,D$, we have
+\[
+ T(CDx,y,z)=T(Dx,Cy,z)=T(x,Cy,Dz)
+            =T(Cx,y,Dz)=T(DCx,y,z).
+\]
+The radical is zero, so $CD=DC$. Moving both maps between
+slots now proves closure under multiplication. Hence
+$(C+D)^2=C^2+D^2$ and $C\mapsto C^2-C$ is binary-linear.
+Compute its kernel inside the centroid by elimination. Split
+successively into the zero and one eigenspaces of each member
+of a basis of this kernel. Commutativity keeps all earlier
+eigenspaces invariant. There are at most $n$ nonzero blocks at
+each step.
+
+If two blocks differ in an idempotent eigenvalue, moving that
+idempotent between their slots kills the mixed term. Conversely,
+every direct summand projection is a centroid idempotent and
+acts by a scalar on each final block. The blocks therefore admit
+no finer splitting over $\mathbb F_2$.
 
 Let $P$ be the projection to $a$ and $Q$ the projection to $b$ on $X$.
 A layout makes $P$ a centroid idempotent for $T_f$ and $Q^*$ one for
@@ -64,9 +75,10 @@ and transpose for the second assertion.
 \end{proof}
 
 \section{The local equations}
-There are two tests left. How many slots of a cubic term land in
-each register? Once that is settled, do any quadratic terms still
-couple $a$ to $h$ or $d$ to $i$?
+We first require each nonzero cubic to have the prescribed
+number of slots in each register. The resulting equations also
+justify testing the remaining mixed quadratic coefficients on
+short spanning lists.
 
 \paragraph{Counting slots.}
 For each $j,l_1,l_2,l_3$, including repetitions, test whether
@@ -124,7 +136,7 @@ $b,h$ terms through the linear part of $Q_0$.
 All tests use basis triples or pairs from polynomially many lists.
 Solve the equalities over $\mathbb Q$ and enumerate the $\nu$ free
 coordinates as bits. Reject nonbinary answers and failed clauses.
-There is always a rational solution to the pure equalities:
+The pure equalities always have a rational solution because
 setting every variable equal to $2/5$ satisfies each row. In fact
 if the nullity is one there is at most one Boolean solution in positive
 dimension. A Boolean solution must contain both a zero and a one by (S1).

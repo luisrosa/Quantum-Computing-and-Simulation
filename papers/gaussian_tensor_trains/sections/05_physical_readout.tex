@@ -1,10 +1,10 @@
 \section{Physical readout and output sampling}
 \label{m5:sec:readout}
 
-Suppose I want one parity expectation. I can divide the train's
-quadratic form by the original mass $T$. To draw an output, however,
-I need probabilities that sum to one. These two normalizations lead
-to different error estimates.
+We use the train in two ways. To estimate one expectation we can divide
+the approximate quadratic form by the original mass $T$. To sample an
+output we must divide by the mass of the train itself. These two
+normalizations give different error bounds.
 
 \begin{corollary}[Selected-observable error]
 \label{m5:cor:observable}
@@ -17,7 +17,7 @@ most $\varepsilon$. For $\|O\|_{\rm op}\le1$,
 \]
 For a supplied product observable with exact field entries, including a
 diagonal parity, the train expression is polynomial-work evaluable. In a
-sign promise $|E|\ge\gamma$, the conditions
+sign promise $|E|\ge\gamma$ for $E=\langle v,Ov\rangle/T$, the conditions
 $\varepsilon\le T\gamma^2/64$ and an additional readout error at most
 $\gamma/4$ suffice to determine the sign.
 \end{corollary}
@@ -67,9 +67,10 @@ The sampling algorithms only use ratios of squared masses, which
 belong to the original field.
 \end{proof}
 
-This bounds the change in the law. There is a separate question
-even if I know the law exactly. How many fair bits do I need to draw
-one sample?
+The preceding estimate compares two probability laws. We next account for
+the random bits required to draw a sample from the second law. Exact
+access to probabilities does not guarantee a bounded number of fair
+bits per draw.
 
 \begin{theorem}[Exact prefix sampling with fair bits]
 \label{m5:thm:sampling}
@@ -114,8 +115,8 @@ $B+1$ bits. The bound includes the mass queries and assumes the denominator
 condition has been verified. For $b=0$ the output is empty.
 \end{proof}
 
-Why require a dyadic law? Pad every early exit of a $B$-bit sampler
-to exactly $B$ bits. Each output then has probability equal to an
+The dyadic condition is necessary for bounded exact sampling.
+Pad every early exit of a $B$-bit sampler to exactly $B$ bits. Each output then has probability equal to an
 integer multiple of $2^{-B}$. For example, the rational two-atom input
 $v=|0\rangle+2|1\rangle$ has normalized probability $1/5$ at zero.
 Its exact sampler cannot have any finite worst-case fair-bit bound.

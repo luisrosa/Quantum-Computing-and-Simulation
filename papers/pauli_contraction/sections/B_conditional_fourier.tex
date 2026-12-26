@@ -1,8 +1,8 @@
 \section{Partial Fourier transforms on the changing arguments only}
 \label{sec:conditional-fourier}
 Appendix~\ref{wq:sec:partial-fourier-full} transforms each table
-that changes under translation by $K$. How many arguments of that
-table actually change? I need only transform those arguments. This
+that changes under translation by $K$. Some arguments of a changing
+table stay fixed. We transform only the varying coordinates. This
 gives a bound on the description size over repeated eliminations.
 
 Use a binary weighted quadratic sum
@@ -83,7 +83,7 @@ and delete this factor. Appendix~\ref{pc:app:gauss} preserves the phase class, i
 
 % Source lines beginning at 598.
 \subsection{Polynomial description size along a sequence of eliminations}
-An elimination can add more coordinates than it removes. I can control the total dimension by removing directions invisible to all remaining factors.
+An elimination can add more coordinates than it removes. We can control the total dimension by removing directions invisible to all remaining factors.
 
 \begin{lemma}[Elimination of the common kernel]\label{lem:joint-injective}
 Let $K_0=\bigcap_j\ker L_j$ for a weighted quadratic sum on $W$. Eliminate $K_0$ using Lemma~\ref{wq:lem:marginal}. Unless the resulting target is zero by incompatibility, the induced joint observation map on the reduced domain is injective. Its dimension is therefore at most $\sum_j\rank L_j$.
@@ -108,7 +108,7 @@ For exact bit complexity, fix a number-field basis with rational structure const
 The description stays polynomial after polynomially many steps.
 The absolute mass can still grow exponentially. A new table can
 also have arbitrarily small positive normalized entries or several
-different unit phases, so I must recheck the hypotheses for
+different unit phases, so we must recheck the hypotheses for
 summation.
 
 
@@ -130,8 +130,8 @@ The first identity follows from the nondegenerate Gauss translation formula, wit
 \[
 G(f_D)=2^{t-d}\overline{G(f)},\qquad |G(f)|^2=2^d .
 \]
-The scalar multipliers therefore multiply to $G(f)G(f_D)=2^t$. On each factor, the normalized double Fourier transform is $2^{-\dim W_j}g_j$ since negation is identity over $\F$. Their product supplies $2^{-t}$, canceling the scalar multiplier exactly. The second Fourier variables are $\zeta_j=(J^\top y)_j=L_jy$, which recovers the original reports.
+The scalar multipliers therefore multiply to $G(f)G(f_D)=2^t$. On each factor, the normalized double Fourier transform is $2^{-\dim W_j}g_j$ since negation is identity over $\F$. Their product supplies $2^{-t}$, canceling the scalar multiplier exactly. The second Fourier variables are $\zeta_j=(J^\top y)_j=L_jy$, which recovers the original factors.
 \end{proof}
 Repeating the full transform in this case just alternates between
-two equivalent forms. To improve the cost bound I need another
+two equivalent forms. To improve the cost bound we need another
 operation or a sharper error estimate.

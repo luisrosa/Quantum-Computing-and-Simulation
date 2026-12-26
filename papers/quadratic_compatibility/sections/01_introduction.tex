@@ -1,14 +1,17 @@
 \section{Introduction}
-If I impose $x_i x_j=0$ on each edge of a graph, I am asking for
-an independent set. Each equation involves only two bits. How
-much does that help me count the solutions?
+The equations $ab=ac=0$ and $ab=cd=0$ look equally simple.
+Both pairs consist of two rank-two tests. Fixing $a$ makes
+the first pair affine. The second pair has no such common bit,
+even after a linear change of variables. Addition reveals the
+difference. The polarization of $ab+ac=a(b+c)$ has rank two,
+whereas that of $ab+cd$ has rank four. Throughout, the rank of
+a quadratic means the rank of its alternating polarization
+(Section~\ref{sec:constraints}).
 
-Compare $ab=ac=0$ with $ab=cd=0$. The first pair shares a bit.
-Once I fix $a$, both tests are affine. The difference also shows
-up when I add the tests. The polarization of $ab+ac=a(b+c)$ has
-rank two, whereas that of $ab+cd$ has rank four. Here and below,
-the rank of a quadratic refers to its alternating polarization,
-defined in Section~\ref{sec:constraints}.
+On a graph, imposing $x_ix_j=0$ for every edge makes the
+solutions precisely the independent sets. Counting them is hard
+in general. We exploit structure in the \emph{span} of the tests,
+which individual edge ranks cannot detect.
 
 \begin{figure}[htbp]
 \centering
@@ -47,11 +50,11 @@ to every edge of the triangle. Two disjoint edges violate the bound.}
 \label{m4:fig:graphs}
 \end{figure}
 
-The triangle in Figure~\ref{m4:fig:graphs} suggests a better question.
-If every linear combination has rank at most two, how many bits do
-I have to fix to make all the tests affine? Two always suffice
-(Theorem~\ref{thm:constraint-rank-two}). I allow those bits to be
-linear functions of the original variables.
+The triangle in Figure~\ref{m4:fig:graphs} shows why a single
+shared factor cannot explain every low-rank span. All sums of its
+edge forms have rank at most two, but no single bit linearizes
+all three tests. We show that two linear coordinates always suffice
+under this span condition (Theorem~\ref{thm:constraint-rank-two}).
 
 The common input is
 \[
@@ -60,37 +63,41 @@ The common input is
  \deg Q,\deg q_i\le2,
 \]
 with explicit Boolean coefficients and exact rational $\kappa$.
-Sometimes I want to sum only the internal variables, leaving a
-function of the remaining coordinates $u$. I write that function
+We also sum over internal variables while keeping a function
+of the remaining coordinates $u$. We express that function
 as a sum of quadratic signs on affine supports. Each term, including
 its exact coefficient, is a \emph{Gaussian atom}. The coefficients
 can have either sign.
 
-\paragraph{Which tests do I have to expand?}
+\paragraph{Finding the part we can linearize.}
 Let $\mathcal B$ be the binary span of the tests' polarizations.
 A \emph{rank-two core} is a subspace $\mathcal A\le\mathcal B$ in
 which every form has rank at most two. Its \emph{defect} is
 $c=\dim\mathcal B-\dim\mathcal A$. In the first two graphs the
-whole span is a core. In general I have to find one.
-Theorem~\ref{m4:core:finder} finds a core of defect at most $c$ or
-rules one out in $2^{2c+O(1)}\poly(N)$ work.
+whole span is a core. Given an arbitrary span and a defect cap
+$c$, Theorem~\ref{m4:core:finder} finds a qualifying core or rules
+one out in $2^{c+O(1)}\poly(N)$ work. The key is to inspect a
+$(c+1)$-dimensional subspace that every qualifying core must meet.
+One form in the intersection supplies a row plane. We either
+extract a common factor from that plane or extend it to a
+three-dimensional support by solving a linear system.
 
-I fix at most two linear coordinates, called selectors, to make
-the core tests affine. I then expand the remaining directions in
+We fix at most two linear coordinates, called selectors, to make
+the core tests affine. We then expand the remaining directions in
 characters. This gives at most $4\cdot2^c$ Gaussian atoms, with
 all affine terms and normalization factors retained
-(Theorem~\ref{m4:core:contraction}). If I start with a supplied
+(Theorem~\ref{m4:core:contraction}). If we start with a supplied
 rank-$h$ slice, the bound is $4\cdot2^{h+c}$ for defect $c$ after
 restriction (Corollary~\ref{m4:open:core}).
 
-Why pay for the search? For one query, expanding all
+For one query, expanding all
 $\rho=\dim\mathcal B$ directions directly can be cheaper. It gives
 $2^\rho$ terms. But the expansion in Section~\ref{m4:sec:representations}
-holds at every $u$. Once I have its $L$ terms, each new affine
+holds at every $u$. Once we have its $L$ terms, each new affine
 event or quadratic moment costs $L\poly(N)$.
 
-\paragraph{What if I want to sample an output?}
-In Section~\ref{m4:sec:laws} the variables I keep are the output
+\paragraph{Constructing a whole output law.}
+In Section~\ref{m4:sec:laws} the variables we keep are the output
 bits. The tests now come from asking which outputs have nonzero
 probability.
 Let $f(k,z)$ be cubic jointly in $d$ hidden bits and $b$ endpoint bits,
@@ -103,14 +110,14 @@ polarization, the squared-fiber masses are
 \]
 Let $s$ be the rank of the linear part of $z\mapsto B(z)$. The
 $2^s$ values of $B(z)$ partition the endpoints into affine slices. On slice $j$, the radical conditions are quadratic tests.
-I solve the affine equations in the span of the tests and repeat
+We solve the affine equations in the span of the tests and repeat
 until no more appear. Let $c_j$ be the remaining core defect. Constructing the law takes
 \[
- \poly(N)\left(2^s+\sum_j2^{2c_j+O(1)}\right)
+ \poly(N)\left(2^s+\sum_j2^{c_j+O(1)}\right)
 \]
 work. Each subsequent affine query costs
 $\poly(N)\sum_j4\cdot2^{c_j}$
-(Theorem~\ref{m4:law:full-law}). I check normalization by querying
+(Theorem~\ref{m4:law:full-law}). We check normalization by querying
 the total mass. Balance of the histories implies normalization,
 but a total-mass check cannot establish balance at each displacement.
 
@@ -129,28 +136,37 @@ quantum gate might use.
 Quadratic phase arithmetic is standard~\cite{dehaene}, as is the
 circuit--polynomial representation~\cite{montanaro}. The classification
 of decomposable alternating spaces is due to Ghorpade, Patil, and
-Pillai~\cite[Theorem 6]{ghorpade}. I give the binary degree-two
-argument because it tells me which linear forms to check. Searching
-all subspaces for the largest core would defeat the purpose of
-using its defect as a parameter.
+Pillai~\cite[Theorem 6]{ghorpade}. We use its binary degree-two
+case to construct the selectors. Our search takes an arbitrary
+ambient test span and optimizes the dimension of a bounded-rank
+subspace inside it. A related rank-metric operation shortens an
+alternating matrix code to a prescribed column support
+\cite{byrne}. The distinction already appears in a space
+$\alpha\wedge V^*$ with $\dim V\ge4$. Every nonzero form has
+rank two, but together their column spaces span $V^*$. Restricting
+all columns to a fixed small space would miss this case.
 
 For a single quadratic phase on affine support, summing over
 a linear fiber already preserves the representation
 \cite[Lemma~3(iv)]{decolnet}. Geerts et al.\ use this closure to
 retain free variables during elimination
-\cite[Proposition~7.1]{geerts}. My starting point includes
+\cite[Proposition~7.1]{geerts}. Our starting point includes
 \emph{quadratic tests}. Even the zeros of $ab$ on two bits have
-size three, so they cannot be one affine space. I use the core to
-bound how many affine supports and quadratic signs I need before
+size three, so they cannot be one affine space. We use the core to
+bound how many affine supports and quadratic signs we need before
 applying the familiar summation rule. Finding that core is a
 separate problem from classifying a space already known to have
 rank at most two.
 
-An expansion of amplitudes can be used before a later gate.
-A probability law suffices for diagonal observations and loses
-information needed for later interference.
-The appendices consider two other uses of the same input. One
-gives a quartic phase to which I can apply
-Viola's pseudorandom generator~\cite{viola}. The other shows how a
-nonlinear change of variables can evaluate an example that is
-assigned a large exponent by every linear slice in our scheme.
+For sampling, we combine prefix queries~\cite{bgl} with a
+fixed-depth binary decision tree~\cite{saad}. The elementary
+denominator bound gives optimality once we identify the smallest
+positive mass. The contribution here is to compute that mass and
+the required prefix sums from a succinct phase.
+
+Appendix~\ref{m4:sec:gaussian} derives a quartic phase and tracks
+the normalization needed to apply Viola's pseudorandom
+generator~\cite{viola}. Appendix~\ref{m4:sec:boundaries} gives a
+family on which every linear slice incurs a large exponent in our
+bound, yet a supplied nonlinear change of variables reduces the
+calculation to a single Gauss sum.

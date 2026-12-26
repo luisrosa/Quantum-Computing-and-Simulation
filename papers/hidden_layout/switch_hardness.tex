@@ -1,8 +1,9 @@
 \section{The complexity of exact layout recognition}
 \label{sec:swhard}
 
-How difficult is the search without a promise on $\Phi$?
-Even the following restricted family suffices for hardness.
+We now encode a graph decision problem in the compatibility
+conditions. Both decompositions will be visible in the input,
+so all the difficulty lies in selecting compatible blocks.
 
 \begin{theorem}[Exact recognition]\label{thm:swhard}
 Deciding existence of a rectangular layout under a linear change of
@@ -90,7 +91,15 @@ For a nonempty graph, subtracting $(2/5)\mathbf{1}$ from $z$ gives
 a nonzero eigenvector of $A$ with eigenvalue $-2$, recovering the
 cubic case of \cite[Theorem~3.3]{swcardoso}.
 
-\paragraph{What if we omit the quadratic terms?}
+\paragraph{Deleting the reversal terms.}
+The two adjacency equations alone describe efficient edge
+domination on the bipartite double cover, whose adjacency
+matrix has off-diagonal blocks $A$ and zero diagonal blocks.
+Indeed the binary vector $(p,q)$ on that cover satisfies the
+same equation as $z$ on the original graph. Descending to the
+original graph requires the extra symmetry $p=q$. The quadratic
+terms enforce exactly that symmetry.
+
 Figure~\ref{fig:reversal} gives an example. Take two cycles on $0,\ldots,5$ and
 $6,\ldots,11$, each in increasing cyclic order. For $0\le j<6$
 join $12+j$ to $j$, $6+\pi(j)$ and $18+\lfloor j/3\rfloor$, where
@@ -145,7 +154,7 @@ violation at $0\to12$. Crossings are not vertices.}
 \label{fig:reversal}
 \end{figure}
 
-Could another selection work with the quadratic terms? In vertex
+We can rule out every common selection at once. In vertex
 order $0,\ldots,19$, put
 \[
  w=(2,1,0,-1,3,-3,\;2,-2,2,-1,0,0,\;-2,0,0,-1,-2,1,\;1,1)^\top.
@@ -210,4 +219,3 @@ same component, stopping at the first completed answer. Both solve
 exactly the same local constraints. Summing costs over the
 polynomially many components gives the claim.
 \end{proof}
-

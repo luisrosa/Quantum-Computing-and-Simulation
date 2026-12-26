@@ -1,9 +1,9 @@
 \section{Exact contraction in a given block order}\label{trellis:sec:input}
-After summing a prefix, how many different functions of the remaining
-bits do I have to keep? I now restrict the tables to rational
-entries and the phase to a Boolean sign. In return I can compare
-rows on the permitted affine fiber without a spread or attenuation
-bound. Entries may vanish or change sign. Related constructions include code
+We now specialize to rational tables and a Boolean quadratic sign.
+Our state after processing a prefix records the function it induces
+on the remaining bits, up to an overall coefficient. We can compare
+these functions on the permitted affine fiber even when table entries
+vanish or change sign. Related constructions include code
 trellises~\cite{Kashyap2007}, stabilizer cut ranks~\cite{Fattal2004},
 and the linear-layout algorithm of de Colnet et al.~\cite[Theorem 3]{decolnet}.
 
@@ -32,7 +32,7 @@ $H|x\rangle=2^{-1/2}\sum_y(-1)^{xy}|y\rangle$, so $HZH=X$
 flips the bit. The three-bit diagonal gate $CCZ$ has sign
 $(-1)^{abc}$. Its Walsh expansion follows by subtracting twice
 the indicator of $111$ from the constant one. With
-$z=(a,b,c)$ and $|\xi|$ denoting Hamming weight, I get
+$z=(a,b,c)$ and $|\xi|$ denoting Hamming weight, we get
 \[
  (-1)^{abc}=\sum_{\xi\in\F^3}w(\xi)(-1)^{\xi^\top z},
  \qquad w(\xi)=\1_{\xi=0}-\tfrac14(-1)^{|\xi|}.
@@ -42,7 +42,7 @@ Thus the table used in both examples and in the layout reduction is
 w(0)=\frac34,\qquad w(\xi)=\frac{(-1)^{|\xi|+1}}4\quad(\xi\ne0).
 \end{equation}
 Expanding each gate on both sides of the selected observable gives
-one block on the ket and one on the bra. I order these pairs
+one block on the ket and one on the bra. We order these pairs
 chronologically.
 Permuting complete blocks together with $D,q$ and the tables changes
 the order of summation. The gate order is already encoded in the
@@ -80,11 +80,11 @@ Let $N_P,N_F$ have basis columns for $\ker D_P,\ker D_F$. Define
 These quantities are polynomially computable by binary elimination, and
 $\rho$ is independent of the chosen kernel bases.
 
-The two terms in $w$ answer different questions. Which right-hand sides
-can occur on both sides of the cut? For one such right-hand side, how
-many different characters can the prefix induce on the future kernel?
+There are $2^\sigma$ right-hand sides that both sides of the cut
+can realize. For each such right-hand side the prefixes induce
+$2^\rho$ distinct characters on the future kernel.
 Appendix~\ref{trellis:sec:structure} relates these counts to the rank
-of the complete tensor. For one scalar I need only the rows that
+of the complete tensor. For one scalar we need only the rows that
 survive cancellation.
 
 A processed assignment is viable precisely when
@@ -224,7 +224,7 @@ Every generated state is a row class of a viable prefix, so
 Lemma~\ref{trellis:lem:rows} bounds the number.
 \end{proof}
 
-I add signed coefficients before taking absolute values. This
+We add signed coefficients before taking absolute values. This
 order matters for the error bound in Section~\ref{wq:sec:hybrid-frontier}.
 
 \begin{corollary}[Identified width and exact bit work]

@@ -2,18 +2,21 @@
 Suppose every table sees the same bit $c$ and a different bit $y_j$.
 The tables overlap even though each sees only two bits. In
 Section~\ref{wq:sec:examples}, setting $c=0$ makes all these tables
-constant and setting $c=1$ leaves independent restrictions. I use
-a gap in the magnitudes of the entries to bound the contribution I
-can discard. For unphased coordinate clauses this is related to
-Trevisan's deterministic approximate counting for bounded-width
-CNF and DNF \cite{trevisan}.
+constant and setting $c=1$ leaves independent restrictions.
+Trevisan \cite[p.~2 of the original report]{trevisan} uses a
+maximal family of disjoint clauses for approximate counting. We
+replace disjoint variable sets by a direct sum of spaces of
+linear observations. This preserves independence under a uniform
+input. A gap in the table magnitudes controls the contribution
+of branches we discard, and a quadratic phase remains on the
+branches we sum exactly.
 
 Assume $W=\F^d$. For every factor use a linear observation $L_j$ onto its observation space and let $U_j=\operatorname{row}L_j\le W^*$. Suppose $\dim U_j\le k$. For each nonconstant factor suppose its coefficient table takes values in
 \[
 \{1\}\ \cup\ \{z\in\mathbb C:|z|\le1-\eta\},\qquad 0<\eta\le1.
 \]
 Several entries can have modulus one provided they share a common
-phase, which I absorb into $\kappa$. Extract constant factors of
+phase, which we absorb into $\kappa$. Extract constant factors of
 modulus at most one. Distinct unit phases must first be reconciled,
 for instance by absorbing a quadratic phase. Restriction to an affine
 fiber preserves the resulting condition. Use the common number field

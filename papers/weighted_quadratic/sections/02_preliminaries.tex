@@ -1,5 +1,5 @@
 \section{Binary phases and the arithmetic model}\label{wq:sec:quadratic-basics}
-I count bit operations, including the cost of reading the tables,
+We count bit operations, including the cost of reading the tables,
 constructing the subspaces and carrying out coefficient arithmetic.
 A table of $2^k$ entries contributes its full size to $N$.
 
@@ -14,7 +14,7 @@ field $\mathbb K\subset\mathbb C$ containing $i$. The input gives
 rational coordinates in a fixed basis and certified rational bounds on
 attenuation or spread where needed. Addition, multiplication, equality
 tests and certified real comparisons in this field have polynomial bit
-cost. Why insist on one field? The compositum can have large degree
+cost. We fix the field because a compositum can have large degree
 even when the individual coefficients have small degrees.
 
 \begin{definition}[Binary quadratic phase]\label{wq:def:binary-phase}
@@ -38,7 +38,7 @@ Z=\kappa\sum_{y\in W}i^{F(y)}\prod_jg_j(L_jy+a_j).
 \]
 Offsets can be absorbed into the tables, and dependent observation coordinates can be removed by restriction to their affine image. The observation rank is $\rank L_j$, not the number of variables occurring in its rows. An additive evaluator with accuracy $\epsilon$ returns $\widetilde Z$ satisfying $|Z-\widetilde Z|\le\epsilon$.
 \end{definition}
-For character calculations I also write $\varphi(y)=i^{F(y)-F(0)}$, absorbing $i^{F(0)}$ into $\kappa$, and $B(x,y)=(-1)^{x^\top B_Fy}$. Thus $B$ is a symmetric bicharacter and $\varphi(0)=1$. The symbol $B_F$ denotes a binary matrix, whereas $B(x,y)$ denotes its unit-complex-valued pairing.
+For character calculations we also write $\varphi(y)=i^{F(y)-F(0)}$, absorbing $i^{F(0)}$ into $\kappa$, and $B(x,y)=(-1)^{x^\top B_Fy}$. Thus $B$ is a symmetric bicharacter and $\varphi(0)=1$. The symbol $B_F$ denotes a binary matrix, whereas $B(x,y)$ denotes its unit-complex-valued pairing.
 \begin{lemma}[Closure under affine substitution]\label{wq:lem:affine-phase}
 Composing a binary quadratic phase with an affine binary map gives another binary quadratic phase modulo four. Its coefficients can be constructed in polynomial time in the two dimensions.
 \end{lemma}
@@ -98,11 +98,11 @@ For a nonzero scalar $\kappa$ on a $d$-dimensional carrier, define
 If every factor has modulus at most one, $2^\Delta$ bounds the
 absolute sum. Before including the factors, a compatible full Gauss
 sum with its scalar has magnitude $2^{\mathfrak D}$. These quantities
-depend on the presentation. I handle a zero scalar before taking
+depend on the presentation. We handle a zero scalar before taking
 logarithms.
 
-For independent tables I use the absolute mass
-$\mathcal M=|\kappa|\prod_j\sum_z|w_j(z)|$. I use a certified integer upper bound on the relevant logarithm.
+For independent tables we use the absolute mass
+$\mathcal M=|\kappa|\prod_j\sum_z|w_j(z)|$. We use a certified integer upper bound on the relevant logarithm.
 The following table lists the assumptions to check before choosing
 a method.
 
@@ -133,5 +133,5 @@ Additive. Some branches can be exact and others discarded.\\
 \end{tabular}
 \end{center}
 Only the blocks after the cut need to satisfy the spread hypothesis
-in Section~\ref{wq:sec:hybrid-frontier}. I can sum a block with
+in Section~\ref{wq:sec:hybrid-frontier}. We can sum a block with
 poor spread exactly if the trellis cost permits it.
