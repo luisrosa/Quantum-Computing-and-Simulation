@@ -1,0 +1,80 @@
+\section{A real version by linear programming}\label{app:real}
+For real data we can obtain the last bound of Lemma~\ref{lem:sparse}
+without cofactors. Choose $V$ real. Fix $i$, let $w=W_{i,:}$,
+$u=w\Pi$ and
+$b_j=\norm{R_{:,i,j}}_2$. If $u=0$ the row bound is trivial.
+Otherwise $z_0=u^\top/\norm{u}_2^2$ is feasible for
+\[
+ \min_z\ \sum_j b_j|z_j| \qquad
+ \text{subject to }Vz=0,\quad wz=1.
+\]
+Writing $z=z^+-z^-$ with $z^\pm\ge0$ gives a standard linear program
+with objective $b^\top(z^++z^-)$. It is feasible and bounded below.
+An optimal basic feasible solution has at most $d+1$ positive
+variables, hence $|\operatorname{supp}z|\le d+1$. Contracting with
+this $z$ eliminates $T$ and leaves at most $J(d+1)$ dictionary terms.
+Thus
+\[
+ d_{J(d+1)}(c)\le \norm{R_{:,i,:}z}_2
+ \le \sum_j b_j|z_j|
+ \le \sum_j b_j|(z_0)_j|
+ \le \norm{R_{:,i,:}}_F/\norm{u}_2 .
+\]
+Squaring and summing over $i$ gives the bound with the full residual
+norm. The complex proof also controls the projected residual.
+
+\section{Sign recovery by direct-sum decomposition}\label{app:centroid}
+For the pair \eqref{eq:pair}, let $P$ have degree at most three,
+$P(0)=0$ and even width $r\ge4$. Assume $P$ is constant on cosets of
+the radical $R$ of its third difference. We can then dispense with
+the graph rank gap. We give the two-input construction first to show
+which subspace the second polynomial would supply.
+
+\subsection{Computing the indecomposable summands}
+Pass to the quotient by the radical of each third difference.
+We use the centroid of the resulting nondegenerate trilinear form
+$T$, the algebra of maps $C$ satisfying
+$T(Cx,y,z)=T(x,Cy,z)=T(x,y,Cz)$.
+For direct-sum uniqueness see Belitskii and Sergeichuk
+\cite[Theorem~9]{BS}. The center method of Huang et al.\
+\cite[Theorem~1.2]{HLYZ} assumes characteristic zero or greater than
+the order of the form. For the tensor formulation see Canino et al.\
+\cite[Theorem~1.7]{CFJ}. We record the binary computation.
+
+Moving two centroid maps from the first slot to separate slots
+in either order shows that their commutator has image in the radical,
+so they commute. The map $C\mapsto C^2+C$ is therefore linear over
+$\F$. Its kernel consists of the idempotents. Split the space into
+simultaneous eigenspaces of a basis of this kernel. Moving an idempotent
+between two slots shows that all mixed terms vanish. Conversely every
+direct summand projection is such an idempotent and acts as a scalar on
+each eigenspace. This gives the finest decomposition by linear algebra.
+
+On either side the control term has zero radical by nondegeneracy of
+$\omega$. In any direct decomposition one summand contains a vector
+with control bit one. Its contraction has rank at least $r$
+and the vector itself is in its kernel. That summand must therefore
+occupy all $r+1$ control and data coordinates within the control term.
+Thus this tensor is indecomposable. It is the unique piece of dimension
+$r+1$, since the other summands have total dimension at most $r$.
+
+\subsection{Using both polynomials}
+On the left, take the direct sum of all other summands.
+Its full preimage is $A$. On the right the preimage of the control summand consists of
+$(c,d,i)$ with $d\in R$, since translation preserves the third
+difference. Its annihilator on the left is exactly $B_0$.
+We can now solve the affine system in Theorem~\ref{th:readout}.
+Choosing a complement to the radical in place of a full preimage
+can change $B_0$.
+
+\subsection{Using only the left polynomial and the right constant}
+Under the same hypotheses, we can discard all of $G$ except $G(0)$
+even without the graph rank gap. Along with $A$, lift the unique
+left summand of dimension $r+1$ by full preimage to obtain
+$W=\{(z,b,h): z\in R\}$. The third difference of $P$ vanishes on
+$W$. For $x\in W$, the contraction $T(x,-,-)$ restricted to $W$
+therefore has rank at most two when $h=0$ and at least $r$ when
+$h=1$. Since $r\ge4$, testing a basis recovers $h$ on $W$.
+Its kernel there is exactly $S$. The radical of the polar form of
+$F|_S$ gives $B_0$, as in Theorem~\ref{th:readout}.
+The advantage of the graph gap is that we avoid computing the centroid.

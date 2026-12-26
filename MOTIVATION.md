@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Run the experiments](examples/README.md) · [Eight papers](papers/README.md)
 
-Prepare a bit in state $0$. Apply a Hadamard gate $H$. If we measure in the computational basis now, either answer occurs with probability $1/2$. Insert a phase flip $Z$ and ask the same question. The odds are still even.
+Prepare a qubit in state $|0\rangle$. Apply a Hadamard gate $H$. If we measure in the computational basis now, either answer occurs with probability $1/2$. Insert a phase flip $Z$ and ask the same question. The odds are still even.
 
 Now choose a different ending. Skip the measurement, apply one more $H$ and then read the bit. Without the phase flip we get $0$ every time. With it we get $1$ every time.
 
@@ -16,7 +16,7 @@ Our conjecture is that quantum behavior can arise at this scale because the avai
 
 A simple classical clock illustrates one part of the idea. Let it cycle through four positions $j=0,1,2,3$, displaying $1,0,-1,0$. A zero can precede either sign. The coordinate $i^j$ keeps exactly the distinction the display lost. Each tick multiplies it by $i$, and the display reads its real part. We have a complex phase and memory. We still have to explain why alternatives interfere, why probabilities follow the Born rule and how several systems compose.
 
-To make the conjecture testable in a model, specify the fine updates, the preparations and the allowed couplings first. Compare two preparation histories by giving them **the same future experiment**. If any allowed continuation distinguishes them statistically, a predictive state must retain that difference. Histories that agree for every continuation can share a predictive state. This criterion tells us which distinctions matter. It gives no general reason for the resulting state space to have quantum geometry.
+To test the conjecture, specify the microscopic dynamics, preparations and allowed couplings first. Compare two preparation histories by giving them **the same future experiment**. If any allowed continuation distinguishes them statistically, a predictive state must retain that difference. Histories that agree for every continuation can share a predictive state. This criterion tells us which distinctions matter. It gives no general reason for the resulting state space to have quantum geometry.
 
 A physical account has a further burden. It must explain why the same preparation can be represented by a density operator $\rho$, why each outcome $b$ of an instrument $a$ has an update $\mathcal I_{b\mid a}$, and why the probability of a record is
 
@@ -26,7 +26,7 @@ $$
 \right].
 $$
 
-Here the updates are completely positive maps whose sum over outcomes preserves trace, and each choice $a_j$ can depend on earlier reports. The same states and maps must work across experiments. Fixing them on individual gates and then testing new sequences gives a way to falsify a proposed realization. A classical emulator can take this probability law as its specification. Deriving the law from independent physical assumptions is a different problem.
+Here the updates are completely positive maps whose sum over outcomes preserves trace, and each choice $a_j$ can depend on earlier reports. This is the quantum instrument formalism. The same states and maps must work across experiments. Fixing them on individual gates and then testing new sequences gives a way to falsify a proposed realization. A classical emulator can take this probability law as its specification. Deriving the law from independent physical assumptions is a different problem.
 
 ## Turning the question around
 
@@ -47,7 +47,7 @@ Use four classical bits arranged in two pairs. Let $q$ and $p$ be the parities o
 
 The gate $X$ flips one bit of the first pair. $Z$ flips one bit of the second. $H$ exchanges the pairs. A $Z$ measurement reports $q$ and replaces $p$ with an independent fair bit. An $X$ measurement reports $p$ and refreshes $q$. All updates are deterministic given a supply of fair bits.
 
-Start with $q=a$ and $p=U$ for a fair bit $U$. The middle switch $s$ controls the phase flip.
+Start with $q=a$ and $p=U$ for a fair bit $U$. The control bit $s$ determines whether we apply the phase flip.
 
 $$
 (a,U)\xrightarrow{H}(U,a)\xrightarrow{Z^s}(U,a\oplus s)

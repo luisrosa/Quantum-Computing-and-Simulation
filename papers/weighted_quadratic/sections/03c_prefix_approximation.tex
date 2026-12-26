@@ -7,18 +7,18 @@ entirely, and it can lower the precision needed on every surviving row.
 
 In \eqref{trellis:eq:target}, translate the origin as in
 Section~\ref{trellis:sec:input}. If the scalar or any table vanishes
-identically, $Z=0$. Otherwise let $a_s$ denote the nonzero coefficients
+identically, $Z=0$. Otherwise let $a_\tau$ denote the nonzero coefficients
 left after processing $t$ complete blocks, indexed by row class
-$s=(d,\beta)$. Write $S_t$ for their number and set
+$\tau=(d,\beta)$. Write $S_t$ for their number and set
 \begin{equation}\label{wq:eq:frontier-mass}
  m_j=\sum_{u\in X_j}|w_j(u)|,\qquad
- B_t=|\kappa|\left(\sum_s|a_s|\right)\prod_{j>t}m_j .
+ B_t=|\kappa|\left(\sum_\tau|a_\tau|\right)\prod_{j>t}m_j .
 \end{equation}
 All these quantities are exact rational numbers.
 
-\begin{proposition}[A monotone frontier mass]\label{wq:prop:frontier-mass}
+\begin{proposition}[Monotonicity of the absolute mass]\label{wq:prop:frontier-mass}
 At every constructed cut, $|Z|\le B_t$ and $B_{t+1}\le B_t$.
-The quantity $B_t$ has polynomial bit length in the explicit chart,
+Only polynomially many bits in $N$ are needed to store $B_t$,
 even when its numerical value is exponentially large.
 \end{proposition}
 \begin{proof}
@@ -28,19 +28,19 @@ all future assignments bounds its inner sum by $\prod_{j>t}m_j$,
 which proves the first assertion.
 
 Before merging at the next cut, the local transitions from one
-coefficient $a_s$ have total absolute mass at most
-$|a_s|\sum_u|w_{t+1}(u)|=m_{t+1}|a_s|$.  Incompatible transitions
+coefficient $a_\tau$ have total absolute mass at most
+$|a_\tau|\sum_u|w_{t+1}(u)|=m_{t+1}|a_\tau|$.  Incompatible transitions
 are deleted.  Merging equal states adds signed coefficients, so the
 triangle inequality gives
 \[
- \sum_{s'}|a'_{s'}|\le m_{t+1}\sum_s|a_s|.
+ \sum_{\tau'}|a'_{\tau'}|\le m_{t+1}\sum_\tau|a_\tau|.
 \]
 Multiplying by the remaining masses proves monotonicity.
 
 For the bit bound, a product of all explicit rational denominators
 is a common denominator for the relevant products and sums.
 Each prefix coefficient sums at most $2^n$ assignments, where $n$
-is the total number of coefficient bits.  The product bit lengths
+is the total number of binary variables.  The product bit lengths
 and the additional $n$ bits for this sum are polynomial in the input.
 The same argument applies to all local masses and their product.
 An exact absolute value does not enlarge a rational description.
@@ -48,7 +48,7 @@ An exact absolute value does not enlarge a rational description.
 
 \begin{theorem}[Exact prefix and normalized independent-block suffix]
 \label{wq:thm:prefix-suffix}
-Fix a complete-block cut $0\le t<s$ in the rational Boolean-sign chart
+Fix a cut $0\le t<s$ between blocks of the rational sum~\eqref{trellis:eq:target}
 and a rational error $0<\varepsilon\le1$.  Suppose every future block
 has dimension at most $k\ge1$.  Normalize its absolute table by
 \[
@@ -94,22 +94,20 @@ polynomial bit cost by Corollary~\ref{trellis:cor:cost}.  This proves
 \eqref{wq:eq:prefix-cost}, including transitions whose coefficients
 eventually cancel.  An empty dictionary gives exact zero.
 
-For each retained $s=(d,\beta)$ define the normalized future scalar
+For each retained $\tau=(d,\beta)$ define the normalized future scalar
 \[
- T_s=\sum_{f:\,D_Ff=d}
+ T_\tau=\sum_{f:\,D_Ff=d}
  (-1)^{q_F(f)+(E_F\beta)^\top f}
        \prod_{j>t}\frac{w_j(f_j)}{m_j}.
 \]
 The trellis invariant is the exact identity
 \[
- Z=\kappa\left(\prod_{j>t}m_j\right)\sum_s a_sT_s.
+ Z=\kappa\left(\prod_{j>t}m_j\right)\sum_\tau a_\tau T_\tau.
 \]
-The variables of different future tables are still disjoint complete
-blocks.  Their normalized absolute distributions are precisely
-$\mu_j$: conditioning the syndrome has not replaced them by
-conditional probability tables.  It remains a separate affine
-constraint in the sum.  The state changes only that constraint's
-right-hand side and the linear phase.  Thus every $T_s$ satisfies the
+The normalized absolute weights still give the product law
+$\bigotimes_{j>t}\mu_j$. We impose the syndrome equation inside the
+sum, so we never condition that product law.  The state changes only that constraint's
+right-hand side and the linear phase.  Thus every $T_\tau$ satisfies the
 hypotheses of Theorem~\ref{wq:thm:product-approx}, with quadratic
 modulo-four phase twice the displayed Boolean phase, scalar one,
 and absolute coefficient mass
@@ -117,27 +115,22 @@ $\prod_{j>t}\|w_j/m_j\|_1=1$.  Its logarithmic mass parameter is
 therefore $e=0$, and the same $k,\eta$ apply to every retained state.
 
 When $B_t>\varepsilon$, run that theorem at precision $2^{-p_t}$
-for every $T_s$.  For the resulting estimates $\widetilde T_s$,
+for every $T_\tau$.  For the resulting estimates $\widetilde T_\tau$,
 \[
  \left|Z-\kappa\left(\prod_{j>t}m_j\right)
-                      \sum_s a_s\widetilde T_s\right|
+                      \sum_\tau a_\tau\widetilde T_\tau\right|
  \le B_t\,2^{-p_t}\le\varepsilon .
 \]
-Each call returns an exact value or a certified zero. In fact,
-we can use the same pivot order in every call. The rank tests
+Use the same pivot order for every row. The rank tests
 then agree across all surviving rows because neither a new
 right-hand side nor a linear twist changes the two matrices.
 All those right-hand sides are compatible by construction.
 With this choice we either evaluate every row exactly or certify
 $|Z|\le B_t 2^{-p_t}$ for the entire sum.
-The number of calls and their full precision cost give
-\eqref{wq:eq:hybrid-cost}.  Exact rational comparison with powers of
-two computes $p_t$, so no unverified logarithm is required.  The
-normalized rational tables have polynomial description length, and
-the result's fixed-field exact arithmetic is that of the invoked
-theorem.  If $B_t\le\varepsilon$, Proposition~\ref{wq:prop:frontier-mass}
-already justifies zero.  If no future block remains, the exact
-frontier invariant is the final scalar.
+The $S_t$ calls at this precision give~\eqref{wq:eq:hybrid-cost}.
+Exact comparison with powers of two gives $p_t$. Normalizing the
+rational tables preserves polynomial bit length.  If $B_t\le\varepsilon$, Proposition~\ref{wq:prop:frontier-mass}
+already justifies zero.  If no future block remains, the trellis invariant gives $Z$ directly.
 \end{proof}
 
 \begin{corollary}[When the combined cost is polynomial]
@@ -189,17 +182,16 @@ answer, and one can also substitute the equation directly.
 \node[ink] at (0,-1.08) {$B_0=2^{b+1}-1$};
 \node[sea] at (8,-1.08) {$B_1=1$};
 \end{tikzpicture}
-\caption{The weights include the scalar $2^b$. Bounding the
-contributions separately would require uniform accuracy
-$\varepsilon/(2^{b+1}-1)$ in the two copies of $T$.
-Adding the weights first leaves a single call at accuracy $\varepsilon$.}
+\caption{The weights include the scalar $2^b$. By the triangle inequality,
+accuracy $\varepsilon/(2^{b+1}-1)$ in each copy of $T$ suffices.
+Adding the weights first leaves one call at accuracy $\varepsilon$.}
 \label{wq:fig:single-call}
 \end{figure}
 
 For comparison, the same cut also gives a sampling algorithm.
-When $B_t>0$, choose a row with probability proportional to $|a_s|$
+When $B_t>0$, choose a row with probability proportional to $|a_\tau|$
 and sample each suffix block from $\mu_j$. Multiply $B_t$ by the
-signs of $\kappa$, $a_s$ and the sampled entries, the Boolean phase
+signs of $\kappa$, $a_\tau$ and the sampled entries, the Boolean phase
 sign and the constraint indicator. The displayed identity for $Z$
 shows that this random variable has mean $Z$ and magnitude at most
 $B_t$. Hoeffding's inequality gives
@@ -208,7 +200,5 @@ failure probability at most $\delta$. This alternative uses the
 same prefix work and requires no spread bound. It trades a
 deterministic guarantee for a probability of error.
 
-In Figure~\ref{wq:fig:single-call} the first bit is specified.
-Searching for a useful cut also costs the work of unsuccessful
-attempts. Section~\ref{wq:sec:examples} reports the work at
-three prescribed cuts of this example.
+Section~\ref{wq:sec:examples} compares the work at three prescribed
+cuts of Figure~\ref{wq:fig:single-call}.

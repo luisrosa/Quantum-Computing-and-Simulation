@@ -6,7 +6,7 @@ L. F. Rosario Freytes · Research draft
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Attribution and proof guide](REVIEW.md)
 
-Two constraints on the same pair of bits can each allow three values yet force equality together. We use this observation to simplify a path expansion for one Pauli expectation. Theorem 3.8 either certifies $|E|\le2^{-p}$ or gives the exact answer in $2^{O(e+p)}$ times polynomial bit work. The deficit $e$ is computed from the circuit representation.
+Two constraints on $(u,v)$ each allow three points of a binary plane. One excludes $11$, the other excludes $10$. Together they force $u=0$. We use this observation to simplify a path expansion for one Pauli expectation. Theorem 3.8 either certifies $|E|\le2^{-p}$ or gives the exact answer in $2^{O(e+p)}$ times polynomial bit work. The deficit $e$ is computed from the circuit representation.
 
 Section 2 makes the effect concrete on one qubit. Rotate about $X,Y,X$ chronologically on $|0\rangle$ and measure $Y$. Each of two tests removes one point of the same plane. Grouping leaves a line, drops the deficit from two to zero and gives $E=-(1+1/\sqrt2)/2$. The [test](../../tests/weighted_quadratic/test_prefix_suffix.py) checks the dimensions, attenuation and exact value.
 
@@ -17,7 +17,7 @@ Section 2 makes the effect concrete on one qubit. Rotate about $X,Y,X$ chronolog
 | Theorem 2.1 and Appendix D | The ordered Pauli product fixes the signs, endpoint equation and split indicators. |
 | Theorem 3.2 | We intersect constraints on each common row space before taking their affine hull. Figure 1 shows why the order matters. |
 | Theorems 3.5 and 3.8 | Independent observations bound the magnitude. If that bound fails to certify a small answer, fixing the selected observations leaves exact quadratic sums. |
-| Corollary 4.1 and Theorem 4.3 | We account for both Gauss magnitude and Fourier table masses. Appendix C supplies the independent-block estimate. |
+| Corollary 4.1 and Theorem 4.3 | We account for both Gauss magnitude and Fourier table masses. Appendix C gives a self-contained proof of the full-support estimate shared with [the weighted-sum paper](../weighted_quadratic/main.pdf). |
 | Section 5 | An even-parity code and a circuit that cancels to the identity show how strongly the cost depends on the chosen expansion. |
 | Appendices A and B | We track the size, constraints and normalization when only some arguments change under a Fourier transform. |
 

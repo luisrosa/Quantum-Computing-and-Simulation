@@ -3,11 +3,9 @@ We count bit operations, including the cost of reading the tables,
 constructing the subspaces and carrying out coefficient arithmetic.
 A table of $2^k$ entries contributes its full size to $N$.
 
-Write $\F=\mathbb F_2$. Unless specified otherwise, vectors, matrices
-and ranks are binary. For $U\le\F^d$, its dot-product annihilator is
-$U^\perp=\{v:u^\top v=0\text{ for all }u\in U\}$. An affine space
-is a translate of a linear subspace. Gaussian elimination gives an
-origin and a basis or detects inconsistency.
+Unless specified otherwise, we work over $\F$. For $U\le\F^d$, its orthogonal complement is
+$U^\perp=\{v:u^\top v=0\text{ for all }u\in U\}$. Gaussian elimination gives a particular solution and a basis for the
+null space of an affine system, or detects inconsistency.
 
 All coefficients and scalar normalizations lie in one fixed number
 field $\mathbb K\subset\mathbb C$ containing $i$. The input gives
@@ -36,14 +34,19 @@ Let $W=\F^d$, let $F$ be a binary quadratic phase, and let $L_j:W\to\F^{k_j}$ be
 \[
 Z=\kappa\sum_{y\in W}i^{F(y)}\prod_jg_j(L_jy+a_j).
 \]
-Offsets can be absorbed into the tables, and dependent observation coordinates can be removed by restriction to their affine image. The observation rank is $\rank L_j$, not the number of variables occurring in its rows. An additive evaluator with accuracy $\epsilon$ returns $\widetilde Z$ satisfying $|Z-\widetilde Z|\le\epsilon$.
+Offsets can be absorbed into the tables, and dependent observation coordinates can be removed by restriction to their affine image. We call $\rank L_j$ the observation rank. An additive evaluator with accuracy $\epsilon$ returns $\widetilde Z$ satisfying $|Z-\widetilde Z|\le\epsilon$.
 \end{definition}
 For character calculations we also write $\varphi(y)=i^{F(y)-F(0)}$, absorbing $i^{F(0)}$ into $\kappa$, and $B(x,y)=(-1)^{x^\top B_Fy}$. Thus $B$ is a symmetric bicharacter and $\varphi(0)=1$. The symbol $B_F$ denotes a binary matrix, whereas $B(x,y)$ denotes its unit-complex-valued pairing.
 \begin{lemma}[Closure under affine substitution]\label{wq:lem:affine-phase}
 Composing a binary quadratic phase with an affine binary map gives another binary quadratic phase modulo four. Its coefficients can be constructed in polynomial time in the two dimensions.
 \end{lemma}
 \begin{proof}
-For bits, the XOR of variables equals the integer sum of those variables minus twice the sum of pairwise products, modulo four; higher terms are divisible by four. A constant complement of that XOR has the same quadratic form. Substitution into a linear term therefore has the required degree and even mixed coefficients. For a mixed term already multiplied by two, it is enough to compute the substituted product modulo two, where the product of affine linear functions is quadratic; $y_i^2=y_i$. This proves closure. One can compute the new coefficients by evaluating the composed phase at zero, at each unit vector and at each sum of two distinct unit vectors, then taking first and mixed finite differences modulo four.
+Modulo four, a sum of bits over $\F$ equals their integer sum minus
+twice the sum of pairwise products. Complementing the result replaces
+it by one minus itself. This handles linear terms. In a term already
+multiplied by two we can multiply affine forms over $\F$, where
+$y_i^2=y_i$. To recover the coefficients take finite differences at
+zero, using inputs of Hamming weight at most two.
 \end{proof}
 
 \begin{theorem}[Exact polynomial-time quadratic summation]\label{wq:thm:gauss}
@@ -54,9 +57,9 @@ Given a binary quadratic phase $F$ on $d$ variables and an affine binary system 
 is computable in deterministic polynomial bit time in the explicit input size. Its value is a Gaussian integer with real and imaginary parts of $O(d+1)$ bits.
 \end{theorem}
 \begin{proof}
-Solve the affine system by binary elimination; if inconsistent return zero. Otherwise substitute its affine parametrization using Lemma~\ref{wq:lem:affine-phase}. It suffices to sum over an unconstrained binary cube.
+Solve the affine system by binary elimination. Return zero if it is inconsistent. Otherwise substitute its affine parametrization using Lemma~\ref{wq:lem:affine-phase}. It suffices to sum over an unconstrained binary cube.
 
-Separate one variable $z$:
+Isolate one variable $z$ by writing
 \[
 F(z,y)=az+2z\ell(y)+f(y),
 \]
@@ -64,11 +67,11 @@ where $a$ is a residue modulo four and $\ell$ is a binary linear function of the
 \[
 i^{f(y)}\big(1+i^a(-1)^{\ell(y)}\big).
 \]
-If $a$ is even, the bracket is $2$ exactly when $\ell(y)=a/2\pmod2$ and zero otherwise. Impose this affine equation and multiply the surviving sum by $2$. A constant equation is either tautological or inconsistent; a nonconstant one removes another free variable by affine substitution. If $a$ is odd, use the exact identity
+If $a$ is even, the bracket is $2$ exactly when $\ell(y)=a/2\pmod2$ and zero otherwise. Impose this affine equation and multiply the surviving sum by $2$. A nonconstant equation removes another variable. A false constant equation gives zero. If $a$ is odd, use the exact identity
 \[
 1+i^a(-1)^{\ell(y)}=(1+i^a)i^{-a\ell(y)}.
 \]
-The remaining phase $f(y)-a\ell(y)$ is quadratic modulo four by Lemma~\ref{wq:lem:affine-phase}. Multiply the residual sum by the Gaussian integer $1+i^a$. In either case at least one variable disappears, and no case creates two recursive calls. Repeat to dimension zero. The arithmetic and coefficient transformations at each of at most $d$ steps take polynomial time. The exact sum has magnitude at most $2^d$ by the triangle inequality; the accumulated Gaussian-integer multipliers also have polynomial bit length.
+The remaining phase $f(y)-a\ell(y)$ is quadratic modulo four by Lemma~\ref{wq:lem:affine-phase}. Multiply the residual sum by the Gaussian integer $1+i^a$. In either case at least one variable disappears, and no case creates two recursive calls. Repeat to dimension zero. The arithmetic and coefficient transformations at each of at most $d$ steps take polynomial time. The exact sum has magnitude at most $2^d$ by the triangle inequality. The accumulated Gaussian-integer multipliers also have polynomial bit length.
 \end{proof}
 
 \subsection{A partial Gauss sum}
@@ -90,7 +93,7 @@ The inner sum is $|K|$ on $R_K$ and zero otherwise by character orthogonality. O
 
 
 \subsection{Normalization and accuracy}\label{wq:sec:normalization}
-For a nonzero scalar $\kappa$ on a $d$-dimensional carrier, define
+For a nonzero scalar $\kappa$ on a $d$-dimensional space, define
 \[
 \Delta=\log_2|\kappa|+d,\qquad
 \mathfrak D=\Delta-\rank B_F/2.

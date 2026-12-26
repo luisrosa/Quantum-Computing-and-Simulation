@@ -1,0 +1,100 @@
+\section{Precision bounds and implementation}
+\label{m3:app:implementation}
+
+\subsection{Rounding the Lagrange weights}
+\label{m3:app:rounding}
+
+For Theorem~\ref{m3:thm:arbitrary-erasures}, take the $d=2D+1$
+selected nodes $z_j=\e^{\ii\theta_j}$ and the weights in
+\eqref{m3:eq:lagrange-weights}. We show that their dependence on
+the nodes costs only polynomially many extra bits.
+
+Approximate every $z_j$ by a Gaussian rational $\widehat z_j$ with complex
+error at most $\delta\le1/(4M)$, using outward trigonometric
+enclosures.  For one ratio
+$A=(1-z_\ell)/(z_j-z_\ell)$ and its rational approximation
+$\widehat A$, the denominator has modulus at least $2/M$,
+the approximate denominator at least $3/(2M)$ (hence at least $1/M$),
+and direct subtraction
+of the fractions gives
+\[
+ |A-\widehat A|\le4\delta M^2,\qquad
+ |A|\le M,\quad |\widehat A|\le2M.
+\]
+For products of $p=d-1$ such factors, the telescoping product
+identity bounds their difference by
+$4p\delta M^2(2M)^{p-1}$.  Also
+$|\widehat z_j^D-z_j^D|\le D2^{D-1}\delta$ and
+$|\widehat z_j^D|\le2^D$.  Combining the two bounds gives
+\[
+ |\widehat w_j-w_j|
+ \le\delta\left[
+ D2^{D-1}M^{d-1}
+ +2^D4(d-1)M^2(2M)^{d-2}\right]
+ \le\delta(8M)^{2d}.
+\]
+The last, deliberately loose bound holds for $D\ge1$ and $M\ge d$.
+Choose
+\[
+ \delta\le
+ \min\left\{\frac1{4M},
+ \frac{\zeta}{16d^2(8M)^{2d}}\right\},
+\]
+rounding downward to a dyadic rational.  Exact rational products
+and divisions then give weights with error at most
+$\alpha=\zeta/(16d^2)$.  The necessary trigonometric precision
+has $O(d\log M+\log(d/\zeta))$ bits.  There are polynomially many
+arithmetic operations, and exact rational numerator/denominator
+lengths grow by at most the sum of the factor lengths, so this is
+polynomial bit work.
+
+\subsection{Implemented arithmetic and checks}
+
+The Python implementation in \texttt{code/clifford\_reconstruction/}
+takes the gates, frequencies, and commuting blocks as supplied.
+It uses exact Clifford amplitudes and outward-rounded intervals
+for non-Clifford coefficients. No search over circuit presentations
+is included.
+
+\paragraph{Certified transcendental arithmetic.}
+The code encloses $\pi$ using Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating rational series with an
+explicit next-term remainder.  Angles are reduced modulo $2\pi$ by exact
+rational arithmetic.  Sine and cosine are evaluated by a rational Taylor
+polynomial on a bounded interval, with Taylor's real remainder bound.  Every
+arithmetic operation rounds outward to a declared dyadic precision.  Square
+roots of two use integer square-root bounds.  Thus a certificate does not
+depend on the platform's floating-point rounding mode.
+Interval constructors convert integer endpoints to exact fractions
+and reject binary floating-point endpoints. The shared rational
+serializer uses hexadecimal numerator and denominator strings for
+large entries, so a decimal conversion limit cannot interrupt
+certificate replay.
+
+If the resulting intervals exceed the requested tolerance, we
+increase precision up to an explicit cap.  Insufficient
+precision, a failed branch cap, or a declared term-work cap produces an erasure.
+The implementation stores the current branch list. This preserves
+the work bound and requires space proportional to the list size
+times a polynomial in the word length.
+
+\paragraph{Independent checks.}
+The tests compare quadratic sums and affine solution spaces with
+exhaustive enumeration. Independent matrix calculations check basis
+amplitudes, conjugation signs, global phases, and the values and
+derivatives of small circuits.  Additional tests cover non-Hermitian
+Clifford branch words, erasures due to expansion, term or precision limits, the constant
+degree case, incomplete grids, unresolved intervals, and independent
+reverification of serialized rational-weight certificates.  The example family
+is also evaluated at 65 qubits with no dense state representation.  These checks concern finite instances.
+
+To reproduce the checks with the implementation, run these commands
+from the directory containing \texttt{code/} and \texttt{tests/}.
+\begin{verbatim}
+python3 -m unittest discover -s tests/clifford_reconstruction -v
+python3 code/clifford_reconstruction/demo.py --pairs 8 --order 1
+python3 benchmarks/clifford_reconstruction/run_benchmark.py
+\end{verbatim}
+Only the independent dense tests require \texttt{mpmath}. The
+benchmark records the circuit parameters, source hashes and
+work done by this implementation.

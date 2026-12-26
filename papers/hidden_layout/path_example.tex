@@ -1,6 +1,7 @@
-\paragraph{A positive example with both signs.}
-For $m\ge1$ take $r=s=2m+1$, $k=2m$, $L=M=I$. Index data from
-zero and switches from one. With $v\in\mathbb F_2^r$, put
+\section{The path example}\label{app:path}
+Use the layout of Section~1 with $m\ge1$, $r=s=2m+1$, $k=2m$
+and $L=M=I$. Index the $r$ data bits from zero and the $k$ control
+bits from one. For a shift $v\in\mathbb F_2^r$ set
 \[
 \begin{aligned}
  P(a)&=a_0\sum_{j=1}^m a_{2j-1}a_{2j},&
@@ -13,40 +14,55 @@ zero and switches from one. With $v\in\mathbb F_2^r$, put
 \]
 Let $R_0$ swap the outputs of $Q_0$ within each pair.
 
-Each tensor has two primitive blocks. On the long block the tail polar
-is nonsingular, so the radical vanishes. Contraction by any vector with
+\paragraph{The two indecomposable summands.}
+On the $a$ block the polar form of $\sum_j a_{2j-1}a_{2j}$ is
+nondegenerate on the last $2m$ bits. Thus the third difference
+of $P$ has zero radical. Contraction by any vector with
 first bit one has rank $2m$. In a direct splitting some summand contains
 such a vector. Alternation forces that summand to have dimension at least
 $2m+1$. On the other block the cubic part is the path
-$\sum_{j=1}^{2m}h_j b_{j-1}b_j$, up to swapping switches on the right.
-Testing against each switch and an endpoint kills all data components
-of a radical vector. Distinct edges then kill all its switch components.
-A switch direction belongs to one summand because its contraction has rank
+$\sum_{j=1}^{2m}h_j b_{j-1}b_j$, up to swapping controls on the right.
+Testing against each control and one endpoint forces the data coordinates
+of a radical vector to vanish. Testing the endpoints of each edge forces
+its control coordinate to vanish.
+A control direction belongs to one summand because its contraction has rank
 two and each nonzero component would contribute at least two. Both endpoint
-covectors vanish on every other summand. Shared endpoints force all switches
-into one summand, leaving no room for any other.
+covectors vanish on every other summand. Adjacent edges share
+an endpoint, so all controls belong to one summand. Any remaining
+summand would have zero data coordinates and thus lie in the same
+control space, contradicting directness.
 
-Number the long block first on each side. Equations (S1) are
+List the $a$ and $d$ blocks first on their respective sides. Equations (S1) are
 $2p_1+3q_2=2$ and $2p_2+2q_1+q_2=2$ together with their exchanges
 $p\leftrightarrow q$. Eliminating $p_1,q_1$ leaves $p_2=q_2$.
 Thus $\nu=1$, and the unique Boolean choice is $(1,0,1,0)$.
 The displayed layout witnesses the lower-degree constraints.
-Even in unknown dual bases we recover these three registers.
+Theorem~\ref{thm:swcsp} therefore recovers the three subspaces
+even in unknown dual bases.
 
-To see their use, translate $d$ by $v$. The linear terms cancel, leaving
-the constant $P(v)$. For each pair of switches, write $\lambda,\mu$ for
-the two source pairs. Summing first over the left pair and then the
-right, with normalization $1/8$, gives
-$(-1)^{\lambda_1\lambda_2}\mathbf1_{\mu=(\lambda_2,\lambda_1)}$.
-Here $\lambda_1\lambda_2=0$. Both long sums now have frequency $b+c$.
-Writing $w(z)=\mathbb E_a(-1)^{P(a)+z\cdot a}$ gives
+\paragraph{Summing the control bits.}
+Translate $d$ by $v$. The linear terms cancel, leaving the constant
+$P(v)$. For each $j$, write $\lambda$ for entries $2j-1,2j$ of
+$Q_0(b)$ and $\mu$ for the same entries of $R_0(c)$. Summing the
+corresponding pairs of control bits $u,t\in\mathbb F_2^2$ gives
 \[
- (-1)^{P(v)}\Phi=\Pr[Q_0(b)=Q_0(b+Z)],\qquad
- b\ \text{uniform and independent of } Z,\qquad \Pr[Z=z]=w(z)^2 .
+ \tfrac18\sum_{u,t}(-1)^{u_1u_2+t_1t_2+u\cdot t+u\cdot\lambda+t\cdot\mu}
+ =(-1)^{\lambda_1\lambda_2}\mathbf1_{\mu=(\lambda_2,\lambda_1)} .
 \]
-Parseval gives unit mass. Averaging the $m$ quadratic pairs gives
-$w(e,0,\ldots,0)=(1+(-1)^e2^{-m})/2$ for $e=0,1$.
-Their collision rates are $1$ and $1/2$ because only the first edge
-sees bit zero. Hence $3/8\le|\Phi|<1$, with either sign possible.
-This calculation uses the specified shift and pair structure. Recovering
-the registers alone does not supply a distinguished basis within them.
+Indeed the sum over $u$ gives $2(-1)^{(t_1+\lambda_1)(t_2+\lambda_2)}$.
+The remaining sum is character orthogonality. Here
+$\lambda_1\lambda_2=0$, so the product enforces $Q_0(b)=Q_0(c)$.
+
+\paragraph{Collision probability.}
+The sums over $a,d$ have the same frequency $z=b+c$. Let
+$w(z)=\mathbb E_a(-1)^{P(a)+z\cdot a}$. By Parseval,
+$\sum_z w(z)^2=1$, and
+\[
+ (-1)^{P(v)}\Phi=\sum_z w(z)^2\Pr_b[Q_0(b)=Q_0(b+z)].
+\]
+Let $e_0$ be the unit vector at bit zero. Averaging the $m$
+quadratic pairs gives $w(0)=(1+2^{-m})/2$ and
+$w(e_0)=(1-2^{-m})/2$. The first shift always gives a collision.
+The second affects only the first edge and gives a collision exactly
+when $b_1=0$. Thus $|\Phi|\ge w(0)^2+w(e_0)^2/2\ge3/8$ and
+$|\Phi|\le1-w(e_0)^2/2<1$.

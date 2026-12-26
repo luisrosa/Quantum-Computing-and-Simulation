@@ -13,11 +13,13 @@ Two contributions can both be large and nearly cancel. We recognize when they mu
 | Step | What we establish |
 |---|---|
 | Declare the input | Section 2 fixes a common number field and counts every table entry. Section 5 specializes to rational weights and Boolean quadratic signs. |
-| Estimate one residual sum | Sections 3–4 use independent block laws with the affine equations inside the expectation. A large minor certifies cancellation. A small terminal minor leads to exact summation. |
+| Estimate one residual sum | Sections 3–4 use independent block laws with the affine equations inside the expectation. A large minor certifies cancellation. If no admissible pivot extends the minor, symmetric completion gives exact summation. |
 | Merge the prefix rows | Section 5 keeps a syndrome and the character on the remaining kernel. We move the sign on the translated fiber into the coefficient. |
 | Set the precision | Proposition 6.1 and Theorem 6.2 use the mass after merging. Only the remaining tables need spread. Every transition and residual call counts. |
 | Allow overlapping observations | Sections 7–8 use a separate attenuation hypothesis and can discard some branches while summing others exactly. |
 | Interpret the width | Appendix A computes the full unfolding rank and gives a family with constant scalar and hard order selection. |
+
+Appendix C of the [Pauli paper](../pauli_contraction/main.pdf) uses the full-support estimates from Sections 3–4 for its Fourier expansion. Here they set the work at a prescribed cut.
 
 We take the order and cut as inputs. Trying several orders costs the sum of the attempts. The exact tensor rank equality assumes consistent equations, a nonzero scalar and nonzero local entries.
 

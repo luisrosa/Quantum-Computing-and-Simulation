@@ -69,8 +69,8 @@ reviewed by Bravyi, Gosset and Liu~\cite{bgl}. Their alternative
 algorithm uses amplitudes of successive subcircuits. Here each
 prefix is an affine event in the final coordinates. We compute
 its exact mass by the same displacement sum as for a parity.
-The common dyadic denominator allows one random integer to drive
-all prefix choices.
+Since the masses share a dyadic denominator, inverse transform
+sampling needs only one uniform integer.
 
 \begin{theorem}[Exact prefix masses and output sampling]
 \label{M1:thm:prefix-sampling}
@@ -121,12 +121,11 @@ Otherwise choose $C_1$ and replace $R$ by $R-N_{C_0}$.
 Zero-mass children are never selected. After $b$ decisions, reconstruct
 the complete affine endpoint by binary linear algebra.
 
-This partitions the initial $2^t$ tickets into intervals of exactly
-$N_{\{y\}}$ tickets per endpoint, proving the exact law. There are no
-random retries: every ticket uses at most $b$ mass queries. One extra
+Each endpoint $y$ receives an interval of $N_{\{y\}}$ integers,
+proving the exact law. Every draw uses at most $b$ mass queries. One extra
 query can check normalization directly, as the implementation does.
 Each Gauss sum and partial accumulation has $O(t+d)$ bits, and all
-remaining arithmetic is polynomial. For $t=0$, the unique ticket is
+remaining arithmetic is polynomial. For $t=0$, the only integer is
 zero and no randomness is needed. Finally the affine sequence preserves
 every endpoint amplitude by Theorem~\ref{thm:sequence}, so sampling its
 terminal presentation produces the original law.

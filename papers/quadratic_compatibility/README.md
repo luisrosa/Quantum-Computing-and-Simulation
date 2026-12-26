@@ -1,8 +1,6 @@
-# Quadratic Compatibility Constraints and Certified Contraction
+# Quadratic constraints and exact sampling from quantum circuit path sums
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Formal scope](../../formal/STATEMENTS.md)
-
-**Constructive Gaussian Representations and Exact Output Laws**
 
 The tests $ab,ac$ become affine as soon as we fix $a$. The pair $ab,cd$ looks equally simple, yet its sum has rank four. The [opening example](main.pdf) explains why linear combinations control the cost.
 
@@ -10,21 +8,21 @@ We find a largest subspace of the supplied polarization span whose forms all hav
 
 ## Main results and their costs
 
-The input chart is `κ sum_x (-1)^Q(x) product_i 1[q_i(x)=0]`, with explicit quadratic Boolean ANFs and exact rational normalization. Its open version retains boundary coordinates and is converted **pointwise**, with the original boundary unchanged.
+The scalar sum is `κ sum_x (-1)^Q(x) product_i 1[q_i(x)=0]`, with explicit quadratic Boolean ANFs and exact rational normalization. With free variables, the expansion holds **pointwise**, so we can reuse it in later contractions.
 
-| Result | Input contract | Construction and use |
+| Result | Inputs | Construction and use |
 |---|---|---|
-| Closed preprocessing | Explicit quadratic chart | Affine saturation and joint phase/test-radical reduction terminate polynomially; exactness and counting-envelope changes are retained. |
-| Mixed direct baseline | Supplied rank-h slice P | At most `2**(h+rho(P))` Gaussian terms/calls. The slice can mix internal and boundary coordinates. |
-| Complete core discovery | Defect cap c for the entire test-polarization space | Decide and construct in `2**(c+O(1))*poly(N)`; return a core basis and zero/common-factor/three-dimensional-support description. |
-| Core-complement expansion | Verified core of defect c | At most `4*2**c` terms, or `4*2**(h+c)` after a supplied initial rank-h slice. All affine parts and character factors are retained. |
+| Scalar preprocessing | Explicit quadratic phase and constraints | Solve affine equations and sum over the common radical in polynomial time. Track the absolute bound at each step. |
+| Direct Fourier expansion | Supplied rank-h slice P | At most `2**(h+rho(P))` Gaussian terms/calls. The slice can mix internal and boundary coordinates. |
+| Subspace search | Defect cap c for the entire test-polarization space | Decide and construct in `2**(c+O(1))*poly(N)`; return a core basis and zero/common-factor/three-dimensional-support description. |
+| Expansion using a core | Verified core of defect c | At most `4*2**c` terms, or `4*2**(h+c)` after a supplied initial rank-h slice. All affine parts and character factors are retained. |
 | Reusable queries | An L-term Gaussian expansion | Affine-event sums and quadratic moments cost `L*poly(N)` per query; products of independent expansions charge the pair count. |
-| Complete quadratic-fiber law | Cubic f(k,z), quadratic on each hidden fiber | With pencil rank s and slice defects c_j, setup is `poly(N)*(2**s + sum_j 2**(c_j+O(1)))`; query work is `poly(N)*sum_j 4*2**c_j`. |
-| Exact sampling | Unit total squared-fiber mass checked | One b-bit ticket and b event queries; the optimal worst-case budget is `B*=b-d+r_*`. Positive-mass affine conditioning has expected work independent of inverse event probability. |
+| Output distribution | Cubic f(k,z), quadratic on each hidden fiber | With rank s for the linear part of the hidden polarization map and slice defects c_j, setup is `poly(N)*(2**s + sum_j 2**(c_j+O(1)))`; query work is `poly(N)*sum_j 4*2**c_j`. |
+| Exact sampling | Unit total squared-fiber mass checked | One uniform b-bit integer and b event queries; the optimal worst-case budget is `B*=b-d+r_*`. Positive-mass affine conditioning has expected work independent of inverse event probability. |
 
-Direct dualization remains an available fallback. A smaller repeated-query bound does not imply smaller setup cost for every instance. By default `compile_fiber_law` finds the minimum defect on each slice. Failed attempts count toward the same per-slice work cap. Passing an integer `max_core_defect` instead runs a single feasibility test. A loose cap can allow an unnecessarily large expansion. See the [matched query and feedback experiments](../../benchmarks/continuations/README.md).
+Direct Fourier expansion remains available. A smaller repeated-query bound does not imply smaller setup cost for every instance. By default `compile_fiber_law` finds the minimum defect on each slice. Failed attempts count toward the same per-slice work cap. Passing an integer `max_core_defect` instead runs a single feasibility test. A loose cap can allow an unnecessarily large expansion. See the [matched query and feedback experiments](../../benchmarks/continuations/README.md).
 
-The signed Gaussian expansion is not a probability mixture. Full-law positivity comes from the squared-fiber identity; normalization is checked exactly. That scalar check does not verify every displacement balance identity. Terminal output laws preserve diagonal observables, not arbitrary coherent continuations. The minimum-bit theorem applies to the raw injective endpoint law; merged observations may need fewer bits.
+A signed expansion allows cancellation. The squared amplitudes ensure nonnegativity, and we check the total mass separately. This scalar check does not verify translation orthogonality. Output probabilities determine diagonal observables. A later interference experiment can require the amplitudes themselves. Merging outcomes can reduce the number of fair bits needed for sampling.
 
 ## Search and certificates
 
@@ -36,13 +34,12 @@ The [independent checker](../../literature/check_m4.py) verifies decisions, prob
 
 ## Reading route
 
-1. `sections/02_model.tex` defines the exact input and Gauss arithmetic; `03_closed_preprocessing.tex` supplies the optional closed front end.
-2. `04_mixed_recognition.tex` gives the direct/mixed baseline and complete whole-span rank-two recognizer.
-3. `05_rank_two_cores.tex` proves complete small-defect core discovery and disjoint affine cells.
-4. `06_gaussian_representations.tex` proves open Gaussian marginalization, reusable closed/open core contraction, mixed slicing and query closure.
-5. `08_output_laws.tex` derives squared-fiber weights, pencil slicing, full laws, affine conditioning and exact/minimal-bit sampling.
-6. `09_boundaries.tex` states the format limits; `07_implementation.tex` describes the actual entry points.
-7. Appendix A (`05_gaussian_quotient.tex`) retains the full quartic quotient and normalized PRG interface. Appendix B (`06_format_boundaries.tex`) retains rank-tail calculations, the complete Gold mixed-exponent proof and verified nonlinear field transport.
+1. [Theorem 4.2](sections/04_mixed_recognition.tex) recognizes a span whose elements all have rank at most two. [Section 3](sections/03_closed_preprocessing.tex) offers optional preprocessing for scalar sums.
+2. [Theorem 5.4](sections/05_rank_two_cores.tex) finds a largest such subspace of an arbitrary span.
+3. [Theorem 6.4 and Corollary 6.6](sections/06_gaussian_representations.tex) convert the constraints to a sum of signed terms and allow free variables.
+4. [Theorems 7.2, 7.5 and 7.6](sections/08_output_laws.tex) construct the distribution, sample from it and determine the minimum worst-case number of fair bits.
+5. [Sections 8](sections/09_boundaries.tex) and [9](sections/07_implementation.tex) discuss cost bounds, checks and the feedback experiment.
+6. [Appendix A](sections/05_gaussian_quotient.tex) derives the quartic phase and the precision required by the pseudorandom generator. [Appendix B](sections/06_format_boundaries.tex) examines truncation error, linear restrictions and a nonlinear change of variables.
 
 ## Build and reproduce
 
@@ -59,8 +56,16 @@ python3 code/controlled_contraction/controlled_constraint_quotient.py --check --
 python3 code/controlled_contraction/controlled_field_transport.py --self-test --output papers/quadratic_compatibility/verification_transport.json
 ```
 
-The main entry points are `evaluate_constraints`, `find_rank_two_core`, `convert_open`, `convert_near_rank_two`, and `compile_fiber_law`, in the corresponding modules under `code/controlled_contraction/`. The closed dispatcher does not automatically optimize over the separate open/core conversion APIs. The returned law exposes exact `mass`, `mass_numerator`, `parity_expectation`, `sample_ticket`, `sample_minimal_ticket`, `sample_conditioned`, and `minimum_random_bits` interfaces.
+The [implementation](../../code/controlled_contraction/) separates the following operations.
+
+| Module | Entry points and scope |
+|---|---|
+| `controlled_constraints` | `evaluate_constraints` uses direct Fourier expansion or restrictions making all tests affine. |
+| `controlled_rerepresentation` | `find_rank_two_core`, `convert_open` and `convert_near_rank_two` support a supplied initial restriction, including variables kept free. |
+| `controlled_output_law` | `compile_fiber_law` provides `mass`, `mass_numerator`, `parity_expectation`, `sample_ticket`, `sample_minimal_ticket`, `sample_conditioned` and `minimum_random_bits`. |
+| `controlled_constraint_quotient` | Computes the quartic phase and its exact coefficient before further affine restriction. |
+| `controlled_field_transport` | Verifies the supplied finite-field change of variables and the phase identity. |
 
 Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 14 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. The separate witness checker compares 22,600 decisions in four variables, 3,134 in five and 1,458 on larger inputs. The checks cover overlapping test populations.
 
-The constrained quartic quotient is symbolic and retains its support equations. Its witness reports the coefficient before any later affine saturation. The PRG estimator remains a theorem-level imported backend, not a runtime estimator. Field frames and image phases are supplied certificate data. Exceeded caps or rejected structural hypotheses provide no approximate scalar answer.
+The code computes the quartic phase symbolically. The pseudorandom generator appears only in the proof. Reaching a work limit leaves the requested value undecided.

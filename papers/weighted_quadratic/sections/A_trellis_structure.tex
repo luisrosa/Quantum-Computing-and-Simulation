@@ -1,4 +1,4 @@
-\section{Complete-tensor ranks, minimality, and layout limits}
+\section{Unfolding ranks and the choice of block order}
 \label{trellis:sec:structure}
 We now allow the future weights to vary. We use the complete-block
 order and notation of
@@ -6,7 +6,7 @@ Section~\ref{trellis:sec:rank}. The rank below measures the cost
 of preserving every linear continuation. A fixed scalar can be easy
 even at high rank.
 
-\begin{theorem}[Exact Gaussian cut rank]\label{trellis:thm:rank}
+\begin{theorem}[Rank of the coefficient unfolding]\label{trellis:thm:rank}
 If the affine support is nonempty, the matrix
 \[
  G(p,f)=(-1)^{q(p,f)}\1_{D_Pp+D_Ff=0}
@@ -63,18 +63,18 @@ captures more. Variable table magnitudes can change the spectrum.
 Even the flat spectrum only constrains approximation of the complete
 tensor at this cut. It gives no such lower bound for the scalar.
 
-\begin{corollary}[Minimum continuation dimensions]
+\begin{corollary}[Minimal tensor train ranks]
 \label{trellis:cor:minimal}
 With nonempty support, nonzero scalar, and nonzero local table entries,
-the trellis's full possible row-class spaces simultaneously attain the
-minimum dimensions of an exact layered linear representation of the
-complete coefficient tensor: $2^{w_t}$ at cut $t$.
+the trellis gives a tensor train for the full coefficient tensor.
+Its bond dimension $2^{w_t}$ is minimal at each cut $t$.
 \end{corollary}
 \begin{proof}
-If $v$ is retained as an index rather than immediately summed, the same
-rule is a linear layered representation of every coefficient-tensor
-entry. Any such representation factors the cut matrix through its state
-space. Its dimension is therefore at least the matrix rank.
+For each value $v$ of block $j$, the recursion~\eqref{trellis:eq:update}
+defines a transition matrix $A_j(v)$ between consecutive state spaces.
+Keeping $v$ as a free index gives the tensor train
+$\kappa A_1(x_1)\cdots A_s(x_s)$, with one-dimensional end spaces.
+Every tensor train factors the cut matrix through the bond space. Its dimension is therefore at least the matrix rank.
 Theorem~\ref{trellis:thm:rank} makes the attained dimension $2^{w_t}$
 minimal at each cut.
 \end{proof}
@@ -82,8 +82,15 @@ With zero local entries the same spaces remain valid upper bounds.
 Even with nonzero entries, the dictionary after coherently summing a
 particular prefix can be smaller than the complete row space.
 
-\subsection{Strict frontier improvements and presentation limits}
+\subsection{Examples with three-bit blocks}
 \label{trellis:sec:examples}
+
+The fixed table~\eqref{wq:eq:fixed-table} follows from
+$(-1)^{abc}=1-2\1_{(a,b,c)=(1,1,1)}$. Its Walsh coefficient at
+$\xi\in\F^3$ is $\1_{\xi=0}-(-1)^{|\xi|}/4$. Thus each $\mathrm{CCZ}$
+in a circuit expands as $\sum_\xi w(\xi)Z^\xi$ on its three wires.
+For an expectation we use one block for the ket and another for the
+bra, ordering pairs chronologically. Conjugating $Z$ by $H$ gives $X$.
 
 \begin{example}[Characters fixed by future constraints]
 \label{trellis:ex:quotient}
@@ -104,13 +111,13 @@ weights are $3/4,1/4$, giving
 \[
  Z=(3/4)^{m+1}+(1/4)^{m+1}.
 \]
-For $m=10$, this connected fixed-table chart has 63 coefficient bits,
+For $m=10$, this connected instance has 63 coefficient bits,
 maximum quotient width 1 versus raw width 11, and exact value
 $44287/1048576$. The prototype uses 248 local transitions.
 This example starts from the tables directly.
 \end{example}
 
-\begin{example}[A connected literal family of bounded frontier]
+\begin{example}[A connected circuit family of bounded width]
 \label{trellis:ex:chain}
 On $b\ge3$ wires take
 \[
@@ -127,8 +134,7 @@ whole branch to $X^s$. Hence
  \langle0|X^{s_{\rm bra}}Z^aX^{s_{\rm ket}}|0\rangle
  =(-1)^{a^\top s_{\rm ket}}\1_{s_{\rm bra}=s_{\rm ket}}.
 \]
-The Gaussian backbone matches total Fourier shifts on each wire and has
-only a linear sign. Between consecutive gate pairs only the two
+The equations match total Fourier shifts on each wire. The phase is linear. Between consecutive gate pairs only the two
 overlapping wire directions cross the cut; inside a ket/bra pair at most
 its three wire directions cross. Thus $w_t\le3$ for all $b$.
 
@@ -153,15 +159,15 @@ Canceling the equal diagonal layers removes the difficulty. Even without
 a physical rewrite, grouping both occurrences of each triple in the
 already compiled coefficient tensor gives maximum width three.
 For $m=3$, the prototype rejects width nine under an eight-state cap
-before any transition and returns no value; the regrouped chart has
-width three and evaluates to one. Exact rank for the original unfolding
+before any transition and returns no value. The new order has
+width three and gives one. Exact rank for the original unfolding
 is therefore not an algorithmic lower bound.
 \end{example}
 
-\begin{proposition}[Hard layout identification at constant target]
+\begin{proposition}[NP-hardness of optimal ordering for a constant sum]
 \label{trellis:prop:layout-hardness}
 Computing the optimal complete-block layout width is NP-hard already
-for fixed-table charts with $\kappa=1$, zero phase, homogeneous affine
+for sums using table~\eqref{wq:eq:fixed-table} with $\kappa=1$, zero phase, homogeneous affine
 constraints, and scalar target identically one.
 \end{proposition}
 \begin{proof}
@@ -193,8 +199,7 @@ for every $A$.
 \end{proof}
 A proposed order and its width are still polynomially verifiable.
 Here the optimal order is hard to find even though the target
-is always one. We use fixed-table charts and make no assumption
-that the circuit compiler produces every such chart.
+is always one. The reduction uses explicit sums, which need not arise from circuits.
 
 \subsection{Implementation and checks}
 \label{trellis:sec:implementation}

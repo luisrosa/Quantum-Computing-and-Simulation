@@ -56,88 +56,83 @@ edge forms have rank at most two, but no single bit linearizes
 all three tests. We show that two linear coordinates always suffice
 under this span condition (Theorem~\ref{thm:constraint-rank-two}).
 
-The common input is
+\paragraph{Which quantity should we keep?}
+Suppose two preparations differ by a $Z$ gate on one bit. Every
+computational-basis probability agrees. If we later apply a
+Hadamard to that bit, the distinction can become visible.
+For example, measuring $\lvert+\rangle$ and
+$\lvert-\rangle$ gives identical uniform laws before the Hadamard
+and opposite deterministic outcomes after it. We return to a
+circuit with measurement and feedback in
+Section~\ref{m4:sec:implementation}.
+
+For a single count or expectation, we evaluate a scalar. To allow
+later interference we keep the amplitudes, expressed as a function
+of the free coordinates $u$. For repeated questions about a final
+measurement we can work directly with its probability distribution.
+All three tasks reduce to sums of the form
 \[
- Z=\kappa\sum_{x\in\F^n}(-1)^{Q(x)}
-                 \prod_{i=1}^m\1_{q_i(x)=0},\qquad
- \deg Q,\deg q_i\le2,
+ \kappa\sum_{x\in\F^n}(-1)^{Q(x,u)}
+             \prod_{i=1}^m\1_{q_i(x,u)=0},
+ \qquad \deg Q,\deg q_i\le2.
 \]
-with explicit Boolean coefficients and exact rational $\kappa$.
-We also sum over internal variables while keeping a function
-of the remaining coordinates $u$. We express that function
-as a sum of quadratic signs on affine supports. Each term, including
-its exact coefficient, is a \emph{Gaussian atom}. The coefficients
-can have either sign.
+The input lists the Boolean coefficients and the rational factor
+$\kappa$. With no free coordinates this is a scalar.
 
-\paragraph{Finding the part we can linearize.}
-Let $\mathcal B$ be the binary span of the tests' polarizations.
-A \emph{rank-two core} is a subspace $\mathcal A\le\mathcal B$ in
-which every form has rank at most two. Its \emph{defect} is
-$c=\dim\mathcal B-\dim\mathcal A$. In the first two graphs the
-whole span is a core. Given an arbitrary span and a defect cap
-$c$, Theorem~\ref{m4:core:finder} finds a qualifying core or rules
-one out in $2^{c+O(1)}\poly(N)$ work. The key is to inspect a
-$(c+1)$-dimensional subspace that every qualifying core must meet.
-One form in the intersection supplies a row plane. We either
-extract a common factor from that plane or extend it to a
-three-dimensional support by solving a linear system.
+\paragraph{From constraints to amplitudes.}
+Write $\mathcal B$ for the binary span of the polarizations of the
+$q_i$ in all variables. We call a subspace of upper rank at most
+two a \emph{core} and its codimension in $\mathcal B$ the
+\emph{defect} $c$. In the first two graphs the whole span is a core.
+Theorem~\ref{thm:constraint-rank-two} recognizes this case.
+Theorem~\ref{m4:core:finder} finds a largest core in
+$2^{c+O(1)}\poly(N)$ bit operations for input length $N$.
+For $c<\dim\mathcal B$, every core of codimension at most $c$
+meets any
+$(c+1)$-dimensional subspace nontrivially. The row space of
+a rank-two form in that intersection gives three possible common
+factors to test, or a plane to extend by solving a linear system.
 
-We fix at most two linear coordinates, called selectors, to make
-the core tests affine. We then expand the remaining directions in
-characters. This gives at most $4\cdot2^c$ Gaussian atoms, with
-all affine terms and normalization factors retained
-(Theorem~\ref{m4:core:contraction}). If we start with a supplied
-rank-$h$ slice, the bound is $4\cdot2^{h+c}$ for defect $c$ after
-restriction (Corollary~\ref{m4:open:core}).
+After a change of generators, fixing at most two linear coordinates
+makes the core constraints affine. Expanding the remaining $c$ constraints in Fourier
+characters gives at most $4\cdot2^c$ terms
+(Theorem~\ref{m4:core:contraction}). Each term is a scaled
+quadratic sign on an affine support, which we call a
+\emph{Gaussian atom}. Summing out $x$ preserves this form, so
+the expansion holds at every $u$ (Corollary~\ref{m4:open:core}).
+With $L$ terms, each affine-event sum or quadratic moment costs
+$L\poly(N)$. A single query may favor direct expansion into
+$2^{\dim\mathcal B}$ terms, which avoids the search.
+Section~\ref{m4:sec:closed} gives optional preprocessing for
+the scalar case.
 
-For one query, expanding all
-$\rho=\dim\mathcal B$ directions directly can be cheaper. It gives
-$2^\rho$ terms. But the expansion in Section~\ref{m4:sec:representations}
-holds at every $u$. Once we have its $L$ terms, each new affine
-event or quadratic moment costs $L\poly(N)$.
-
-\paragraph{Constructing a whole output law.}
-In Section~\ref{m4:sec:laws} the variables we keep are the output
-bits. The tests now come from asking which outputs have nonzero
-probability.
-Let $f(k,z)$ be cubic jointly in $d$ hidden bits and $b$ endpoint bits,
-with every fixed-$z$ fiber quadratic in $k$. If $B(z)$ is its hidden
-polarization, the squared-fiber masses are
+\paragraph{From phases to output probabilities.}
+Suppose the explicit cubic phase $f(k,z)$ in $d$ hidden bits and
+$b$ output bits is quadratic in $k$ at each $z$. Let $B(z)$
+be its polarization in $k$ and $s$ the rank of the linear part
+of $z\mapsto B(z)$. On each of the $2^s$ affine slices where
+$B(z)$ is constant, quadratic constraints determine which
+outputs have positive probability. Write $c_j$ for the minimum
+defect on slice $j$ after solving the affine constraints.
+Theorem~\ref{m4:law:full-law} gives separate bounds for construction and use.
 \[
- p(z)=2^{d-\rank B(z)-b}
-       \1_{\{q_z|_{\ker B(z)}=0\}},\qquad
- q_z(k)=f(k,z)+f(0,z).
+ \text{construction}\quad \poly(N)\left(2^s+\sum_j 2^{c_j+O(1)}\right),
+ \qquad
+ \text{one affine query}\quad \poly(N)\sum_j4\cdot 2^{c_j}.
 \]
-Let $s$ be the rank of the linear part of $z\mapsto B(z)$. The
-$2^s$ values of $B(z)$ partition the endpoints into affine slices. On slice $j$, the radical conditions are quadratic tests.
-We solve the affine equations in the span of the tests and repeat
-until no more appear. Let $c_j$ be the remaining core defect. Constructing the law takes
-\[
- \poly(N)\left(2^s+\sum_j2^{c_j+O(1)}\right)
-\]
-work. Each subsequent affine query costs
-$\poly(N)\sum_j4\cdot2^{c_j}$
-(Theorem~\ref{m4:law:full-law}). We check normalization by querying
-the total mass. Balance of the histories implies normalization,
-but a total-mass check cannot establish balance at each displacement.
-
-One uniform $b$-bit ticket and at most $b$ affine queries sample a
-normalized law exactly with bounded work. Conditioning on a positive-mass
-affine event has expected work independent of the reciprocal event
-probability. More sharply, if $r_*$ is the largest hidden polarization
-rank on a positive-mass slice, then $B_*=b-d+r_*$ is the exact minimum
-worst-case fair-bit budget for the original endpoint law
-(Theorem~\ref{m4:law:minimal-randomness}). A merged affine observation
-can require fewer bits. The probabilities suffice for diagonal
-observations. They discard the phase information a subsequent
-quantum gate might use.
+We check total mass before sampling. For a normalized law with
+largest hidden polarization rank $r_*$ on a positive-mass slice,
+the optimal worst-case number of fair bits is $b-d+r_*$
+(Theorem~\ref{m4:law:minimal-randomness}). This applies before
+merging outcomes. For conditioning we obtain an expected-time
+bound even when the conditional probabilities are non-dyadic.
 
 \paragraph{Relation to earlier work.}
 Quadratic phase arithmetic is standard~\cite{dehaene}, as is the
 circuit--polynomial representation~\cite{montanaro}. The classification
 of decomposable alternating spaces is due to Ghorpade, Patil, and
 Pillai~\cite[Theorem 6]{ghorpade}. We use its binary degree-two
-case to construct the selectors. Our search takes an arbitrary
+case to find the linear coordinates to fix. Our search takes an arbitrary
 ambient test span and optimizes the dimension of a bounded-rank
 subspace inside it. A related rank-metric operation shortens an
 alternating matrix code to a prescribed column support

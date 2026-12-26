@@ -1,8 +1,8 @@
-# Relative Clifford contractions and certified reconstruction of circuit expectations
+# Reconstructing quantum circuit expectations from values and derivatives
 
 [All eight papers](../README.md) · [Priority review](../../literature/M2A-M2B-M3.md) · [Formal scope](../../formal/STATEMENTS.md)
 
-We recover one expectation at a target angle from the values and derivatives we can compute elsewhere. [Theorem 2.2](main.pdf) charges for every attempted grid point, including failures. A complete grid of derivatives can reduce the number of sample locations. Any $2D+1$ distinct successful values on the grid also suffice at degree $D$ if the evaluator can supply enough precision.
+Two four-qubit circuits agree at every angle accessible to the evaluator without non-Clifford expansions. Their slopes distinguish the two target signs. We ask when a simulator can recover one expectation from such values and derivatives. [Theorem 2.2](main.pdf) charges for every attempted grid point, including failures. A complete grid of derivatives can reduce the number of sample locations. Any $2D+1$ distinct successful values on the grid also suffice at degree $D$ if the evaluator can supply enough precision.
 
 The [source](main.tex) proves both bounds. The [attribution and proof guide](REVIEW.md) separates the established interpolation and rotation identities from the combined work and error guarantee.
 
@@ -30,7 +30,7 @@ For $b\ge1$ the sufficient condition implies $M\ge2bd$. The surviving values alo
 
 For positive degree, Theorem 5.5 uses any `d` distinct successful grid values and constructs Lagrange weights bounded by `M^(d-1)`. The error bound becomes `d*M^(d-1)*eta + zeta`. Accuracy `epsilon` then needs `O(D log M + log(D/epsilon))` bits. This helps when the evaluator can increase its precision at polynomial cost in the number of bits. With fixed noisy data the amplification may make the bound useless. All attempts and higher-precision reruns count.
 
-Section 5 gives the finite-precision proofs. Appendices A–B give the Clifford arithmetic and an optional interval linear program. The runtime implements stable grid reconstruction and an L1 residual check. Arbitrary-node reconstruction and the Parseval L2 refinement are proved only.
+Section 5 gives the finite-precision proofs. Appendix A gives the Clifford arithmetic. Appendix B optimizes a rational relaxation by linear programming. Appendix C gives the rounding bound for Lagrange weights, then describes the implemented arithmetic and tests. The runtime implements stable grid reconstruction and an L1 residual check. Arbitrary-node reconstruction and the Parseval L2 refinement are proved only.
 
 ## Run
 
@@ -98,7 +98,7 @@ The reconstruction weights are Gaussian rationals. An exact rational linear solv
 
 `verify_weights` recomputes the interval from these weights and the certified node data without trusting the original linear solve. The actual final interval is a rational weighted sum of the data, enlarged by a proved Fourier residual. It is intersected with `[-1,1]`.
 
-`result.sign` is `+1` only if the interval lies strictly above zero, `-1` only if it lies strictly below zero, and `None` when it remains unresolved. An unresolved interval is still a valid certified output. A failed defect cap, node-work cap, precision cap, or sufficient coverage test produces `status="erasure"`. The result contains no substituted point estimate.
+`result.sign` is `+1` only if the interval lies strictly above zero, `-1` only if it lies strictly below zero, and `None` when it remains unresolved. An unresolved interval is still a valid certified output. A failed expansion cap, node-work cap, precision cap, or sufficient coverage test produces `status="erasure"`. The result contains no substituted point estimate.
 
 ## Implementation scope
 
@@ -119,9 +119,9 @@ The implementation retains the current branch list. This gives the same work reg
 
 ## Verification and benchmark record
 
-The 15 tests compare Gauss sums with enumeration, Clifford amplitudes with dense matrices and derivatives with high-precision calculations. They cover defect and precision caps, missing nodes, degree zero, integer endpoints, a physical response with exact target zero and serialized certificates with large rational weights. `RI` converts integer endpoints to fractions and rejects Python floats. Use `decode_rational` from `clifford_reconstruction` for certificate entries. It accepts ordinary fractions and `qhex1:NUM/DEN` for signed base-16 numerator and positive base-16 denominator when either exceeds 2048 bits.
+The 15 tests compare Gauss sums with enumeration, Clifford amplitudes with dense matrices and derivatives with high-precision calculations. They cover expansion and precision caps, missing nodes, degree zero, integer endpoints, a physical response with exact target zero and serialized certificates with large rational weights. `RI` converts integer endpoints to fractions and rejects Python floats. Use `decode_rational` from `clifford_reconstruction` for certificate entries. It accepts ordinary fractions and `qhex1:NUM/DEN` for signed base-16 numerator and positive base-16 denominator when either exceeds 2048 bits.
 
-The benchmark writes JSON and CSV under `build/benchmarks/clifford_reconstruction/`. Use `--output PATH.json` for a custom destination or `--refresh` to replace the tracked [JSON](../../benchmarks/clifford_reconstruction/results.json) and [CSV](../../benchmarks/clifford_reconstruction/results.csv). JSON includes the input tolerance, source hashes and platform information. The two direct controls evaluate the same folded word at zero and $\pi$ with the same defect cap. Each requests the grid's achieved radius, or the original tolerance for a failed reconstruction. Counts include precision retries. Grid timings include reconstruction. Amplitude counts cover sample production.
+The benchmark writes JSON and CSV under `build/benchmarks/clifford_reconstruction/`. Use `--output PATH.json` for a custom destination or `--refresh` to replace the tracked [JSON](../../benchmarks/clifford_reconstruction/results.json) and [CSV](../../benchmarks/clifford_reconstruction/results.csv). JSON includes the input tolerance, source hashes and platform information. The two direct controls evaluate the same folded word at zero and $\pi$ with the same expansion cap. Each requests the grid's achieved radius, or the original tolerance for a failed reconstruction. Counts include precision retries. Grid timings include reconstruction. Amplitude counts cover sample production.
 
 | Word | Grid records | Direct control |
 |---|---|---|

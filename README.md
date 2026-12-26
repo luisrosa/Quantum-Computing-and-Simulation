@@ -1,45 +1,38 @@
 # Quantum Computing and Simulation
 
-**Which information must a classical simulator retain to answer a given quantum experiment, and what does it cost to find that information from the circuit?**
+**What information can a classical simulator discard without changing the outcome of the next experiment?**
 
-For a single decision, start with [M6, Theorem 5](papers/mixed_representation/main.pdf). For repeated queries, try [M4](papers/quadratic_compatibility/README.md). To see how the simulator constructs a representation, read [M5](papers/gaussian_tensor_trains/README.md).
+Consider two circuits that give the same probability for every computational-basis output. In our [nine-qubit example](benchmarks/continuations/README.md), they agree on one parity expectation and twelve conditional probabilities. Apply one more Hadamard before reading the first qubit and the expectations of its $Z$ observable are $+1/16$ and $-1/16$. Storing just the output probabilities has lost a relative phase that the next gate can reveal.
 
-## Can a classical machine see a quantum computer through its own instruments?
+## The physical question
 
-Give the machine a bit initialized to zero. Apply a Hadamard gate. A detector would now return zero or one with equal probability. Flip the phase and the odds stay exactly the same. Yet one more Hadamard turns the choice of whether to flip the phase into a perfectly readable bit. Where did that distinction survive?
+Suppose the computer, its clock, its controls and its detectors all operate at a coarser scale than the dynamics that realize them. A distinction inaccessible to any direct measurement can still affect a later interaction. **Can quantum behavior emerge under these conditions?**
 
-Our starting conjecture is that quantum behavior can emerge when the computer, its controls and its measuring apparatus all operate at a coarser scale than the dynamics that realize them. Finer distinctions can influence a later interaction even when the machine has no way to read them directly.
-
-We turn that conjecture into a design question. Can one set of classical update rules reproduce the records of every allowed experiment, including experiments that change course after a measurement? **What does it cost to produce the next record?**
-
-[Read the motivation and two constructions](MOTIVATION.md) · [Run the examples](examples/README.md) · [Browse all eight papers](papers/README.md)
+[Our motivation and two classical constructions](MOTIVATION.md) explain the conjecture. For simulation we can start with a specified quantum law and ask how a classical machine could reproduce every allowed sequence of observations, including feedback. Deriving the law from independent assumptions about the finer dynamics remains an open physical question.
 
 ## Try the experiment
 
-Run from the repository root with Python 3.10 or later. The example uses only the standard library.
+From the repository root, run the [two small machines](examples/README.md) and the [continuation tests](benchmarks/continuations/README.md) with Python 3.10 or later. These examples use the standard library.
 
-```sh
+~~~sh
 python3 examples/coarse_computer.py
-```
+python3 benchmarks/continuations/interfaces.py --check
+python3 benchmarks/continuations/run.py --check
+~~~
 
-The first machine stores two parities. Reading one disturbs the other. The second machine follows three wires through a controlled phase flip and counts all 64 possible random tapes. Eight ordinary paths arrive at each output. After interference the detector must report `000` on 36 tapes and each other address on four. The machine does this exactly, at the cost of a table that doubles with each added wire.
+1. **Store a phase.** The first machine stores two parities. Measuring one disturbs the other. The second machine tracks signed paths. Of 64 equally likely random tapes, 36 yield `000` and four yield each other three-qubit outcome, exactly as the Born rule predicts. Its table doubles with each additional qubit.
+2. **Change the final measurement.** The second command compares the thirteen requests above and the extra Hadamard. The signed representations reproduce both signs.
+3. **Allow feedback.** The last command measures a qubit and uses the record to choose the next gate. It compares the probabilities of complete records, including the first measurement.
 
-[Try the same prefix with feedback](benchmarks/continuations/README.md). Two preparations agree on every terminal probability. Measuring one wire and choosing a later gate from its record separates them. The experiment checks every record on small circuits, then measures when repeated probability queries pay for finding a reusable description.
+## Three ways through the [eight papers](papers/README.md)
 
-## What do we really have to compute?
+| Question | Start here | Then read |
+|---|---|---|
+| Can we get one answer without approximating the state? | [M6](papers/mixed_representation/main.pdf), Proposition 3 and Theorem 5, for an overlap sign | [M3](papers/clifford_reconstruction/README.md) for values and derivatives, [M2A](papers/weighted_quadratic/README.md) for error bounds and [M2B](papers/pauli_contraction/README.md) for Pauli expectations |
+| What can we reuse when the next instruction changes? | [M1](papers/affine_cancellation/main.pdf), Figure 1 and Section 4, for cancellation that preserves amplitudes | [M4](papers/quadratic_compatibility/README.md) for the cost of retaining amplitudes or sampling a distribution |
+| How can we find a compact representation? | [M5](papers/gaussian_tensor_trains/README.md) for construction of tensor trains | [M7](papers/hidden_layout/README.md) for deciding whether two polynomials admit compatible coordinates |
 
-If we only want one number, can we avoid that table? [M6, Proposition 3](papers/mixed_representation/main.pdf) gives a sharp example. On a specified family, one polynomial evaluation gives the sign of a quantum overlap. Theorem 5 goes further. Even in unknown dual bases the left coefficient list and one bit from the right suffice on the promised family. In the original physical coordinates, approximating the state to fixed error can still require exponentially many resources in the paper’s representation model.
-
-The eight papers pursue different parts of this question. Each can be read independently.
-
-| What the experiment requires | Where to start |
-|---|---|
-| Preserve interference while eliminating histories, then answer repeated probability queries | [M1 · Affine cancellation](papers/affine_cancellation/README.md) and [M4 · Quadratic constraints](papers/quadratic_compatibility/README.md) |
-| Compute one expectation with a controlled error budget | [M2A · Weighted sums](papers/weighted_quadratic/README.md), [M2B · Pauli paths](papers/pauli_contraction/README.md) and [M3 · Clifford reconstruction](papers/clifford_reconstruction/README.md) |
-| Construct a compact state description or determine what it cannot do | [M5 · Tensor trains](papers/gaussian_tensor_trains/README.md) and [M6 · Coherent sums](papers/mixed_representation/README.md) |
-| Find the coordinates that make a calculation tractable | [M7 · Paired layouts](papers/hidden_layout/README.md) |
-
-The physical conjecture motivates the work. The papers prove results under explicit mathematical assumptions. A general efficient classical emulator remains open, as does **P versus BQP**.
+In M6 the sign takes one polynomial evaluation given the graph and shift. Under a promise, even after an unknown dual linear change of variables, the left polynomial and the right constant term suffice. The exponential approximation bound applies in the original physical coordinates and their permutations. All eight papers specify their own input assumptions. Whether classical computers can simulate general quantum circuits efficiently remains open, as does **P versus BQP**.
 
 ## Evidence and attribution
 

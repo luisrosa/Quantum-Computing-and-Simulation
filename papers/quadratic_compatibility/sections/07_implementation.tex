@@ -1,131 +1,52 @@
-\section{Implementation and checks}
+\section{What the next experiment requires}
 \label{m4:sec:implementation}
-We expose the methods separately so that the caller can choose
-the search and branch budgets. The modules
-use squarefree Boolean polynomials, binary matrices, integers and
-exact rational \texttt{Fraction} values.
+The implementation offers three choices. The initial linear restriction,
+if any, is supplied. The algorithm finds the core from the coefficients
+of the restricted tests.
 
 \begin{center}\small
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.38\linewidth}
-                  >{\raggedright\arraybackslash}p{.58\linewidth}@{}}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}
+                  >{\raggedright\arraybackslash}p{.32\linewidth}
+                  >{\raggedright\arraybackslash}p{.36\linewidth}@{}}
 \toprule
-Module & Calculation\\
+Stored result & What we can ask next & What determines cost\\
 \midrule
-\texttt{controlled\_constraints} & Multiplier compilation, affine saturation,
-joint-radical elimination, witness replay, whole-span rank-two recognition,
-and capped evaluation by dualization or affine fibers.\\
-\texttt{controlled\_rerepresentation} & Complete capped core
-discovery, supplied mixed slices, and small-core conversion into exact
-Gaussian expansions on the original boundary.\\
-\texttt{controlled\_output\_law} & Quadratic-fiber pencil
-construction, affine saturation, capped core discovery, exact affine
-masses and moments, normalization, ticket sampling and conditioning.\\
-\texttt{controlled\_constraint\_quotient} &
-Symbolic one-shot Gaussian quotient with quartic phase, quadratic tests,
-exact scalar and replayable witness.\\
-\texttt{controlled\_field\_transport} & Supplied
-field/frame validation, full test-span and phase pullback checks, then one
-exact Gauss call.\\
+Scalar & The specified sum & One evaluation, including the choice
+of expansion.\\
+Signed amplitudes & A later contraction that can use relative signs &
+Construction and the terms in both factors of a contraction.\\
+Output probabilities & Affine events, parities and conditional samples &
+All slices and core searches, then the prefix queries for each draw.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Constructing and querying the expansion}
-The function \texttt{evaluate\_constraints} implements direct dualization
-and slices whose residual tests are affine. The separate
-\texttt{convert\_open} interface implements supplied slices with both
-$h>0$ and $\rho(P)>0$, returning the pointwise expansion proved in
-Theorem~\ref{m4:open:mixed}. Declaring all variables internal and boundary
-dimension zero recovers a closed scalar. The function
-\texttt{find\_rank\_two\_core} implements Theorem~\ref{m4:core:finder}
-with a supplied defect cap, while \texttt{convert\_near\_rank\_two}
-combines it with the selectors and open conversion. The initial slice is an input.
+\paragraph{Search cost.}
+By default we try increasing defects on each slice and count
+every failed search. For the eight constraints $y_i=x_0x_i$,
+this procedure needs two branches. A single feasibility test
+with cap eight permits the zero core and gives 256 planned
+branches. We count even the branches that later vanish.
+Exhausting the work budget leaves the question undecided.
+A completed negative search excludes the specified defect,
+but we give no short rejection certificate in general.
 
-For positive target dimension $d=r-c$, the search budgets
-\[
- (4+\mathbf1_{\{d=3\}})(2^{c+1}-1)
-\]
-rank and candidate tests before enumeration. The four account for
-one rank test and up to three common factors. When $d=3$ the fifth
-covers the linear extension of a single row plane. This is an
-upper bound on probes, with polynomial work per probe. The
-implementation returns the core coordinates as bit masks of the
-input polarizations and the supporting covectors. The exhaustive
-pair count in Section~\ref{m4:sec:cores} serves only as a comparison.
-
-
-The function \texttt{compile\_fiber\_law} accepts the explicit phase in
-hidden/endpoint coordinates and returns a reusable law object.
-It stores the affine embeddings into the original endpoint register,
-the pencil ranks, and the signed Gaussian terms. Its
-\texttt{mass}, \texttt{mass\_numerator} and
-\texttt{parity\_expectation} methods accept affine event equations.
-The sampler methods implement ordinary and minimum-bit tickets and
-exact affine conditioning. The property \texttt{minimum\_random\_bits}
-reports $B_*$ after normalization. The caller
-specifies the hidden and endpoint coordinates.
-
-The sampler first checks the total mass. On unnormalized data it
-allows only mass diagnostics. This check suffices for sampling
-and leaves the stronger history-balance question open. By default the code tries
-defects $0,1,\ldots$ on each slice until the first success. It charges
-every failed probe and candidate test to that slice's work budget.
-An explicit integer cap $C$ requests one feasibility test, which may
-accept a smaller core. On the eight equations $y_i=x_0x_i$, the
-default needs two branches. Setting $C=8$ permits the zero core
-and produces 256 planned branches.
-
-The branch cap charges planned Fourier branches over all slices, including
-branches that subsequently vanish. Pencil enumeration and core candidate
-search have independent caps checked before their exponential lists are
-expanded. Structural rejection and \texttt{WorkCapExceeded} return no
-approximate scalar. A form of rank four or higher disproves the rank-two condition on
-the full span. Rejecting an arbitrary core cap may require completing
-the entire search. We give no polynomial-size rejection certificate
-in that case.
-
-\subsection{Exact checks and scope}
-The constraint suites compare small outputs with independent counts,
-enumerate small alternating spaces for recognition, replay accepted and
-deliberately corrupted certificates, and check affine substitutions and
-normalization exponents. The open-conversion checks evaluate the same
-boundary function independently at every small boundary value, including
-mixed internal/boundary slices and exceptional core directions.
-
-The output-law tests compare small random cubic fibers with direct
-amplitude-square sums, exhaust all tickets for small normalized laws,
-and test affine-scrambled constraint systems and original-coordinate
-event pullbacks. They cover many independent common-factor tests, a
-high-rank exceptional test, variable-rank nonuniform laws, normalization
-failure, whole-span rejection, and global caps. Conditioning tests include
-a rare affine event without repeated physical sampling and a non-dyadic
-conditional law with exact rejection tickets. On larger structured inputs we check the predicted counts without
-enumerating all assignments.
-
-The symbolic quartic quotient reports its coefficient before any additional
-affine saturation ($c=0$ in its witness). A later affine restriction must
-carry its actual codimension before invoking the final $M$ in
-Equation~\ref{eq:constraint-normalization}. We use the pseudorandom generator in
-Corollary~\ref{cor:constraint-approx} only in the complexity analysis.
-For the nonlinear field calculation we supply the field coordinates
-and image phase, then verify both.
-
-\paragraph{Cost of a reusable answer.}
-A complete comparison counts pencil enumeration, failed searches,
-conversion and all subsequent queries. Theorems~\ref{m4:core:finder}
-and~\ref{m4:law:full-law} put search and expansion on the same
-exponential scale in the defect. This makes it possible to
-construct the representation within the stated bound starting
-from the test coefficients alone. The linear slice, if used, is
-still an input. Our bounds give a criterion for tractability,
-without a claim about elapsed time relative to other solvers.
+\paragraph{Checks.}
+We compared 27,192 subspace decisions with independent enumeration,
+checked 915 expansions pointwise, and compared output probabilities
+with direct sums of squared amplitudes. For small normalized examples
+we exhausted all random indices. We also tested conditioning on a
+rare affine event and on an event with non-dyadic conditional law.
+The symbolic reduction in Appendix~\ref{m4:sec:gaussian} reports
+the coefficient before any further affine restriction. We use the
+pseudorandom generator only in the proof.
 
 \paragraph{Changing the experiment after compilation.}
 Prepare uniform bits $x_0,\ldots,x_m$ coherently, with $m$ further
 bits $y_i$ initially zero. Apply a Hadamard on each $y_i$, then
 $CCZ(x_0,x_i,y_i)$ and a second Hadamard on $y_i$. The result is
-the uniform superposition on $y_i=x_0x_i$. A final $Z$ on $x_0$
+a uniform superposition on $y_i=x_0x_i$. A final $Z$ on $x_0$
 changes none of the event masses. In both preparations the expectation
 of $(-1)^{y_1}$ given $x_1=a$ is $1-a$.
 
@@ -137,4 +58,4 @@ flips the result with certainty. Thus the two transcript laws have
 total variation distance $2^{-m}$, although their complete terminal
 laws before feedback agreed. The open amplitude representation
 preserves the distinction. We checked every transcript for
-$m=1,2,3$ by both signed propagation and fair-ticket enumeration.
+$m=1,2,3$ by both signed propagation and enumeration of all random bit strings.

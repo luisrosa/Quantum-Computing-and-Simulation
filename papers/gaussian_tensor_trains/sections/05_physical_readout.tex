@@ -1,4 +1,4 @@
-\section{Physical readout and output sampling}
+\section{Expectations and sampling}
 \label{m5:sec:readout}
 
 We use the train in two ways. To estimate one expectation we can divide
@@ -82,38 +82,14 @@ and at most $2b$ fair bits in expectation.
 
 Suppose a verified polynomially bounded integer $B\ge0$ satisfies
 $2^Bp(y)\in\Z_{\ge0}$ for every measured outcome. Then one uniform $B$-bit
-ticket gives a worst-case polynomial sampler with at most $b+1$ mass queries.
+integer gives a worst-case polynomial sampler with at most $b+1$ mass queries.
 \end{theorem}
-\begin{proof}
-For a prefix $s$, let $m(s)$ be its unnormalized mass. Gaussian sums use
-Proposition~\ref{m5:prop:queries}. Trains use product restrictions in
-Lemma~\ref{m5:lem:train-access}. Compute $m(\varnothing)$ once.
-At a positive prefix, one new query gives
-$q_s=m(s0)/m(s)$. Subtraction gives the other probability. These
-probabilities are exactly comparable field elements of polynomial bit
-length. Recompute masses from the original representation, without
-successive amplitude renormalizations.
-
-To sample a Bernoulli probability $q$, generate the binary expansion of
-uniform $U\in[0,1)$ lazily. After $k$ bits its interval is a known
-$[L_k,R_k)$ of length $2^{-k}$. Choose zero if $R_k\le q$, one if
-$q\le L_k$, and otherwise request another bit. Handle $q=0,1$ without
-randomness. At depth $k$ at most one interval has $q$ in its interior,
-so the required bit count $K$ obeys $\Pr(K>k)\le2^{-k}$ and
-$\mathbb EK\le2$. Field comparison with a $k$-bit rational has
-polynomial cost in $k$ and the field description, so its expectation
-is polynomial too. The event chosen is $U<q$ except on a null set.
-Repeat at each prefix. Only positive-mass children can be chosen.
-
-For the dyadic case, let
-$N_s=2^Bm(s)/m(\varnothing)$, an integer at every prefix. Draw
-$R$ uniformly from $\{0,\ldots,2^B-1\}$. Maintain $0\le R<N_s$.
-If $R<N_{s0}$ choose zero. Otherwise choose one and subtract $N_{s0}$
-from $R$. Every outcome receives exactly its $N_y$ original tickets.
-There are $b$ decisions, no retries, and all integers have at most
-$B+1$ bits. The bound includes the mass queries and assumes the denominator
-condition has been verified. For $b=0$ the output is empty.
-\end{proof}
+At each prefix, we query the mass of its zero child. Subtraction
+gives the mass of the other child. Comparing a uniform binary
+fraction with the conditional probability costs at most two fair
+bits on average. With a common dyadic denominator we use a single
+uniform integer and inverse transform sampling. Appendix~\ref{m5:app:sampling}
+proves the bounds.
 
 The dyadic condition is necessary for bounded exact sampling.
 Pad every early exit of a $B$-bit sampler to exactly $B$ bits. Each output then has probability equal to an
@@ -122,7 +98,7 @@ $v=|0\rangle+2|1\rangle$ has normalized probability $1/5$ at zero.
 Its exact sampler cannot have any finite worst-case fair-bit bound.
 The expected-work distinction is therefore necessary even for rational data.
 
-\begin{corollary}[Literal real-circuit tickets]
+\begin{corollary}[Dyadic output probabilities for real circuits]
 \label{m5:cor:circuit-tickets}
 For an exact basis-input circuit over $H,Z,CZ,CCZ$ with $h$ Hadamards,
 every output marginal has denominator dividing $2^h$. Any exact Gaussian

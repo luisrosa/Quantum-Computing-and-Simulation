@@ -1,4 +1,4 @@
-# Results and attribution for hidden rectangular layouts
+# Recognizing compatible block decompositions of Boolean cubics in dual bases
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Formal scope](../../formal/STATEMENTS.md)
 
@@ -16,7 +16,7 @@ Theorem 3.1 characterizes the layouts when both radicals vanish. Theorem 6.1 pro
 
 1. We compute primitive centroid idempotents over the binary field and the nullity of the integer constraints over the rationals. The first step uses binary-linear squaring, the second keeps actual slot counts.
 2. A derivation identity makes each selected projection preserve every primitive block on the opposite side. Individual primitive projections on opposite sides need not commute.
-3. Once the cubic constraints hold, the mixed second difference between the long and switch spaces is bilinear. Evaluating it on spanning lists excludes precisely the forbidden quadratic couplings.
+3. Once the cubic constraints hold, the mixed second difference between registers $a,h$ and likewise $d,i$ is bilinear. Evaluating it on spanning lists excludes precisely the forbidden quadratic couplings.
 4. The three projection images yield bases whose dual bases give the opposite registers. Widths are free and may be zero, so the connected components of the original constraint graph can be solved independently.
 
 ## Why the reversal terms matter

@@ -8,7 +8,7 @@
 \definecolor{ink}{HTML}{132E45}
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Quadratic compatibility constraints and certified contraction},pdfauthor={L. F. Rosario Freytes},
+\hypersetup{pdftitle={Quadratic constraints and exact sampling from quantum circuit path sums},pdfauthor={L. F. Rosario Freytes},
   pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
@@ -16,11 +16,11 @@
 \setcounter{tocdepth}{1}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Quadratic compatibility}
+\fancyhead[L]{\small\sffamily\color{ink}Quadratic constraints and sampling}
 \fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
-\title{Quadratic compatibility constraints\\and certified contraction}
+\title{Quadratic constraints and exact sampling\\from quantum circuit path sums}
 \author{L. F. Rosario Freytes}
 \date{Research draft, 25 December 2026}
 \makeatletter
@@ -28,7 +28,6 @@
   \thispagestyle{plain}
   \begingroup\raggedright
   {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
-  {\large\itshape Constructive Gaussian representations and exact output laws\par}
   \vspace{.7em}
   {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
   \endgroup\vspace{.4em}}
@@ -53,23 +52,21 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Every edge constraint $x_ix_j=0$ has rank two, yet counting their
-common zeros counts independent sets. We show how the rank of
-\emph{linear combinations} controls an exact alternative.
-In the binary span of the constraint polarizations, let $c$ be
-the least codimension of a subspace of upper rank two. We find
-such a subspace in $2^{c+O(1)}\poly(N)$ work. A single nonzero
-form in it reveals either a common factor or the starting plane
-for a linear extension test.
-
-We turn this subspace into at most $4\cdot2^c$ quadratic signs
-on affine supports, with exact coefficients and equality at every
-retained boundary value. At $c=0$ the feasible set splits into at
-most four disjoint affine cells. For a cubic phase quadratic on each
-hidden fiber, we use the same construction on constant-polarization
-slices to compute the output law, query affine events and sample
-conditionally. We also compute and attain the minimum worst-case
-number of fair bits for sampling the unconditioned endpoint law.
+Every graph edge constraint $x_ix_j=0$ has rank two, yet counting their
+common zeros counts independent sets. We study the span of the
+constraint polarizations over $\F$. In $2^{c+O(1)}\poly(N)$ bit
+operations we find a largest subspace in which every form has
+rank at most two, where $c$ is its codimension. At most
+$4\cdot 2^c$ quadratic phases on affine supports then represent
+the constrained sum simultaneously at every value of the free
+variables. For a cubic phase quadratic in the hidden bits at
+each output, we compute the distribution by partitioning the outputs into $2^s$ affine slices, where $s$ is
+the rank of the linear part of the hidden polarization map. Each
+slice incurs its own subspace search. For a normalized
+distribution we attain the minimum worst-case number of fair bits
+for exact sampling. Conditioning on a positive-probability affine
+event has an expected cost independent of the reciprocal event
+probability.
 \end{abstract}
 
 \input{papers/quadratic_compatibility/sections/01_introduction.tex}

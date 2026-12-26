@@ -10,8 +10,8 @@ For $f:V\to\F$, an affine cancellation involution is
 $\tau(u)=u+Mu+\beta$ such that $\tau^2=\id$ and
 $f(\tau(u))+f(u)=1$ whenever $\tau(u)\ne u$.
 It preserves endpoints if $\pi\circ\tau=\pi$. A move is called
-\emph{productive} when it is not the identity and has a nonempty fixed set;
-for balanced endpoint-preserving moves, nonemptiness will follow from
+\emph{productive} when it is not the identity and has a nonempty fixed set.
+For endpoint-preserving moves on balanced inputs, nonemptiness follows from
 Theorem~\ref{thm:balanced}.
 \end{definition}
 The involution and endpoint conditions are exactly
@@ -25,7 +25,7 @@ of codimension $r>0$ has $r\le D$.
 Thus a productive affine move on a cubic phase has rank at most three.
 \end{theorem}
 \begin{proof}
-At nonfixed points the phase difference is one; at fixed points it is zero.
+The phase difference is one off the fixed set and zero on it.
 Therefore, in the Boolean ring,
 \begin{equation}\label{eq:fixedindicator}
  f\circ\tau+f=1+\mathbf1_S.
@@ -45,10 +45,10 @@ Put $h(u)=Mu+\beta$. Sign reversal is equivalent to the Boolean identities
 \begin{equation}\label{eq:parameteridentities}
  h_i(u)[f(u+h(u))+f(u)+1]=0,\qquad 1\le i\le t.
 \end{equation}
-For fixed $D$, these and \eqref{eq:matrixconditions} give polynomially many
-coefficient equations in the binary entries of $M,\beta$. If this is
-viewed as an affine scheme, also impose the Boolean relations on its
-parameters so that the specified points are binary.
+At fixed $D$, equating coefficients in these identities and
+imposing \eqref{eq:matrixconditions} gives a polynomial system
+over $\F$ in the entries of $M,\beta$. Adjoin $x^2=x$ for each
+parameter $x$ to restrict solutions over extension fields to binary values.
 The sign-reversal part has $O(t^{D+2})$ equations, of parameter degree
 at most $D+1$, in addition to the $O(t^2+nt)$ matrix equations in
 \eqref{eq:matrixconditions}. A supplied move is verifiable in

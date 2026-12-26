@@ -8,9 +8,9 @@ We reduce a history twice with one affine involution. First we restrict to the f
 
 ## Reading route
 
-Sections 1–3 give the model and the quotient. Section 4 characterizes rank one and gives a recognizer for separated rank-three blocks. On general balanced presentations the five-variable example shows how a search for a common-radical direction can miss a valid reduction. Appendix E rules this out on literal histories. Section 5 gives a limit in the other direction. For `Tr(a b³)` in odd field dimension at least five, the output is a point mass but no productive global affine move exists in the displayed coordinates.
+Sections 1–3 give the model and the quotient. Section 4 characterizes rank one, states the factorization and confluence theorem beside two presentations of the same circuit, and gives a recognizer for disjoint rank-three blocks. On general balanced presentations the five-variable example shows how a search for a common-radical direction can miss a valid reduction. Appendix E rules this out on literal histories. Section 5 gives a limit in the other direction. For `Tr(a b³)` in odd field dimension at least five, the output is a point mass but no productive global affine move exists in the displayed coordinates.
 
-Section 6 uses exact prefix masses to sample a normalized cubic history. With hidden dimension `d`, one `t`-bit draw and at most `(rank(A)+1) * 2**d` quadratic Gauss calls suffice, including the normalization check. The appendices cover Gauss sums, field calculations, an exact-counting example, implementation details and the chronological factorization theorem. See the [source](main.tex) and [results and attribution](REVIEW.md).
+Section 6 uses exact prefix masses to sample a normalized cubic history. With hidden dimension `d`, one `t`-bit draw and at most `(rank(A)+1) * 2**d` quadratic Gauss calls suffice, including the normalization check. Section 7 closes with a family of terminal histories whose output is easy to sample. The appendices cover Gauss sums, field calculations, an exact-counting example, implementation details and the chronological factorization theorem. See the [source](main.tex) and [results and attribution](REVIEW.md).
 
 ## Read and reproduce
 

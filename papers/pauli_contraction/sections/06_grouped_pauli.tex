@@ -2,8 +2,7 @@
 \subsection{Common observation spaces}
 Two rotations can use different pairs of affine forms to describe
 the same plane. We put both pairs in a common basis and include
-their offsets before comparing the allowed values. The equality
-in Figure~\ref{wq:fig:plane} then becomes visible.
+their offsets before comparing the allowed values. The three rotations in Figure~\ref{wq:fig:plane} illustrate the gain.
 
 Assume the endpoint fiber of Section~\ref{wq:sec:purified} is nonempty. At a given stage of affine refinement, parametrize it by
 \[
@@ -16,7 +15,7 @@ For each event $j$ define the subspace
 \[
 U_j=\operatorname{span}_{\F}\{\bar\alpha_j,\bar\gamma_j\}\le W^*.
 \]
-Its dimension is at most two. Group all indices with exactly the same subspace $U_j=U$, irrespective of their constant terms or which generators describe that subspace. Choose a basis $(u_1,\ldots,u_k)$ of $U$, where $k=\dim U$, and define the surjective observation $L_U:W\to\F^k$ by $L_U(y)=(u_1(y),\ldots,u_k(y))$. Let $D_U\subseteq\F^k$ be the set of observed values satisfying every admissibility constraint in that group.
+Group all indices with the same row space $U_j=U$. Keep the offsets when computing each allowed set. Choose a basis $(u_1,\ldots,u_k)$ of $U$, where $k=\dim U$, and define the surjective observation $L_U:W\to\F^k$ by $L_U(y)=(u_1(y),\ldots,u_k(y))$. Let $D_U\subseteq\F^k$ be the set of observed values satisfying every admissibility constraint in that group.
 \end{definition}
 There are at most four candidate values for $D_U$. For each one
 we check every event in the group. Intersecting the allowed sets
@@ -26,7 +25,7 @@ affine coordinates. We take the affine hull only after intersection.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=1.45cm,y=1.05cm,ink,font=\small]
-  \foreach \dx/\name in {0/A,2.5/B,5/{A\cap B}} {
+  \foreach \dx/\name in {0/{D_1},2.5/{D_2},5/{D_1\cap D_2}} {
     \begin{scope}[shift={(\dx,0)}]
       \node at (.5,1.55) {$\name$};
       \foreach \x/\y in {0/0,0/1,1/0,1/1}{
@@ -36,22 +35,22 @@ affine coordinates. We take the affine hull only after intersection.
       \node[left=4pt] at (0,1) {$01$};
       \node[right=4pt] at (1,0) {$10$};
       \node[right=4pt] at (1,1) {$11$};
-      \foreach \x/\y in {0/0,1/1}{
+      \foreach \x/\y in {0/0,0/1}{
         \fill[sea] (\x,\y) circle (3.6pt);
       }
     \end{scope}
   }
-  \fill[sea] (0,1) circle (3.6pt);
-  \fill[sea] (3.5,0) circle (3.6pt);
+  \fill[sea] (1,0) circle (3.6pt);
+  \fill[sea] (3.5,1) circle (3.6pt);
 \end{tikzpicture}
-\caption{Filled points are allowed. Each of $A$ and $B$ spans the
-affine plane. Their intersection is already an affine line. Taking
-the two hulls separately loses the equality of the bits.}
+\caption{For the $X,Y,X$ circuit, $D_1$ and $D_2$ show the allowed
+$(u,v)$ at rotations 1 and 2. Each filled triple spans the plane. Intersecting the allowed
+sets before taking the affine hull leaves $00$ and $01$, so $u=0$.}
 \label{wq:fig:plane}
 \end{figure}
 
-\begin{theorem}[Affine constraint propagation with common-support groups]\label{wq:thm:grouped-closure}
-Replace the current affine fiber by the inverse image under all $L_U$ of the affine hulls of their $D_U$, intersected with the current fiber. If a $D_U$ is empty, return an empty fiber. Reparametrize after each proper refinement and repeat. This algorithm terminates in polynomial time, retains every admissible endpoint history, and returns a subset of the single-event affine relaxation of Proposition~\ref{wq:prop:refine}. At a nonempty fixed point every group domain is either the full observation space or exactly three points of a two-dimensional binary plane.
+\begin{theorem}[Affine hulls of grouped constraints]\label{wq:thm:grouped-closure}
+Restrict the current affine fiber by imposing $L_Uy\in\operatorname{aff}(D_U)$ for every group $U$. If a $D_U$ is empty, return an empty fiber. Reparametrize after each proper refinement and repeat. This algorithm terminates in polynomial time, retains every admissible endpoint history, and returns a subset of the single-event affine relaxation of Proposition~\ref{wq:prop:refine}. At a nonempty fixed point every group domain is either the full observation space or exactly three points of a two-dimensional binary plane.
 \end{theorem}
 \begin{proof}
 Each refinement is affine and contains all satisfying histories because it relaxes their exact group constraints. A proper nonempty refinement decreases dimension; computing common row spaces, four-point domain intersections and affine inverse images uses binary Gaussian elimination and polynomial work. At a fixed point, surjectivity of $L_U$ forces $\operatorname{aff}(D_U)=\F^k$ for every group; otherwise its inverse image would be proper. For $k=0,1$ this means the full space, and for $k=2$ it means either three or four points.
@@ -67,14 +66,14 @@ fiber. The indicators still matter because the admissible histories
 need not form an affine set.
 
 \subsection{Cancellation of complementary affine forms}
-Put $\lambda=2^{-1/2}$. The normalization in the history sum is $\lambda^{h(y)}$, where $h(y)=\sum_{j=1}^m\gamma_j(y)$ is an ordinary integer count. Let $h_{\rm const}$ count the constant-one patterns. For each nonzero linear form $\ell\in W^*$ occurring among the pattern linear parts, let $m_{\ell,0}$ count patterns equal to $\ell(y)$, and let $m_{\ell,1}$ count patterns equal to $1+\ell(y)$ over $\F$. Define
+Put $\lambda=2^{-1/2}$. The weight of an admissible path is $\lambda^{h(y)}$, where $h(y)=\sum_{j=1}^m\gamma_j(y)$ is an ordinary integer count. Let $h_{\rm const}$ count the constant-one patterns. For each nonzero linear form $\ell\in W^*$ occurring among the pattern linear parts, let $m_{\ell,0}$ count patterns equal to $\ell(y)$, and let $m_{\ell,1}$ count patterns equal to $1+\ell(y)$ over $\F$. Define
 \[
 h_0=h_{\rm const}+\sum_{\ell}\min(m_{\ell,0},m_{\ell,1}),\qquad
 a_\ell=|m_{\ell,0}-m_{\ell,1}|.
 \]
 Let $\mathcal L=\{\ell:a_\ell>0\}$ be the set of unbalanced nonzero linear forms. For $\ell\in\mathcal L$ define $\epsilon_\ell=0$ if $m_{\ell,0}>m_{\ell,1}$ and $1$ otherwise, and write $\widetilde\ell(y)=\ell(y)+\epsilon_\ell\in\F$, interpreted as the integer zero or one in an exponent.
 
-\begin{proposition}[Exact cancellation of complementary affine form counts]\label{wq:prop:balanced-counts}
+\begin{proposition}[Pairing complementary split indicators]\label{wq:prop:balanced-counts}
 For every $y\in W$,
 \[
 h(y)=h_0+\sum_{\ell\in\mathcal L}a_\ell\widetilde\ell(y).
@@ -82,7 +81,7 @@ h(y)=h_0+\sum_{\ell\in\mathcal L}a_\ell\widetilde\ell(y).
 Let $L_{\rm unbal}=\operatorname{span}_{\F}\mathcal L\le W^*$. The translations preserving $h(y)$ for all $y$ are exactly $L_{\rm unbal}^\perp$. In particular the normalization is constant on the whole fiber iff $\mathcal L$ is empty. This criterion is independent of the chosen affine coordinates.
 \end{proposition}
 \begin{proof}
-Every complementary pair of patterns contributes exactly one to the count, independent of $y$. After removing such pairs the remaining repeated patterns give the displayed formula. As an ordinary real function, each $\widetilde\ell(y)$ equals $(1-(-1)^{\epsilon_\ell}(-1)^{\ell(y)})/2$. Distinct nonzero characters are linearly independent by orthogonality, and each coefficient of a character with $\ell\in\mathcal L$ is nonzero. Translation by $v$ multiplies its coefficient by $(-1)^{\ell(v)}$. It preserves the function exactly when all those factors equal one. An affine reparametrization transports the forms by an invertible dual map and may exchange the two counts of a complementary pair; their balance and the translation annihilator are unchanged.
+Each complementary pair contributes one. Counting the remaining copies gives the displayed formula. As an ordinary real function, each $\widetilde\ell(y)$ equals $(1-(-1)^{\epsilon_\ell}(-1)^{\ell(y)})/2$. Distinct nonzero characters are linearly independent by orthogonality, and each coefficient of a character with $\ell\in\mathcal L$ is nonzero. Translation by $v$ multiplies its coefficient by $(-1)^{\ell(v)}$. It preserves the function exactly when all those factors equal one. An affine reparametrization transports the forms by an invertible dual map and may exchange the two counts of a complementary pair; their balance and the translation annihilator are unchanged.
 \end{proof}
 A complementary pair makes this distinction easy to see. Both bits
 can flip and their sum still contributes one to $h(y)$. Reproducing
@@ -98,23 +97,24 @@ The reduction is exact even when $\mathcal U$ is nonempty. All factors apart fro
 
 \subsection{Exact summation by conditioning}
 \begin{definition}[Conditioning subspace]\label{wq:src:11_primal_contraction:L335}
-Call a subspace $S\le W^*$ resolving for \eqref{wq:eq:grouped-sum} when
+A subspace $S\le W^*$ is a conditioning subspace for \eqref{wq:eq:grouped-sum} when
 \[
 L_{\rm unbal}\subseteq S,\qquad
 S\cap U\ne\{0\}\quad(U\in\mathcal U).
 \]
-Its dimension $k_S=\dim S$ is the conditioning dimension of that particular choice. It is a linear hitting condition on planes, not a set of individual pattern coordinates.
+Write $k_S=\dim S$. Conditioning fixes the values of a basis of $S$.
 \end{definition}
 
 \begin{theorem}[Exact summation on affine slices]\label{wq:thm:resolving}
-Given a conditioning subspace $S$, the expectation is exactly computable in $2^{k_S}\poly(n,m,L)$ deterministic bit work. A conditioning subspace with dimension at most the refined pattern rank $q_*$ of Proposition~\ref{wq:prop:refine} is constructible in polynomial time. If the normalization is balanced and no non-affine constraint group remains, no pattern enumeration is needed: one quadratic Gauss sum suffices.
+Given a conditioning subspace $S$, the expectation is exactly computable in $2^{k_S}\poly(n,m,L)$ deterministic bit work. A conditioning subspace with dimension at most the refined pattern rank $q_*$ of Proposition~\ref{wq:prop:refine} is constructible in polynomial time. If $\mathcal L=\mathcal U=\varnothing$, one quadratic Gauss sum suffices.
 \end{theorem}
 \begin{proof}
-Fix the evaluation of a basis of $S$, creating $2^{k_S}$ disjoint affine slices of $W$. On a slice every unbalanced pattern factor is constant, so the total normalization is constant. For each remaining plane $U$, a nonzero form in $S\cap U$ is fixed. Its observation image therefore lies in an affine line or a point. Intersecting that image with the three-point allowed domain is an affine set or empty, since every nonempty subset of a binary affine line is affine. Pulling these restrictions back and intersecting all of them yields an exact affine set of admissible histories in the slice. The remaining phase sum is evaluated by Appendix~\ref{pc:app:gauss}; multiplying by its normalization and adding gives the result. Exact ring arithmetic has the same polynomial bit bounds as Proposition~\ref{wq:thm:comm-rank}.
+Fix the evaluation of a basis of $S$, creating $2^{k_S}$ disjoint affine slices of $W$. On a slice every unbalanced pattern factor is constant, so the total normalization is constant. For each remaining plane $U$, a nonzero form in $S\cap U$ is fixed. Its observation image therefore lies in an affine line or a point. Intersecting that image with the three-point allowed domain is an affine set or empty, since every nonempty subset of a binary affine line is affine. Pulling these restrictions back and intersecting all of them yields an exact affine set of admissible histories in the slice. Apply Appendix~\ref{pc:app:gauss} on each slice and sum the weighted results. Exact ring arithmetic has the same polynomial bit bounds as Proposition~\ref{wq:thm:comm-rank}.
 
-For construction, initialize $S=L_{\rm unbal}$. For any remaining plane that misses $S$, adjoin the nonzero linear part of a pattern in that group. Such a linear part exists: if all patterns were constant, their individual constraint supports would have dimension at most one and could not define this group. The step resolves at least that plane. The final subspace is contained in the row span of the restricted commutation map. The fixed point of grouped constraint propagation is contained in the single-event fixed point by Theorem~\ref{wq:thm:grouped-closure}, so its anticommutation rank is at most $q_*$. The resulting $k_S$ is at most $q_*$. For the last assertion take $S=0$.
+For construction, initialize $S=L_{\rm unbal}$. For any remaining plane that misses $S$, adjoin the nonzero linear part of a pattern in that group. Every plane is spanned by the linear parts of a branch bit and a nonconstant split indicator. The step resolves at least that plane. The final subspace is contained in the row span of the restricted commutation map. The fixed point of grouped constraint propagation is contained in the single-event fixed point by Theorem~\ref{wq:thm:grouped-closure}, so its anticommutation rank is at most $q_*$. The resulting $k_S$ is at most $q_*$. For the last assertion take $S=0$.
 \end{proof}
-Optimization over other choices of the hitting forms can reduce the width further. The stated bound needs no optimal search. The relevant geometry consists of one-dimensional weight directions and two-dimensional obstruction spaces, not all of the original commutation coordinates.
+A different choice of forms can reduce $k_S$ further. We only need
+an upper bound, so the construction need not minimize $k_S$.
 
 \subsection{Additive approximation of Pauli expectations}
 Fixing a basis of $S$ costs one quadratic sum per assignment.
@@ -128,12 +128,12 @@ following integer the \emph{deficit}
 \[
 e=\max\{0,d-\lfloor h_0/2\rfloor\}.
 \]
-Thus $2^d\lambda^{h_0}\le 2^e$. We refer to $h_0\ge2d$ as the normalized regime, equivalently $e=0$.
+Thus $2^d\lambda^{h_0}\le 2^e$. We call the case $e=0$, equivalently $h_0\ge2d$, the normalized regime.
 
-A one-dimensional factor subspace is $\operatorname{span}(\ell)$ for some $\ell\in\mathcal L$, with its weight factor from \eqref{wq:eq:grouped-sum}. A two-dimensional factor subspace is $U\in\mathcal U$, with its indicator. A \emph{packing} is a selected family of such factor subspaces whose sum in $W^*$ is direct. Repeated or overlapping subspaces cannot both be selected unless the direct-sum condition holds. Write $S$ for their sum, $t_S=\dim S$, and $\mathcal P_1,\mathcal P_2$ for the selected weight forms and constraint planes respectively.
+A one-dimensional factor subspace is $\operatorname{span}(\ell)$ for some $\ell\in\mathcal L$, with its weight factor from \eqref{wq:eq:grouped-sum}. A two-dimensional factor subspace is $U\in\mathcal U$, with its indicator. A \emph{packing} is a selected family of such factor subspaces whose sum in $W^*$ is direct. Write $S$ for their sum, $t_S=\dim S$, and $\mathcal P_1,\mathcal P_2$ for the selected weight forms and constraint planes respectively.
 
 \begin{lemma}[Independent-factor bound]\label{wq:lem:packing-envelope}
-Every packing yields the rigorous estimate
+Every packing gives
 \[
 |E|\le 2^{d-h_0/2}
 \prod_{\ell\in\mathcal P_1}\frac{1+\lambda^{a_\ell}}{2}
@@ -142,10 +142,15 @@ Every packing yields the rigorous estimate
 \]
 \end{lemma}
 \begin{proof}
-Apply the triangle inequality to \eqref{wq:eq:grouped-sum}; the phase has modulus one. Discarding every unselected factor only increases the nonnegative bound, since all are at most one. Under a uniform $y\in W$, the observations on the chosen subspaces are jointly uniform on the product of their observation spaces: the direct-sum condition is exactly independence of the union of their bases as linear forms on $W$, hence surjectivity of the joint linear observation. Their factors therefore have independent averages. A weight direction contributes $(1+\lambda^{a_\ell})/2$, independent of its offset; a three-point domain contributes $3/4$. The prefactor restores the number of histories. Finally $(1+\lambda^{a_\ell})/2\le(1+1/\sqrt2)/2<7/8$ for $a_\ell\ge1$, and $3/4<(7/8)^2$. Since $t_S=|\mathcal P_1|+2|\mathcal P_2|$, the rational bound follows.
+Apply the triangle inequality to \eqref{wq:eq:grouped-sum}. Discarding every unselected factor only increases the nonnegative bound, since all are at most one. Concatenating the selected bases gives linearly independent forms. Hence the joint map is surjective, so uniform $y$ gives independent uniform observations. A weight direction contributes $(1+\lambda^{a_\ell})/2$, independent of its offset. A three-point domain contributes $3/4$. The prefactor restores the number of histories. Finally $(1+\lambda^{a_\ell})/2\le(1+1/\sqrt2)/2<7/8$ for $a_\ell\ge1$, and $3/4<(7/8)^2$. Since $t_S=|\mathcal P_1|+2|\mathcal P_2|$, the rational bound follows.
 \end{proof}
 
-For the weight factors alone, one may sharpen the envelope by taking a maximum-weight independent set of forms. In the binary vector matroid on the unbalanced forms, the weight of $\ell$ is $-\log((1+\lambda^{a_\ell})/2)$, a positive strictly increasing function of $a_\ell$. The ordinary matroid greedy algorithm therefore finds the independent weight-only packing with smallest such product, by sorting the integer multiplicities in decreasing order and adding each rank-increasing form. No approximate logarithms are necessary. The mixed one-/two-dimensional packing below does not require optimality of the packing.
+For the weights alone the tightest product bound follows from the
+matroid greedy algorithm. Sort the forms by decreasing multiplicity
+$a_\ell$ and keep each one that increases the rank. Indeed, the
+corresponding weights $-\log((1+\lambda^{a_\ell})/2)$ in the vector
+matroid increase strictly with $a_\ell$. With planes present, any
+maximal selection suffices for the following lemma.
 
 \begin{lemma}[Conditioning on a maximal direct-sum packing]\label{wq:lem:pack-resolve}
 If a packing is inclusion-maximal among the factor subspaces, its sum $S$ is a conditioning subspace in the sense of Theorem~\ref{wq:thm:resolving}.
@@ -154,33 +159,39 @@ If a packing is inclusion-maximal among the factor subspaces, its sum $S$ is a c
 If an unbalanced form $\ell$ does not lie in $S$, its one-dimensional space intersects $S$ trivially and can be added to the packing. Maximality rules this out, so $L_{\rm unbal}\subseteq S$. If a remaining plane $U$ has $S\cap U=\{0\}$, it too can be added. Thus every such plane meets $S$ nontrivially. These are precisely the conditioning conditions.
 \end{proof}
 
-\begin{theorem}[Pauli packing approximation]\label{wq:thm:packing-approx}
-Given a circuit in the explicit Clifford+$T$ representation of Section~\ref{wq:sec:purified}, a designated Pauli expectation $E$, and an integer accuracy parameter $p\ge1$, there is a uniform deterministic algorithm returning a scalar $\widetilde E$ with
+\begin{theorem}[A magnitude certificate or an exact expectation]\label{wq:thm:packing-approx}
+Given the circuit, input and observable of
+Section~\ref{wq:sec:purified} and an integer $p\ge1$, we can
+deterministically certify $|E|\le2^{-p}$ and return zero, or compute
+$E$ exactly, in
 \[
-|E-\widetilde E|\le2^{-p}
+\boxed{2^{O(e+p)}\poly(n,m,L,p)\text{ bit operations}.}
 \]
-in bit time
-\[
-\boxed{2^{O(e+p)}\poly(n,m,L,p).}
-\]
-The deficit $e$ is computed after grouped affine constraint propagation; if that closure is empty the answer is zero. The algorithm either returns zero with a rigorous magnitude certificate or returns the exact expectation. It requires neither a small global anticommutation rank nor a factorization into independent connected components.
+Here $e$ is the deficit after grouped constraint propagation.
+If the affine system becomes inconsistent, we return exact zero.
+Either outcome gives additive error at most $2^{-p}$.
 \end{theorem}
 \begin{proof}
-Construct the fixed point of grouped constraint propagation, its phase and its factor subspaces, all in polynomial time. Starting with $S=0$, scan the factor subspaces in any fixed order. Add a subspace when it intersects the sum of the previously selected subspaces trivially; binary rank tests decide this. After every addition test the exact rational inequality
+Construct the fixed point of grouped constraint propagation, its phase and its factor subspaces, all in polynomial time. Starting with $S=0$, scan the factor subspaces in any fixed order. Add a subspace when it intersects the sum of the previously selected subspaces trivially. Binary rank tests decide this. After every addition test the exact rational inequality
 \[
 2^{e+p}7^{t_S}\le8^{t_S}.
 \]
-If it holds, Lemma~\ref{wq:lem:packing-envelope} certifies $|E|\le2^{-p}$, and returning zero is valid. If the scan finishes without this certificate, the packing is maximal: a subspace rejected at an earlier step had a nonzero intersection with the then-current sum, hence still has a nonzero intersection with the final sum. Lemma~\ref{wq:lem:pack-resolve} makes the final $S$ resolving. Theorem~\ref{wq:thm:resolving} evaluates $E$ exactly in $2^{t_S}\poly(n,m,L)$ work.
+If it holds, Lemma~\ref{wq:lem:packing-envelope} certifies $|E|\le2^{-p}$, and returning zero is valid. If the scan finishes without this certificate, the packing is maximal. A subspace rejected at an earlier step had a nonzero intersection with the then-current sum, hence still has a nonzero intersection with the final sum. Lemma~\ref{wq:lem:pack-resolve} makes the final $S$ a conditioning subspace. Theorem~\ref{wq:thm:resolving} evaluates $E$ exactly in $2^{t_S}\poly(n,m,L)$ work.
 
-If no early certificate occurs, $t_S<(e+p)/\log_2(8/7)$ (also true for an empty packing). A successful early certificate is found in polynomial work by integer arithmetic on integers of $O(e+p+t_S)$ bits. In the exact branch the preceding bound gives the required exponential parameter. Every operation is deterministic and the returned algebraic result is exact in that branch. If desired, approximate that result by rational arithmetic with a further error budget, for example by using accuracy parameter $p+1$ throughout.
+The test uses integers of $O(e+p+t_S)$ bits. If it never succeeds,
+then $t_S<(e+p)/\log_2(8/7)$ and the exact enumeration fits the
+claimed bound. For rational output, run the algorithm with $p+1$
+and round the exact value to error at most $2^{-(p+1)}$.
 \end{proof}
 
 \begin{corollary}[Polynomial-time approximation under a logarithmic absolute-sum bound]\label{wq:cor:normalized-decision}
-For any fixed $c$, uniform circuit families whose grouped deficit satisfies $e\le c\log_2(n+m+L+2)$ admit deterministic polynomial-time evaluation of a Pauli expectation to constant additive accuracy. In the normalized regime the algorithm is polynomial in the circuit size and the inverse requested additive accuracy. For a single-bit bounded-error decision circuit, take target $Z$ on the output, so the acceptance probability is $(1-E)/2$. On the promise $|E|\ge1/3$, the algorithm with $p=2$ returns the exact expectation in polynomial time in the low-deficit regime: the zero-certificate branch cannot occur on a promised input.
+For any fixed $c$, uniform circuit families whose grouped deficit satisfies $e\le c\log_2(n+m+L+2)$ admit deterministic polynomial-time evaluation of a Pauli expectation to constant additive accuracy. In the normalized regime the algorithm is polynomial in the circuit size and the inverse requested additive accuracy. For a single-bit bounded-error decision circuit, take target $Z$ on the output, so the acceptance probability is $(1-E)/2$. On the promise $|E|\ge1/3$, the algorithm with $p=2$ returns the exact expectation in polynomial time under the stated logarithmic bound on $e$.
 \end{corollary}
 \begin{proof}
 Substitute the bounds on $e$ and $p$ into Theorem~\ref{wq:thm:packing-approx}. If $|E|\ge1/3$, a bound proving $|E|\le1/4$ is impossible. The remaining exact branch gives the sign of $E$ and hence the decision.
 \end{proof}
-The same packing has two uses. A large packing bounds the entire
-expectation. A small maximal packing tells us which coordinates to
-condition on for exact evaluation.
+In the three-rotation example, $u=0$ leaves the single weight
+$\lambda^v$ and common factor $\lambda^2$. Its one direction
+forms a maximal selection. At $p=2$ we therefore sum both values
+of $v$ exactly. We next ask what changes when we expand the
+same factors in Fourier characters.

@@ -1,4 +1,4 @@
-\section{Exact rank discovery and reversible format changes}
+\section{Exact conversion by cross interpolation}
 \label{m5:sec:exact}
 
 For a rank-one matrix a single nonzero entry gives
@@ -10,7 +10,7 @@ replaces this entry by an invertible submatrix. We construct it one
 pivot at a time. The essential step is to search the residual on a
 supplied cut at a cost polynomial in the input list and the rank cap.
 
-\begin{theorem}[Exact rank factorization with a rejection minor]
+\begin{theorem}[Rank factorization or a nonsingular minor]
 \label{m5:thm:rank}
 Let $V(a,b)$ be a $J$-atom Gaussian sum on a supplied bipartition. Given
 an integer $R\ge0$, construct an exact rank factorization if $\rank V\le R$,
@@ -30,9 +30,9 @@ of a column and row live on disjoint variable groups, so $W$ has at most
 $J+s^2J^2$ atoms. Compute $\|W\|_F^2$. If it is zero, the displayed
 factorization is exact, and its invertible minor proves rank exactly $s$.
 
-If the residual is nonzero, prefix-mass descent on the combined $(a,b)$
-address finds $W(a,b)\ne0$ without enumerating addresses. The Schur
-determinant identity gives
+If $W\ne0$, successively fix the bits of $(a,b)$ while keeping
+the residual mass positive. This finds $W(a,b)\ne0$.
+The Schur complement formula, with the new row and column appended, gives
 \[
  \det V[I\cup\{a\},K\cup\{b\}]=\det M\,W(a,b)\ne0.
 \]
@@ -76,12 +76,12 @@ entry uses original point values and inverses of size at most $R$,
 so its bit length is polynomial.
 \end{proof}
 
-\begin{lemma}[Queries and exact recanonicalization for trains]
+\begin{lemma}[Tensor train queries and exact recompression]
 \label{m5:lem:train-access}
 An explicit real tensor train of bond $D$ supports exact point, prefix-mass,
 and product-operator quadratic queries in polynomial bit work. Under an
 exact rank cap it supports the same original-minor rank discovery and
-skeleton recanonicalization as above, with polynomial temporary bonds.
+cross interpolation as above, with polynomial temporary bonds.
 The output core heights are bounded by the actual amplitude heights and
 the rank cap, independently of the input gauge. The input bit lengths
 still count toward the query cost.
@@ -159,11 +159,12 @@ violation has positive mass, prefix descent with that one condition
 finds a new point and enlarges the span. At most $n$ enlargements and
 polynomially many queries recover its exact affine hull.
 
-As in Theorem~\ref{m5:thm:recognition}, the values at $a$, $a+b_i$,
-and $a+b_i+b_j$ either reject Gaussianity or determine the unique
-candidate phase
+Write $b_i$ for the columns of $B$. As in
+Theorem~\ref{m5:thm:recognition}, divide the values at $a+b_i$ and
+$a+b_i+b_j$ by $\kappa=v(a)$. These ratios either rule out a single
+atom or determine the unique candidate phase
 $q(t)=\sum_i f_it_i+\sum_{i<j}m_{ij}t_it_j$ on the hull.
-Take $m$ symmetric with zero diagonal. Solve
+Here $m_{ij}=f_{ij}+f_i+f_j$ for $i<j$. Take $m$ symmetric with zero diagonal. Solve
 $\ell_i\cdot b_j=m_{ij}$, and define
 \[
  S_j=(-1)^{d_j\cdot a}Z^{d_j},\qquad
@@ -193,7 +194,7 @@ When a proposed Gaussian is already available, the same generators give
 a fidelity certificate. We record the pure-state specialization of
 Kalev, Kyrillidis and Linke \cite[Proposition~1]{m5:kalev}.
 
-\begin{corollary}[A supplied approximate-Gaussian certificate]
+\begin{corollary}[Fidelity bound for a proposed stabilizer state]
 \label{m5:cor:approx-gaussian}
 If $g$ is a normalized Gaussian with the $n$ independent commuting
 generators above, then every unit vector $v$ obeys

@@ -11,18 +11,20 @@ allowed line the second phase is always $-1$, so the contributions are
 \]
 Estimating the copies independently to accuracy $\delta$ gives
 the bound $(2^{b+1}-1)\delta$. Merging them first gives $\delta$.
-The sign comes from the constraint, and ignoring that sign would
-give the wrong answer. Example~\ref{wq:ex:frontier-cancellation}
-computes the precision change at this cut.
+In particular, at $b=64$ and target error $2^{-10}$, two transitions
+reduce the sufficient precision from 75 bits to 10. Both calculations
+return $1/2$ exactly. To compare their costs we must also count the
+transitions, the surviving sums and the work per arithmetic operation
+(Section~\ref{wq:sec:examples}).
 
 \paragraph{Precision after cancellation.}
 Take rational tables on disjoint blocks and a Boolean quadratic sign.
-Fix a block order and sum the first $t$ blocks exactly. Let $a_s$ be
+Fix a block order and sum the first $t$ blocks exactly. Let $a_\tau$ be
 the coefficients after merging proportional rows, $m_j$ the sums of
 the absolute entries of the remaining tables and $\kappa$ the
 scalar multiplying the sum. Then
 \[
- |Z|\le B_t=|\kappa|\left(\sum_s|a_s|\right)\prod_{j>t}m_j,
+ |Z|\le B_t=|\kappa|\left(\sum_\tau|a_\tau|\right)\prod_{j>t}m_j,
  \qquad B_{t+1}\le B_t.
 \]
 If $B_t\le\varepsilon$, we can return zero. Otherwise, if the
@@ -32,23 +34,28 @@ its mass. It suffices to ask each remaining sum for $p_t$ bits,
  p_t=\left\lceil\log_2(B_t/\varepsilon)\right\rceil,\qquad
  B_t 2^{-p_t}\le\varepsilon.
 \]
-The syndrome
-stays in the sum as a constraint. Conditioning the tables on it
-could destroy their independence.
+We keep the remaining affine equations inside each sum.
+Conditioning the product distribution on these equations could
+destroy independence.
 
-A small $B_t$ helps only if we can afford to get to cut $t$.
-Theorem~\ref{wq:thm:prefix-suffix} counts the transitions up to that
-cut and the approximation calls for all the rows that survive.
+Theorem~\ref{wq:thm:prefix-suffix} bounds the total cost at a given cut.
+Section~\ref{trellis:sec:input} identifies proportional rows and
+Section~\ref{wq:sec:hybrid-frontier} turns their signed sums into the
+precision bound. Sections~\ref{wq:sec:product-model}--\ref{wq:sec:completion}
+supply the cost of evaluating one row. Trying several cuts incurs the
+cost of all attempts.
 
 \paragraph{The number of distinct rows.}
-Two prefixes with the same syndrome give proportional phase rows
+Two prefixes that leave the same right-hand side (syndrome) give
+proportional phase rows
 exactly when their linear phases agree on the kernel of the future
 constraints. For constraint matrices $D_P,D_F$, kernel bases
-$N_P,N_F$ and cross matrix $C$, the cut width is
+$N_P,N_F$ and cross matrix $C$, the number of classes of compatible
+unweighted rows is $2^w$ for a consistent system, where
 \[
  w=\rank D_P+\rank D_F-\rank D+\rank(N_P^\top C N_F).
 \]
-For consistent equations, nonzero scalar and nonzero table entries,
+With a nonzero scalar and nonzero table entries,
 the unfolding of the complete coefficient tensor has rank $2^w$.
 A particular scalar can cost much less. In
 Proposition~\ref{trellis:prop:layout-hardness} the scalar is always
@@ -59,9 +66,10 @@ The phase and the affine equations can still couple the blocks.
 We look for a nonsingular minor of the polarization whose row and
 column coordinates all come from different blocks. If the minor
 is large, the sum is small under the spread hypotheses below.
-If the search stops early, the failed pivot tests give the entries
-of a low-rank completion. We can then sum exactly by keeping track
-of the phase and constraint syndromes together.
+If no admissible pivot extends a minor of size $r$, the failed
+Schur complement tests give a symmetric completion of rank at
+most $2r$ on the unused blocks. We then sum exactly by tracking
+the phase and constraint syndromes together.
 
 This part also works for quadratic phases modulo four. For blocks
 of dimension at most $k$, absolute coefficient mass at most $2^e$,
@@ -74,7 +82,9 @@ With a lower bound $\eta$ only on the probability of each value
 of every nonzero parity, the exponent becomes $O(k^2(e+p+1)/\eta^2)$.
 
 \paragraph{Overlapping observations.}
-We look for a collection of independent observation spaces. If
+Section~\ref{wq:sec:general-packing} replaces the independent blocks
+by linear observations that may share input bits. We choose a family
+of observation row spaces whose sum is direct. If
 enough of the corresponding factors attenuate the sum, we can
 discard the branch. Otherwise conditioning on a maximal collection
 reduces the remaining observation ranks. For ranks at most $k$ and
@@ -87,20 +97,6 @@ Sections~\ref{wq:sec:product-model} and~\ref{wq:sec:general-packing}
 give the two definitions of $e$ and the hypotheses on $\eta$.
 For fixed local parameters, logarithmic $e$ and constant accuracy,
 both bounds are polynomial.
-
-\paragraph{Reading order.}
-For the switch in the opening example, read
-Section~\ref{trellis:sec:input} for the exact rows and
-Section~\ref{wq:sec:hybrid-frontier} for the error bound.
-The only approximation result needed there is
-Theorem~\ref{wq:thm:product-approx}. Its proof occupies
-Sections~\ref{wq:sec:product-model} and~\ref{wq:sec:completion}.
-We give the bound for a specified cut. If we try several cuts,
-we have to count the unsuccessful attempts too.
-Section~\ref{wq:sec:examples} compares a dense phase with a matching.
-Appendix~\ref{trellis:sec:structure} explains why a minimal
-representation of the whole tensor can still be unnecessarily
-large for one scalar.
 
 \paragraph{Relation to earlier work.}
 Quadratic phase arithmetic and signed weight enumerators are
@@ -131,3 +127,10 @@ adding terms before taking absolute values. The additional step
 in Theorem~\ref{wq:thm:prefix-suffix} is a deterministic bound for
 the resulting constrained sums, including the cost of reaching
 the cut.
+
+\paragraph{Shared estimates.}
+The Pauli expectation analysis in this collection uses the same
+full-support bounds (Sections~\ref{wq:sec:product-model}--\ref{wq:sec:completion})
+for its Fourier expansion. Here we use them to control total error
+and work after exact prefix summation. The two papers
+also use the same direct-sum argument for overlapping factors.

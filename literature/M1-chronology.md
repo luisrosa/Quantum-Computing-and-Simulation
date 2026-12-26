@@ -4,7 +4,7 @@
 
 Review dated 25 December 2026. The main question is about **the same surviving histories**. If an endpoint-preserving affine involution cancels all nonfixed histories in pairs, can ordinary rank-one Hadamard eliminations produce exactly its fixed-set quotient, including the phase and endpoint?
 
-**Finding.** The strongest claim relative to the sources below is the factorization criterion and its inheritance. The ingredients include known summation identities and a close precedent for the rank-one joining argument. I found no theorem in these sources factoring arbitrary productive affine involutions on literal real-gate histories into rank-one steps. This is a comparison with a bounded literature search. It leaves publication priority open.
+**Finding.** Among the sources reviewed, we found no theorem factoring every productive affine cancellation on a history with one bit per Hadamard into rank-one steps that preserve the same quotient. The summation identities and the rank-one joining argument have close precedents. The distinction is the simultaneous mixed-difference condition, its inheritance by quotients and the factorization it implies.
 
 ## Statement tested against prior work
 

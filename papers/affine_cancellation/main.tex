@@ -28,7 +28,6 @@
   \thispagestyle{plain}
   \begingroup\raggedright
   {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
-  {\large\itshape Rank bounds, explicit obstructions, and certified reduction\par}
   \vspace{.7em}
   {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
   \endgroup\vspace{.4em}}
@@ -55,35 +54,23 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Canceling opposite signs in a quantum path sum leaves a second
-problem. The surviving paths must carry the normalization of a
-smaller sum. We prove that a supplied affine sign-reversing
-involution preserving endpoints solves both problems when the
-signs are orthogonal under nonzero endpoint-preserving translations.
-If the displacement has rank $r$, restriction to the fixed set
-removes $r$ history bits and grouping equal signs removes another
-$r$. The quotient preserves every normalized amplitude and inherits
-translation orthogonality without increasing the phase degree.
+Canceling opposite signs in a quantum path sum leaves a normalization
+problem. We show how to preserve every endpoint amplitude. Assume that
+the signs are orthogonal under nonzero translations in the endpoint
+kernel. An endpoint-preserving affine involution that reverses signs
+off its fixed set then removes twice its displacement rank in history
+bits. Restriction to the fixed set accounts for half the reduction,
+and identifying equal signs within each displacement coset accounts
+for the rest. The quotient inherits translation orthogonality.
 
-The rank is bounded by the degree. For cubics we characterize
-rank one by a linear system and exhibit rank-two and rank-three
-moves with no possible rank-one first step on balanced inputs.
-For literal $H,Z,CZ,CCZ$ histories a stronger mixed-difference
-condition holds. Every affine move then factors into rank-one
-moves, and all maximal sequences give affinely isomorphic
-terminal histories. We give a polynomial test for this condition.
-Contracting a reversible block can destroy it.
-
-The phase $\Tr(ab^3)$ over a binary field of odd
-dimension $m\ge5$ has a point mass at $b=0$ and admits no productive
-affine move. Complete polynomial cancellation fixing exactly that
-fiber requires and attains degree $m-2$.
-
-At fixed degree we verify a proposed move and construct its
-quotient in polynomial time. We also recognize separated copies
-of a rank-three block. With $d$ hidden bits left in a cubic
-presentation, exact parity evaluation and exact sampling each
-take $2^d$ times polynomial work.
+For basis inputs to circuits over $H,Z,CZ,CCZ$, record one bit per
+Hadamard. Every productive affine cancellation then factors into
+rank-one steps with the same quotient up to affine isomorphism.
+All maximal sequences from a given presentation yield the same
+terminal class, which we compute in polynomial time. Contracting
+a reversible block first can leave a rank-three cancellation with
+no rank-one first step. Even a unique terminal class can retain
+arbitrarily many hidden bits.
 \end{abstract}
 
 
@@ -115,7 +102,7 @@ Journal of Physics A: Mathematical and Theoretical
 
 \bibitem{amy-hh}
 M. Amy, \emph{Towards large-scale functional verification of universal
-quantum circuits}, 2018.
+quantum circuits}, preprint (2018).
 \href{https://arxiv.org/abs/1805.06908}{arXiv:1805.06908}.
 
 \bibitem{carlet}
@@ -136,6 +123,11 @@ Quantum \textbf{9}, 1926 (2025).
 M. Amy, \emph{Complete equational theories for the sum-over-paths
 with unbalanced amplitudes}, EPTCS \textbf{384}, 127--141 (2023).
 \href{https://doi.org/10.4204/EPTCS.384.8}{doi:10.4204/EPTCS.384.8}.
+
+\bibitem{newman}
+M.~H.~A. Newman, \emph{On theories with a combinatorial definition
+of “equivalence”}, Annals of Mathematics \textbf{43}(2), 223--243 (1942).
+\href{https://doi.org/10.2307/1968867}{doi:10.2307/1968867}.
 
 \bibitem{vilmart}
 R. Vilmart, \emph{Rewriting and completeness of sum-over-paths

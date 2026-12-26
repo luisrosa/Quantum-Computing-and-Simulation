@@ -8,7 +8,7 @@
 \definecolor{ink}{HTML}{132E45}
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Relative Clifford contractions and certified reconstruction of circuit expectations},pdfauthor={L. F. Rosario Freytes},
+\hypersetup{pdftitle={Reconstructing quantum circuit expectations from values and derivatives},pdfauthor={L. F. Rosario Freytes},
   pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
@@ -16,11 +16,11 @@
 \setcounter{tocdepth}{1}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Clifford reconstruction}
+\fancyhead[L]{\small\sffamily\color{ink}Reconstructing circuit expectations}
 \fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
-\title{Relative Clifford contractions and certified\\reconstruction of circuit expectations}
+\title{Reconstructing quantum circuit expectations\\from values and derivatives}
 \author{L. F. Rosario Freytes}
 \date{Research draft, 25 December 2026}
 \makeatletter
@@ -53,72 +53,83 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We bound the work of recovering one circuit expectation from
-values and derivatives that we compute from the gates. At
-each point we propagate the observable backwards. Conjugation
-by a current Clifford operator can exchange commuting Pauli
-axes, so rotations with equal angles can cancel in pairs.
-For a circuit with $m$ affine-angle rotations we cap the number
-of residual non-Clifford expansions at $K$ per branch. Computing
-derivatives through order $r$ at $M$ attempted grid points costs
-$M2^{K+1}\binom{2m+r}{r}$ times polynomial bit work, including
-failed attempts.
-
-A failed branch removes the entire point. We give a sufficient
-condition for stable reconstruction from the surviving data.
-At Fourier degree $D\ge1$, we can also use any $2D+1$ distinct
-successful grid values if the evaluator supplies
-$O(D\log M+\log(D/\varepsilon))$ accuracy bits for target
-error $\varepsilon$. We certify the reconstruction by checking
-the computed weights on each Fourier mode.
+Two four-qubit circuits have opposite target expectations yet agree at
+every angle where our evaluator needs no non-Clifford expansion.
+Their first derivatives distinguish them. We study the cost of obtaining
+and using such data for a supplied family of Pauli rotations with angles
+that depend affinely on a parameter with integer slopes. For $m$ rotations, a cap
+of $K$ residual non-Clifford expansions per branch, and $M$ grid points,
+evaluation through derivative order $r$ costs at most
+$M2^{K+1}\binom{2m+r}{r}$ times polynomial bit work. A failed branch
+erases its entire grid point, and the bound includes failed attempts.
+We give a sufficient condition for stable trigonometric Hermite
+interpolation. At Fourier degree $D\ge1$, any $2D+1$ distinct surviving
+values also suffice with $O(D\log M+\log(D/\varepsilon))$ accuracy bits
+for error $\varepsilon$. We compare both the information available
+under a fixed cap and the cost of direct evaluation at a larger cap.
 \end{abstract}
 
 \section{Introduction}
 
-A pair of rotations can disappear from an expectation even
-when neither rotation commutes with the observable. Suppose the
-operator $O$ exchanges two commuting Pauli axes $P$ and $Q$ by
-conjugation. In the product
+Suppose we can evaluate a circuit expectation at sixteen angles,
+but the angle we want lies between two of them. Can we determine
+its sign? Consider two four-qubit circuits with responses
 \[
-   V^\dagger O V,\qquad V=R_P(\alpha)R_Q(\beta),
+ E_+(\theta)=\cos(8\theta+\pi/4),\qquad E_-(\theta)=\cos(8\theta+3\pi/4).
 \]
-moving $O$ to the right exchanges the axes. The two residual
-angles are $\beta-\alpha$ and $\alpha-\beta$. At equal angles
-we recover $O$ itself.
+At $\theta=0$ they have opposite signs. At every odd multiple of
+$\pi/16$ the values coincide and the slopes have opposite signs.
+These sixteen angles modulo $2\pi$ are precisely the points where
+our evaluator can propagate the observable through either circuit
+without expanding a non-Clifford rotation. Section~\ref{m3:sec:examples} derives the responses from the
+gates. The ambiguity concerns the sample values. The two circuit
+descriptions themselves identify the phases.
 
-In Example~\ref{m3:ex:cosine} the two axes are $X_u$ and
-$X_uZ_v$. With $s$ pairs, the displayed circuit contains
-$9s+1$ non-Clifford rotations at the target angle, yet its
-expectation is a single cosine up to sign. More generally,
-propagating an observable backwards produces a sum of Clifford
-operators. We test for cancellation separately on each term.
-We count how many non-Clifford expansions remain on the most
-expensive branch. In the example there is at most one.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.0cm,y=1.28cm,font=\small,ink]
+  \draw[ink!40] (-1.35,0)--(1.35,0);
+  \foreach \a in {-1,0,1} {
+    \draw[ink!35,dotted] (\a,-1.05)--(\a,1.05);
+  }
+  \draw[sea,very thick] plot[domain=-1.35:1.35,samples=111] (\x,{cos(90*\x+45)});
+  \draw[ink,thick,dashed] plot[domain=-1.35:1.35,samples=111] (\x,{cos(90*\x+135)});
+  \foreach \a in {-1,1} {
+    \filldraw[fill=ink,draw=white] (\a,{cos(90*\a+45)}) circle[radius=2.6pt];
+  }
+  \draw[thick,sea,fill=white] (0,{cos(45)}) circle[radius=2.6pt];
+  \draw[thick,ink,fill=white] (0,{cos(135)}) circle[radius=2.6pt];
+  \node[below] at (-1,-1.04) {$-\pi/16$};
+  \node[below] at (0,-1.04) {$0$};
+  \node[below] at (1,-1.04) {$\pi/16$};
+  \node[right] at (1.33,0) {$\theta$};
+  \draw[sea,very thick] (1.68,.56)--(1.95,.56) node[ink,right] {$E_+$};
+  \draw[ink,thick,dashed] (1.68,-.56)--(1.95,-.56) node[right] {$E_-$};
+\end{tikzpicture}
+\caption{Aliasing at the two sample points nearest the target.
+The solid dots give identical values for the two circuits.
+The slopes distinguish the curves and hence the two target values
+(open circles).}
+\label{m3:fig:alias}
+\end{figure}
 
-\paragraph{The cost of a sample.}
-Let each rotation angle vary affinely with a parameter $\theta$,
-with integer slope. We want $E(0)$ and can attempt to compute
-$E(\theta)$ elsewhere. A low Fourier degree alone tells us little
-about the cost of a sample. Setting every slope to zero gives a
-constant response and repeats the original calculation at every
-point. We therefore treat the angle family as an input and count
-what it takes to produce the data.
+\paragraph{What does a sample cost?}
+We seek $E(0)$ for a supplied family of circuits whose rotation angles
+vary affinely with $\theta$. Even a response of Fourier degree zero
+can be expensive. Setting all slopes to zero simply repeats the target
+calculation at every point.
 
-In Theorem~\ref{m3:thm:combined} we abandon a grid point as soon
-as one required branch exceeds its cap. We charge the work already
-spent and call the missing point an \emph{erasure}. We can also
-compute derivatives at a successful point. For a general response
-of degree two, five values suffice. Three points with slopes
-also suffice (Figure~\ref{m3:fig:cosine}). The cost of those
-slopes determines whether fewer points save work. Section~6
-also gives two four-qubit words with opposite target signs and
-identical values at every angle admitted by the zero-defect cap.
-Their slopes distinguish them.
+We propagate a Pauli observable backwards, merging commuting rotations
+separately for each Clifford term. We expand each residual non-Clifford rotation
+into two terms. We limit the number of expansions per
+branch. When any branch exceeds this cap, we discard the entire sample
+and count the work spent trying to obtain it.
 
-Sections~\ref{m3:sec:fold} and~\ref{m3:sec:jets} derive the
-degree and evaluation bounds. Section~\ref{m3:sec:reconstruction}
-starts with certified samples and a degree bound. There we measure
-how much the surviving data amplify errors at the target.
+Theorem~\ref{m3:thm:combined} relates this cost to the precision and
+coverage needed for reconstruction. Sections~\ref{m3:sec:fold}
+and~\ref{m3:sec:jets} derive the degree and evaluation bounds.
+Section~\ref{m3:sec:reconstruction} shows how to certify a weighted
+sum of the surviving samples.
 
 \paragraph{Relation to established methods.}
 Clifford simulation and binary quadratic forms for stabilizer
@@ -153,7 +164,7 @@ for the particular sample points that survive.
 
 \section{Input model and the combined guarantee}\label{m3:sec:model}
 
-\subsection{Words, phases and arithmetic}
+\subsection{Circuit, observable, and arithmetic}
 
 On $n$ qubits write a Hermitian Pauli as
 \[
@@ -228,17 +239,19 @@ the attempted angles and can change which points meet the cap.
 
 \subsection{The output and resource cap}
 
-At a supplied anchor $\theta_*$, the evaluator maintains terms consisting of a
-Clifford word, a scalar, a Taylor order, and a defect count.  A non-Clifford
-constant rotation is expanded into its two Pauli terms and increments that
-branch's count by one.  A Clifford constant rotation is retained as one Clifford
-word and does not increment the count.  A fallback single-gate conjugation has
-two sides and can therefore incur two defects.  Relative folding is tested
-separately on each current Clifford term.
+At a sample point $\theta_*$ we propagate a
+linear combination of Clifford operators, keeping the scalar coefficient
+and Taylor order of each term. We merge rotations on commuting axes
+after conjugation by the current Clifford operator. We call this
+operation \emph{rotation folding}. At this point each residual rotation
+either contributes one Clifford operator or expands into two Pauli terms.
+We count these two-term expansions along each branch.
+If the commutation test fails, we process each gate separately and
+may need one expansion on each side of a conjugation.
 
 \begin{definition}[Capped evaluation and erasure]\label{m3:def:erasure}
 For a nonnegative integer $K$, capped evaluation stops and returns an erasure
-when a branch would exceed $K$ defects.  Otherwise it returns certified
+when a branch would require more than $K$ such expansions.  Otherwise it returns certified
 intervals for every requested derivative.  An erasure contains no approximation
 claim about the omitted value.  Additional explicit work or precision caps may
 also produce erasures.
@@ -251,7 +264,15 @@ more data at one point. Increasing the cap $K$ lets us follow more
 expansions on each branch. These choices enter the work bound
 differently.
 
-\begin{theorem}[Capped relative reconstruction]\label{m3:thm:combined}
+\paragraph{Two ways to reconstruct.}
+Write $d=2D+1$. A complete grid needs only $\lceil d/(r+1)\rceil$
+points if we have derivatives through order $r$. This saving depends
+on coverage. With even one missing point and $r=1$, the sufficient
+stability condition below requires $M\ge32d$. Alternatively, any $d$
+distinct surviving values determine the response if we can pay for
+enough precision.
+
+\begin{theorem}[Reconstruction with a bound on branch expansions]\label{m3:thm:combined}
 Fix an input \eqref{m3:eq:word}, a certified degree $D\ge1$, integers
 $r,K\ge0$, accuracies $0<\eta,\zeta\le1$, and $M$ half-shifted nodes
 \[
@@ -290,27 +311,24 @@ in polynomial bit work in $N,D,M,\log(1/\eta),\log(1/\zeta)$.
 For an additive target $\varepsilon$, choosing
 $\eta\le\varepsilon/(2dM^{d-1})$ and
 $\zeta\le\varepsilon/2$ requires
-$O(D\log M+\log(D/\varepsilon))$ accuracy bits.  The same
-evaluation bound \eqref{m3:eq:combinedcost} charges all attempted
-nodes at that precision.  The implementation uses the stable grid.
+$O(D\log M+\log(D/\varepsilon))$ accuracy bits.  Evaluation bound \eqref{m3:eq:combinedcost}
+includes all attempted nodes at that precision.
 When $D=0$, one certified value suffices.  If the selected method fails
 its test, we report an erasure.
 \end{theorem}
 
 \begin{proof}
-Theorem~\ref{anchor:thm:jets} supplies each capped jet and charges its failed
-branches.  Run it at all $M$ nodes.  The rational anchors have polynomial
-description length in $\log M$.  Count the failures and check
+Theorem~\ref{anchor:thm:jets} bounds the work at each node, including
+failed branches.  Run it at all $M$ nodes.  Each $\theta_j/\pi$ needs $O(\log(2+M))$ bits.  Count the failures and check
 \eqref{m3:eq:coverage} by exact rational arithmetic.
 Theorem~\ref{anchor:thm:hermite} gives \eqref{m3:eq:combinederror}
 and the stable reconstruction cost.  In the order-zero mode,
 Theorem~\ref{m3:thm:arbitrary-erasures} supplies
-\eqref{m3:eq:arbitrary-combined}; requesting its stated node
-accuracy in the same capped evaluator gives the displayed
-all-node work.  Structural Clifford and defect tests use exact
-rational angles and do not change when arithmetic precision
-increases.  A numerical precision cap must allow that increase;
-otherwise the node is erased.  When $D=0$ the function is constant, so
+\eqref{m3:eq:arbitrary-combined}. We request the stated precision
+at each node and include its cost. The Clifford tests use exact
+rational multiples of $\pi$, so increasing arithmetic precision
+leaves the expansion count unchanged. If the precision cap
+prevents this increase, we erase the node.  When $D=0$ the function is constant, so
 any successful value gives $E(0)$ to the requested accuracy.
 \end{proof}
 
@@ -319,42 +337,23 @@ For a promised sign decision $|E(0)|\ge\gamma$, choose the right side of
 the checked input regime.  If a circuit is synthesized approximately into
 this input model, its separately proved expectation error must be added.
 
-\paragraph{Accounting for the work.}
-The table separates the work of producing samples from the work of
-combining them.
-\begin{center}
-\begin{tabular}{@{}p{0.28\linewidth}p{0.66\linewidth}@{}}
-\toprule
-Resource or interface & What the theorem charges or requires\\
-\midrule
-Circuit and deformation & The complete explicit input length $N$, including
-signed-axis normalization, rational constants, and integer frequencies.\\
-Bandwidth and nodes & The actual magnitude $D$ and every attempted node
-among $M$; their short binary encodings do not replace these dimensions.\\
-Jets and failures & All Taylor allocations through order $r$, every
-expanded branch, and all work spent at nodes eventually erased.\\
-Anchors and precision & A separate anchor's full rational bit length,
-outward scalar arithmetic, and the chosen reconstruction error $\zeta$.\\
-Reconstruction & The stable Hermite bound, or at least $2D+1$
-order-zero successes with the explicitly higher precision;
-every returned combination has a checked residual certificate.\\
-Implementation & The code computes jets, uses the stable grid and
-checks $\ell^1$ residuals.  Arbitrary-node interpolation, the Parseval
-bound and interval optimization are proved below.\\
-\bottomrule
-\end{tabular}
-\end{center}
-The input specifies one deformation and one budget.  Searching over
-several choices requires counting all the attempts.
+The bound charges one supplied circuit family and one budget.
+If we try several, we must count all attempts. The implementation
+uses the stable grid and an $\ell^1$ residual check. Section~\ref{m3:sec:implementation}
+specifies which alternative bounds are proved only.
 
-\section{Relative contraction and effective bandwidth}\label{m3:sec:fold}
+\section{Combining commuting rotations and bounding Fourier degree}\label{m3:sec:fold}
 
-We move a commuting block $V$ past a Clifford operator $O$.
-The axes in $V$ commute with each other. So do the axes in
-$OVO^\dagger$. To collect the two lists by axis we also check
-commutation \emph{between} the lists.
+Suppose a Clifford operator $O$ exchanges two commuting Pauli axes
+$P,Q$ by conjugation. For $V=R_P(\alpha)R_Q(\beta)$ we obtain
+\[
+ V^\dagger OV=R_P(\beta-\alpha)R_Q(\alpha-\beta)O .
+\]
+Equal angles cancel even if neither rotation commutes with $O$.
+For a general commuting block we must check that its axes commute
+with all their conjugates before merging.
 
-\begin{theorem}[Relative Clifford block fold]\label{anchor:thm:fold}
+\begin{theorem}[Combining Pauli rotations after Clifford conjugation]\label{anchor:thm:fold}
 Let $O$ be a supplied Clifford operator and
 $V(\theta)=\prod_lR_{P_l}(\alpha_l+\nu_l\theta)$ a commuting block.
 Suppose the original axes $P_l$ and the transported axes $OP_lO^\dagger$
@@ -372,7 +371,7 @@ Then
        =\left(\prod_Q R_Q(\beta_Q(\theta))\right)O.
 \end{equation}
 The test and the residual angles are computable in polynomial bit work.
-At an anchor where at most $k$ residual angles are not multiples of $\pi/4$,
+At a sample point where at most $k$ residual angles are not multiples of $\pi/4$,
 the result is an explicit sum of at most $2^k$ Clifford words.  If every residual
 angle is a constant multiple of $\pi/4$ as a function of $\theta$, the block
 folds into one constant Clifford word for all parameters.
@@ -385,7 +384,7 @@ The joint commutation hypothesis permits combining both products axis by axis.
 Their angles add with exactly the signs displayed above.  Binary conjugation
 with sign tracking computes each transported axis and all commutation tests.
 Rational angle arithmetic computes each constant part, and integer arithmetic
-computes each frequency.  At the anchor, keep each Clifford rotation as one
+computes each frequency.  At the sample point, keep each Clifford rotation as one
 word by Lemma~\ref{m3:lem:amplitude}.  For each other factor use
 \[
  R_Q(\beta)=\cos\beta\,I-\ii\sin\beta\,Q.
@@ -432,13 +431,13 @@ zero even when evaluating that constant response is expensive.
 
 Changing the observable can change the degree bound even for the same circuit.
 
-\section{Capped values and Taylor jets}\label{m3:sec:jets}
+\section{Computing values and derivatives}\label{m3:sec:jets}
 
 A rotation that is Clifford at one point can still have nonzero
 derivatives there. We treat its constant term and its variation
 separately.
 
-Fix an anchor $\theta_*$ that is a rational multiple of $\pi$ and put
+Fix a sample point $\theta_*$ that is a rational multiple of $\pi$ and put
 $z=\theta-\theta_*$.  Let $B_*$ be the bit length of the supplied rational
 $\theta_*/\pi$, charged separately from the circuit description.
 For an affine residual angle,
@@ -451,11 +450,11 @@ All powers of $Q$ are Clifford operators.  Discarding higher powers of
 $z$ is exact for the derivatives at $\theta_*$.  It gives no error
 estimate away from $\theta_*$.
 
-\begin{theorem}[Constructive capped jet evaluator]\label{anchor:thm:jets}
-For the explicit input of Section~\ref{m3:sec:model}, an anchor as above,
+\begin{theorem}[Cost of evaluating derivatives]\label{anchor:thm:jets}
+For the explicit input of Section~\ref{m3:sec:model}, a sample point as above,
 $r,K\ge0$ and an accuracy $\eta>0$, a deterministic procedure returns all
 Taylor coefficients of $E$ through order $r$ to certified accuracy or reports
-an exceeded relative defect cap.  Its work, including an erasure, is at most
+a branch exceeding $K$ expansions.  Its work, including an erasure, is at most
 \begin{equation}\label{m3:eq:jetcost}
  2^{K+1}\binom{2m+r}{r}
  \poly\!\left(N,m,r,K,B_*,\log(1/\eta),\log(2+\max_l|\nu_l|)\right).
@@ -471,15 +470,15 @@ Theorem~\ref{anchor:thm:fold} if its test succeeds, or process that block's
 rotations individually otherwise.  Expand each resulting factor by
 \eqref{m3:eq:taylorfactor}, retain its Taylor order, and discard terms of total
 order greater than $r$.  A Clifford constant factor is represented exactly.
-A non-Clifford constant factor contributes its two Pauli terms and one defect.
+Expanding a non-Clifford constant factor gives two Pauli terms and counts once toward $K$.
 For a fallback conjugation, treat both sides in the same way.  In particular,
-a Clifford anchor does not create a spurious order-zero split.
+we never split a Clifford rotation at order zero.
 
-Every branch has at most $2m$ factor positions: a successful block fold has at
+Every branch has at most $2m$ factor positions. A successful block fold has at
 most twice as many residual axes as rotations, and a fallback has two positions
 per rotation.  Pad shorter blocks by identity positions.  The number of
 nonnegative order allocations of total at most $r$ is
-$\binom{2m+r}{r}$.  For a fixed allocation, every defect has two choices and
+$\binom{2m+r}{r}$.  For a fixed allocation, every expansion gives two choices and
 every Clifford factor one.  The chosen positions and these binary choices
 determine a branch even when its later Clifford labels and successful folds
 depend on earlier choices.
@@ -500,9 +499,9 @@ polynomial-bit approximations.  Residual frequencies have magnitude at most
 $2m\max_l|\nu_l|$.  The magnitude of any product contributing to order at most
 $r$ is bounded by $(1+2m\max_l|\nu_l|)^r$; the constant sine and cosine factors
 have magnitude at most one, and the factorial denominators only improve the
-bound.  The logarithm of the number of terms, this product bound, and the
-number of arithmetic operations therefore gives a polynomial sufficient
-working precision.  Summation with outward error bounds proves each output
+bound.  The term count, product bound, and operation
+count all have polynomial bit length, so polynomial working precision
+suffices.  Summation with outward error bounds proves each output
 interval.  Multiplication of the order-$q$ coefficient by $q!/D^q$ gives the
 normalized derivative, with polynomial additional bit cost.
 \end{proof}
@@ -531,11 +530,8 @@ Consequently any complex residual vector $r$ obeys
 $|\sum_kr_kc_k|\le\|r\|_2$.
 \end{proposition}
 \begin{proof}
-Expand the squared modulus of the finite Fourier sum and integrate.
-The integral of $\exp(i(k-\ell)\theta)$ is zero for $k\ne\ell$ and
-one after normalization when $k=\ell$, proving Parseval's identity
-here directly.  The bound uses $|E(\theta)|\le1$ at every parameter,
-which follows from a unitary circuit and a norm-one observable.
+Parseval's identity gives the equality, and $|E(\theta)|\le1$
+for every $\theta$ since the circuit is unitary and the observable has norm one.
 Cauchy--Schwarz gives the residual inequality.  A promise only at
 $\theta=0$ would not supply this global Fourier-energy bound.
 \end{proof}
@@ -561,7 +557,7 @@ For interval radii $\eta_{jq}$, its radius is at most
  \sum_{(j,q)\in\mathcal R}
   |\operatorname{Re}(w_{jq}\ii^{-q})|\,\eta_{jq}+R.
 \]
-The older residual condition $\sum_k|r_k|\le R$ remains sufficient.
+The simpler residual condition $\sum_k|r_k|\le R$ remains sufficient.
 At degree zero take only $q=0$ and $F_{j,0}=1$.
 \end{proposition}
 \begin{proof}
@@ -572,7 +568,7 @@ $\sum_kr_kc_k$.  Proposition~\ref{m3:prop:parseval} bounds its
 modulus by $R$.  Taking real parts and using that the untransformed
 derivatives are real yields \eqref{m3:eq:weightcertificate}.
 Real interval multiplication and addition give the radius formula.
-Finally $\|r\|_2\le\|r\|_1$, which proves the old check sufficient.
+Finally $\|r\|_2\le\|r\|_1$, so the same argument covers the implemented check.
 
 To check a proposed set of weights, enclose each real and imaginary
 residual component, sum upper bounds for their squares and round the
@@ -689,16 +685,9 @@ its value estimates $E(0)$ to error at most $\eta$, with the stated
 additional rounding allowance.
 \end{proof}
 
-The condition for losing entire nodes is conservative.
-If $b\ge1$, the Hermite test implies
-\[
-        M\ge 2b(r+1)d/\kappa_r^2\ge 2bd.
-\]
-So the successful values alone already meet the preceding
-corollary. With one missing node and $r=1$ the Hermite test even
-requires $M\ge32d$. The reduction to $\lceil d/(r+1)\rceil$
-grid points applies to a complete grid. The erasure estimate
-supplies a stability guarantee, with no such saving.
+For $b\ge1$, the sufficient Hermite condition requires
+$M\ge 2b(r+1)d/\kappa_r^2\ge2bd$. The surviving values alone
+then satisfy Corollary~\ref{interp:thm:stable}.
 
 \input{papers/clifford_reconstruction/sections/precision_reconstruction.tex}
 
@@ -713,7 +702,7 @@ checks $R\le\zeta$ and
  \left(\sum_{j,q}|\operatorname{Re}(w_{jq}\ii^{-q})|\right)^2
        \le 2d(r+1)/\kappa_r^2
 \]
-by rational arithmetic.  Thus a successful certificate has the same stated
+by rational arithmetic.  Thus a successful certificate has the same
 noise factor as Theorem~\ref{m3:thm:combined}, with additional error at most
 $\zeta$. If the solve or the residual check fails, the code increases
 the working precision up to a specified cap. It reports an erasure
@@ -721,7 +710,39 @@ if the check still fails. The residual check certifies the interval
 even when the candidate weights are poor approximations to the
 ideal weights.
 
-\section{Examples with capped evaluation and a limit on counting rotations}
+\section{Which angles reveal the target?}\label{m3:sec:examples}
+
+\subsection{Aliasing in the four-qubit example}
+For Figure~\ref{m3:fig:alias}, prepare $(|0000\rangle+|1111\rangle)/\sqrt2$ with a Hadamard
+and three controlled $X$ gates. Apply the commuting block
+$\prod_{\ell=1}^4R_{Z_\ell}(\theta+k_\ell\pi/16)$ and measure
+$X^{\otimes4}$. Use $k_+=(-1,1,1,1)$ or $k_-=(3,1,1,1)$.
+The two basis components acquire opposite phases, so
+\[
+ E_+(\theta)=\cos(8\theta+\pi/4),\qquad
+ E_-(\theta)=\cos(8\theta+3\pi/4).
+\]
+The targets are $\pm1/\sqrt2$. Each relative angle equals
+$-2(\theta+k_\ell\pi/16)$. Since every $k_\ell$ is odd, these
+angles are Clifford exactly when $\theta$ is an odd multiple
+of $\pi/16$. Thus, modulo $2\pi$, the 16 angles
+$\theta_j=(2j+1)\pi/16$, $0\le j<16$, exhaust
+the allowed set at $K=0$. At every such node,
+\[
+ E_\pm(\theta_j)=\frac{(-1)^{j+1}}{\sqrt2},
+ \qquad \frac{E'_\pm(\theta_j)}{8}
+             =\pm\frac{(-1)^{j+1}}{\sqrt2}.
+\]
+Consequently no rule using only those exact values can recover both
+signs. First derivatives separate the pair. With $D=8$, $M=16$,
+$r=1$ and no erasures, $M(r+1)=32\ge17$ also suffices for the
+general reconstruction theorem. The ambiguity persists after
+identifying points modulo $\pi$, since that only removes repeated
+values. This is a restriction on information from the stated samples.
+The circuit descriptions themselves reveal the two phases, and
+raising the cap to four allows direct evaluation of either circuit.
+
+\subsection{Many rotations and a low Fourier degree}
 
 \begin{example}[Many non-Clifford rotations, degree two]\label{m3:ex:cosine}
 Use qubits $a,u_1,v_1,\ldots,u_s,v_s$, and define
@@ -755,8 +776,8 @@ gives
 \end{equation}
 For $\varphi=\pi/8$ and $\lambda_j=\pi/8+\theta$, the displayed word has
 $9s+1$ non-Clifford rotations at zero, raw degree $4s+2$, and certified effective
-degree two.  At every anchor only the last relative one-qubit rotation can
-require a defect, so $K\le1$ for every jet order.  Five values, three first-order
+degree two.  At each sample point only the final one-qubit rotation can
+require an expansion, so $K=1$ suffices at every derivative order.  Five values, three first-order
 jets, or two second-order jets suffice without erasures.  The target is
 nonconstant and has a constant sign gap at zero.
 \end{example}
@@ -764,8 +785,9 @@ nonconstant and has a constant sign gap at zero.
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[font=\small, line cap=round, line join=round]
-  \foreach \panel/\countnodes/\ord in {0/5/0,1/3/1,2/2/2} {
+  \foreach \panel/\countnodes/\ord/\kind in {0/5/0/Value,1/3/1/Value and slope,2/2/2/Through second derivative} {
     \begin{scope}[xshift=\panel*4.95cm,x=4.05cm,y=.96cm]
+      \node[ink,font=\small\bfseries] at (.5,2.12) {\kind};
       \node[ink] at (.5,1.54) {$M=\countnodes,\quad r=\ord$};
       \draw[ink!45] (0,1.1) -- (0,-1.1) (0,0) -- (1,0);
       \draw[ink!55,thin] (1,.045) -- (1,-.045);
@@ -785,9 +807,9 @@ nonconstant and has a constant sign gap at zero.
 \end{tikzpicture}
 \caption{Three sampling grids for the same $E(\theta)$ in
 Example~\ref{m3:ex:cosine}, with $\varphi=\pi/8$ and $u=v=0$.
-The open circle marks $E(0)$. At each filled point we use the value
-alone (left), the value and slope (middle), or the value and its
-first two derivatives (right). All three grids assume no erasures.}
+Filled points mark the samples and the open circle the target.
+These complete grids suffice for an arbitrary degree-two response.
+Here the two odd grids already contain $\pi$, where $E(\pi)=E(0)$.}
 \label{m3:fig:cosine}
 \end{figure}
 
@@ -795,7 +817,7 @@ first two derivatives (right). All three grids assume no erasures.}
 Change the second angle in at most $t$ pairs of Example~\ref{m3:ex:cosine} to
 $\lambda_j(\theta)+\epsilon_j$, with constant rational multiples
 $\epsilon_j/\pi$.  The same procedure certifies degree at most two and has
-per-branch defect budget at most $2t+1$, independently of the number of pairs.
+at most $2t+1$ expansions per branch, independently of the number of pairs.
 \end{corollary}
 
 \begin{proof}
@@ -806,7 +828,7 @@ frequencies are zero, so \eqref{m3:eq:effective} leaves degree two from the
 preceding $Z_a$ rotation.  Every branch word after these constant expansions is
 a Clifford word on the $u,v$ registers times $O$.  Such a word still sends
 $Z_a$ to $-Z_a$, so the final one-qubit fold introduces at most one further
-defect.  Taylor order does not change this constant-factor count.
+expansion.  Taylor order does not change this constant-factor count.
 \end{proof}
 
 As a check, we can evaluate the perturbed example directly on
@@ -818,54 +840,23 @@ these basis inputs. We get
 \]
 This formula also gives a direct symbolic evaluation. Even without
 it, the period-$\pi$ reduction in Section~\ref{m3:sec:model}
-allows three values on a rescaled grid. The figure illustrates
-sufficient sample counts for general degree two. In fact, both odd
-half-shifted grids ($M=3,5$) include $\pi$, where periodicity already
-gives the target. A direct evaluation is the natural control.
+allows three values on a rescaled grid.
 
 \paragraph{An erased target with an accessible grid.}
 Set $\varphi=\pi/16$ in the unperturbed example and fix $K=0$.
 At $0$ and $\pi$ the remaining relative angle $-2(\varphi+\theta)$
 is non-Clifford. At each $\theta_j=(2j+1)\pi/16$ it is a multiple
 of $\pi/4$. Thus the same evaluator can obtain all 16 samples,
-with no defects, and recover the target from values alone. A direct
+without expanding any rotations, and recover the target from values alone. A direct
 call with $K=1$ also succeeds. The cap describes the permitted
 branch expansion for this word.
 
-\paragraph{When even all accessible values miss the sign.}
-Prepare $(|0000\rangle+|1111\rangle)/\sqrt2$ with a Hadamard
-and three controlled $X$ gates. Apply the commuting block
-$\prod_{\ell=1}^4R_{Z_\ell}(\theta+k_\ell\pi/16)$ and measure
-$X^{\otimes4}$. Use $k_+=(-1,1,1,1)$ or $k_-=(3,1,1,1)$.
-The two basis components acquire opposite phases, so
-\[
- E_+(\theta)=\cos(8\theta+\pi/4),\qquad
- E_-(\theta)=\cos(8\theta+3\pi/4).
-\]
-The targets are $\pm1/\sqrt2$. Each relative angle equals
-$-2(\theta+k_\ell\pi/16)$. Since every $k_\ell$ is odd, these
-angles are Clifford exactly when $\theta$ is an odd multiple
-of $\pi/16$. Thus, modulo $2\pi$, the preceding 16 nodes exhaust
-the angles admitted by this fold at $K=0$. At every such node,
-\[
- E_\pm(\theta_j)=\frac{(-1)^{j+1}}{\sqrt2},
- \qquad \frac{E'_\pm(\theta_j)}{8}
-             =\pm\frac{(-1)^{j+1}}{\sqrt2}.
-\]
-Consequently no rule using only those exact values can recover both
-signs. First derivatives separate the pair. With $D=8$, $M=16$,
-$r=1$ and no erasures, $M(r+1)=32\ge17$ also suffices for the
-general reconstruction theorem. The ambiguity persists after
-identifying points modulo $\pi$, since that only removes repeated
-values. This is a restriction on information from the stated samples.
-The circuit descriptions themselves reveal the two phases, and
-raising the cap to four allows direct evaluation of either word.
-
+\subsection{Counting rotations before folding}
 A different strategy seeks points at which most of the original
 rotations become Clifford. We can bound how often this occurs
 before any folding.
 
-\begin{proposition}[Raw-angle anchor-incidence bound]\label{m3:prop:incidence}
+\begin{proposition}[Counting Clifford rotations on the original grid]\label{m3:prop:incidence}
 Suppose $m_*$ original rotations are non-Clifford at $\theta=0$.  On a
 half-shifted grid of size $M$, let $S$ be nodes at which at most $k$ of these
 rotations remain non-Clifford.  Then
@@ -900,119 +891,68 @@ the paired rotations cancel even at points where they remain non-Clifford.  Incr
 
 \section{Implementation and reproducibility}\label{m3:sec:implementation}
 
-The four Python modules in \texttt{code/clifford\_reconstruction/}
-use only the standard library.
-\begin{itemize}
- \item \texttt{clifford.py}: signed Pauli labels, phase-tracked Clifford words,
- rational-angle Clifford synthesis, affine path constraints, and exact
- modulo-four Gauss elimination;
- \item \texttt{arithmetic.py}: outward dyadic real and complex intervals,
- exact Gaussian-rational linear algebra, and rational sine/cosine enclosures;
- \item \texttt{evaluator.py}: relative folds, the syntax-only bandwidth
- certificate, capped Taylor propagation and normalized derivative intervals;
- \item \texttt{reconstruction.py}: the explicit Hermite erasure test,
- rational candidate weights and independent residual certification.
-\end{itemize}
-
-The code takes the specified affine-angle word, frequencies and block
-partition as input.  It does not search for a cheaper presentation.
-The arbitrary-node construction (Theorem~\ref{m3:thm:arbitrary-erasures}),
-the Parseval refinement and the interval optimizer
-(Theorem~\ref{interp:thm:interval}) remain to be implemented.
-
-\paragraph{Certified transcendental arithmetic.}
-The code encloses $\pi$ using Machin's identity
-$\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating rational series with an
-explicit next-term remainder.  Angles are reduced modulo $2\pi$ by exact
-rational arithmetic.  Sine and cosine are evaluated by a rational Taylor
-polynomial on a bounded interval, with Taylor's real remainder bound.  Every
-arithmetic operation rounds outward to a declared dyadic precision.  Square
-roots of two use integer square-root bounds.  Thus a certificate does not
-depend on the platform's floating-point rounding mode.
-Interval constructors convert integer endpoints to exact fractions
-and reject binary floating-point endpoints. The shared rational
-serializer uses hexadecimal numerator and denominator strings for
-large entries, so a decimal conversion limit cannot interrupt
-certificate replay.
-
-The exact Clifford amplitude is either zero or an eighth root times an integral
-power of $\sqrt2$, as proved in Lemma~\ref{m3:lem:amplitude}.  Non-Clifford
-coefficients are intervals.  If their accumulated radii exceed the requested
-tolerance, precision is increased up to an explicit cap.  Insufficient
-precision, a failed branch cap, or a declared term-work cap produces an erasure.
-The implementation stores the current branch list rather than using an
-optimized depth-first traversal; this preserves the stated work bound and uses
-space proportional to the same list bound times polynomial word storage.
-
-\paragraph{Independent checks.}
-The test suite compares exact quadratic sums and affine solution spaces with
-exhaustive enumeration; Clifford basis amplitudes and conjugated Pauli signs
-with independently constructed matrices; and rotation synthesis with its full
-global phase.  It compares values and derivatives with high-precision dense
-matrix calculations on small circuits.  Additional tests cover non-Hermitian
-Clifford branch words, explicit defect/term/precision erasures, the constant
-degree case, incomplete grids, unresolved intervals, and independent
-reverification of serialized rational-weight certificates.  The example family
-is also evaluated at 65 qubits with no dense state representation.  These finite
-checks support the implementation; the asymptotic bounds are proved above.
-
-To reproduce the checks with the implementation, run these commands
-from the directory containing \texttt{code/} and \texttt{tests/}.
-\begin{verbatim}
-python3 -m unittest discover -s tests/clifford_reconstruction -v
-python3 code/clifford_reconstruction/demo.py --pairs 8 --order 1
-python3 benchmarks/clifford_reconstruction/run_benchmark.py
-\end{verbatim}
-Only the independent dense tests require \texttt{mpmath}. The
-benchmark records the circuit parameters, source hashes and
-work done by this implementation.
+The code implements the stable Hermite method with the $\ell^1$
+residual check. The arbitrary-node interpolation bound, the Parseval
+refinement, and the linear program in Appendix~\ref{m3:sec:interval-appendix}
+are mathematical alternatives. The linear program gives optimal
+bounds for its rational relaxation. Appendix~\ref{m3:app:implementation}
+describes the arithmetic and independent tests.
 
 \paragraph{Matched direct controls.}
 For each of 22 runs the benchmark also requests the value at zero
-and at $\pi$ using the same word and defect cap. On successful
+and at $\pi$ using the same circuit and expansion cap. On successful
 reconstruction it asks the direct evaluator for the achieved
 interval radius. Otherwise it uses the input tolerance $2^{-24}$.
 All amplitude counts include precision retries. Timing the grid
 includes reconstruction, while the amplitude counts describe sample
 production alone.
 
-For the original degree-two family with $3,9,33,65$ qubits, zero
-or one perturbed pair and orders zero or one, all 16 direct calls
-at zero succeed with fewer amplitudes. At 65 qubits the first-order
-grid uses 406 created terms and 14 amplitudes without perturbation,
-or 472 terms and 56 amplitudes with one perturbation. The corresponding
-direct calls use one and four amplitudes.
+On the original degree-two family with $3,9,33,65$ qubits,
+zero or one perturbed pair and orders zero or one, all 16 direct
+calls at zero succeed with fewer amplitude evaluations. At $K=0$
+both direct controls fail on the remaining six runs. The shifted
+cosine is recoverable from values. For the four-qubit pair all 16
+nodes succeed in both circuits, but only the runs with derivatives
+distinguish the signs.
 
-At $K=0$ the six remaining runs erase both direct controls. The
-shifted cosine succeeds at both orders. For the two four-qubit
-words every node succeeds, but values alone leave the reconstruction
-underdetermined. Both grids with derivatives certify the correct
-signs using 80 amplitudes each. Raising the direct cap to four
-requires just 16 amplitudes per word. These runs distinguish a
-fixed-cap recovery guarantee from a claim of reduced total work.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Grid, $r=1$} & \multicolumn{3}{c}{Direct at $\theta=0$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Circuit & $K$ & Calls & Same cap & Larger $K$ & Calls at larger $K$\\
+\midrule
+Cosine, 65 qubits & 1 & 14 & 1 & --- & ---\\
+One perturbed pair, 65 qubits & 3 & 56 & 4 & --- & ---\\
+Shifted cosine, 65 qubits & 0 & 32 & Erased & 1 & 2\\
+Four-qubit pair, per circuit & 0 & 80 & Erased & 4 & 16\\
+\bottomrule
+\end{tabular}
+\caption{Clifford amplitude evaluations for first-order reconstruction
+and direct evaluation. When the direct call fails, the final columns
+give a separate run with a larger expansion budget.}
+\label{m3:tab:controls}
+\end{table}
 
 \section{What the reconstruction certifies}
 
-The cosine family admits direct symbolic evaluation. It shows
-why counting rotations in the displayed circuit can overstate
-the work for one observable. It also separates two resources.
-The residual expansions determine the cost of each sample, while
-the degree and the surviving angles determine how much information
-the samples provide.
+The four-qubit pair shows exactly what slopes can add. Under the
+same cap they distinguish circuits that agree on every accessible
+value. Raising the cap allows direct evaluation in fewer amplitude
+calls (Table~\ref{m3:tab:controls}). To compare total work we must
+also count reconstruction, failed attempts, and precision retries.
 
-For a supplied deformation we count all attempted points, check
-the surviving data and certify the final interval. The grid with
-derivatives can reduce the number of points when all succeed.
-With arbitrary losses, requesting more bits can rescue a set of
-distinct values whose interpolation amplifies noise. Neither
-route guarantees that a general circuit produces enough usable
-samples. A cost comparison must include direct evaluation on the
-same simplified circuit, failed attempts and any higher-precision
-reruns for the same final error.
+For a supplied circuit family, residual rotations govern the cost of
+each sample. The Fourier degree, the available angles, and the requested
+precision determine what the samples certify. Whether the circuit
+provides enough usable data remains an input-dependent question.
 
 \appendix
 \input{papers/clifford_reconstruction/sections/A_clifford_primitives.tex}
 \input{papers/clifford_reconstruction/sections/B_interval_optimization.tex}
+
+\input{papers/clifford_reconstruction/sections/C_implementation.tex}
 
 \begin{thebibliography}{99}
 \bibitem{dehaene}
@@ -1070,12 +1010,12 @@ Reports of the National Academy of Sciences of Armenia \textbf{110}(1), 2010.
 
 \bibitem{delprete}
 V.~Del Prete, \emph{Recovery of Missing Samples in Oversampling Formulas for Band Limited Functions}.
-\href{https://arxiv.org/abs/0811.0149}{arXiv:0811.0149}.
+Preprint (2008). \href{https://arxiv.org/abs/0811.0149}{arXiv:0811.0149}.
 
 \bibitem{brianzi}
 P.~Brianzi and V.~Del Prete,
 \emph{Stability of the recovery of missing samples in derivative oversampling}.
-\href{https://arxiv.org/abs/1009.2028}{arXiv:1009.2028} (2010).
+Preprint (2010). \href{https://arxiv.org/abs/1009.2028}{arXiv:1009.2028}.
 
 \bibitem{gautschi}
 W.~Gautschi,

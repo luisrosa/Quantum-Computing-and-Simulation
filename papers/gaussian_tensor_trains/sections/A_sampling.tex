@@ -1,0 +1,37 @@
+\section{Exact sampling from prefix masses}
+\label{m5:app:sampling}
+The two samplers obtain one additional mass per output bit. In the
+general case each conditional probability is compared with a fresh
+uniform random number. With a known common dyadic denominator we can
+instead use a single integer for the entire draw.
+
+\begin{proof}[Proof of Theorem~\ref{m5:thm:sampling}]
+For a prefix $s$, let $m(s)$ be its unnormalized mass. Gaussian sums use
+Proposition~\ref{m5:prop:queries}. Trains use product restrictions in
+Lemma~\ref{m5:lem:train-access}. Compute $m(\varnothing)$ once.
+At a positive prefix, one new query gives
+$q_s=m(s0)/m(s)$. Subtraction gives the other probability. These
+probabilities are exactly comparable field elements of polynomial bit
+length. Recompute masses from the original representation, without
+successive amplitude renormalizations.
+
+To sample a Bernoulli probability $q$, generate the binary expansion of
+uniform $U\in[0,1)$ lazily. After $k$ bits its interval is a known
+$[L_k,R_k)$ of length $2^{-k}$. Choose zero if $R_k\le q$, one if
+$q\le L_k$, and otherwise request another bit. Handle $q=0,1$ without
+randomness. At depth $k$ at most one interval has $q$ in its interior,
+so the required bit count $K$ obeys $\Pr(K>k)\le2^{-k}$ and
+$\mathbb EK\le2$. Field comparison with a $k$-bit rational has
+polynomial cost in $k$ and the field description, so its expectation
+is polynomial too. The event chosen is $U<q$ except on a null set.
+Repeat at each prefix. Only positive-mass children can be chosen.
+
+For the dyadic case, let
+$N_s=2^Bm(s)/m(\varnothing)$, an integer at every prefix. Draw
+$R$ uniformly from $\{0,\ldots,2^B-1\}$. Maintain $0\le R<N_s$.
+If $R<N_{s0}$ choose zero. Otherwise choose one and subtract $N_{s0}$
+from $R$. Every outcome receives exactly its $N_y$ indices.
+There are $b$ decisions, no retries, and all integers have at most
+$B+1$ bits. The bound includes the mass queries and assumes the denominator
+condition has been verified. For $b=0$ the output is empty.
+\end{proof}

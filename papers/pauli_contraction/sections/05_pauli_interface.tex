@@ -18,10 +18,8 @@ sign of every transported Pauli. Write
 \]
 Here $D$ is Clifford. The labels $u,z$ in $X^u Z^z$ tell us on
 which qubits to apply each operator, with all $X$'s on the left.
-Labels, vector spaces and ranks are over $\F=\mathbb F_2$ unless
-specified otherwise. We keep the exponents of $i$ modulo four.
-
-Indices increase chronologically.  Write
+Labels, vector spaces and ranks are over $\F$ unless
+specified otherwise. Indices increase chronologically. Write
 $P_j=i^{\eta_j}X^{u_j}Z^{z_j}$ and
 $P_a=i^{\eta_a}X^{u_a}Z^{z_a}$, retaining their phases modulo four.
 Set
@@ -34,20 +32,21 @@ Set
  0,&j\ge\ell .
  \end{cases}
 \]
-All displayed binary products are over $\F$.  For a branch word
-$b\in\F^m$, put $c(b)=s+Cb$ and define
-\begin{align}
+These symplectic products determine which rotations split.
+Propagate $P_a$ backward from $m$ to 1. At step $j$ set $c_j=1$
+for anticommutation, and $b_j=1$ to select the second term of a
+split. Without a split, $b_j=0$. Only later choices affect $c_j$,
+so $c(b)=s+Cb$ with $C$ strictly upper triangular. The phase exponent is
+\begin{equation}
+\begin{aligned}
 Q(b)&=\eta_a+2z_a^\top x
 +\sum_{j=1}^m
-\big(1+\eta_j+2z_j^\top u_a+2z_j^\top x\big)b_j \notag\\
+\big(1+\eta_j+2z_j^\top u_a+2z_j^\top x\big)b_j\\
 &\quad+2\sum_{1\le j<\ell\le m}
 (z_j^\top u_\ell)b_jb_\ell .
+\end{aligned}
 \label{wq:eq:phase-explicit}
-\end{align}
-The bit $b_j$ records the choice of branch at rotation $j$.
-The bit $c_j$ records whether the current Pauli anticommutes with
-the axis at that step. In the backward calculation, only choices
-at later indices can affect $c_j$. This is why $C$ is triangular.
+\end{equation}
 
 We count bit operations. Coefficients lie in one fixed effective
 number field containing $i$, with rational coordinates in a fixed
@@ -60,7 +59,7 @@ binary polarization of $F$, so for $f=F-F(0)$,
 \]
 Appendix~\ref{pc:app:gauss} gives the elimination argument used below.
 
-\begin{theorem}[Constructed weighted input for a selected Pauli]
+\begin{theorem}[Pauli path expansion from an elementary circuit]
 \label{wq:thm:circuit-input}
 Polynomial work constructs the preceding data from the elementary gate
 word, including the signs of every transported axis.  Its exact
@@ -75,37 +74,28 @@ $b_0$ in it and let $K=\ker A$.  In coordinates $b=b_0+Ny$ on this
 fiber, every local coefficient depends on the two affine forms
 $\alpha_j(y)=b_j$ and $\gamma_j(y)=c_j(b)$.  Its values lie in
 $\mathbb Q(i,\sqrt2)$, its modulus is at most one, and the remaining
-phase is quadratic modulo four.  No converse realization assumption
-is used.
+phase is quadratic modulo four.
 \end{theorem}
 \begin{proof}
-Maintain the Clifford scaffold while moving each $T$ rotation to its
-right.  A $T$ on site $k$ contributes the signed axis $D^\dagger Z_kD$;
-a new Clifford left-multiplies $D$.  Binary Clifford conjugation tracks
-the labels and their signs in polynomial work.
+Track the accumulated Clifford $D$ with a signed symplectic tableau.
+A $T$ on qubit $k$ adds a rotation about $D^\dagger Z_k D$.
+For a current Pauli $P$, conjugation through rotation $j$ gives
+$P$ when the operators commute and $(P+iP_jP)/\sqrt2$ otherwise.
+The later choices add $\sum_{\ell>j}b_\ell(u_\ell,z_\ell)$ to the
+target label. Taking its updated symplectic product with the axis
+gives $c_j(b)$. Thus the allowed paths satisfy $b_j(1+c_j)=0$.
 
-For a current Pauli term $Q$, a commuting pullback fixes $Q$, whereas
-an anticommuting pullback gives $(Q+iP_jQ)/\sqrt2$.  The already
-selected later axes change its label by $\sum_{\ell>j}b_\ell
-(u_\ell,z_\ell)$, so its anticommutation bit is $s_j+(Cb)_j$.
-A selected second branch requires that bit to be one, which is exactly
-$b_j(1+c_j)=0$.  The coefficient is $2^{-|c(b)|/2}$ and the ordered
-operator product is $i^{|b|}P_1^{b_1}\cdots P_m^{b_m}P_a$.
-Using $Z^zX^{u'}=(-1)^{z^\top u'}X^{u'}Z^z$ gives the cross and
-axis phases in \eqref{wq:eq:phase-explicit}.  Its basis matrix element
-vanishes unless $Ab=u_a$; otherwise the remaining $Z$ label supplies
-the two input-character terms there.  This proves the scalar identity.
-
-Appendix~\ref{pc:app:gauss} shows that affine substitution
-preserves this quadratic phase class.  Each local pair has
-four possible values, so its complete table and the restricted
-polynomial are explicit and polynomial-size.
+The path contributes $2^{-|c(b)|/2} i^{|b|}
+P_1^{b_1}\cdots P_m^{b_m}P_a$. Its basis expectation vanishes
+unless $Ab=u_a$. Commuting all $Z$ factors to the right and evaluating
+them on $|x\rangle$ gives~\eqref{wq:eq:phase-explicit}, as detailed in
+Appendix~\ref{wq:sec:pauli-cocycle}. Each local table has at most
+four entries. Gaussian elimination and affine substitution
+(Appendix~\ref{pc:app:gauss}) construct the restricted data
+in polynomial time.
 \end{proof}
 
-Appendix~\ref{wq:sec:pauli-cocycle} derives the ordered product,
-its polarization and the fixed-pattern algorithm. The formula retains
-the signs of the axes and target as well as the input address.
-
+\paragraph{Propagating one constraint at a time.}
 The single-event algorithm maps the current affine fiber to each
 pair $(b_j,c_j)$ and intersects its image with
 $\{(0,0),(0,1),(1,1)\}$. It pulls back the affine hulls of these
@@ -123,11 +113,10 @@ conjugate of $Z$. The endpoint requires odd parity, so write
 \[
  b=(1+u+v,u,v),\qquad c=(1+u,v,1).
 \]
-The first branch constraint excludes $(u,v)=(1,1)$, the second
-excludes $(1,0)$ and the third excludes nothing. Each of the first
-two allowed triples of points spans the plane affinely. Single-event
-propagation therefore stops. Both tests see the same plane, and
-intersecting them first leaves the line $u=0$.
+The first constraint is $(1+u+v)u=0$, which excludes $11$.
+The second is $u(1+v)=0$, which excludes $10$. The third is
+automatic. Neither individual test reduces the affine hull.
+Their intersection gives the line $u=0$ in Figure~\ref{wq:fig:plane}.
 
 The two surviving histories $(1,0,0)$ and $(0,0,1)$ both have
 $Q=2\bmod 4$, with weights $1/2$ and $1/(2\sqrt2)$ respectively.

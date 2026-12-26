@@ -1,7 +1,7 @@
-\section{Rank one, higher ranks, and common-radical reduction}
+\section{When does rank-one elimination suffice?}
 \label{sec:examples}
 
-\subsection{A complete characterization of rank one}
+\subsection{The radical of the cubic form}
 For a cubic phase, one binary linear system decides whether we
 can remove a pair of bits by a rank-one move.
 Let
@@ -9,7 +9,7 @@ Let
  \mathcal T(a,b,c)=\Delta_a\Delta_b\Delta_cf(0),\qquad
  R_{\mathcal T}=\{v:\mathcal T(v,w,z)=0\ \forall w,z\in V\}
 \]
-be the cubic polarization and its common radical. For a phase of degree
+be the cubic polarization and its radical. For a phase of degree
 at most three, $\mathcal T$ is an alternating trilinear form, determined
 by its values on basis triples. Contraction by a direction gives a
 quadratic polar form; its kernel in the direction variable is
@@ -34,16 +34,13 @@ It is invariant under translation by $v$.
 The map $u\mapsto u+\lambda(u)v$ is an endpoint-preserving rank-one
 involution with exactly the required sign reversal.
 \end{proof}
-The rank-one rule has the usual affine Hadamard-pair elimination form.
-Choose a coordinate $a$ in direction $v$ and use $b=\lambda(u)$ as a
-second affine coordinate; the identity $\lambda(u+v)=\lambda(u)$
-makes these choices compatible. Completing them to affine coordinates
-$(a,b,z)$, the identity $\Delta_vf=b$ says exactly that
-$f=ab+g(b,z)$ for a function $g$ independent of $a$.
-The endpoint is independent of $a$ because $v\in K$.
-Summing $a$ cancels $b=1$ and contributes a factor two at $b=0$;
-the remaining phase is $g(0,z)$ with the two-coordinate normalization
-adjustment. The next two examples admit no such first step.
+In coordinates $a$ along $v$ and $b=\lambda(u)$, we have
+$f(a,b,z)=ab+g(b,z)$ and the endpoint is independent of $a$.
+These coordinates exist because $\lambda$ is nonconstant and
+$\lambda(u+v)=\lambda(u)$. The standard Hadamard-pair rule
+$\sum_a(-1)^{ab}=2\mathbf1_{\{b=0\}}$ leaves phase $g(0,z)$,
+with exactly the normalization in \eqref{eq:quotientamplitude}.
+The next two examples admit no such first step.
 
 \paragraph{Comparison with branching.}
 For a supplied rank-$r$ shear $(a,b,z)\mapsto(a+b,b,z)$ we
@@ -82,8 +79,8 @@ $w(a_1b_2+a_2b_1)$. The form in the four $a,b$ coordinates is
 nondegenerate. Testing a purported radical vector against two such
 coordinates forces its $w$ component to vanish; testing against $w$
 and an arbitrary $a,b$ direction then forces its remaining components
-to vanish. Thus rank two already strictly extends common-radical
-preprocessing. The next example attains the maximum possible cubic rank.
+to vanish. Thus the rank-two move succeeds where rank-one elimination stops.
+The next example attains the maximum displacement rank for a cubic phase.
 \end{example}
 
 \begin{theorem}[A rank-three reduction with no cubic radical]
@@ -128,8 +125,10 @@ For a direction $(p,q)$ its quadratic derivative part is
 Distinct monomials force all $p_i,q_i$ to vanish if this is zero.
 Thus $R_{\mathcal T}=0$.
 \end{proof}
-The circuit is $H^{\otimes3}R_QH^{\otimes3}|000\rangle$.
-In execution order the reversible block $R_Q$ is
+\subsection{One circuit, two presentations}
+
+Consider $H^{\otimes3}R_QH^{\otimes3}|000\rangle$. In execution
+order the reversible circuit $R_Q$ consists of
 \[
  \mathrm{CNOT}_{3\to1},\
  \mathrm{CNOT}_{2\to3},\
@@ -137,11 +136,11 @@ In execution order the reversible block $R_Q$ is
  \mathrm{Toffoli}_{1,2\to3},\
  \mathrm{Toffoli}_{1,3\to2}.
 \]
-Retaining the reversible block gives the phase $b^\top Q(a)$.
-Compilation into $H\,CZ\,H$ and $H\,CCZ\,H$ adds temporary histories;
-local multiplier identities contract them back to this representation.
-The resulting six-variable phase and the literal history have
-identical amplitudes but different available cancellations.
+Treating $R_Q$ as a single permutation gives the six-variable
+phase $b^\top Q(a)$ above. Implementing each controlled gate by
+$H\,CZ\,H$ or $H\,CCZ\,H$ on the appropriate wires introduces ten
+more Hadamard variables. Both presentations give the same eight
+amplitudes, yet the larger one allows a simpler search.
 \begin{center}
 \begin{tabular}{lrrrl}
 \toprule
@@ -152,14 +151,34 @@ Contracted block & 6 & 3 & 0 & One of rank three\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first row follows by applying Lemma~\ref{M1:lem:extraction}
-to the five compiled gates between the two Hadamard layers,
-then iterating Proposition~\ref{prop:rankone}. The accompanying
-test reconstructs both rows and independently compares all eight
-amplitudes. A Toffoli multiplier enforces a nonlinear update, so
-these contractions need not preserve the mixed differences of
-Appendix~\ref{M1:app:chronology}. In fact the second presentation
-cannot be obtained from the first using only our affine moves.
+The first row follows by circuit extraction and repeated application
+of Proposition~\ref{prop:rankone}. The second follows from
+Theorem~\ref{thm:rankthree}. Why can rank-one search miss the only
+available move in the second row but succeed in the first?
+
+\paragraph{Factorization and confluence (Theorem~\ref{M1:thm:chronology}).}
+Consider a cubic presentation in which every nonzero subspace
+$L\le K$ admits a direction $e\in V$ such that
+$\Delta_e\Delta_\ell f(x)$ is independent of $x$ for all $\ell\in L$
+and equals one for at least one $\ell\in L$. Every chronological
+history of Lemma~\ref{M1:lem:extraction} satisfies this condition.
+Each productive endpoint-preserving affine cancellation of rank $r$
+then factors into $r$ rank-one steps with the same quotient up to
+an affine isomorphism preserving phase and endpoint. The condition
+persists under reduction. All maximal sequences from this input
+end in a single affine isomorphism class. Both the condition and a
+terminal representative can be computed in polynomial time.
+
+The key is to choose one Hadamard bit that cancels correlations
+for half the directions in $L$ at once. Applied to the displacement
+space of a move, this splits off one rank. Appendix~\ref{M1:app:chronology}
+proves the factorization and shows how to join competing rank-one
+reductions. In the second row, the mixed-difference condition fails
+already for $L=K$. Contracting the Toffoli gates used nonlinear
+substitutions, so the second presentation lies outside the affine
+reductions of the first.
+
+\subsection{Finding disjoint copies of the contracted block}
 
 \begin{corollary}[Arbitrarily large examples beyond radical deletion]
 \label{cor:blocks}
@@ -174,8 +193,6 @@ Applying all block involutions simultaneously would flip by the parity
 of the number of nonfixed blocks, and need not be sign reversing everywhere.
 The certificate is the sequence.
 
-
-\subsection{A constructible rank-three family}
 
 For the separated copies in Corollary~\ref{cor:blocks}, we
 can locate the six-variable blocks directly from the ANF and the
@@ -195,8 +212,8 @@ at the zero endpoint, despite a zero-dimensional common cubic radical
 at the initial presentation.
 \end{proposition}
 \begin{proof}
-Form a graph whose vertices are phase coordinates, joining any two that
-occur together in an ANF monomial. No monomial joins a core to the
+Form the primal graph of the monomial supports. Its vertices are
+the variables, with an edge for each pair in a common ANF monomial. No monomial joins a core to the
 spectators or to another core. The nine monomials of the displayed core
 connect all six of its coordinates, so each core is a six-vertex
 connected component. For every component of that size, test its at most

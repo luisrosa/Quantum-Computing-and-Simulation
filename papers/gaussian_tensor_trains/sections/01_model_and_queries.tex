@@ -1,4 +1,4 @@
-\section{Input, arithmetic, and collective Gaussian queries}
+\section{Quadratic phases and block sums}
 \label{m5:sec:input}
 
 \begin{definition}[Explicit Gaussian sums]
@@ -52,7 +52,7 @@ so $\rank V_t\le s_t$. Section~\ref{m5:sec:exact} constructs the converse.
 These ranks measure the cost of storing the full array as a train.
 A single expectation may be much cheaper to compute.
 
-\begin{lemma}[Closed and open Gaussian elimination]
+\begin{lemma}[Marginalization of quadratic phases]
 \label{m5:lem:gauss}
 Summing one Gaussian atom over any subset of its coordinates gives zero
 or one Gaussian atom on the remaining coordinates. Computing the result,
@@ -84,8 +84,7 @@ identities
  \sum_{z\in\F}(-1)^{\gamma z}=2\1_{\gamma=0}
 \]
 give scalar $\lambda2^{k-r/2}$, affine constraints $\gamma_j(y)=0$,
-and quadratic phase $q_0(y)+\sum_i\alpha_i(y)\beta_i(y)$. This is the
-claimed open Gaussian. Empty support and inconsistent radical constraints
+and quadratic phase $q_0(y)+\sum_i\alpha_i(y)\beta_i(y)$. This gives one atom in the free variables. Empty support and inconsistent radical constraints
 give zero. With no retained variables this is the usual exact quadratic
 Gauss sum. The linear algebra and phase substitutions take polynomial time. The
 scalar acquires at most $O(k)$ extra bits. Products add phases and concatenate
@@ -114,16 +113,15 @@ testing whether the squared norm of the difference vanishes. Exact
 arithmetic in the fixed field keeps all intermediate bit lengths polynomial.
 \end{proof}
 
-We call an array with uncontracted indices an \emph{open kernel}.
-To compose two open kernels, multiply out the $J K$ pairs of atoms,
-identify the contracted coordinates and sum them out. Include any
-normalization factor in the contraction. For instance, the reduced
-kernel $\rho(a,a')=\sum_b v(a,b)v(a',b)$ has at most $J^2$ atoms.
-After many compositions these list sizes can grow exponentially.
+To contract two tensors, identify the shared indices and sum
+them out for each of the $JK$ pairs of atoms. For instance, the
+reduced matrix $\rho(a,a')=\sum_b v(a,b)v(a',b)$ uses at most
+$J^2$ atoms. Repeated contractions can produce exponentially
+many terms.
 
-\begin{proposition}[Physical cross-Gram projection]
+\begin{proposition}[Orthogonal projection from Gram matrices]
 \label{m5:prop:gram}
-Let $X$ and $C$ have the supplied physical vectors as columns. Suppose $K=X^\top X$, $G=C^\top C$,
+Let $X$ and $C$ have the supplied vectors as columns. Suppose $K=X^\top X$, $G=C^\top C$,
 and $H=C^\top X$ are exactly evaluable. The equation $GB=H$ is consistent.
 Every solution has $CB=P_CX$, where $P_C$ is orthogonal projection onto
 $\operatorname{im}C$, and

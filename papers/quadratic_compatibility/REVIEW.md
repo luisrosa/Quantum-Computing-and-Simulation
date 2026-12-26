@@ -1,4 +1,4 @@
-# Quadratic compatibility constraints and certified contraction
+# Quadratic constraints and exact sampling from quantum circuit path sums
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Formal scope](../../formal/STATEMENTS.md)
 
@@ -10,16 +10,16 @@
 
 The input is a rationally normalized quadratic phase subject to quadratic zero tests. In the open case, some variables are left free and the identity must hold at each boundary value.
 
-1. **Complete capped core discovery (Theorem 5.4).** For a test-polarization span S and cap c, decide whether S contains a whole-span rank-at-most-two subspace of codimension at most c in `2**(c+O(1))*poly(N)`. The proof explicitly covers large common-factor cores and the small three-dimensional-support cases, including dimensions zero, one and two. Positive certificates are polynomially verifiable; a polynomial-size negative certificate is not asserted.
+1. **Complete capped core discovery (Theorem 5.4).** For a test-polarization span S and cap c, decide whether S contains a whole-span rank-at-most-two subspace of codimension at most c in `2**(c+O(1))*poly(N)`. The proof explicitly covers large common-factor cores and the cases with three-dimensional support, including dimensions zero, one and two. Positive certificates are polynomially verifiable; a polynomial-size negative certificate is not asserted.
 2. **Reusable representation (Theorem 6.4 and Corollary 6.6).** A verified core gives at most `4*2**c` signed Gaussian terms. A supplied rank-h initial slice gives `4*2**(h+c)`. Affine kernel tests and constant terms are retained. The character factor and internal Gauss multiplicity appear in each exact coefficient.
 3. **Full quadratic-fiber laws (Theorem 7.2).** A cubic phase quadratic in hidden fibers has masses `2**(d-r(z)-b)` on the vanishing-radical locus. Constant-polarization pencil slicing and core construction produce exact reusable affine queries. Positivity follows from the squared-fiber identity; unit total mass is checked.
-4. **Sampling (Theorems 7.5 and 7.6).** Exact event tickets give bounded-work sampling and expected-work conditioning without inverse-event-probability dependence. The smallest positive point probability proves the exact optimal worst-case fair-bit budget `B*=b-d+r_*` for the raw endpoint law.
+4. **Sampling (Theorems 7.5 and 7.6).** Sampling by a uniform random integer gives bounded-work sampling and expected-work conditioning without inverse-event-probability dependence. The smallest positive point probability proves the exact optimal worst-case fair-bit budget `B*=b-d+r_*` for the original output distribution.
 
 A terminal law preserves diagonal output statistics. An open Gaussian conversion preserves the pointwise boundary function. Only the latter supports the continuation operations proved in Section 6.
 
 ## Setup versus queries
 
-The direct mixed algorithm remains a baseline and fallback. Direct dualization needs `2**rho` terms. The core method can reduce this to `4*2**c`, but finding the core costs `2**(c+O(1))`. The full-law theorem similarly separates pencil/core setup from each later affine query. Failed searches and planned branches are charged. By default `compile_fiber_law` finds the minimum defect on each slice. Failed attempts count toward the same per-slice work cap. Passing an integer `max_core_defect` instead runs a single feasibility test. A loose cap can allow an unnecessarily large expansion. See the [matched query and feedback experiments](../../benchmarks/continuations/README.md).
+The direct mixed algorithm remains a baseline and fallback. Direct Fourier expansion needs `2**rho` terms. The core method can reduce this to `4*2**c`, but finding the core costs `2**(c+O(1))`. The full-law theorem similarly separates pencil/core setup from each later affine query. Failed searches and planned branches are charged. By default `compile_fiber_law` finds the minimum defect on each slice. Failed attempts count toward the same per-slice work cap. Passing an integer `max_core_defect` instead runs a single feasibility test. A loose cap can allow an unnecessarily large expansion. See the [matched query and feedback experiments](../../benchmarks/continuations/README.md).
 
 ## Primary comparisons and attribution
 
@@ -30,13 +30,13 @@ The direct mixed algorithm remains a baseline and fallback. Direct dualization n
 | [Cai, Guo and Williams, Theorem 1.1](https://arxiv.org/pdf/1307.7430#page=2) | Search for a holographic transformation of a set of signatures | Here the witness is a basis of a subspace, with codimension measured inside the test-polarization span. |
 | [De Colnet et al., Lemma 3(iv)](https://arxiv.org/pdf/2605.29944#page=21) and [Geerts et al., Proposition 7.1](https://arxiv.org/pdf/2610.00547#page=35) | Marginalization of quadratic phases on affine support with free variables retained | Lemma 6.3 specializes this operation to binary signs and keeps the scalar. The term bound in Theorem 6.4 concerns the preceding conversion of quadratic constraints. |
 | [Saad et al., Theorem 2.1 and Example 2.2](https://arxiv.org/pdf/2003.03830v2#page=3) | Binary trees for sampling discrete laws | The denominator argument is elementary. We compute and attain the bound from the largest hidden rank among positive-mass slices. |
-| [Bravyi, Gosset and Liu, p. 2](https://arxiv.org/pdf/2112.08499#page=2) | Prefix sampling from marginals | Here the query cost depends on the constructed expansion. The minimum worst-case bit count applies to the raw endpoint law before merging. |
+| [Bravyi, Gosset and Liu, p. 2](https://arxiv.org/pdf/2112.08499#page=2) | Prefix sampling from marginals | Here the query cost depends on the constructed expansion. The minimum worst-case bit count applies to the original output distribution before merging. |
 | [Gold](https://doi.org/10.1109/TIT.1968.1054106) | Classical binary-field cube map | Appendix B studies the mixed exponent for one presentation and gives a separately supplied nonlinear certificate. |
 | [Dehaene and De Moor](https://doi.org/10.1103/PhysRevA.68.042318) | Stabilizer/quadratic phase arithmetic | The boundary function must keep its original coordinates and exact scalar through the conversion. |
 | [Montanaro](https://arxiv.org/abs/1607.08473) | Low-degree circuit phase sums | Theorem 7.2 constructs the full law when the phase on each hidden fiber is quadratic. |
 | [Viola](https://eccc.weizmann.ac.il/eccc-reports/2007/TR07-132/index.html) | Fixed-degree polynomial-bias PRG | Appendix A tracks the normalization coefficient of the quartic quotient. The code does not implement the generator. |
 
-A fair cost comparison fixes the chart, output task and number of queries. Compare setup plus all queries against direct Fourier expansion and suitable bounded-width algorithms. A smaller expansion may still cost more for a single query.
+A fair cost comparison fixes the input representation, output task and number of queries. Compare setup plus all queries against direct Fourier expansion and suitable bounded-width algorithms. A smaller expansion may still cost more for a single query.
 
 ## Proof details that determine the cost
 

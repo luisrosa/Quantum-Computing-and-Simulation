@@ -1,4 +1,4 @@
-# Relative Clifford contractions and certified reconstruction of circuit expectations
+# Reconstructing quantum circuit expectations from values and derivatives
 
 [All eight papers](../README.md) · [Priority review](../../literature/M2A-M2B-M3.md) · [Formal scope](../../formal/STATEMENTS.md)
 
@@ -10,7 +10,7 @@
 
 The input is an explicit Clifford/Pauli-rotation word with angles `α_l+ν_l θ`, rational `α_l/π`, integer `ν_l`, a computational-basis input with supplied Clifford preparation, and a selected Hermitian Pauli observable. Pauli-axis signs are absorbed into both angle parameters. The target is `E(θ)=⟨x|U(θ)†ZU(θ)|x⟩`, with a certified Fourier degree `D`.
 
-Theorem 2.2 uses the half-shifted grid `θ_j=2π(j+1/2)/M`. At each successful node it certifies `E^(q)(θ_j)/D^q` for `0≤q≤r` and `D>0` to absolute error `η`. The target is `E(0)` and `ζ` covers reconstruction error. For `m` rotations, per-branch defect cap `K`, and `M` attempted nodes, evaluation work is
+Theorem 2.2 uses the half-shifted grid `θ_j=2π(j+1/2)/M`. At each successful node it certifies `E^(q)(θ_j)/D^q` for `0≤q≤r` and `D>0` to absolute error `η`. The target is `E(0)` and `ζ` covers reconstruction error. For `m` rotations, per-branch expansion cap `K`, and `M` attempted nodes, evaluation work is
 
 $$
 M2^{K+1}\binom{2m+r}{r}\operatorname{poly}(N,m,r,K,\text{precision},\log(2+\max|\nu_l|),\log(2+D),\log(2+M)).
@@ -22,7 +22,7 @@ $$
 M(r+1)\ge d,\qquad b(r+1)d/M\le\kappa_r^2/2,
 $$
 
-the error is at most `√(2d(r+1))*η/κ_r + ζ`. Reconstruction has polynomial bit cost for fixed `r` in the explicit dimensions, data bit lengths, and requested precision. Degree magnitude, anchor bit length, derivative order, conditioning, and all failed searches remain separate charged resources.
+the error is at most `√(2d(r+1))*η/κ_r + ζ`. Reconstruction has polynomial bit cost for fixed `r` in the explicit dimensions, data bit lengths, and requested precision. Degree magnitude, sample point bit length, derivative order, conditioning, and all failed searches remain separate charged resources.
 
 For `D>0` and `r=0`, Theorem 5.5 uses any `d` distinct structurally successful grid nodes. Its weights have modulus at most `M^(d-1)` and its error bound is `d*M^(d-1)*eta + zeta`. The required accuracy uses `O(D log M + log(D/epsilon))` bits. A node may still fail if its numerical or term cap is too low. The bit bound helps only when the evaluator can supply the increased precision at acceptable cost. For `D=0` one certified value suffices.
 
@@ -30,7 +30,7 @@ For `D>0` and `r=0`, Theorem 5.5 uses any `d` distinct structurally successful g
 
 | Component | Where to check it |
 |---|---|
-| Relative commuting-block fold | Theorem 3.1 tracks signed axes and phases. Implemented. |
+| Combining commuting rotations after Clifford conjugation | Theorem 3.1 tracks signed axes and phases. Implemented. |
 | Capped normalized derivatives | Theorem 4.1 counts branches, failed work and precision. Implemented. |
 | Hermite conditioning and bit work | Theorem 5.3 treats aliasing and erasures. Corollary 5.4 specializes to values. Both are implemented. |
 | Common residual certificate | Propositions 5.1–5.2 give the Parseval L2 bound. The runtime uses the valid L1 bound. |
@@ -53,9 +53,9 @@ For `D>0` and `r=0`, Theorem 5.5 uses any `d` distinct structurally successful g
 
 ## Scope of the example
 
-Example 6.1 has an unbounded displayed non-Clifford gate count but effective degree two and relative defect at most one. Perturbing `t` paired angles gives defect at most `2t+1` while retaining degree two. The existing benchmark includes 65 qubits and certified rational intervals without a dense state representation.
+Example 6.1 has an unbounded displayed non-Clifford gate count but effective degree two and at most one non-Clifford expansion per branch. Perturbing `t` paired angles requires at most `2t+1` expansions while retaining degree two. The existing benchmark includes 65 qubits and certified rational intervals without a dense state representation.
 
-These examples also have elementary symbolic solutions. They test the cost accounting for relative folding. The raw-angle incidence bound concerns individual rotations in the displayed circuit.
+These examples also have elementary symbolic solutions. They test the cost accounting for combining rotations after conjugation. The raw-angle incidence bound concerns individual rotations in the displayed circuit.
 
 Two observations limit the sample-count claim.
 

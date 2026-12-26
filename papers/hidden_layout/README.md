@@ -1,4 +1,4 @@
-# Recognizing hidden rectangular layouts of binary cubic pairs
+# Recognizing compatible block decompositions of Boolean cubics in dual bases
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Formal scope](../../formal/STATEMENTS.md)
 
@@ -16,7 +16,7 @@ We classify when a pair of binary cubics can share a prescribed register structu
 
 ## A positive test
 
-The [path calculation](path_example.tex) has a unique register split with either sign and overlap magnitude at least $3/8$. Compare [the one-sided calculation](../mixed_representation/readout.tex) on a different family where only a quotient of the shift is needed.
+The [path example in Appendix A](path_example.tex) has a unique register split with either sign and overlap magnitude at least $3/8$. The overlap calculation uses the given shift and pairings. The split alone does not recover this information. Compare [the one-sided calculation](../mixed_representation/readout.tex) on a different family where only a quotient of the shift is needed.
 
 From the repository root, test the path and the reversal example independently.
 

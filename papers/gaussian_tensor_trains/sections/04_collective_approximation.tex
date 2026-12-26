@@ -1,4 +1,4 @@
-\section{Collective low-rank extraction and approximate trains}
+\section{Column selection and approximate tensor trains}
 \label{m5:sec:approximation}
 
 \subsection{Finding a column that removes enough mass}
@@ -23,9 +23,9 @@ decrease in randomly pivoted Cholesky applied to $K$
 expectations with a pair of prefix sums. Even the diagonal of $K$
 can remain implicit.
 
-\begin{lemma}[Conditional purity search]
+\begin{lemma}[Column selection by conditional expectations]
 \label{m5:lem:purity}
-For nonzero $V$, a deterministic collective search finds a column $c$
+For nonzero $V$, a deterministic search finds a column $c$
 whose orthogonal projection captures at least $P/T$ squared Frobenius
 norm. On a prefix set $D$ of column addresses, the needed totals
 $m(D)=\sum_{b\in D}m_b$ and $q(D)=\sum_{b\in D}q_b$ use at most
@@ -50,7 +50,7 @@ $c^\top Ac/\|c\|^2\ge P/T$. The squared norm removed by
 $cc^\top V/\|c\|^2$ is exactly that quotient.
 \end{proof}
 
-\begin{theorem}[Original-column bicriteria extraction]
+\begin{theorem}[Bicriteria column subset selection]
 \label{m5:thm:bicriteria}
 Let $e>0$ be rational and $r\ge1$. If the best squared rank-$r$
 Frobenius error to $V$ is at most $e/2$ and $T>e$, a deterministic
@@ -93,7 +93,7 @@ from original columns at every step. Each column has at most $J$ atoms.
 Each row $C_i^\top V$ has at most $J^2$ atoms after open contraction.
 The residual thus has at most $J+s^2J^3$ atoms. Pair- and four-copy
 contractions of this residual have polynomial work in $s,J,N$.
-The Gram uses only original-column overlaps. Its inverse has polynomial
+The Gram matrix uses only original-column overlaps. Its inverse has polynomial
 bit length by minor bounds. The logarithm $\log(T/e)$ is bounded by
 polynomial input and tolerance bit lengths in the fixed field. There is
 no need to expand the previous residual.
@@ -167,7 +167,8 @@ four-copy Gaussian contractions and polynomial-size exact linear algebra
 suffice. The zero case returns zero.
 
 The certificate can be checked without the tail assumption. The assumption
-guarantees completion under the stated rank caps.
+guarantees completion within the column counts above. The comparison
+ranks $r_t$ need not bound the returned bonds $s_t$.
 \end{theorem}
 \begin{proof}
 If $T\le e_t$ for some cut, zero already meets the total error bound.
@@ -211,11 +212,11 @@ chain, including when $n=2$ and the middle range is empty.
 Every $C_t$ is an original-column slice of a $J$-atom sum. Each entry of
 $G_t,K_t,d_n$ is consequently a sum of at most $J^2$ Gauss contractions.
 The number of entries is polynomial in the selected ranks and the
-number of cuts. Minor bounds on the original-column Grams control all
+number of cuts. Minor bounds on the original Gram matrices control all
 coefficient lengths. Using adjacent overlaps avoids repeatedly expanding
 a projected state into a new Gaussian list.
 
-To check the result, recompute the Grams and residuals from the selected
+To check the result, recompute the Gram matrices and residuals from the selected
 suffix addresses, then check the formulas for the cores. This certifies
 the total error even if computing the overlap of an arbitrary train with
 a Gaussian sum is expensive.

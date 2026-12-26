@@ -49,21 +49,23 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A short sum of stabilizers and a tensor network of small bond
-dimension can each fail to approximate a state. Their sum presents a
-further difficulty. Two large vectors can nearly cancel. We construct
-pairs of cubic phase states for which every approximation of either
-state by a sum of $J$ stabilizers and one network of maximum bond $D$
-requires $\max\{J,D\}\ge 2^{\Omega(n)}$ at any fixed Euclidean error
-below one. We allow complex coefficients of arbitrary size and any
-physical qubit order for a train or any binary tree. We eliminate the
-network by sparse kernel vectors and apply the stabilizer bound of
-Labib and Russo on the same slices that have large cut rank.
-For the same pairs, the signed Walsh overlap has magnitude at least
-$1/(2\sqrt2)$. Given the graph and shift, we compute its sign in
-$O(n)$ word operations. Even in unknown dual bases, the left polynomial
-and the right constant suffice for polynomial-time sign decision on
-the promised family.
+Can two representations approximate a state efficiently together
+when each alone is expensive?
+We approximate a state by a linear combination of $J$ stabilizer
+states plus a matrix product state or binary tree tensor network
+of maximum bond dimension $D$. We construct pairs of cubic phase
+states for which approximating either state to any fixed Euclidean
+error below one requires $\max\{J,D\}\ge 2^{\Omega(n)}$.
+The bound holds for every qubit order and tree in the original
+physical coordinates.
+Sparse kernel vectors control cancellation between the two terms.
+The exponent follows from a stabilizer rank estimate
+in a preprint by Labib and Russo.
+Yet the signed Walsh overlap has magnitude at least $1/(2\sqrt2)$,
+and we compute its sign in $O(n)$ word operations given the graph
+and shift. Even after an unknown dual linear change of coordinates,
+the left polynomial and the right constant term suffice for
+polynomial-time sign recovery on the promised family.
 \end{abstract}
 
 \section{The approximation question}
@@ -91,9 +93,8 @@ The signed Walsh overlap, or Forrelation of the two sign functions
  =2^{-3n/2}\sum_{x,y}(-1)^{f(x)+x\cdot y+g(y)},
  \qquad H_2=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
 \]
-We give pairs for which a direct evaluation of a sparse polynomial
-determines this sign, even though approximating either state requires
-an exponential budget.
+The next theorem separates these two costs. We use the terms
+\emph{tensor train} and \emph{matrix product state} interchangeably.
 
 \begin{theorem}[Main result]\label{th:main}
 There is an explicit infinite family of pairs of degree-three Boolean
@@ -116,6 +117,14 @@ tensor network with one physical qubit per leaf and maximum bond $D$.
 A stabilizer state is a Clifford image of $\ket{0}^{\otimes n}$.
 The coefficients and network entries may be complex, and the network can
 depend on the stabilizers and the error tolerance.
+
+\paragraph{What if the coordinates are hidden?}
+Theorem~\ref{th:readout} recovers the sign from the coefficients
+of the first polynomial and one bit of the second, even under
+unknown dual linear changes of variables. This requires a promise
+that the pair belongs to our family. A wire permutation preserves
+the approximation bound above. A general linear change of variables
+can change the ranks across physical cuts.
 
 \paragraph{How we control cancellation.}
 At a cut, write the network as a matrix of rank $d$. Any vector in its
@@ -205,7 +214,7 @@ polynomials to compute the sign deterministically. Deger et al.\
 physical resource measures by changing the encoding. Here we evaluate
 one specified overlap from the graph and shift.
 Theorem~\ref{th:readout} then removes both inputs by identifying a
-switch from the ranks of third-difference contractions.
+control bit from the ranks of third-difference contractions.
 
 \subsection{The linear algebra behind the comparison}
 Squared minors appear in volume sampling for column selection
@@ -213,8 +222,9 @@ and least-squares estimation \cite{DR,DW}. The identity
 \eqref{eq:frame} below follows from Cauchy--Binet. It also follows
 from the projection formula of Bloch and Karp \cite[Lemma~4.11]{m6:bk}
 by taking first minors for the kernel and using complementary minors.
-The reason to keep the individual cofactors is that each touches at
-most $d+1$ columns. That controls the dictionary cost after contraction.
+The cofactor vectors form a Parseval frame for the kernel. Each
+uses at most $d+1$ columns, limiting the number of dictionary
+elements that survive contraction.
 
 Robust principal component analysis separates a low-rank matrix
 from a sparse component \cite{RPCA}. Rambhatla, Li and Haupt
@@ -224,8 +234,12 @@ expansion of at most $J$ terms on each fiber. From the cofactor
 identity we derive a lower bound on the distance to \emph{every}
 such sum, including pairs of large vectors that nearly cancel.
 
-\begin{center}
+\begin{table}[htbp]
 \small
+\caption{Which approximations admit a common physical cut? Our proof
+needs low network rank across a cut that separates two large sets of
+vertex qubits.}\label{tab:cut}
+\medskip
 \begin{tabularx}{\linewidth}{@{}p{.27\linewidth}XX@{}}
 \toprule
 Representation & Budget being counted & Role here\\
@@ -236,7 +250,7 @@ Clifford applied to a network & Bond in a changed basis & A global basis change 
 Additive sum $G+T$ & Both budgets jointly & Sparse elimination bounds cancellation at fixed error.\\
 \bottomrule
 \end{tabularx}
-\end{center}
+\end{table}
 
 \section{Sparse elimination over complex scalars}\label{sec:cancel}
 
@@ -294,28 +308,18 @@ vectors. Closure under scaling gives
 \]
 also valid when the scalar is zero. Sum over $S$ and $i$ and apply
 \eqref{eq:frame} to each residual row and target row. Finally $W(I-\Pi)$
-has rank at most $d$, so the squared approximation error is at least the
-tail beyond $D$ by the singular-value variational principle. Monotonicity
-of $d_s$ gives the last inequality.
+has rank at most $d$, so the Eckart--Young--Mirsky theorem bounds
+$\norm{W\Pi}_F^2$ below by the squared singular-value tail beyond $D$.
+Monotonicity of $d_s$ gives the last inequality.
 \end{proof}
 
 \paragraph{Why the support bound matters.}
-A dense column of $\Pi$ can
-mix arbitrarily many dictionary expansions. Each $z_S$ touches only
-$d+1$ columns. Equation~\eqref{eq:frame} accounts for the entire
-projection even if individual minors are ill-conditioned.
+A dense column of $\Pi$ can mix arbitrarily many dictionary
+expansions. Each $z_S$ uses at most $d+1$ columns, yet the
+Parseval identity~\eqref{eq:frame} recovers the entire projection.
 
-\paragraph{A real-variable alternative.}
-For a real row $w$ with $u=w\Pi\ne0$, take $z=u^\top/\norm{u}_2^2$.
-Then $Vz=0$, $wz=1$, and for $b_j=\norm{R_{:,i,j}}_2$ one has
-$\sum_j b_j|z_j|\le\norm{R_{:,i,:}}_F/\norm{u}_2$.
-Fix the signs of $z$ and vary its nonnegative magnitudes. If more than
-$d+1$ entries are positive there is a dependence among their columns in
-the constraint system. Orient the dependence to have nonpositive cost
-derivative and a negative entry. This is possible even for a one-signed
-dependence because all costs are nonnegative. Move until an entry reaches
-zero and repeat. Contracting against the resulting vector proves the
-row estimate with the full residual norm.
+Appendix~\ref{app:real} gives an alternative argument over the reals
+using a basic feasible solution of a linear program.
 
 \section{A cubic family with an elementary sign}\label{sec:example}
 
@@ -334,7 +338,7 @@ side may differ from group to group. Varying the edge controls changes
 the graph while leaving those triples fixed.
 
 We use $P$ twice so that its translated copy cancels in part of the
-overlap. Two switch bits $h,i$ select the terms that cancel and those
+overlap. Two control bits $h,i$ select the terms that cancel and those
 that retain the bias of $P$.
 Take $n=2r+1$, a shift $v_0\in\F^r$,
 and $q(b)=\sum_{j=1}^{r/2}b_{2j-1}b_{2j}$. Set
@@ -412,7 +416,8 @@ Let $b_*=\lceil m/2\rceil$ and $\gamma=0.013612$. For $b\ge1$ write
 $C_b=(\CCZ\ket{+++})^{\otimes b}$, where
 $\CCZ\ket{xyz}=(-1)^{xyz}\ket{xyz}$ and $\ket{+}=(\ket0+\ket1)/\sqrt2$.
 Use the dictionary of all scalar multiples of stabilizer states.
-The all-length estimate of Labib and Russo \cite[Theorem 1]{LR} gives
+For the explicit exponent we use the estimate for every $b\ge1$
+in the public preprint of Labib and Russo \cite[Theorem~1]{LR},
 \begin{equation}\label{eq:LR}
  d_s(C_b)^2 \ge \Pplus{1-s2^{-\gamma b}},\qquad [z]_+=\max\{z,0\}.
 \end{equation}
@@ -438,7 +443,7 @@ in terms of stabilizer distance alone is
  \norm{\psi-G-T}_2^2\ \ge\
  d_{J(D+1)}(C_{b_*})^2\,\Pplus{1-D(3/4)^p}.
 \end{equation}
-In particular, using \eqref{eq:LR} gives
+Substituting the preprint bound \eqref{eq:LR} gives the numerical estimate
 \begin{equation}\label{eq:product}
  \boxed{\displaystyle
  \norm{\psi-G-T}_2^2\ \ge\
@@ -461,16 +466,15 @@ On $A$, the surviving cubic terms are exactly the $b_*$ disjoint triples.
 All extra terms on $A$ have degree at most two. There are no terms
 coupling $A$ to $x$ since $b,h$ and the other group bits are fixed.
 The normalized target factors as $c_A\otimes W$, where $c_A$ is a
-diagonal Clifford image of $C_{b_*}$. On each further restriction to one
-pair $l,r'$, each stabilizer summand in $G$ is zero or proportional
-to a stabilizer on $A$. This follows by successive computational
-measurements. For a Pauli $Z$ measurement with nondeterministic outcome,
-replace one anticommuting stabilizer generator by the measured signed
-$Z$ and multiply all other anticommuting generators by the old one.
-The measured qubit then factors out. Deterministic outcomes either
-annihilate the state or leave it unchanged, with the qubit already
-factored out. Thus all fibers meet the hypothesis of Lemma~\ref{lem:sparse}
-with the same $J$. Clifford invariance gives the first factor of \eqref{eq:generic}.
+diagonal Clifford image of $C_{b_*}$. Conditioning a stabilizer state on computational-basis
+outcomes gives zero or a scaled stabilizer state on the remaining
+qubits. Indeed, for a random $Z$ outcome, replace one anticommuting
+generator by the measured signed $Z$ and multiply the other
+anticommuting generators by the old one. A deterministic outcome
+either annihilates the state or leaves it unchanged. In either
+case the measured qubit factors out on every nonzero branch.
+Thus fixing $l,r'$ leaves at most $J$ stabilizers on $A$.
+Clifford invariance gives the first factor of \eqref{eq:generic}.
 
 Up to row and column signs,
 $W_{l,r'}=2^{-m/2}(-1)^{l^\top B_t r'}$, where $B_t$ is the crossing
@@ -548,9 +552,9 @@ Conversion from $m$ to $n$ proves the theorem.
 
 \section{Scope and reproducibility}
 \paragraph{Extensions.}
-A real Gaussian atom has the form
-$\lambda(-1)^{Q(z)}\mathbf1_{Bz=c}$ with $\deg Q\le2$.
-Each nonzero atom is a scaled stabilizer. Prepare uniform free bits,
+A quadratic phase on an affine subspace,
+$\lambda(-1)^{Q(z)}\mathbf1_{Bz=c}$ with $\deg Q\le2$, is a
+scaled stabilizer whenever it is nonzero. Prepare uniform free bits,
 apply an invertible affine change to produce the prescribed support,
 then implement the sign using $Z$ and controlled-$Z$ gates
 \cite{DDM}. Hence Theorem~\ref{th:main} includes this dictionary.
@@ -566,48 +570,48 @@ subexponential budgets.
 
 \paragraph{The role of a shared cut.}
 The argument needs a single cut where the entire network contribution
-has low rank. Two trains in independent orders may have different
-balanced cuts. Our bound applies to their sum only when we can also
-bound its rank on a common cut with a large induced matching. A global
-change of Clifford basis likewise requires separate control of the
-physical rank.
+has low rank. Trains in independent orders may have different
+balanced cuts. For their sum, or after a global Clifford change of basis,
+we need a rank bound across a common cut with a large induced matching.
 
 \paragraph{Finite checks.}
 The script \texttt{check\_complex.py} checks \eqref{eq:frame} and
 Lemma~\ref{lem:sparse} for 352 complex examples with coordinate
 dictionaries, including zero and full row rank. It tests the bias
 identity on all 75 labelled simple graphs of orders one through four.
-For the hidden-coordinate calculation, all three implementations
-agree with Proposition~\ref{prop:scalar} on 24 transformed graph
+The separate script \texttt{check\_readout.py} compares the rank test
+with the two centroid methods in Appendix~\ref{app:centroid}.
+All three agree with Proposition~\ref{prop:scalar} on 24 transformed graph
 pairs, including padding, isolated vertices and both signs.
 On smaller variants with disjoint triples, full Walsh sums check
 both centroid calculations on 28 inputs. Four of these also meet the
 global rank threshold and check the direct calculation.
-The all-length stabilizer inequality in \eqref{eq:LR} is an external
-input from \cite[Theorem~1]{LR}.
 
 \paragraph{Conclusion.}
-For the constructed pairs we can read off the sign by evaluating
-$P$ at the supplied shift. With hidden coordinates, one phase and
-a constant bit suffice. Approximating either original phase state requires
-a different calculation. On the same restricted slices, eliminating
-a rank-$d$ network costs a factor of at most $d+1$ in the number of
-stabilizer terms. This is why even arbitrary cancellation cannot make
-both budgets small. The distinction concerns the cost of these
-representations and this particular observable.
+The sign depends on one evaluation of $P$. Even in hidden coordinates,
+we need only the shift modulo directions on which $P$ is constant.
+Approximating the states in the original coordinates requires
+simultaneous control of two costs. If the network has rank $d$ across a cut, each
+contraction that eliminates it combines at most $d+1$ columns in
+our proof, hence at most $J(d+1)$ stabilizers. This is why cancellation cannot
+keep both budgets small.
+
+\appendix
+\input{papers/mixed_representation/alternatives}
 
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{.21em}
 \bibitem{m6:AA} S. Aaronson and A. Ambainis.
 Forrelation: A problem that optimally separates quantum from classical computing.
-\arx{1411.5729} (2014).
+\href{https://doi.org/10.1137/15M1050902}{SIAM J. Comput.} (2018).
+\arx{1411.5729}.
 
 \bibitem{m6:BGGS} S. Bravyi, D. Gosset, D. Grier and L. Schaeffer.
-Classical algorithms for Forrelation. \arx{2102.06963v2} (2021).
+Classical algorithms for Forrelation. Preprint, \arx{2102.06963v2} (2021).
 
 \bibitem{m6:bk} A. M. Bloch and S. N. Karp.
 \emph{Gradient flows, adjoint orbits, and the topology of totally
-nonnegative flag varieties}. \arx{2109.04558}.
+nonnegative flag varieties}. Preprint, \arx{2109.04558}.
 
 \bibitem{BG} S. Bravyi and D. Gosset.
 Improved classical simulation of quantum circuits dominated by Clifford gates.
@@ -668,10 +672,10 @@ Efficiently simulable quantum circuits with large entanglement, magic, and
 non-Gaussianity via code-compiled tensor networks. Preprint (2026).
 \arx{2607.08396}.
 \bibitem{DR} A. Deshpande and L. Rademacher.
-Efficient volume sampling for row/column subset selection. \arx{1004.4057} (2010).
+Efficient volume sampling for row/column subset selection. Preprint, \arx{1004.4057} (2010).
 \bibitem{DW} M. Derezi\'nski and M. K. Warmuth.
 Unbiased estimates for linear regression via volume sampling.
-\arx{1705.06908} (2017).
+Preprint, \arx{1705.06908} (2017).
 \bibitem{RPCA} E. J. Cand\`es, X. Li, Y. Ma and J. Wright.
 Robust principal component analysis? \emph{J. ACM} \textbf{58}, 11 (2011).
 \arx{0912.3599}.
@@ -682,13 +686,13 @@ A dictionary based generalization of robust PCA.
 \bibitem{Lee} J. R. Lee.
 \href{https://homes.cs.washington.edu/~jrl/papers/pdf/margulis.pdf}
 {On expanders from the action of $\mathrm{GL}(2,\mathbb Z)$}. University
-of Washington, manuscript.
+of Washington, public preprint.
 \bibitem{DDM} J. Dehaene and B. De Moor.
 The Clifford group, stabilizer states, and linear and quadratic operations
 over $\mathrm{GF}(2)$. \emph{Phys. Rev. A} \textbf{68}, 042318 (2003).
 \arx{quant-ph/0304125}.
 \bibitem{BS} G. R. Belitskii and V. V. Sergeichuk.
-Congruence of multilinear forms. \arx{0710.0834}, Theorem~9.
+Congruence of multilinear forms. Preprint, \arx{0710.0834}, Theorem~9.
 \bibitem{HLYZ} H.-L. Huang, H. Lu, Y. Ye and C. Zhang.
 \href{https://doi.org/10.1016/j.laa.2023.05.012}{Centers of multilinear forms and applications}.
 \emph{Linear Algebra and its Applications} (2023), 160--176. \arx{2110.07915}.

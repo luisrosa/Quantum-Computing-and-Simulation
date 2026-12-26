@@ -10,24 +10,36 @@ the error bound to the supplied train. This verification uses the
 construction history and avoids a general contraction between a train
 and a Gaussian sum.
 
-For example, at $m=8$ in Example~\ref{m5:ex:rank-separation}, the
-rank-one candidate has squared error below $1/256$ at each cut.
-There are fifteen cuts, and $15/256<1/16$. This checks the
-hypothesis of Corollary~\ref{m5:cor:uniform} at $\varepsilon=1/8$.
-It leaves room for the construction to select more than one
-column. The rank in the hypothesis and the bond dimension returned
-by the algorithm play different roles.
+For the spiked diagonal in Example~\ref{m5:ex:rank-separation}
+at $m=8$, the rank-one candidate has squared error below $1/256$
+at every cut. Summing over fifteen cuts gives less than $1/16$,
+as required by Corollary~\ref{m5:cor:uniform} for absolute squared
+tolerance $1/8$. The theorem allows more than one column.
 
-In a rational run with $\varepsilon=1/8$, all fifteen output
-bonds were one. The certified squared error was $3331/65536$.
-Computing the inner product on the original diagonal support and the
-full squared norm of the train gives actual squared error $255/65536$.
-The construction made 3014 Gaussian calls, 2160 of them for the
-four-copy statistic. At the same bond cap of one and a relative
-squared tolerance of $1/8$, the example still passes. Removing the
-spike at the origin gives the flat diagonal. The first cut then
-leaves squared residual $1/512$, already above the full budget
-$1/2048$. A stop records the error of the selected space.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Input & Squared tolerance & Bond cap & Largest bond & Outcome \\
+\midrule
+Spiked & $1/8$      & 29 & 1 & Certified\\
+Spiked & $259/2048$ &  1 & 1 & Certified\\
+Flat   & $1/2048$   &  1 & --- & Stopped at cut 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first run used the algorithm's default cap. The other two
+imposed cap one and relative squared tolerance $1/8$, so the
+absolute budgets differ by the ratio of the squared input norms.
+Both spiked runs certified squared error at most $3331/65536$.
+An independent calculation using the original diagonal support
+and the train's full norm gave $255/65536$. Each run used 3014
+Gauss sums, including 2160 for the four-copy statistic.
+
+Removing the spike left a residual of $1/512$ on the first cut,
+greater than the entire budget of $1/2048$. The stopping rule
+measures the error of the chosen space. It supplies no general
+lower bound on the error of other choices.
 
 \subsection{Why the approximation theorem is static}
 In Theorem~\ref{m5:thm:approx-tt} we choose every column space from
@@ -37,15 +49,15 @@ available, each projection now acts on a state that already carries
 error.
 
 For comparison, if a unit input is evolved by unitaries and exact projection
-recodings without renormalization,
+steps without renormalization,
 $\widetilde v_t=P_tU_t\widetilde v_{t-1}$, put
-$e_t=\|(I-P_t)U_t\widetilde v_{t-1}\|$ and
+$\delta_t=\|(I-P_t)U_t\widetilde v_{t-1}\|$ and
 $\eta=1-\|\widetilde v_L\|^2$. Pythagoras and telescoping give
 \[
- \eta=\sum_te_t^2,\qquad
- \|v_L-\widetilde v_L\|\le\sum_te_t\le\sqrt{L\eta}.
+ \eta=\sum_t\delta_t^2,\qquad
+ \|v_L-\widetilde v_L\|\le\sum_t\delta_t\le\sqrt{L\eta}.
 \]
-For a norm-one observable the unrenormalized quadratic readout error is at
+For an observable of operator norm one the unrenormalized quadratic readout error is at
 most $2\sqrt{L\eta}$. These are physical quantities after all numerator
 scales have been applied. With additional rounding, actual local residuals
 and their arithmetic errors must be charged separately.
@@ -93,15 +105,7 @@ at $(1,0)$.}
 \label{m5:fig:turn}
 \end{figure}
 
-\paragraph{What the certificates establish.}
-For exact conversion, we can exhibit the first cut at which a proposed
-bond cap fails. For approximate conversion, we certify how much mass
-our chosen spaces miss on a common input. The rotating line shows why
-this last qualification matters. A circuit that repeatedly compresses
-its state must account for error relative to the intended evolution
-as well as the cost of representing each new state.
-
-\paragraph{If only one pairing is required.}
+\paragraph{A dual-weighted residual for one amplitude.}
 There is a second way to account for trajectory error when both
 directions are accessible. For a target
 $z=\langle b_L,U_L\cdots U_1a_0\rangle$, take approximate trajectories
@@ -121,3 +125,11 @@ This is a discrete dual-weighted residual calculation
 \cite{m5:residual}. It requires access to the norms and cross-pairings
 in the chosen formats. A small corrected scalar error gives no bound
 on the error of an arbitrary later experiment.
+
+\paragraph{What the certificates establish.}
+For exact conversion, a nonsingular minor at one cut rules out
+all trains within the cap in the prescribed order. For approximate conversion, we certify how much mass
+our chosen spaces miss on a common input. The rotating line shows why
+this last qualification matters. A circuit that repeatedly compresses
+its state must account for error relative to the intended evolution
+as well as the cost of representing each new state.

@@ -1,4 +1,4 @@
-\section{Signed Pauli cocycles and baseline refinements}
+\section{Ordered Pauli products and affine constraints}
 \label{wq:sec:pauli-cocycle}
 To derive the signs in \eqref{wq:eq:phase-explicit}, we keep the ordered Pauli product until we take its matrix element
 on the input. Each coefficient depends on at most two affine forms,
@@ -66,7 +66,7 @@ s_j=\omega(p_j,a),\qquad
 C_{j\ell}=
 \begin{cases}\omega(p_j,p_\ell),& j<\ell,\\0,& j\ge\ell.\end{cases}
 \]
-Here $C\in\F^{m\times m}$ is the \emph{ordered anticommutation matrix}, not a Clifford gate.
+We call $C\in\F^{m\times m}$ the \emph{ordered anticommutation matrix}.
 \end{definition}
 
 \begin{proposition}[Exact admissibility and normalization]\label{wq:prop:branch-admissibility}
@@ -98,7 +98,7 @@ Ab=u_a .
 The aggregate label determines this condition. We must still check which branch words producing the label are admissible.
 
 \begin{definition}[Affine space of endpoint-compatible paths]\label{wq:src:07_backward_paths:L98}
-Let $K=\ker A$ and let $\mathcal F=\{b:Ab=u_a\}$. If $\mathcal F\ne\varnothing$, choose any solution $b_0$; then $\mathcal F=b_0+K$. This affine space retains all candidate branch words, including inadmissible ones. It is a binary affine solution space, not a nonnegative integer basis-multiset fiber.
+Let $K=\ker A$ and let $\mathcal F=\{b:Ab=u_a\}$. If $\mathcal F\ne\varnothing$, choose any solution $b_0$; then $\mathcal F=b_0+K$. This affine space retains all candidate branch words, including inadmissible ones.
 \end{definition}
 
 Gaussian elimination decides whether $u_a$ is in the image of $A$ and supplies a basis of $K$. An empty endpoint fiber gives $E=0$. A nonempty fiber may still have no admissible path or a vanishing coherent sum.
@@ -111,7 +111,7 @@ Each nonempty $\mathcal F_c$ is an affine binary space. This fixes the nonlinear
 
 \subsection{Pauli product phase and expectation formula}
 Use the quadratic phase $Q:\F^m\to\mathbb Z/4\mathbb Z$ defined in \eqref{wq:eq:phase-explicit}.
-Here $b_j$ in integer expressions is represented by $0$ or $1$. The coefficients of all mixed quadratic terms are even. This phase includes the signs of the transported axes, the target sign, the multiplication-order cocycle, and the basis input. In particular, it is not determined by the aggregate label or by the matroid ranks alone.
+Here $b_j$ in integer expressions is represented by $0$ or $1$. The coefficients of all mixed quadratic terms are even. This phase includes the signs of the transported axes, the target sign, the signs from commuting $Z$ past $X$, and the basis input.
 
 \begin{theorem}[Exact Pauli path-sum formula]\label{wq:thm:fiber-identity}
 For the circuit and input above,

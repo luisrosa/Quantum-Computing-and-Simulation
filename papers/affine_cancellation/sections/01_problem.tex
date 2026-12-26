@@ -49,12 +49,17 @@ But the four entries agree. We can replace them by one sign per
 $w$ and use the one-bit normalization $2^{-1/2}$. Thus a rule
 whose fixed set imposes two equations removes four bits.
 
-Theorem~\ref{thm:balanced} explains the second pair of bits.
-Orthogonality under translations forces every surviving row to
-have constant sign. For a displacement of rank $r$ we first
-restrict to the fixed set, losing $r$ bits, then quotient out
-equal copies, losing another $r$. The same orthogonality holds
-afterward, so the argument can be repeated.
+Here each surviving row is one coset of the displacement space.
+In general an endpoint can contain several cosets.
+Theorem~\ref{thm:balanced} shows that translation orthogonality
+forces the signs to agree \emph{within} each surviving coset. We
+identify those equal copies and retain the relative signs between
+cosets. This restores the normalization and lets us repeat the reduction.
+
+Can we always do this one pair of bits at a time? Section~\ref{sec:examples}
+compares two presentations of the same circuit. Recording every Hadamard
+allows eight successive rank-one reductions. Contracting a reversible block
+first leaves just one rank-three reduction.
 
 \subsection{Inputs, normalization, and target observables}
 
@@ -85,7 +90,7 @@ nonnegative weight at an endpoint $y$ are
 An empty fiber contributes zero. For arbitrary $f$ and $\pi$, the
 weights need not sum to one.
 
-\begin{definition}[Balance]\label{def:balance}
+\begin{definition}[Translation orthogonality in the endpoint kernel]\label{def:balance}
 The pair $(f,K)$ is \emph{balanced} if
 \begin{equation}\label{eq:balance}
  \E_{u\in V} F(u)F(u+h)=\mathbf1_{\{h=0\}}
@@ -94,12 +99,11 @@ The pair $(f,K)$ is \emph{balanced} if
 Here $\E$ denotes the uniform average over the displayed finite set.
 \end{definition}
 
-There are two uses of \emph{balanced} here. In path-sum notation
-it can mean that all paths have the same magnitude
-\cite[Eq.~(1)]{amy-balanced}. Every summand in \eqref{eq:amplitude}
-already has that property, whatever $f$ is.
-Definition~\ref{def:balance} asks for orthogonality under each
-nonzero translation that leaves the endpoint unchanged.
+Thus the translates of $F$ by $K$ are orthonormal for the uniform
+inner product. We use \emph{balanced} for this property of the pair.
+In path-sum notation the same word can refer to equal path magnitudes
+\cite[Eq.~(1)]{amy-balanced}, which hold automatically in
+\eqref{eq:amplitude}.
 
 To see why this gives normalization, expand the square in
 \eqref{eq:amplitude}. Pairs with equal endpoints have the unique form
@@ -191,15 +195,10 @@ one at the zero displacement. Each update uses affine forms and
 degree-at-most-three ANF arithmetic, so the extraction cost is polynomial.
 \end{proof}
 
-Call this literal construction a \emph{chronological history}.
-Its hidden directions have a stronger property. Within any nonzero
-hidden subspace, one Hadamard bit witnesses vanishing correlations
-for half the directions simultaneously. Theorem~\ref{M1:thm:chronology}
-uses this property to factor every affine cancellation into rank-one
-steps. All maximal sequences have the same terminal class up to
-affine changes of history coordinates. Contracting a reversible
-block by nonlinear substitution can lose this property, as the
-comparison in Section~\ref{sec:examples} shows.
+We call the resulting presentation a \emph{chronological history}.
+The proof uses a fresh Hadamard bit to cancel a correlation.
+Section~\ref{sec:examples} exploits the fact that the same bit
+can cancel many correlations at once.
 
 \subsection{Relation to symbolic simulation}
 
@@ -217,8 +216,10 @@ substitutions. We test all hidden directions intrinsically and
 compare the resulting quotients up to affine relabeling. Our
 rank-one joining argument has a close precedent in their
 common-kernel argument~\cite[Lemma~17 and Theorem~19]{amy}.
-The additional issue here is when \emph{higher-rank} involutions
-factor through this restricted kind of elimination.
+We ask when a \emph{higher-rank} cancellation factors into
+these steps with the same surviving cosets, phase, and endpoint
+map. Equality of the final amplitudes alone would leave the
+intermediate representation undetermined.
 Vilmart proves equational completeness for the
 Toffoli--Hadamard fragment~\cite[Theorem~5.3]{vilmart}.
 
@@ -233,13 +234,13 @@ starts from cancellation off the fixed set, allows $K$ to be a
 proper subspace, and proves the constancy needed to iterate.
 
 The examples in Section~\ref{sec:examples} separate larger affine
-moves from a first common-radical deletion. We make no claim of
+moves from a first rank-one elimination. We make no claim of
 a lower bound on derivation length in a complete rewrite system.
 In Section~\ref{sec:cv_gold_obstruction} we use a classical
 permutation phase~\cite[Proposition~1]{amy} built from the cube
 map of the Gold family~\cite{gold}. The point mass follows from
 character orthogonality. The obstruction to every productive
-affine move and the sharp degree for polynomial cleanup concern
+affine move and the sharp degree for complete polynomial cancellation concern
 the allowed transformations of that presentation.
 Appendix~\ref{M1:app:field-proofs} proves the field calculations.
 Appendix~\ref{app:gauss} gives the quadratic sum used in both the

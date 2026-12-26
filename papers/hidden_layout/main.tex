@@ -8,7 +8,7 @@
 \definecolor{ink}{HTML}{132E45}
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Recognizing hidden rectangular layouts of binary cubic pairs},pdfauthor={L. F. Rosario Freytes},
+\hypersetup{pdftitle={Recognizing compatible block decompositions of Boolean cubics in dual bases},pdfauthor={L. F. Rosario Freytes},
   pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
@@ -16,11 +16,11 @@
 \setcounter{tocdepth}{1}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Hidden rectangular layouts}
+\fancyhead[L]{\small\sffamily\color{ink}Compatible decompositions in dual bases}
 \fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
-\title{Recognizing hidden rectangular layouts\\of binary cubic pairs}
+\title{Recognizing compatible block decompositions\\of Boolean cubics in dual bases}
 \author{L. F. Rosario Freytes}
 \date{Research draft, 25 December 2026}
 \makeatletter
@@ -42,36 +42,37 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Two Boolean cubics may each split into disjoint triples while their
-pairing prevents a common choice of registers. We study rectangular
-layouts, which prescribe which mixed terms may occur in dual bases.
-We prove that recognition is $\mathsf{NP}$-complete even for disjoint
-cubic triples on each side and a matching of quadratic terms on one
-side. On a 20-vertex example, deleting only that matching reverses
-the answer. When both third differences have zero radical, we
-characterize all layouts by integer equations on bits and Boolean
-clauses of arity at most four. Recognition takes polynomial time if
-either the rational nullity or the treewidth of the constraint graph
-is logarithmic. The hardness result concerns exact recognition.
-Every nonempty yes-instance in the reduction has Forrelation
-magnitude below $1/3$.
+Can we put two Boolean cubics into prescribed block forms by
+changing their variables in dual bases? We prove that recognizing
+a compatible partition is $\mathsf{NP}$-complete even when the
+cubic terms on each side form disjoint triples and the only
+quadratic terms form a matching on one side.
+Deleting the matching reverses the answer on a 20-vertex example.
+If both third differences have zero radical, we reduce recognition
+to integer linear equations on bits and Boolean clauses of arity at
+most four. Under this hypothesis, logarithmic rational nullity or
+logarithmic treewidth of the constraint graph suffices for polynomial
+time. Every nonempty yes-instance of the hardness reduction has
+Forrelation magnitude below $1/3$.
 \end{abstract}
 
 \section{One choice of basis for two polynomials}
-A change of coordinates can make a cubic polynomial sparse. In a
-Fourier sum the same choice fixes a dual change of coordinates
-for the second polynomial. We show that compatibility can be
-hard to decide even when both cubic parts already split into
-the smallest possible nonzero blocks.
+Suppose that we can simplify either of two polynomials by changing
+coordinates. Can we simplify both at once? In a Fourier sum, the
+choice on one side fixes the dual change on the other. Even when
+each cubic part already splits into disjoint triples, adding just
+a matching of quadratic terms can destroy every compatible split.
 
-Let $X=\mathbb F_2^n$, $Y=X^*$, and let $f$ and $g$ be Boolean
-polynomials of degree at most three on $X$ and $Y$. In the sum
+Let $f$ and $g$ be Boolean polynomials of degree at most three on
+$X=\mathbb F_2^n$ and its dual $Y=X^*$. Changing bases dually
+preserves the pairing in the two-function Forrelation
 \[
- \Phi=2^{-3n/2}\sum_{x\in X,\,y\in Y}(-1)^{f(x)+y(x)+g(y)},
+ \Phi=2^{-3n/2}\sum_{x\in X,\,y\in Y}(-1)^{f(x)+y(x)+g(y)}.
 \]
-we preserve the dot product by changing the two bases dually.
-Our target separates the coordinates carrying unrestricted cubic
-phases from those carrying only specified mixed terms.
+We seek three groups of coordinates, or registers, on each side.
+On the left, a cubic monomial must lie entirely in $a$ or use
+two coordinates of $b$ and one of $h$. On the right the corresponding
+patterns are three in $d$, or two in $c$ and one in $i$.
 
 A \emph{rectangular layout} consists of dual bases giving registers
 $x=(a,b,h)$ and $y=(c,d,i)$ of widths $(r,s,k)$ with
@@ -82,16 +83,15 @@ $y(x)=a\cdot c+b\cdot d+h\cdot i$ and
  g &= P_2(d)+d\cdot Mc+G(c)+i\cdot R_0(c)+J(i).
  \end{aligned}
 \]
-The long phases $P_j$ have degree at most three, $L,M$ are linear,
-and the other displayed polynomials have degree at most two.
-Thus $a$ can couple bilinearly to $b$ but cannot couple directly
-to $h$. Likewise $d$ can couple to $c$ but not to $i$. The widths
-are free and can be zero.
+Here $P_1,P_2$ have degree at most three, $L,M$ are linear maps,
+and $F,G,H,J,Q_0,R_0$ have degree at most two. The widths may be
+zero. The only forbidden quadratic couplings are between $a$ and $h$
+and between $d$ and $i$.
 
-We ask for the bases from the two coefficient lists, allowing
-any value of $\Phi$, including zero. A solution specifies actual
-coordinate subspaces. In particular, computing the sign of a
-promised large overlap would give a different output.
+Given the two coefficient lists, we ask whether such a layout exists.
+A witness specifies the register subspaces and a choice of dual bases.
+Even a unique split need not identify the bases that generated the input.
+We impose no promise on $\Phi$.
 
 \paragraph{The role of the quadratic terms.}
 Give each directed edge of a cubic graph one coordinate. The
@@ -102,38 +102,46 @@ destroys every layout while leaving the cubic parts unchanged.
 We use these couplings to encode efficient edge domination
 (Theorem~\ref{thm:swhard}).
 
-Section~7 also gives a positive example. A pair of paths admits a
-unique register split under unknown dual changes of basis. The split
-exposes a collision probability, with a sign determined by a shift.
-
-To see why the reduction covers arbitrary changes of basis, we
-first prove Theorem~\ref{thm:swcsp}. When both radicals vanish,
-the possible long registers reduce to selections of whole blocks.
-Counting the slots of each surviving cubic term and checking
-mixed second differences then suffice to recover the bases.
+Theorem~\ref{thm:swcsp} explains why this reduction covers arbitrary
+changes of basis. When both third differences have zero radical,
+the $a$ and $d$ registers must be sums of indecomposable blocks.
+Integer equations enforce the cubic patterns. Mixed second differences
+then detect the forbidden quadratic terms. Section~\ref{sec:meaning}
+shows what a unique split reveals about a large overlap.
 
 \input{switch_review}
 \input{recognition}
 \input{switch_hardness}
 
-\section{What the decision procedure certifies}
-When the two radicals vanish, the constraints cover every dual
-change of basis. An unsatisfiable system therefore rules out a
-layout even if the original coordinates hide all three registers.
-A satisfying assignment provides the three projections and hence
-a choice of bases. With a nonzero radical, a complement can change
-a mixed second difference, so this certificate of nonexistence no
-longer applies.
+\section{What a layout determines}\label{sec:meaning}
+A satisfying assignment gives the three projections and hence
+dual bases. When both radicals vanish, the constraints cover every
+dual change of basis, so an unsatisfiable system rules out a layout.
 
-The graph example separates two sources of information. The
-third differences determine which blocks we may select, while
-the lower-degree terms decide which selections can coexist.
-Corollary~\ref{cor:swnopromise} also sets a quantitative boundary.
-All nonempty yes-instances in our reduction violate
-$|\Phi|\ge1/3$. The complexity of layout recognition under that
-promise remains open, as does the effect of the promise on the
-nullity and treewidth of the constraints.
+\paragraph{A unique split with either sign.}
+Consider the path construction in Appendix~\ref{app:path}.
+For each $m\ge1$ it has a unique register split, even in unknown
+dual bases. In the displayed coordinates we use the cubic
+$P(a)=a_0\sum_{j=1}^m a_{2j-1}a_{2j}$ and its translate by $v$.
+The two phases give
+\[
+ \Phi=(-1)^{P(v)}\Pr[Q_0(b)=Q_0(b+Z)],\qquad 3/8\le|\Phi|<1.
+\]
+Here $b$ is uniform and the independent shift $Z$ has the squared
+Walsh coefficients of $(-1)^P$ as its probabilities. The collision
+probability is positive, so changing $v$ can reverse the sign.
+The calculation uses the specified shift and pairings within
+the registers. Recovering the subspaces alone supplies neither.
 
+\paragraph{The large-overlap promise.}
+The quadratic terms in Figure~\ref{fig:reversal} change feasibility
+without changing either third difference. Corollary~\ref{cor:swnopromise}
+shows that every nonempty yes-instance in the reduction violates
+$|\Phi|\ge1/3$. How hard is recognition under this promise?
+Does it restrict the nullity or treewidth of the resulting system?
+The reduction leaves both questions open.
+
+\appendix
 \input{path_example}
 
 \begin{thebibliography}{99}\small\raggedright

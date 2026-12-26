@@ -1,6 +1,6 @@
 \section{Recognizing a layout when both radicals vanish}\label{sec:model}
-The input gives $n$ explicitly and lists the squarefree coefficients
-of $f$ and $g$. Write $\Delta_x f(u)=f(u+x)+f(u)$ and
+The input gives $n$ explicitly and lists the coefficients
+of the squarefree representatives of $f$ and $g$ (algebraic normal form). Write $\Delta_x f(u)=f(u+x)+f(u)$ and
 $T_f(x,y,z)=\Delta_x\Delta_y\Delta_z f(0)$. This alternating
 trilinear form has radical $\{x:T_f(x,-,-)=0\}$. Define $T_g$
 likewise.
@@ -14,15 +14,15 @@ assumption is needed.
 
 Let $\nu$ be the nullity over $\mathbb Q$ of the equality matrix.
 Recognition and construction cost $2^\nu\operatorname{poly}(n+1)$.
-Alternatively, given a tree decomposition of width $w$ of the graph
-joining variables appearing in the same constraint, one can use
+Alternatively, given a tree decomposition of width $w$ of the \emph{primal graph}
+(two variables are adjacent if they share a constraint), one can use
 $2^{O(w)}$ times a polynomial in the input and decomposition sizes.
 \end{theorem}
 
-\section{Why the problem becomes discrete}
-The choice of a long register is discrete because no cubic term
-mixes that register with its complement. Its projection must
-select whole blocks in the finest direct decomposition. Write
+\section{Direct sums and register projections}
+No cubic term couples $a$ to its complement. The same holds for
+$d$ on the right. Their projections must therefore select whole
+blocks in the finest direct-sum decompositions. Write
 $V_j$ for the resulting summands of $T_f$ and $W_l$ for those of $T_g$.
 Let $E_j$ be the corresponding projections on $X$, and $D_l$ the
 \emph{transposes} on $X$ of the projections on $Y$. To compute them, solve
@@ -38,14 +38,13 @@ For centroid maps $C,D$, we have
 The radical is zero, so $CD=DC$. Moving both maps between
 slots now proves closure under multiplication. Hence
 $(C+D)^2=C^2+D^2$ and $C\mapsto C^2-C$ is binary-linear.
-Compute its kernel inside the centroid by elimination. Split
-successively into the zero and one eigenspaces of each member
-of a basis of this kernel. Commutativity keeps all earlier
+Its kernel consists of the idempotents. Compute a basis by Gaussian elimination. Split
+successively into the zero and one eigenspaces of each basis idempotent. Commutativity keeps all earlier
 eigenspaces invariant. There are at most $n$ nonzero blocks at
 each step.
 
 If two blocks differ in an idempotent eigenvalue, moving that
-idempotent between their slots kills the mixed term. Conversely,
+idempotent between their slots makes the mixed term vanish. Conversely,
 every direct summand projection is a centroid idempotent and
 acts by a scalar on each final block. The blocks therefore admit
 no finer splitting over $\mathbb F_2$.
@@ -68,7 +67,7 @@ Every left cubic term has zero or two $b$ slots. Over the binary field,
 \[
  T_f(Qx,y,z)+T_f(x,Qy,z)+T_f(x,y,Qz)=0.
 \]
-Take $x$ in one primitive block and $y,z$ in a different one. Only
+Take $x$ in one indecomposable block and $y,z$ in a different one. Only
 the first term can survive. The radical of each block is zero, so the
 projection of $Qx$ to that other block vanishes. Interchange sides
 and transpose for the second assertion.
@@ -81,7 +80,7 @@ justify testing the remaining mixed quadratic coefficients on
 short spanning lists.
 
 \paragraph{Counting slots.}
-For each $j,l_1,l_2,l_3$, including repetitions, test whether
+For each $j,l_1,l_2,l_3$, allowing repetitions, test whether
 \[
  T_f(E_jD_{l_1}X,E_jD_{l_2}X,E_jD_{l_3}X)\ne 0.
 \]
@@ -95,7 +94,7 @@ $(g,Y,D^*,q)$ and using $E^*$ as the opposite projections there.
 \paragraph{Why the cubic test works.}
 Given a layout, Lemma~\ref{lem:swderivation} gives
 $QE_jD_l=E_jQD_l=q_l E_jD_l$. Thus (S1) counts the $b$ slots in
-a nonzero triple. There are none in a selected long block and
+a nonzero triple. There are none in a block selected for $a$ and
 exactly two in every other block.
 
 Conversely, suppose the bits satisfy the equations and the
@@ -116,9 +115,9 @@ right cubic condition. No pairwise commutation of $E_j,D_l$ is needed.
 
 \paragraph{Checking the quadratic terms.}
 For $u$ in a fixed basis of $V_j$ and $v$ in a spanning list of
-$E_{j'}D_lX$, test
+$E_{j'}D_lX$, evaluate the mixed second difference
 \[
- f(u+v)+f(u)+f(v)+f(0).
+ \Delta_u\Delta_v f(0)=f(u+v)+f(u)+f(v)+f(0).
 \]
 Whenever a test is one, impose
 $\neg p_j\lor p_{j'}\lor q_l$. Repeat on the opposite side.
@@ -136,17 +135,20 @@ $b,h$ terms through the linear part of $Q_0$.
 All tests use basis triples or pairs from polynomially many lists.
 Solve the equalities over $\mathbb Q$ and enumerate the $\nu$ free
 coordinates as bits. Reject nonbinary answers and failed clauses.
-The pure equalities always have a rational solution because
+The equalities always have a rational solution because
 setting every variable equal to $2/5$ satisfies each row. In fact
 if the nullity is one there is at most one Boolean solution in positive
 dimension. A Boolean solution must contain both a zero and a one by (S1).
 On a line through the all-$2/5$ point, its zero and one coordinates
 would require different ratios $-3/2$ and $-2/3$ to reach a distinct
 Boolean point.
-For the alternative bound, each constraint scope is a clique and
-occurs in a bag by the subtree intersection property. Store feasible
-assignments per bag, enforce its local tests, and join child tables
-on the shared coordinates. Backtracking gives the projections.
+
+Alternatively, use standard dynamic programming on a tree decomposition
+of the primal graph. Each constraint's variables form a clique and
+therefore occur together in a bag. Assign each constraint to such a bag.
+Keep a local assignment if it satisfies the assigned constraints and
+extends to a feasible assignment in every child. At most $2^{w+1}$
+assignments occur per bag. Backtracking gives the projections.
 Choose bases in their three images and take the dual bases on $Y$.
 This proves Theorem~\ref{thm:swcsp}.
 

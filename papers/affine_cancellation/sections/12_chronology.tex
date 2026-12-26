@@ -1,10 +1,8 @@
 \section{When rank one suffices}
 \label{M1:app:chronology}
 
-The same circuit can give different first moves. In
-Theorem~\ref{thm:rankthree} we first composed a reversible circuit
-into a quadratic permutation. What happens if we keep every
-Hadamard variable instead?
+We prove the factorization and confluence statement from
+Section~\ref{sec:examples}.
 
 For $L\le K$ ask for a single direction $e$ whose mixed differences
 are constant on the history space for every $\ell\in L$, with at least
@@ -140,10 +138,9 @@ $S_v\cap S_w$, since translating by $v$ toggles $\lambda_w$.
 The same holds on the other side. Both quotients identify affinely
 with that intersection, carrying its phase and endpoint.
 
-This joins each pair of rank-one steps up to affine isomorphism.
-Isomorphisms transport subsequent moves by conjugation. Every step
-removes two coordinates, so induction on dimension gives a unique
-terminal class. By factorization every maximal sequence ends there.
+Thus rank-one reduction is locally confluent on affine isomorphism
+classes, since conjugation transports subsequent moves. Each step
+removes two coordinates, so the system terminates. By Newman's lemma~\cite{newman} the normal form is unique. By factorization every maximal sequence ends there.
 Proposition~\ref{prop:rankone} finds a direction or certifies there is
 none, and Theorem~\ref{thm:sequence} bounds the work of iteration.
 \end{proof}
@@ -155,12 +152,3 @@ $\mathcal T(e,K,V)=0$ is zero, as is seen by inserting a hidden
 coordinate and then an arbitrary coordinate into the displayed
 polarization. The contracted example has balance without
 \eqref{M1:eq:mixed}.
-
-Conversely, consider $H$ on each of three zero wires, followed by
-$CCZ$ and a final $H$ on the first wire. With first history bit $a$
-and endpoint $(x,y,z)$ its phase is $a(x+yz)$. The only nonzero hidden
-direction has derivative $x+yz$. Hence even the literal history is
-terminal by Theorem~\ref{M1:thm:chronology}. Independent copies have
-arbitrarily large terminal hidden dimension, although direct summation
-over each $a$ gives the simple graph $x=yz$. This last operation is
-a nonlinear substitution.

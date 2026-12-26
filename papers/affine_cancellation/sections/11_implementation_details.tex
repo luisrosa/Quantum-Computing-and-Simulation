@@ -29,6 +29,11 @@ in \eqref{eq:dimensions}. The operation \texttt{apply\_sequence} rejects
 rank-zero steps and preserves the affine endpoint map at every stage.
 Its input certificates use the coordinates returned by the previous step.
 
+The function \texttt{mixed\_difference\_test} returns separating
+directions or a subspace violating \eqref{M1:eq:mixed}.
+On success, \texttt{reduce\_chronological} iterates the rank-one
+search and returns certificates for a terminal representative.
+
 The rank-one finder solves the common-radical and endpoint-kernel
 equations, as in Proposition~\ref{prop:rankone}. The terminal evaluator
 enumerates kernel displacements and calls exact quadratic elimination.
@@ -122,6 +127,7 @@ Blocks $m$ & History bits $t$ & Hidden $d$ & ANF terms & Rank-three moves\\
 \label{M1:tab:scaling}
 \end{table}
 
+This experiment tests detection under coordinate permutations.
 The CSV and JSON record separate elapsed times for the radical
 calculation and for discovery, verification and reduction together.
 The JSON includes the exact permutations, platform and Python version.

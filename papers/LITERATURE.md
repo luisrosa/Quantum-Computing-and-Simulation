@@ -46,7 +46,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 2A.7–2A.8 | Derivation | Splitting off touched blocks bounds the cut rank. The explicit syndrome presentation then permits ordinary convolution. |
 | 2A.9 | Derivation | The pivot alternatives yield the deterministic additive algorithm with separate spread hypotheses. |
 | 2A.10–2A.12 | Contribution | We identify proportional continuation rows on the affine fiber, include their relative phases in the merge and charge exact transitions and bit work. [Kashyap](https://arxiv.org/abs/0705.1384) and [de Colnet et al.](https://arxiv.org/abs/2605.29944) supply the trellis and linear-layout precedents. |
-| 2A.13 | Derivation | The frontier mass decreases by the triangle inequality. [Gate merging](https://arxiv.org/abs/2202.12114) and [negativity bounds](https://arxiv.org/abs/1503.07525) already exploit cancellation before taking absolute values. |
+| 2A.13 | Derivation | The absolute mass cannot increase by the triangle inequality. [Gate merging](https://arxiv.org/abs/2202.12114) and [negativity bounds](https://arxiv.org/abs/1503.07525) already exploit cancellation before taking absolute values. |
 | 2A.14 | Contribution | We normalize each surviving suffix independently, keep its equations inside the expectation and charge deterministic precision using the absolute mass after the prefix merge. A common pivot order synchronizes the suffix decisions. |
 | 2A.15 | Derivation | Substitution of parameter bounds gives the polynomial regime. |
 | 2A.16–2A.17 | Derivation | [Trevisan’s disjoint-clause alternative](https://eccc.weizmann.ac.il/report/2002/069/) motivates the packing recurrence. We use direct sums of factor row spaces and track attenuation. The shared exponent also applies to M2B. |
@@ -79,11 +79,11 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 |---|---|---|
 | 3.1 | Contribution | We charge every attempted evaluation of the supplied circuit, including failures, then certify reconstruction from the derivatives and values that survived at their actual precision. |
 | 3.2–3.3 | Derivation | Clifford conjugation and rotation folding follow [established compiler techniques](https://arxiv.org/abs/1912.06070). The resulting syntax bounds the bandwidth used here. |
-| 3.4 | Contribution | We construct and cap the derivative calculation on the relative circuit. Exceeding the cap erases a node while retaining its work in the account. |
+| 3.4 | Contribution | We bound the cost of computing derivatives after combining commuting Pauli rotations. Failed evaluations still count toward the total work. |
 | 3.5–3.6 | Derivation | Normalization, Parseval and a dual estimate turn rational reconstruction weights into a certificate. |
 | 3.7 | Derivation | Hermite interpolation and [recovery of missing derivatives](https://arxiv.org/abs/1009.2028) have direct precedents. Subtracting the row energies gives the stated sufficient erasure budget for this normalized finite grid. Once a node is missing, the stated sufficient condition also permits value-only recovery on the survivors. |
 | 3.8–3.9 | Derivation | The value-only and arbitrary-subset guarantees follow from finite Fourier inversion and Lagrange weight bounds. |
-| 3.10–3.12 | Derivation | Coverage, bounded residual and anchor incidence quantify when the supplied evaluator suffices. |
+| 3.10–3.12 | Derivation | Grid coverage and bounds on the number of non-Clifford rotations quantify when the evaluator suffices. |
 | 3.13 | Background | Phase-aware Clifford amplitude computation uses binary stabilizer operations. |
 | 3.14 | Derivation | The feasible interval follows by optimizing a linear functional over the stated finite-grid constraints. |
 
@@ -104,9 +104,9 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 4.12 | Background | [De Colnet et al., Lemma 3(iv)](https://arxiv.org/pdf/2605.29944v2#page=21), and [Geerts et al., Proposition 7.1](https://arxiv.org/pdf/2610.00547v1#page=35), cover marginalization on affine support with free variables. |
 | 4.13–4.15 | Contribution | A core and its complement give a pointwise expansion with at most $4\cdot 2^c$ terms before any optional supplied slice. We preserve the original boundary variables and charge for discovering the core. |
 | 4.16–4.18 | Derivation | A supplied cover, Gaussian query operations and quadratic-fiber magnitudes give the ingredients of the output law. |
-| 4.19 | Contribution | We compile a reusable law from the pencil and its bounded-defect slices, separating search and setup from the cost of each probability query. |
+| 4.19 | Contribution | We construct an output distribution from the polarization map and its constant-polarization slices, separating search and setup from the cost of each probability query. |
 | 4.20–4.22 | Derivation | Specialization to affine cells, exact conditional masses and prefix sampling use the compiled law. |
-| 4.23 | Derivation | The binary-tree denominator argument is classical. The slice ranks identify the smallest positive mass and the optimum worst-case ticket length for this raw law. |
+| 4.23 | Derivation | The binary-tree denominator argument is classical. The slice ranks identify the smallest positive mass and the minimum worst-case number of random bits for this raw law. |
 | 4.24–4.25 | Derivation | The constrained quotient retains its equations. The approximation step invokes Viola’s generator under the specified degree and normalization assumptions. |
 | 4.26–4.27 | Example | The rank and mixed-exponent examples concern specified coordinate and dualization choices, including the Gold family. |
 | 4.28 | Derivation | We verify the supplied field transport data and use them to evaluate the transformed expression. |
@@ -119,7 +119,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 |---|---|---|
 | 5.1–5.3 | Background | Gaussian elimination on affine support, bilinear expansion of overlaps and the Gram projection formula. |
 | 5.4 | Derivation | Support recovery and quadratic interpolation specialize the binary stabilizer representation of [Dehaene and De Moor](https://arxiv.org/abs/quant-ph/0304125). An exact residual check verifies equality. |
-| 5.5–5.6 | Derivation | Literal gate updates and repeated checks detect exact returns to a single Gaussian. |
+| 5.5–5.6 | Derivation | Gate updates and repeated tests detect exact returns to one quadratic phase on an affine support. |
 | 5.7–5.8 | Contribution | We locate pivots from succinct signed sums despite cancellation, returning an explicit rejection minor or exact train cores. For tensor cross interpolation and its error analysis see [Savostyanov](https://arxiv.org/abs/1305.1818) and [Qin et al.](https://arxiv.org/abs/2207.04327). |
 | 5.9 | Background | Contraction queries and exact changes of train coordinates. |
 | 5.10 | Contribution | We reconstruct from the specified point, prefix-mass, parity and Pauli queries. With the full cores, [Leone et al.](https://arxiv.org/abs/2106.12587) and [Haug–Piroli](https://arxiv.org/abs/2207.13076) already imply decision, and the Pauli representation of [Tarabunga et al.](https://arxiv.org/abs/2401.16498) supports direct reconstruction. |
@@ -140,7 +140,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 6.1 | Contribution | We give a family with an easily computed overlap sign for which a coherent sum of stabilizers and one physical train or binary tree requires an exponential budget at fixed Euclidean error below one. The network order or tree can depend on the state. |
 | 6.2 | Contribution | The projection formula is already in [Bloch and Karp, Lemma 4.11](https://arxiv.org/pdf/2109.04558v3#page=27). Combining its sparse supports with a per-fiber dictionary budget gives the distance inequality even when the summands have unbounded norms. |
 | 6.3 | Derivation | The observable is [Forrelation](https://arxiv.org/abs/1411.5729). The four control cases give a formula whose sign is the phase at the supplied point. |
-| 6.4 | Contribution | The same restrictions preserve CCZ copies and a matching across the physical cut. The resulting product bound uses the quantitative all-length CCZ estimate of [Labib and Russo, Theorem 1](https://arxiv.org/pdf/2612.22763v1#page=2). That estimate is an external mathematical dependency. |
+| 6.4 | Contribution | The same restrictions preserve CCZ copies and a matching across the physical cut. The resulting product bound uses the CCZ estimate valid at every length in the preprint by [Labib and Russo, Theorem 1](https://arxiv.org/pdf/2612.22763v1#page=2). That estimate is an external mathematical dependency. |
 | 6.5 | Contribution | Under the graph-pair promise with unknown dual bases, the left coefficients and the right constant determine the sign in polynomial time. The [comparison](../literature/M6-readout.md) separates this input restriction from general tensor decomposition and full layout recovery. |
 
 ## M7 · Why do the quadratic terms matter?

@@ -21,14 +21,14 @@ Now replace the complete graph by a matching. Take
 \[
 F(x)=2\sum_{j=1}^{n/2}x_{2j-1}x_{2j},\qquad n\text{ even}.
 \]
-Each pair contributes normalized bias $1/2$, so the full scalar is $2^{-n/2}$. The block-distinct search can find $n/2$ independent pivots. At fixed requested error it stops once the proved cancellation threshold is reached, without evaluating the complete sum.
+Each pair contributes normalized bias $1/2$, so the full scalar is $2^{-n/2}$. The greedy search can find $n/2$ independent pivots. At fixed requested error it stops once the proved cancellation threshold is reached, without evaluating the complete sum.
 
 \subsection{Recursive packing can mix exact and discarded branches}
 Let $c,y_1,\ldots,y_m$ be independent fair bits and let $g_j(c,y_j)$ be one except at $(c,y_j)=(1,1)$, where it is zero. The normalized sum is
 \[
 2^{-(m+1)}\sum_{c,y}\prod_jg_j(c,y_j)=\frac12+2^{-(m+1)}.
 \]
-The observation planes all contain the $c$ direction. A maximal initial packing therefore has one plane. After conditioning on that plane, the $c=0$ branches have constant factors and are summed exactly. In the $c=1$ branch the remaining one-dimensional constraints are independent; a sufficiently large collection is discarded with its declared error bound. The returned value can be $1/2$, which is nonzero and differs from the exact answer. This illustrates precisely the mixed-pruning conclusion of Theorem~\ref{wq:thm:general-packing}.
+The observation planes all contain the $c$ direction. A maximal initial packing therefore has one plane. After conditioning on that plane, the $c=0$ branches have constant factors and are summed exactly. In the $c=1$ branch the remaining one-dimensional constraints are independent; a sufficiently large collection is discarded with its declared error bound. The returned value can be $1/2$, which is nonzero and differs from the exact answer. Thus different branches of Theorem~\ref{wq:thm:general-packing} can stop for different reasons.
 
 \subsection{Exact implementation and measured state counts}
 The accompanying Python implementation uses the fixed field
@@ -52,14 +52,13 @@ expanding a block (Appendix~\ref{trellis:sec:structure}).
 The routine \texttt{evaluate\_cut} passes the retained coefficients
 and lifted characters to the independent-block evaluator as in
 Theorem~\ref{wq:thm:prefix-suffix}. A failed state or transition cap
-returns no estimate. The tests check every cut of 50 small charts
+returns no estimate. The tests check every cut of 50 small sums
 against independent enumeration, including translated constraints
 and signed tables.
 
-For Example~\ref{wq:ex:frontier-cancellation} we fix
-$\varepsilon=2^{-10}$ and repeat each cut with $b=8,64,256$. The
-counts below include candidate transitions whose coefficients
-eventually cancel. Each row starts from the original chart.
+For Example~\ref{wq:ex:frontier-cancellation} we use order $x,y,z$ and target
+error $\varepsilon=2^{-10}$. For each $b=8,64,256$ we start each
+run from the original sum and count even the transitions that cancel.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.24}
 \begin{tabular}{@{}lrrrrr@{}}
@@ -91,4 +90,6 @@ the whole sum. These are three different reasons to stop. At a
 specified cut we can read off the exact work already done, the
 number of rows left and the precision each requires. A smaller
 $B_t$ helps only to the extent that the reduction in future work
-pays for the extra transitions.
+pays for the extra transitions. Appendix~\ref{trellis:sec:structure} shows why even the minimum
+rank needed to represent the full tensor can overstate the cost of
+computing one scalar.
