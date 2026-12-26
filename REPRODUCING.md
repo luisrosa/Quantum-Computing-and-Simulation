@@ -12,7 +12,7 @@ python tools/check.py
 python tools/test.py
 ```
 
-[check.py](tools/check.py) uses the standard library. It checks local Markdown file targets, license files, BibTeX entries, the [SHA-256 record](papers/manifest.json) of the eight source sets and PDFs, and the statement links. It skips the Lean build. A fingerprint comparison detects changed files and cannot tell whether a PDF was built from particular sources.
+[check.py](tools/check.py) uses the standard library. It checks local Markdown file targets, license files, BibTeX entries, arXiv identifiers against the [chronology](literature/PREPRINTS.md), the [SHA-256 record](papers/manifest.json) of the eight source sets and PDFs, and the statement links. It skips the Lean build. A fingerprint comparison detects changed files and cannot tell whether a PDF was built from particular sources.
 
 [test.py](tools/test.py) runs four unit-test groups, the block-phase and slice checks, an independent Gaussian recognizer on all 6,561 ternary vectors of length eight, the controlled contraction suites, the [cubic checks](research/cubic_walsh/README.md), the graph example and the [supplemental M4 test](literature/check_m4.py). The graph example should report layout counts `[2, 0]`. The supplemental test compares 22,600 decisions in four variables and 3,134 in five. The cubic runner compares its output with a tracked log. Other machine-readable reports go under `build/`. A nonzero exit indicates a failed check.
 

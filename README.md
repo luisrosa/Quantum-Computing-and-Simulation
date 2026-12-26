@@ -6,7 +6,7 @@ For a concrete example, start with [M6, Proposition 3](papers/mixed_representati
 
 This repository contains eight research drafts by L. F. Rosario Freytes, their sources, implementations, finite checks and partial Lean 4 proofs. The papers study explicit input models for classical simulation. **P versus BQP remains open.**
 
-[All eight papers and PDFs](papers/README.md) · [Literature and priority](literature/README.md) · [Reproduction](REPRODUCING.md) · [Lean coverage](formal/README.md)
+[All eight papers and PDFs](papers/README.md) · [Literature and priority](literature/README.md) · [Preprint chronology](literature/PREPRINTS.md) · [Reproduction](REPRODUCING.md) · [Lean coverage](formal/README.md)
 
 ## Choose a starting point
 

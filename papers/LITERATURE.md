@@ -1,6 +1,6 @@
 # Which claims appear to be new?
 
-[Manuscripts and review questions](README.md) · Literature assessment of 25 December 2026
+[Manuscripts and review questions](README.md) · [Preprint chronology](../literature/PREPRINTS.md) · Literature assessment of 25 December 2026
 
 I compared the assumptions, output, accuracy, representation and construction cost of each claim with the closest papers I could identify. A result may look different when written in terms of circuits, matrices or polynomial phases and still be the same theorem. The distinctions below are what I would ask another researcher to check first.
 

@@ -4,6 +4,8 @@
 
 What would an earlier result need to do to subsume each claim? I compared the inputs it has access to, the field and promises, the output it constructs, the error measure and the work it charges. I also checked whether a short combination of known results already does the job. The [short assessments](../papers/LITERATURE.md) summarize the claims. The three detailed comparisons below contain the sources, derivations, search terms and remaining challenges.
 
+[Preprint chronology](PREPRINTS.md) lists 75 arXiv records by first submission date, with a cross-reference to each paper. The versions cited below determine the actual comparisons.
+
 ## What changed after comparison
 
 | Paper and evidence | What the literature already supplies | Narrow question for priority review |

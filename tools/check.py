@@ -40,6 +40,31 @@ def check_links():
     print(f"Checked {count} local Markdown link targets.")
 
 
+def check_chronology():
+    """Compare normalized arXiv identifiers, leaving version history to the review."""
+    lit = ROOT / "literature"
+    index = lit / "PREPRINTS.md"
+    ident = r"(?:[a-z-]+/\d{7}|\d{4}\.\d{4,5})"
+    refs = re.compile(r"(?:arxiv\.org/(?:abs|pdf|html)/|arxiv\s*:\s*)(" + ident + ")", re.I)
+    cited = set()
+    sources = [f for f in documents() if f.is_relative_to(PAPERS) or
+               (f.parent == lit and f.name != index.name)]
+    sources.extend(f for f in PAPERS.rglob("*.tex")
+                   if not SKIP.intersection(f.relative_to(PAPERS).parts))
+    for source in sources:
+        cited.update(refs.findall(source.read_text(encoding="utf-8")))
+    rows = re.findall(r"^\| (\d{4}-\d{2}-\d{2}) \| \[(" + ident +
+                      r")\]\(https://arxiv\.org/abs/\2\) \|",
+                      index.read_text(encoding="utf-8"), re.M)
+    listed = {identifier for date, identifier in rows}
+    if listed != cited:
+        sys.exit(f"Check the preprint index. Missing {sorted(cited-listed)}, "
+                 f"unused {sorted(listed-cited)}")
+    if len(rows) != len(listed) or rows != sorted(rows):
+        sys.exit("Repeated or unsorted preprint records.")
+    print(f"Checked {len(rows)} arXiv identifiers against the preprint index.")
+
+
 def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -83,6 +108,7 @@ def main():
         sys.exit("Manuscript fingerprints changed. See REPRODUCING.md.")
     print("Checked source and PDF fingerprints for eight papers.")
     check_links()
+    check_chronology()
 
 
 if __name__ == "__main__":
