@@ -2,6 +2,7 @@
 
 Compare against every rank-at-most-two subspace in four variables. Also test
 five variables against an oracle that constructs all stars and all tops.
+In 6 to 24 variables, enumerate subspaces in coefficient coordinates.
 Use little-endian bit masks in the lexicographic basis of unordered pairs.
 """
 from collections import Counter
@@ -119,7 +120,16 @@ def check_production(rows, n, c, expected):
         assert x == 0
     if result.kind == "star":
         a, = result.support
-        assert set(witnesses) <= {wedge(a, x, n) for x in range(1 << n)}
+        # If B = a wedge x and a_i = 1 then row i of B is x + x_i a.
+        # Reconstruct x modulo a without enumerating all 2^n possibilities.
+        assert 0 < a < (1 << n)
+        pivot = (a & -a).bit_length() - 1
+        for form in witnesses:
+            row = 0
+            for k, (i, j) in enumerate(combinations(range(n), 2)):
+                if (form >> k) & 1 and pivot in (i, j):
+                    row |= 1 << (i ^ j ^ pivot)
+            assert wedge(a, row, n) == form
     elif result.kind == "top":
         assert len(basis(result.support)) == 3
         assert basis(witnesses) == basis(wedge(a, b, n)
@@ -149,6 +159,55 @@ def candidates(n):
     stars = [{wedge(a, b, n) for b in range(1 << n)} for a in range(1, 1 << n)]
     tops = [{wedge(a, b, n) for a in t for b in t} for t in all_spaces(n, 3)]
     return stars, tops
+
+
+def larger_ambient_spaces():
+    """Enumerate every subspace of the small coefficient space, independently
+    of the star/top description. Vary the ambient dimension and hide a core
+    by changing both the ground-space basis and the list of generators.
+    """
+    rng = Random(420171)
+
+    def mix(rows):
+        rows = list(rows)
+        if len(rows) > 1:
+            for _ in range(5 * len(rows)):
+                i, j = rng.sample(range(len(rows)), 2)
+                rows[i] ^= rows[j]
+        rng.shuffle(rows)
+        return rows
+
+    decisions = cases = 0
+    subspaces = {r: sorted(all_spaces(r), key=len, reverse=True) for r in range(1, 7)}
+    for n in (6, 7, 8, 10, 16, 24):
+        for r in range(1, 7):
+            for family in ("unstructured", "star", "top"):
+                for _ in range(3):
+                    a, b, c, *rest = mix(1 << i for i in range(n))
+                    rows = []
+                    if family == "star":
+                        rows = [wedge(a, x, n) for x in (b, c, *rest)][:min(r, 4)]
+                    if family == "top":
+                        rows = [wedge(a, b, n), wedge(b, c, n), wedge(c, a, n)][:r]
+                    while len(rows) < r:
+                        v = rng.getrandbits(n * (n - 1) // 2)
+                        if len(basis([*rows, v])) > len(rows):
+                            rows.append(v)
+                    rows = mix(rows)
+                    # span() indexes the resulting forms by their coefficient masks.
+                    good = {x for x, form in enumerate(span(rows))
+                            if len(row_plane(form, n)) <= 2}
+                    best = next(len(t).bit_length() - 1 for t in subspaces[r] if t <= good)
+                    for cap in range(r + 1):
+                        expected = r - cap <= best
+                        assert accepts(rows, n, cap) == expected
+                        if "--repo" in sys.argv:
+                            check_production(rows, n, cap, expected)
+                        decisions += 1
+                    cases += 1
+        row_plane.cache_clear()
+        wedge.cache_clear()
+    print(f"n=6,7,8,10,16,24: {cases} cases, {decisions} decisions")
 
 
 def main():
@@ -190,6 +249,7 @@ def main():
         maximum = max(len(s & t) for t in stars + tops).bit_length() - 1
         checks += check_space(s, 5, maximum, rng)
     print(f"n=5: {len(samples)} cases, {checks} decisions")
+    larger_ambient_spaces()
 
 
 if __name__ == "__main__":

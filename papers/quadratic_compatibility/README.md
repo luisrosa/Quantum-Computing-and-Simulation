@@ -32,7 +32,7 @@ For target dimension $d=r-c>0$, the search inspects at most $2^{c+1}-1$ forms, a
 
 The returned `coordinates` are bit masks selecting the original input polarizations for each basis vector. The `support` field gives a common factor or three independent covectors spanning a supporting space. Both fields are empty for the zero core. A work-cap exception interrupts the search before enumeration and gives no decision.
 
-The [independent checker](../../literature/check_m4.py) verifies decisions, probe counts and positive witnesses against direct enumeration in four variables and a separate star-and-top oracle in five. The [formal scope](../../formal/STATEMENTS.md) lists the common-factor argument. The extension test and the complexity bound are proved in the manuscript.
+The [independent checker](../../literature/check_m4.py) verifies decisions, probe counts and positive witnesses against direct enumeration in four variables and a separate star-and-top oracle in five. It also exhausts the small coefficient spaces of seeded cases in 6 to 24 variables. The [formal scope](../../formal/STATEMENTS.md) lists the common-factor argument. The extension test and the complexity bound are proved in the manuscript.
 
 ## Reading route
 
@@ -61,6 +61,6 @@ python3 code/controlled_contraction/controlled_field_transport.py --self-test --
 
 The main entry points are `evaluate_constraints`, `find_rank_two_core`, `convert_open`, `convert_near_rank_two`, and `compile_fiber_law`, in the corresponding modules under `code/controlled_contraction/`. The closed dispatcher does not automatically optimize over the separate open/core conversion APIs. The returned law exposes exact `mass`, `mass_numerator`, `parity_expectation`, `sample_ticket`, `sample_minimal_ticket`, `sample_conditioned`, and `minimum_random_bits` interfaces.
 
-Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 13 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. The separate witness checker compares 22,600 decisions in four variables and 3,134 in five. The checks cover overlapping test populations.
+Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 13 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. The separate witness checker compares 22,600 decisions in four variables, 3,134 in five and 1,458 on larger inputs. The checks cover overlapping test populations.
 
 The constrained quartic quotient is symbolic and retains its support equations. Its witness reports the coefficient before any later affine saturation. The PRG estimator remains a theorem-level imported backend, not a runtime estimator. Field frames and image phases are supplied certificate data. Exceeded caps or rejected structural hypotheses provide no approximate scalar answer.
