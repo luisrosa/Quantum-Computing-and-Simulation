@@ -2,7 +2,7 @@
 
 For the [motivation](../MOTIVATION.md), begin with the [two executable machines](../examples/README.md). The implementations here address the specific problems in the [papers](../papers/README.md).
 
-Run commands from the repository root. The directories below contain independent research implementations. Several modules use local imports, so the test runner invokes them in separate Python processes.
+Run commands from the repository root. The directories below cover different input models. M2A and M3 share the [lossless rational format](weighted_quadratic/certificate_rationals.py). Several modules use local imports, so the test runner invokes them in separate Python processes.
 
 | Question | Entry point | Example |
 |---|---|---|

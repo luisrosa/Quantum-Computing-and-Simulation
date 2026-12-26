@@ -12,6 +12,22 @@ Now measure $x_1$. If it is zero apply $H(x_0)$, otherwise apply $Z(x_0)$. Repor
 
 For $m=1,2,3$, the code constructs the actual signed state from the gates, branches and continues it exactly. Independently, it enumerates all fair tapes in the ticket emulator, including the unused last bit on one branch. It checks both joint laws and every static probability against the compiled law. A deterministic choice of next instruction given only the static probabilities could never distinguish these preparations. The returned compiler object also stores the source phase for provenance. Reading that phase again would be an additional operation beyond the probability interface.
 
+## Let the next instruction vary
+
+Run `python3 benchmarks/continuations/interfaces.py` for the [matched data](interfaces.json). The [runner](interfaces.py) handles both phase choices for $m=1,2,3,4$. It takes one terminal parity, then 12 affine events conditioned on individual tail bits, then a separate continuation applying $H(x_0)$ and reading the parity of $x_0$. Each conditional query computes both the joint and the marginal mass. Every comparison is exact. The two phases give the same answers through the first 13 requests.
+
+| Nine wires, phase zero | Setup (µs) | Setup peak (bytes) | Terminal parity (µs) | 12 conditional queries (µs) | Coherent continuation (µs) |
+|---|---:|---:|---:|---:|---:|
+| Dense integers | 374 | 12,576 | 91 | 2,148 | 39 |
+| Compiled probabilities | 369 | 13,568 | 33 | 781 | Unsupported |
+| Signed Gaussian expansion | 1,531 | 32,336 | 4,567 | 114,386 | 4,941 |
+
+The two amplitude methods update from gates. The probability compiler receives the explicit history polynomial for this family. The setup costs exclude construction of those inputs. These are medians of three local runs. At seven wires the dense method still wins on the conditional batch. At nine wires the signed expansion retains 16 terms, and its event sums expand pairs of terms. Preparing these descriptions need not be equally easy on other circuits.
+
+After the extra Hadamard the expectation is $(-1)^s 2^{-m}$ with phase bit $s$. Only all-zero tails allow interference. All other pairs have distinct $y$ strings and contribute zero to the expectation. The two amplitude methods agree on both signs. The probabilities alone cannot support this request. This test uses a deterministic parity calculation, so it draws no random bits. The minimum randomness for sampling the original law is $m+1$ fair bits. The separate ticket test above charges the full tape for the adaptive run.
+
+As with the first runner, `--check` runs small exact comparisons and `--refresh` explicitly replaces the recorded results.
+
 ## How much reuse pays for compilation?
 
 Each input is the explicit graph ANF. Compare 48 seeded affine events against summing over $x$ after substituting $y$, a family-specific elimination that is told to split on $x_0$, and a generic compiler that must find the shared factor. All three give identical rational answers. No timing determines a mathematical result.

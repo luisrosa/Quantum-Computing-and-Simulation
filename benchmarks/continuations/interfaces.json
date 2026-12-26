@@ -1,0 +1,440 @@
+{
+  "python": "3.14.3",
+  "machine": "arm64",
+  "system": "Darwin",
+  "repeats": 3,
+  "trials": [
+    {
+      "m": 1,
+      "phase": 0,
+      "methods": {
+        "dense": {
+          "setup_ns": 4833,
+          "setup_peak_bytes": 640,
+          "parity_ns": 5458,
+          "parity_peak_bytes": 1040,
+          "conditional_batch_ns": 48000,
+          "conditional_peak_bytes": 1656,
+          "coherent_parity": "1/2",
+          "coherent_ns": 1833,
+          "coherent_peak_bytes": 576
+        },
+        "probability": {
+          "setup_ns": 162500,
+          "setup_peak_bytes": 10448,
+          "fair_bits": 2,
+          "probes": 1,
+          "parity_ns": 24500,
+          "parity_peak_bytes": 4416,
+          "conditional_batch_ns": 545875,
+          "conditional_peak_bytes": 5880,
+          "coherent_parity": null
+        },
+        "signed": {
+          "setup_ns": 75084,
+          "setup_peak_bytes": 6176,
+          "terms": 2,
+          "parity_ns": 48917,
+          "parity_peak_bytes": 3912,
+          "conditional_batch_ns": 1175333,
+          "conditional_peak_bytes": 4960,
+          "coherent_parity": "1/2",
+          "coherent_ns": 83375,
+          "coherent_peak_bytes": 5312
+        }
+      },
+      "conditional": [
+        "1/2",
+        "0",
+        "1/2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1/2",
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "m": 1,
+      "phase": 1,
+      "methods": {
+        "dense": {
+          "setup_ns": 4583,
+          "setup_peak_bytes": 640,
+          "parity_ns": 3250,
+          "parity_peak_bytes": 1040,
+          "conditional_batch_ns": 50292,
+          "conditional_peak_bytes": 1656,
+          "coherent_parity": "-1/2",
+          "coherent_ns": 1583,
+          "coherent_peak_bytes": 576
+        },
+        "probability": {
+          "setup_ns": 152583,
+          "setup_peak_bytes": 9136,
+          "fair_bits": 2,
+          "probes": 1,
+          "parity_ns": 23417,
+          "parity_peak_bytes": 4408,
+          "conditional_batch_ns": 534708,
+          "conditional_peak_bytes": 5880,
+          "coherent_parity": null
+        },
+        "signed": {
+          "setup_ns": 78250,
+          "setup_peak_bytes": 6136,
+          "terms": 2,
+          "parity_ns": 50875,
+          "parity_peak_bytes": 3912,
+          "conditional_batch_ns": 1250333,
+          "conditional_peak_bytes": 4960,
+          "coherent_parity": "-1/2",
+          "coherent_ns": 90042,
+          "coherent_peak_bytes": 5312
+        }
+      },
+      "conditional": [
+        "1/2",
+        "0",
+        "1/2",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1/2",
+        "1/2",
+        "0",
+        "0",
+        "1/2"
+      ]
+    },
+    {
+      "m": 2,
+      "phase": 0,
+      "methods": {
+        "dense": {
+          "setup_ns": 16625,
+          "setup_peak_bytes": 1136,
+          "parity_ns": 7125,
+          "parity_peak_bytes": 1040,
+          "conditional_batch_ns": 148625,
+          "conditional_peak_bytes": 1656,
+          "coherent_parity": "1/4",
+          "coherent_ns": 3791,
+          "coherent_peak_bytes": 768
+        },
+        "probability": {
+          "setup_ns": 210666,
+          "setup_peak_bytes": 10120,
+          "fair_bits": 3,
+          "probes": 1,
+          "parity_ns": 26917,
+          "parity_peak_bytes": 5200,
+          "conditional_batch_ns": 628792,
+          "conditional_peak_bytes": 6496,
+          "coherent_parity": null
+        },
+        "signed": {
+          "setup_ns": 211833,
+          "setup_peak_bytes": 9752,
+          "terms": 4,
+          "parity_ns": 227625,
+          "parity_peak_bytes": 4440,
+          "conditional_batch_ns": 5672583,
+          "conditional_peak_bytes": 5536,
+          "coherent_parity": "1/4",
+          "coherent_ns": 294125,
+          "coherent_peak_bytes": 7032
+        }
+      },
+      "conditional": [
+        "1/4",
+        "1/2",
+        "0",
+        "1/2",
+        "1/4",
+        "1/4",
+        "1/2",
+        "0",
+        "0",
+        "1/2",
+        "1/4",
+        "0"
+      ]
+    },
+    {
+      "m": 2,
+      "phase": 1,
+      "methods": {
+        "dense": {
+          "setup_ns": 17584,
+          "setup_peak_bytes": 1136,
+          "parity_ns": 6958,
+          "parity_peak_bytes": 1040,
+          "conditional_batch_ns": 144334,
+          "conditional_peak_bytes": 1656,
+          "coherent_parity": "-1/4",
+          "coherent_ns": 3542,
+          "coherent_peak_bytes": 792
+        },
+        "probability": {
+          "setup_ns": 204250,
+          "setup_peak_bytes": 10000,
+          "fair_bits": 3,
+          "probes": 1,
+          "parity_ns": 26292,
+          "parity_peak_bytes": 5200,
+          "conditional_batch_ns": 621958,
+          "conditional_peak_bytes": 6528,
+          "coherent_parity": null
+        },
+        "signed": {
+          "setup_ns": 217209,
+          "setup_peak_bytes": 9784,
+          "terms": 4,
+          "parity_ns": 226333,
+          "parity_peak_bytes": 4472,
+          "conditional_batch_ns": 5898083,
+          "conditional_peak_bytes": 5568,
+          "coherent_parity": "-1/4",
+          "coherent_ns": 317709,
+          "coherent_peak_bytes": 7032
+        }
+      },
+      "conditional": [
+        "1/4",
+        "1/2",
+        "0",
+        "1/2",
+        "1/4",
+        "1/4",
+        "1/2",
+        "0",
+        "0",
+        "1/2",
+        "1/4",
+        "0"
+      ]
+    },
+    {
+      "m": 3,
+      "phase": 0,
+      "methods": {
+        "dense": {
+          "setup_ns": 78667,
+          "setup_peak_bytes": 3312,
+          "parity_ns": 22166,
+          "parity_peak_bytes": 1040,
+          "conditional_batch_ns": 568625,
+          "conditional_peak_bytes": 1688,
+          "coherent_parity": "1/8",
+          "coherent_ns": 11583,
+          "coherent_peak_bytes": 2192
+        },
+        "probability": {
+          "setup_ns": 283416,
+          "setup_peak_bytes": 11664,
+          "fair_bits": 4,
+          "probes": 1,
+          "parity_ns": 32083,
+          "parity_peak_bytes": 5744,
+          "conditional_batch_ns": 702333,
+          "conditional_peak_bytes": 6936,
+          "coherent_parity": null
+        },
+        "signed": {
+          "setup_ns": 602541,
+          "setup_peak_bytes": 17200,
+          "terms": 8,
+          "parity_ns": 1035084,
+          "parity_peak_bytes": 4872,
+          "conditional_batch_ns": 25754708,
+          "conditional_peak_bytes": 5936,
+          "coherent_parity": "1/8",
+          "coherent_ns": 1140000,
+          "coherent_peak_bytes": 10280
+        }
+      },
+      "conditional": [
+        "1/2",
+        "1/2",
+        "1/4",
+        "3/4",
+        "1/8",
+        "0",
+        "1/2",
+        "1/4",
+        "1/8",
+        "1/2",
+        "1/4",
+        "0"
+      ]
+    },
+    {
+      "m": 3,
+      "phase": 1,
+      "methods": {
+        "dense": {
+          "setup_ns": 78250,
+          "setup_peak_bytes": 3296,
+          "parity_ns": 21917,
+          "parity_peak_bytes": 1040,
+          "conditional_batch_ns": 536333,
+          "conditional_peak_bytes": 1656,
+          "coherent_parity": "-1/8",
+          "coherent_ns": 10666,
+          "coherent_peak_bytes": 2192
+        },
+        "probability": {
+          "setup_ns": 282042,
+          "setup_peak_bytes": 11624,
+          "fair_bits": 4,
+          "probes": 1,
+          "parity_ns": 30167,
+          "parity_peak_bytes": 5744,
+          "conditional_batch_ns": 693750,
+          "conditional_peak_bytes": 6936,
+          "coherent_parity": null
+        },
+        "signed": {
+          "setup_ns": 600167,
+          "setup_peak_bytes": 17200,
+          "terms": 8,
+          "parity_ns": 1050958,
+          "parity_peak_bytes": 4872,
+          "conditional_batch_ns": 25775708,
+          "conditional_peak_bytes": 5936,
+          "coherent_parity": "-1/8",
+          "coherent_ns": 1256000,
+          "coherent_peak_bytes": 10792
+        }
+      },
+      "conditional": [
+        "1/2",
+        "1/2",
+        "1/4",
+        "3/4",
+        "1/8",
+        "0",
+        "1/2",
+        "1/4",
+        "1/8",
+        "1/2",
+        "1/4",
+        "0"
+      ]
+    },
+    {
+      "m": 4,
+      "phase": 0,
+      "methods": {
+        "dense": {
+          "setup_ns": 374250,
+          "setup_peak_bytes": 12576,
+          "parity_ns": 90791,
+          "parity_peak_bytes": 1040,
+          "conditional_batch_ns": 2148459,
+          "conditional_peak_bytes": 1656,
+          "coherent_parity": "1/16",
+          "coherent_ns": 39042,
+          "coherent_peak_bytes": 8400
+        },
+        "probability": {
+          "setup_ns": 368708,
+          "setup_peak_bytes": 13568,
+          "fair_bits": 5,
+          "probes": 1,
+          "parity_ns": 33209,
+          "parity_peak_bytes": 6416,
+          "conditional_batch_ns": 781292,
+          "conditional_peak_bytes": 7520,
+          "coherent_parity": null
+        },
+        "signed": {
+          "setup_ns": 1530500,
+          "setup_peak_bytes": 32336,
+          "terms": 16,
+          "parity_ns": 4566834,
+          "parity_peak_bytes": 5208,
+          "conditional_batch_ns": 114386417,
+          "conditional_peak_bytes": 6312,
+          "coherent_parity": "1/16",
+          "coherent_ns": 4941167,
+          "coherent_peak_bytes": 17680
+        }
+      },
+      "conditional": [
+        "3/4",
+        "3/8",
+        "1/8",
+        "1/2",
+        "1/4",
+        "1/8",
+        "3/4",
+        "1/8",
+        "3/16",
+        "1/2",
+        "1/4",
+        "1/16"
+      ]
+    },
+    {
+      "m": 4,
+      "phase": 1,
+      "methods": {
+        "dense": {
+          "setup_ns": 445458,
+          "setup_peak_bytes": 12576,
+          "parity_ns": 80250,
+          "parity_peak_bytes": 1040,
+          "conditional_batch_ns": 2201167,
+          "conditional_peak_bytes": 1656,
+          "coherent_parity": "-1/16",
+          "coherent_ns": 43792,
+          "coherent_peak_bytes": 8400
+        },
+        "probability": {
+          "setup_ns": 385125,
+          "setup_peak_bytes": 13568,
+          "fair_bits": 5,
+          "probes": 1,
+          "parity_ns": 33750,
+          "parity_peak_bytes": 6416,
+          "conditional_batch_ns": 796583,
+          "conditional_peak_bytes": 7520,
+          "coherent_parity": null
+        },
+        "signed": {
+          "setup_ns": 1613334,
+          "setup_peak_bytes": 32336,
+          "terms": 16,
+          "parity_ns": 4465958,
+          "parity_peak_bytes": 5208,
+          "conditional_batch_ns": 115220375,
+          "conditional_peak_bytes": 6312,
+          "coherent_parity": "-1/16",
+          "coherent_ns": 5015334,
+          "coherent_peak_bytes": 19728
+        }
+      },
+      "conditional": [
+        "3/4",
+        "3/8",
+        "1/8",
+        "1/2",
+        "1/4",
+        "1/8",
+        "3/4",
+        "1/8",
+        "3/16",
+        "1/2",
+        "1/4",
+        "1/16"
+      ]
+    }
+  ]
+}

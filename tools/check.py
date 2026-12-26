@@ -100,6 +100,9 @@ def paper_record():
     bib = (PAPERS / "CITATIONS.bib").read_text(encoding="utf-8")
     if len(sources) != 8 or len(re.findall(r"^@misc\{", bib, re.M)) != len(sources):
         sys.exit("Expected eight manuscripts and eight citation entries.")
+    commits = re.findall(r"/blob/([0-9a-f]{40})/papers/\w+/main\.pdf", bib)
+    if len(commits) != len(sources) or len(set(commits)) != 1:
+        sys.exit("Pin all manuscript citations to one immutable snapshot.")
     data = {}
     for src in sources:
         folder = src.parent
