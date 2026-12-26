@@ -42,7 +42,7 @@ The [literature review](literature/README.md) and [public preprint chronology](l
 
 [Implementations](code/README.md) · [Reproduction guide](REPRODUCING.md) · [Benchmarks](benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
 
-This revision is **QCS-2026.12.25-rc2**. Its [eight PDFs](https://github.com/luisrosa/Quantum-Computing-and-Simulation/tree/67aabf70d9e0683d48a14ab0e8a35232c1c8de66/papers) are fixed by commit. For a mathematical claim, cite the individual draft and statement using [BibTeX](papers/CITATIONS.bib). For software, use [CITATION.cff](CITATION.cff) and record the commit you ran.
+This revision is **QCS-2026.12.25-rc3**. Its [eight PDFs](https://github.com/luisrosa/Quantum-Computing-and-Simulation/tree/3445cf9b16024bbb7bc8b240ee0f0208f4be6f8c/papers) are fixed by commit. For a mathematical claim, cite the individual draft and statement using [BibTeX](papers/CITATIONS.bib). For software, use [CITATION.cff](CITATION.cff) and record the commit you ran.
 
 ## Licenses
 
