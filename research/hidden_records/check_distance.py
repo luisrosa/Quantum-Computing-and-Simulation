@@ -31,6 +31,8 @@ class Distance:
     """The caller must supply a balanced law. Compilation caps are charged."""
 
     def __init__(self, law, rows, *, assume_balanced=False, **caps):
+        # Validation and basis construction must see the same rows, even for an iterator.
+        rows = tuple(rows)
         status = test_record(law, rows, assume_balanced=assume_balanced)
         rows = independent_vectors(rows)
         self.original = law
@@ -88,7 +90,7 @@ def check():
         x = np.array(reduced_matrix(q, ()))
         for rows in ROWS:
             y = np.array(reduced_matrix(q, rows))
-            estimate = Distance(law, rows, assume_balanced=True)
+            estimate = Distance(law, iter(rows), assume_balanced=True)
             expected = np.linalg.svd((x-y)/16, compute_uv=False).sum()/2
             mass = Counter({i: int(x[i, i]+y[i, i]) for i in range(4)
                             if x[i, i]+y[i, i]})
@@ -112,6 +114,9 @@ def check():
     law = compile_fiber_law(2, 1, frozenset((3, 5)))
     trial = Distance(law, [2], assume_balanced=True)
     assert trial.recorded is law
+    repeated = Distance(law, iter([2, 2, 0]), assume_balanced=True)
+    assert repeated.rows == trial.rows == (2,)
+    assert repeated.entry(True, 0, 1) == trial.entry(True, 0, 1) == 0
     n = 1024
     sample = [trial.estimate(n, rng) for _ in range(32)]
     mse = sum((x-0.5)**2 for x in sample) / len(sample)
