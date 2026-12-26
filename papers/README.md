@@ -50,6 +50,10 @@ The numbers identify the papers. You can start with any row. Each manuscript inc
 
 These are research drafts. The review files explain the proof steps and the closest prior results. See the [implementations](../code/README.md) and [Lean statement index](../formal/STATEMENTS.md). The index records which parts of each argument have been formalized. Coverage is partial.
 
+### When a private detector keeps a parity
+
+[M1, Appendix F](affine_cancellation/sections/13_records.tex) computes the mass lost if cancellation ignores a record. [M4, Appendix C](quadratic_compatibility/sections/10_records.tex) decides whether a specified record preserves all subsequent experiments and proves hardness for optimizing which parities to retain. The [supplement](../research/hidden_records/records.pdf) quantifies the effect using trace distance. Its algorithm needs classical access to entries and endpoint samples.
+
 ## Rebuild the PDFs
 
 Use Python 3.10 or newer and a full installation of TeX Live. Run these commands from the directory containing this folder. The first builds all eight. The second illustrates how to build just one.

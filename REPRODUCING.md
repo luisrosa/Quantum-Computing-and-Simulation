@@ -29,6 +29,8 @@ The same suite includes the [paper examples](tests/examples/README.md), the two 
 
 These finite inputs exercise identities and algorithms on small examples. The [manuscript guides](papers/README.md) give extended checks, input restrictions and the parts implemented for each paper. See [benchmarks](benchmarks/README.md) to repeat the measured experiments separately.
 
+The suite also runs [six tests of hidden records](research/hidden_records/run_checks.py) against a fixed log and [a numerical trace-distance test](research/hidden_records/check_distance.py) with NumPy. To build the separate [research supplement](research/hidden_records/records.tex), run pdflatex twice on records.tex in that directory, using the same TeX installation as for the papers.
+
 ## Build the manuscripts
 
 Install TeX Live with pdfLaTeX, recommended fonts, LaTeX Extra, Science and Latin Modern. The [workflow](.github/workflows/checks.yml) lists Ubuntu packages. Each paper builds in its own temporary directory using just its TeX files.

@@ -2,10 +2,10 @@
   "algorithm": "SHA-256",
   "papers": {
     "affine_cancellation": {
-      "main.pdf": "692403498bd273261469a68a13108422820e0699f2be4f34374ef368fc63fef9",
+      "main.pdf": "54abae213b19c222590d041f3d3b2211a0c8d0c630bd89910f831a053155a92f",
       "sources": {
-        "main.tex": "44fc60a42f546ba75cdf5a1d07c9cc220d99e6e154100221d31903af3944376d",
-        "sections/01_problem.tex": "a8dfb9a5a23e7036092dc6b4c04136256fa5033fc1ae85dbf7bd201504dd8651",
+        "main.tex": "44c7a06ed992ed9efbb144ab9839d7f51025fcea57fee89b29ffc2706493b4c0",
+        "sections/01_problem.tex": "899d3e135fb847f0e88e393461e4a1d0a5ef4ecff8aa6db367258792513c0bf2",
         "sections/02_affine.tex": "50673936bc92d5b484b835ae69d007737636258138d7254a3fa5f9871b24cb3d",
         "sections/03_quotient.tex": "907cddba9e8b2736042a3b73fad227ffd5a996a6388596f52db6da22052069a4",
         "sections/04_radical.tex": "ab25cb9659a12e1edff329ad5683b6fa1673d9d9ff4c099d8b1159c39389061c",
@@ -16,7 +16,8 @@
         "sections/09_field_proofs.tex": "b9067bffac12ae37f810ab14b696d17265a94f6781cb17d93b7beb0ac439a046",
         "sections/10_counting_boundary.tex": "898f45a50c0b43274015a8bf35c197cf53a1924ca5a32859d5179b79556ab99e",
         "sections/11_implementation_details.tex": "2515821ebe287b0e56951809c09c5f77e30754f0e9b68b2a3af2b2d4190eb8a7",
-        "sections/12_chronology.tex": "af53af362cb14af53cdfab553af3e3abe628eedb5916953c0927770d6367fe59"
+        "sections/12_chronology.tex": "af53af362cb14af53cdfab553af3e3abe628eedb5916953c0927770d6367fe59",
+        "sections/13_records.tex": "d9207245e3e78a827433f1311e063328034fb9f3e05a913f9a45ee805adb12ae"
       }
     },
     "clifford_reconstruction": {
@@ -83,11 +84,11 @@
       }
     },
     "quadratic_compatibility": {
-      "main.pdf": "2e6994fe6366ed5c072bf69b8a203b6c08b86b03bfa8706218c19554a946507e",
+      "main.pdf": "daf5dd3671b3403c5f97f639da46d130bdbf2b3ce36d168aa83af90fe7c4638d",
       "sources": {
-        "main.tex": "188210cdae98a3c0aa37774d24ef8ecdc82be65c20ea21423c95bc690d2887a8",
-        "references.tex": "4f9ff024bff910e83ed240c11fc29b7010c20db1387ec0372152be44c34256d2",
-        "sections/01_introduction.tex": "81f04674ce051a5282a06147cad97303fc6347857bb2adb9bee840256f8ef1c3",
+        "main.tex": "a10e0b04e86206aec17cc820c92be2882031df3dfb9934402c0d27cf4a122ef5",
+        "references.tex": "1da2d95c0bcbc23dd25abe2ef22aeb83baa1a8c0dd0ebe5cb9bd54dfa991211e",
+        "sections/01_introduction.tex": "55ba20438160c213f93235a74d8577d6e7ada554b0409813332f48ab8a619460",
         "sections/02_model.tex": "0dabce2e6f4bb3addb911de4d5f552497681565d6a3f003cc6bf4f6a4c5b4b4f",
         "sections/03_closed_preprocessing.tex": "f4f76e0992907c88d938abaa61d6c134dba9a555eae1a52ffca906d285c270a6",
         "sections/04_mixed_recognition.tex": "719e095500550fe5772d2fdd90eb8eb198560df3b0f98670ddef271d7bee4f1f",
@@ -95,9 +96,10 @@
         "sections/05_rank_two_cores.tex": "55952a537c47fabfe52f53605d75a2e7da2266ad8f1323534af2eebadeaa8bd2",
         "sections/06_format_boundaries.tex": "b5a6a85ae7e9644184dd56b6d14c1d1e0d4884087b0ec44192b75a5263e6b23b",
         "sections/06_gaussian_representations.tex": "55ce67f8a22f08d8473e51284ef0c4d8d673c0abe051f0e66503695447c44b82",
-        "sections/07_implementation.tex": "72dab78578bd284f881cb2bd0e7564a8030918fa5cbf8810a04d4aa001497b44",
+        "sections/07_implementation.tex": "135961862067cc4d7d4841cbdf5d109afaebee422857d4b40a63d932853dd200",
         "sections/08_output_laws.tex": "93c3194f28fa8005f620ac2f784a588751bc0f85413f50db43c75b91c278a828",
-        "sections/09_boundaries.tex": "748364b89ef2d133ef59c3cdbf1278d4bed39570944a55bc60a64e3cf701c4f8"
+        "sections/09_boundaries.tex": "748364b89ef2d133ef59c3cdbf1278d4bed39570944a55bc60a64e3cf701c4f8",
+        "sections/10_records.tex": "6fdefbeb835a25888d522bed7677069662074e781909bf91eb29c61c3e9a6491"
       }
     },
     "weighted_quadratic": {

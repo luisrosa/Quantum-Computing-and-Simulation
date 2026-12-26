@@ -20,6 +20,10 @@ The [direct sampler](run.py) draws a uniform tail $u$ of $m$ bits and a fair con
 
 For $m\ge2$ choose a nonzero tail with $a=0$. Each of its four records has probability $2^{-(m+2)}$. A fair-bit decision tree with maximum depth $b$ can be padded to exactly $b$ flips, so this probability forces $b\ge m+2$. The sampler attains that bound. At $m=1$ there is no such tail, and two bits suffice and are necessary because a record has mass $1/4$. These are worst-case budgets conditional on the preparation. The test compares the direct sampler with both other implementations on every record at the three indicated sizes.
 
+## Can another ending recover the phase?
+
+Yes. Undo the map $y\mapsto y+cu$ before applying the Hadamard to the control. That gives the phase bit on every tail. When a private register records $Lk+vc$ on the hidden string $k$, the same ending still recovers the phase from a parity of the visible bits if $v$ belongs to the image of $L$. Otherwise the accessible density matrices coincide. The [proof and classical memory bound](../../research/hidden_records/records.pdf) accompany an [exact check of 367 choices](../../research/hidden_records/check_feedback.py).
+
 ## Let the next instruction vary
 
 Run `python3 benchmarks/continuations/interfaces.py` for the [matched data](interfaces.json). The [runner](interfaces.py) handles both phase choices for $m=1,2,3,4$. It takes one terminal parity, then 12 affine events conditioned on individual tail bits, then a separate continuation applying $H(x_0)$ and reading the parity of $x_0$. Each conditional query computes both the joint and the marginal mass. Every comparison is exact. The two phases give the same answers through the first 13 requests.

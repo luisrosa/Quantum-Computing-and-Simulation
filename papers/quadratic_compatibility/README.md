@@ -26,6 +26,10 @@ Direct Fourier expansion remains available. A smaller repeated-query bound does 
 
 A signed expansion allows cancellation. The squared amplitudes ensure nonnegativity, and we check the total mass separately. This scalar check does not verify translation orthogonality. Affine queries may depend on previous answers when all concern one fixed endpoint. If the next operation mixes amplitudes, the state left by a measurement matters. In [Section 9](sections/07_implementation.tex) two parity detectors have identical reports on every input yet produce different statistics after the same two Hadamards. Merging outcomes can reduce the number of fair bits needed for sampling.
 
+## Recording intermediate parities
+
+[Appendix C](sections/10_records.tex) assumes translation orthogonality. A clean register accumulates selected linear parities of hidden history bits and remains coherent until it is discarded. The original phase and the compiled slices suffice to calculate the change in the output law. They also let us decide whether the state is unchanged and, on failure, exhibit a distinguishing continuation. This costs only polynomial overhead over construction. Theorem C.3 shows that choosing a largest collection from a prescribed linear space is NP-hard even with logarithmic polarization parameter and zero residual defect. In the reduction a single probe distinguishes every failing choice with probability gap at least $1/16$.
+
 ## Search and certificates
 
 For target dimension $d=r-c>0$, the search inspects at most $2^{c+1}-1$ forms, allowing a rank test, three factor tests and, only at $d=3$, a linear extension test for each. The [proof](sections/05_rank_two_cores.tex) includes the exhaustive pair search as a cost comparison. The implemented extension test starts with a single row plane.

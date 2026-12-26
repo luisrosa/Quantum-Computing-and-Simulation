@@ -26,6 +26,8 @@ python3 benchmarks/continuations/run.py --check
 
 The first command also compares two detectors that always report the same parity distribution. One preserves a superposition within each parity, and the other resolves both bits internally. After the same final gates, the two bits agree on 16 of 16 tapes in the first experiment and 8 of 16 in the second.
 
+**What if the detector quietly saves one more bit?** In the [hidden-record experiment](research/hidden_records/README.md) each of two records is harmless on its own. Saving their XOR changes the probability of a later outcome by $1/2$. M1 and M4 give exact tests. The [companion note](research/hidden_records/records.pdf) estimates the largest change across all continuations and shows how a phase can survive entirely in a correlation.
+
 ## Three ways through the [eight papers](papers/README.md)
 
 | Question | Start here | Then read |

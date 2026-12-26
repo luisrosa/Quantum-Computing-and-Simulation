@@ -13,6 +13,10 @@ Run commands from the repository root. The directories below cover different inp
 | Does a small cubic pair have the required layout? | [M7 solver](../research/cubic_walsh/hidden_layout.py) | `python3 research/cubic_walsh/check_reversal.py --repo` |
 | Can we decide the promised sign with one list and one bit? | [M6 readout](../research/cubic_walsh/one_sided_readout.py) | `python3 research/cubic_walsh/check_readout.py` |
 
+## Testing an intermediate record
+
+[record_test.py](controlled_contraction/record_test.py) uses the original phase and M4's compiled slices. The [example](../research/hidden_records/README.md) specifies the balance promise, the returned separating event and the scope of the optimization routine.
+
 ## A core witness for M4
 
 By default, the output-law compiler tries increasing defect bounds, charging failed searches as well. A supplied integer bound requests a single feasibility search and can yield a much smaller core. The search takes the quadratic parts of the supplied polynomials. A positive result includes binary masks giving each core vector in the input list, including when the list is redundant. It also returns a common factor or three covectors spanning the supporting space. For a positive target dimension d, the work cap charges up to three star tests per probe and one extra extension test only at d = 3. The probe count is at most 2^(c+1) − 1. Run the independent verifier with the implementation enabled.

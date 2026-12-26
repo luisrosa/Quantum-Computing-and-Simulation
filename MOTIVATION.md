@@ -118,6 +118,12 @@ Both devices give identical parity probabilities for every input. Apply a Hadama
 
 The [ticket experiment](examples/README.md) gives total variation distance $1/2$ between the complete records. Even knowing the probability of each parity on every input leaves the next observation undetermined. The simulator must specify how the measurement changes the state.
 
+### How long does a private copy last?
+
+A detector can add a bit into a register, then add a second bit into that same register. Two histories with identical final parity can interfere again if nothing else retained the first value. Copy the first value out to a second device, even one that nobody reads, and the two histories can now have orthogonal labels. A model of the next experiment has to specify this difference.
+
+The [worked example and code](research/hidden_records/README.md) test that choice on a circuit. The [supplement](research/hidden_records/records.pdf) starts with finite detector resolution, then assumes the usual quantum update rule. Its final calculation bounds how a relative error in a two-port intensity test accumulates on circuit amplitudes. It assumes access to the calibrated inputs, including ones with very small intensity. Deriving that access and the update rule from more microscopic dynamics remains open.
+
 ## What can we afford to forget?
 
 Fix the permitted future experiments. Identify two preparations if every such continuation gives the same distribution of records. This is the coarsest exact predictive description for that interface. Any sufficient description must distinguish different classes. After any observed event of positive probability, equality of joint laws implies equality of the conditional laws of the remaining records. This lets us update a class when the allowed experiments include those continuations. Neither finding the class nor updating it is automatically cheap.

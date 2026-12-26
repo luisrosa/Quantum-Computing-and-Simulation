@@ -16,6 +16,8 @@ Section 6 uses exact prefix masses to sample a normalized cubic history. With hi
 
 A later circuit on the output wires sees the same state. If another register tags a history, that register belongs in the endpoint whenever its state can affect a later experiment. Section 2 gives a two-bit counterexample to cancelling across endpoints.
 
+[Appendix F](sections/13_records.tex) considers a register that coherently accumulates linear parities $Tu$. Balance is equivalent to normalization for every such register. If a sequence of reductions identifies directions $L$, the discarded part of the joint output vector has squared norm $1-2^{-\operatorname{rank}(T|_L)}$. This tests reuse of that sequence with the register present. Equality of the state after discarding the register requires a separate test.
+
 ## Read and reproduce
 
 The [affine checks](../../tests/examples/check_m1.py) and [circuit comparisons](../../tests/examples/check_histories.py) independently test the reductions and output probabilities.

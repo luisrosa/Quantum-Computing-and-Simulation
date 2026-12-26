@@ -24,6 +24,8 @@ if __name__ == "__main__":
     for script in sorted((ROOT / "tests/examples").glob("check_*.py")):
         run(str(script.relative_to(ROOT)))
     run("research/cubic_walsh/check_records.py")
+    run("research/hidden_records/run_checks.py")
+    run("research/hidden_records/check_distance.py")
     for group in ("affine_cancellation", "weighted_quadratic",
                   "clifford_reconstruction", "volume2"):
         run("-m", "unittest", "discover", "-s", f"tests/{group}")

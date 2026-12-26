@@ -32,6 +32,8 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 1.17 | Derivation | The component-rank criterion supplies the obstruction used for the permutation family. |
 | 1.18 | Example | A reversible Boolean computation retains exact counting in the accepting mass despite positive survivors. |
 | 1.19 | Contribution | A simultaneous mixed-difference condition is inherited by the quotients. It gives rank-one factorization of every productive affine move and confluence up to phase- and endpoint-preserving affine isomorphism on literal histories. See the [comparison with path rewrites](../literature/M1-chronology.md). |
+| 1.20 | Derivation | Translation orthogonality is equivalent to normalization under all linear records. The mixed state follows by the Walsh basis change. |
+| 1.21 | Contribution | For a specified unrecorded quotient chain, the rank of the record on its lifted displacement space gives the exact squared error of the retained joint vector. This uses the original normalization. |
 
 ## M2A · Where does the additive saving come from?
 
@@ -110,6 +112,9 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 4.24–4.25 | Derivation | The constrained quotient retains its equations. The approximation step invokes Viola’s generator under the specified degree and normalization assumptions. |
 | 4.26–4.27 | Example | The rank and mixed-exponent examples concern specified coordinate and dualization choices, including the Gold family. |
 | 4.28 | Derivation | We verify the supplied field transport data and use them to evaluate the transformed expression. |
+| 4.29 | Derivation | Restrict the quadratic character sum to shifts that preserve the label. Averaging the surviving fractions on active slices gives exact total variation. |
+| 4.30 | Contribution | The compiled quadratic sums test a supplied register and find a distinguishing event with exact squared gap. At constant active polarization they also recover the entire subspace of invisible rows. |
+| 4.31 | Contribution | For a designated menu the optimum is NP-hard even with an easy terminal law and a common one-bit test of gap at least 1/16. The reduction uses Independent Set and the [Alon–Goldreich–Håstad–Peralta construction](https://johanhastad.se/almostindep.pdf). |
 
 ## M5 · Can the simulation construct its own representation?
 
