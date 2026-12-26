@@ -27,6 +27,10 @@ def zeroBits : Bits k := fun _ => (false, false)
 def keep (M x : Bits k) : Bits k :=
   fun j => ((M j).1 && (x j).1, (M j).2 && (x j).2)
 
+theorem keep_zero (M : Bits k) : keep M zeroBits = zeroBits := by
+  funext j
+  simp [keep, zeroBits]
+
 theorem shift_zero (x : Bits k) : shift x zeroBits = x := by
   funext i
   simp [shift, plus, zeroBits]
@@ -79,7 +83,7 @@ theorem silent_iff (M z t : Bits k) :
     have hz : z = zeroBits := by
       apply separating
       intro s
-      have eq := h zeroBits s (by simp [zeroBits, keep])
+      have eq := h zeroBits s (keep_zero M)
       rwa [zero_left, mul_one] at eq
     refine ⟨hz, ?_⟩
     apply (shifted_zero _ _).mp
@@ -167,7 +171,7 @@ theorem long_space (M a b : Bits k) (Q : Bits k → Bits k → Bits k → ℝ)
     have eq : swapPairs b = zeroBits := by
       apply separating
       intro t
-      have hzero : keep M zeroBits = zeroBits := by simp [keep, zeroBits]
+      have hzero := keep_zero M
       have test := tests zeroBits t zeroBits true hzero
       simpa [rad a zeroBits zeroBits hzero] using test
     exact (swap_twice b).symm.trans (congrArg swapPairs eq)
@@ -183,7 +187,7 @@ theorem polar_on_restricted (M : Bits k) (P : Bits k → Bool) (v : Bits k) (c :
     cell P v c (shift z u) (shift t s) * cell P v c zeroBits zeroBits =
       (dot z s * dot u t) * (cell P v c z t * cell P v c u s) := by
   have ha : keep M (shift z u) = keep M z := by rw [keep_shift, hu, shift_zero]
-  have hb : keep M zeroBits = keep M u := by rw [hu]; simp [keep, zeroBits]
+  have hb : keep M zeroBits = keep M u := (keep_zero M).trans hu.symm
   have add (x y w : Bits k) : dot x (shift y w) = dot x y * dot x w := by
     rw [dot_swap x, dot_shift, dot_swap y x, dot_swap w x]
   simp only [cell_value, unused (shift z u) z ha, unused zeroBits u hb, dot_zero, dot_shift, add]

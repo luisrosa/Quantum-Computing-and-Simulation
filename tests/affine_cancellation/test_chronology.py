@@ -306,6 +306,24 @@ class ChronologyTests(unittest.TestCase):
             self.assertEqual(h.kernel.dimension, copies)
             self.assertEqual(reduce_chronological(h).history, h)
 
+        # Same output state, different terminal classes. The endpoint fixes
+        # x,y,z,w, so an affine relabeling can only add an affine form to a.
+        gates = H(0, 1, 2, 3) + [('CCZ', 0, 1, 2)] + H(0)
+        left = extract_real_history(4, gates)
+        right = extract_real_history(4, gates + [('CZ', 0, 3), ('CCZ', 0, 1, 3)])
+        self.assertEqual(left.endpoint_rows, right.endpoint_rows)
+        self.assertEqual(left.kernel.basis, (1,))
+        def sums(h):
+            self.assertEqual(reduce_chronological(h).history, h)
+            return [sum((-1) ** h.phase(u) for u in range(32) if h.endpoint(u) == y)
+                    for y in range(16)]
+        self.assertEqual(sums(left), sums(right))
+        for mask in range(16):
+            for offset in (0, 1):
+                self.assertTrue(any(
+                    left.phase(u ^ ((left.endpoint(u) & mask).bit_count() % 2) ^ offset)
+                    != right.phase(u) for u in range(32)))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -115,12 +115,12 @@ theorem independent (f : V → Bit) (K : V → Prop) (sep : Separates f K)
     rw [← add_assoc (f (z+w)), twice, zero_add]
   have one (x : V) : delta e (delta v f) 0 + delta e (delta w f) x = 1 := by
     rw [← constant_cross _ av e (x+w)]
-    calc
-      _ = delta v f (x+e+w) + delta w f (x+e) + (delta v f (x+w) + delta w f x) := by
-        rw [add_right_comm x e w, add_add_add_comm (delta v f (x+w+e))] <;> rfl
-      _ = 1 := by
-        rw [link, link]
-        exact flip x
+    -- Expand just the outer differences, then group the two evaluations
+    -- at x+e and the two at x using the addition identity for directions.
+    change delta v f (x+w+e) + delta v f (x+w) +
+      (delta w f (x+e) + delta w f x) = 1
+    rw [add_right_comm x w e, add_add_add_comm, link, link]
+    exact flip x
   rcases dichotomy (delta e (delta v f) 0) with h | h
   · have stable (x : V) : delta v f (x+e) = delta v f x :=
       add_right_cancel (((constant_cross _ av e x).trans h).trans (twice _).symm)

@@ -52,7 +52,7 @@ private theorem proj_add (two : ∀ x : V, x + x = 0) (a : V →+ Bit)
   rcases dichotomy (a x) with hx | hx <;> rcases dichotomy (a y) with hy | hy <;>
     simp only [proj, map_add, hx, hy, zero_add, add_zero, twice, one_ne_zero,
       if_true, if_false]
-  all_goals first | abel | exact (show x + u + (y + u) = x + y from by
+  all_goals first | exact add_assoc _ _ _ | exact add_right_comm _ _ _ | exact (show x + u + (y + u) = x + y from by
     calc
       _ = x + y + (u + u) := by abel
       _ = x + y := by rw [two, add_zero]).symm

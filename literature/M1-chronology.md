@@ -56,6 +56,14 @@ The restricted system also has elimination and zero rules. M1 works with normali
 - **No claim of a canonical coordinate list.** Different eliminations may choose different bases. The proof identifies terminal objects only up to an affine bijection preserving phase and output exactly. It gives no algorithm for comparing arbitrary terminal objects.
 - **No comparison of derivation lengths.** A supplied bounded-rank shear can also be handled by splitting on its control bits. The obstruction in the contracted block only rules out a first global rank-one step.
 
+### Equal states with different terminal classes
+
+For a concrete distinction from semantic normal forms, take the endpoint $(x,y,z,w)$ and phases
+$$
+f=a(x+yz),\qquad g=a(x+yz)+xw(y+1).
+$$
+Start four zero wires with Hadamards, apply $CCZ$ to the first three, then apply $H$ to the first wire. This gives $f$. For $g$, append $CZ$ on wires 1 and 4 and $CCZ$ on wires 1, 2 and 4. The extra phase vanishes on the support $x=yz$, so all amplitudes agree. Both histories are terminal since the sole hidden derivative is $x+yz$. A bijective affine change fixing the output must send $a$ to $a+L(x,y,z,w)$ for an affine $L$. The difference $L(x,y,z,w)(x+yz)$ has no $xyw$ term, so such a change cannot transport $f$ to $g$. The terminal-graph test also checks all 32 possible relabelings.
+
 ## Search and reproducible checks
 
 Searches combined “path sums” and “sum-over-paths” with affine equivalence, Hadamard elimination, confluence, symbolic rewriting, normal forms, and affine sign-reversing involutions. The comparison checks the actual hypotheses and outputs of the cited passages. Other terminology outside path-sum rewriting could conceal further overlap.
