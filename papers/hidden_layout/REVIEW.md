@@ -30,3 +30,11 @@ Figure 1 separates the two inputs with identical third differences. Without reve
 ## Keep the promise separate
 
 The normalized Fourier norm of a triple sign is 5/2. The product estimate bounds the overlap magnitude by $(5/(4\sqrt 2))^N$ for a graph on $N$ vertices. A nonempty positive instance has at least ten vertices, so its overlap is below one third. The construction gives no hardness result for large-overlap recognition or for computing a signed observable.
+
+## Exact evaluation on the path family
+
+[Theorem 7.1](path_readout.tex) uses two separate facts. The mixed second difference between the left summands picks out the control subspace as its right kernel. Summing the phase over a translate of that subspace evaluates a nonzero quadratic sum. The two outputs at each odd vertex are mutually exclusive, so their correction to its sign vanishes. The remaining character determines the shift by a full-rank linear system.
+
+The magnitude requires only the width. The squared Walsh spectrum is half a uniform distribution plus corrections at two frequencies. Computing the uniform part amounts to counting collisions of two paths. The last pair of even bits gives four states, and a transition counts legal pairs of intervening odd bits. [The tests](../../research/cubic_walsh/check_path_readout.py) compare the answer to complete Walsh transforms on 40 inputs and enumerate transitions independently for larger cases. The full output histograms of the path map give the same collision counts for every size from one through nine edge pairs.
+
+[PathReadout](../../formal/PvBQP/PathReadout.lean) checks local identities, a quadratic probe, conditional recovery and a weighted sum. The promised input structure, spectral formula and polynomial-time construction are proved in the manuscript. The path promise is stronger than a lower bound on the magnitude.

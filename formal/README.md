@@ -8,6 +8,8 @@ The index counts a statement once, even if several modules contribute to it. A l
 
 The [gate witnesses](PvBQP/AffWitness.lean), [factor step](PvBQP/AffFactor.lean) and [local commutation](PvBQP/AffDiamond.lean) support M1's chronology theorem. The [readout proof](PvBQP/MixedReadout.lean) supports M6's hidden-coordinate sign theorem. Read the hypotheses alongside the [coverage notes](STATEMENTS.md). A successful build leaves the coordinate constructions and complexity analysis to the papers.
 
+Two further arguments concern one-sided inputs. [HiddenEstimate](PvBQP/HiddenEstimate.lean) checks centering, the discarded term and an error bound given the Fourier weights in M6. [PathReadout](PvBQP/PathReadout.lean) checks the local counts and parts of sign recovery and magnitude evaluation in M7. The manuscript proofs construct the coordinates and prove the algorithms run in polynomial time under their respective promises.
+
 ## Where to start
 
 | Paper | Example of a checked argument | What the argument still needs from the paper |

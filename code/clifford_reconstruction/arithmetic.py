@@ -12,6 +12,7 @@ from functools import lru_cache
 from math import factorial, isqrt
 
 from weighted_quadratic.certificate_rationals import encode_rational
+from .metadata import encode_metadata
 
 
 def _floor(x: F) -> int:
@@ -115,7 +116,8 @@ class RI:
         return RI(a, b, self.bits)
 
     def as_dict(self):
-        return {"lo": encode_rational(self.lo), "hi": encode_rational(self.hi), "bits": self.bits}
+        return {"lo": encode_rational(self.lo), "hi": encode_rational(self.hi),
+                "bits": encode_metadata(self.bits)}
 
 
 @dataclass(frozen=True)
@@ -249,14 +251,16 @@ def pi_interval(bits=80):
 def sincos_pi(ratio: F, bits=80):
     """Certified sin(pi*ratio), cos(pi*ratio), with exact range reduction."""
     ratio = F(ratio) % 2
-    if ratio > 1:
-        ratio -= 2
-    if (2 * ratio).denominator == 1:
-        z = i_power(int(2 * ratio))
+    # Reduce to [-pi/4, pi/4]. Otherwise rounded high-order coefficients
+    # can be amplified by powers of pi during Horner evaluation.
+    quadrant = _floor(2 * ratio + F(1, 2))
+    ratio -= F(quadrant, 2)
+    if not ratio:
+        z = i_power(quadrant)
         return RI.enclose(z.imag, bits=bits), RI.enclose(z.real, bits=bits)
     x = pi_interval(bits) * ratio
     # Taylor's theorem: every real derivative of sin/cos is bounded by one.
-    bound, degree = F(4), 0
+    bound, degree = F(1), 0
     goal = F(1, 1 << (bits + 6))
     while bound ** (degree + 1) / factorial(degree + 1) > goal:
         degree += 1
@@ -270,7 +274,8 @@ def sincos_pi(ratio: F, bits=80):
             value = value * x + a
         remainder = bound ** (degree + 1) / factorial(degree + 1)
         return (value + RI.enclose(-remainder, remainder, bits)).intersect(-1, 1)
-    return series("sin"), series("cos")
+    s, c = series("sin"), series("cos")
+    return ((s, c), (c, -s), (-s, -c), (-c, s))[quadrant % 4]
 
 
 def exp_i_pi(ratio, bits=80):

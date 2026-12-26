@@ -1,9 +1,11 @@
 \section{Exact contraction in a given block order}\label{trellis:sec:input}
 We now specialize to rational tables and a Boolean quadratic sign.
-Our state after processing a prefix records the function it induces
-on the remaining bits, up to an overall coefficient. We can compare
-these functions on the permitted affine fiber even when table entries
-vanish or change sign. Related constructions include code
+The preceding evaluator took a whole sum as input. Here we fix a
+block order and perform exact elimination one block at a time.
+Each state records the signed indicator that a prefix induces on
+the remaining bits, up to an overall coefficient. The future
+tables stay outside that indicator, so the comparison remains
+valid when their entries vanish or change sign. Related constructions include code
 trellises~\cite{Kashyap2007}, stabilizer cut ranks~\cite{Fattal2004},
 and the linear-layout algorithm of de Colnet et al.~\cite[Theorem 3]{decolnet}.
 
@@ -20,8 +22,8 @@ with an explicit ordered partition into coefficient blocks. Consider
 where $q$ is Boolean quadratic, $D$ is binary linear, the scalar $\kappa$
 is rational, and each $w_j$ is a complete explicit rational table.
 All sums use counting measure. Every normalization is in $\kappa$ or the
-tables. Cuts below occur between complete blocks; a factor crossing a cut
-cannot be ignored.
+tables. We cut only between complete blocks. Splitting a table
+would require tracking the dependence between its parts.
 
 For the examples in Appendix~\ref{trellis:sec:structure} we use
 the Walsh coefficients of a three-bit $\mathrm{CCZ}$ gate,
@@ -143,7 +145,8 @@ on a surviving syndrome fiber. They may be forgotten after their scalar
 is absorbed into the coefficient.
 
 Simply dropping a bit after its last gate can lose this information.
-For example, summing a control bit gives
+For example, outside the quadratic model, summing a control bit of a
+cubic sign gives
 $\sum_c(-1)^{cxy}=2\1_{xy=0}$. The remaining three-point support
 is no longer affine.
 
@@ -233,11 +236,18 @@ For the fixed tables in~\eqref{wq:eq:fixed-table}, denominator $4^s$ suffices an
 are $O(s)$, apart from the original scalar.
 \end{proof}
 
-The prototype computes every cut profile before expansion. It compares
+The exact evaluator computes every cut profile before expansion.
+It compares
 $\max_t2^{w_t}$ with a state cap and the bound in
 \eqref{trellis:eq:cost}, without its polynomial factor, with a transition
 cap. Exceeding either returns \emph{unresolved} with no numerical value
 before processing the first block. Cancellations might have made the
 actual dictionary smaller. Another order or a rewrite can also
 change the bound.
+
+For a prescribed prefix we need only the transitions through its
+last block. At that cut the dictionary in \eqref{trellis:eq:invariant}
+provides both the coefficients of the remaining sums and their
+signed cancellations. The next step bounds the error of replacing
+those sums by approximations.
 

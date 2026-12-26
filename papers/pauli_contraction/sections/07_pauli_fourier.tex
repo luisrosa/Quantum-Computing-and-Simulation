@@ -28,7 +28,25 @@ Thus compatible twists all have magnitude $2^{d-\rank B_F/2}$. For two compatibl
 \[
 G_{\ell'}=i^{-f(v)-2\ell(v)}G_\ell.
 \]
-This constructs a quadratic phase on the compatible affine Fourier fiber by solving for a linear lift of each direction in that fiber. A quadratic polynomial on an affine subspace extends to the whole coordinate space by choosing a linear complement and projecting onto the subspace's coordinates. Therefore the Fourier expansion of \eqref{wq:eq:grouped} has the form \eqref{pc:eq:product}, with independent coefficient blocks, affine equations $(J\xi)|_R=\rho_R$, and one common scalar of magnitude $\lambda^{h_0}2^{d-\rank B_F/2}$.
+Before constructing the dual phase, solve
+\begin{equation}\label{pc:eq:dual-consistency}
+ (J\xi)|_R=\rho_R .
+\end{equation}
+If there is no solution, every twisted Gauss sum is zero.
+Corollary~\ref{wq:cor:full-dual} gives the dimension formula and
+an example where the homogeneous kernel is trivial but the affine
+system is empty.
+
+Otherwise fix a solution $\xi_0$ and use $\ell=J\xi_0$ as the
+reference twist. For a direction $\delta$ of the solution space
+choose $v$ linearly in $\delta$ with $B_Fv=J\delta$.
+The translation identity makes the relative phase
+$-f(v)-2\ell(v)$ quadratic in $\delta$. Extend it to the ambient
+space by projecting onto the solution space along a complement.
+We now have the independent Fourier tables of \eqref{pc:eq:product},
+the affine constraints \eqref{pc:eq:dual-consistency}, and the
+common scalar $\lambda^{h_0}G_\ell$ of magnitude
+$\lambda^{h_0}2^{d-\rank B_F/2}$.
 
 The unary factor has Fourier magnitudes $(1+\lambda^{a_\ell})/2$ and $(1-\lambda^{a_\ell})/2$ and total absolute mass one. The plane indicator has magnitudes $3/4,1/4,1/4,1/4$ and mass $3/2$. All normalized atoms have probability at least $1/8$, since $(1-\lambda)/2>1/8$ and $1/6>1/8$. In particular the full-support hypothesis of Appendix~\ref{pc:app:product} holds with $k=2$ and $\eta=1/8$.
 
@@ -96,7 +114,7 @@ The rank of the polarization increases by $t$, reducing the logarithmic Gauss-su
 
 All coefficient factors are invariant along $R'$. The restriction of $F'-F'(0)$ to its radical is an additive character. If this is nontrivial on $R'$, translating by that direction cancels the target. Otherwise $F'$ descends to $W/R'$ with nondegenerate polarization, as do all coefficient observations. Summation over $R'$ multiplies the scalar by $2^{\dim R'}$. The quantity $d-\rank B_{F'}/2$ decreases by $\dim R'$ under the quotient, exactly compensated by that scalar factor. Thus the Fourier absolute-sum bound does not increase at the quotient step. All steps are polynomial-time binary arithmetic and table operations.
 \end{proof}
-After this procedure the representation is either zero or has a nondegenerate phase and no linear radical constraints in its full Fourier dual. The bound holds for every sequence of the prescribed rank increases. The squared prefactor of the transformed representation is a product of rational powers of two, rational factors $1+2^{-a_\ell}$, and factors in the fixed field $\mathbb Q(\sqrt5)$ from the plane masses; a logarithmic upper bound can therefore be certified by exact arithmetic of polynomial bit length. Appendix~\ref{pc:app:product} applies with $e_D'=\max(0,\lceil\mathfrak B'\rceil)$.
+After this procedure the representation is either zero or has a nondegenerate phase and no linear radical constraints in its full Fourier dual. The bound holds for every sequence of the prescribed rank increases. The squared prefactor of the transformed representation is a product of rational powers of two, rational factors $1+2^{-a_\ell}$, and factors in the fixed field $\mathbb Q(\sqrt5)$ from the plane masses. A logarithmic upper bound can therefore be certified by exact arithmetic of polynomial bit length. Appendix~\ref{pc:app:product} applies with $e_D'=\max(0,\lceil\mathfrak B'\rceil)$.
 
 \begin{corollary}[Dual phase coupling in the nondegenerate form]\label{wq:cor:dual-polar}
 If $B$ is invertible and $J:\Xi\to W^*$ is the aggregated Fourier observation map, the dual phase has polarization

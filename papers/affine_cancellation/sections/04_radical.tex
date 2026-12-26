@@ -12,7 +12,7 @@ Let
 be the cubic polarization and its radical. For a phase of degree
 at most three, $\mathcal T$ is an alternating trilinear form, determined
 by its values on basis triples. Contraction by a direction gives a
-quadratic polar form; its kernel in the direction variable is
+quadratic polar form. Its kernel in the direction variable is
 $R_{\mathcal T}$. Thus the radical is found by linear equations over $\F$.
 
 \begin{proposition}[Rank-one characterization]\label{prop:rankone}
@@ -66,7 +66,7 @@ For fixed $w$ the phase is $a^\top R_wb$, with
  \qquad R_1=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
 \]
 Both matrices are invertible, so averaging the derivative for any nonzero
-hidden displacement over $b$ gives zero; the pair is balanced.
+hidden displacement over $b$ gives zero. The pair is balanced.
 The shear $\tau(a,b,w)=(a+b,b,w)$ changes the phase by
 $b_1+b_2+b_1b_2$, exactly the complement indicator of $b=0$.
 Its rank is two. The balanced quotient removes four variables and leaves
@@ -77,7 +77,7 @@ The common cubic radical is nevertheless zero.
 The cubic polarization is the alternating form corresponding to
 $w(a_1b_2+a_2b_1)$. The form in the four $a,b$ coordinates is
 nondegenerate. Testing a purported radical vector against two such
-coordinates forces its $w$ component to vanish; testing against $w$
+coordinates forces its $w$ component to vanish. Testing against $w$
 and an arbitrary $a,b$ direction then forces its remaining components
 to vanish. Thus the rank-two move succeeds where rank-one elimination stops.
 The next example attains the maximum displacement rank for a cubic phase.
@@ -126,6 +126,7 @@ Distinct monomials force all $p_i,q_i$ to vanish if this is zero.
 Thus $R_{\mathcal T}=0$.
 \end{proof}
 \subsection{One circuit, two presentations}
+\label{M1:sec:comparison}
 
 Consider $H^{\otimes3}R_QH^{\otimes3}|000\rangle$. In execution
 order the reversible circuit $R_Q$ consists of
@@ -151,10 +152,39 @@ Contracted block & 6 & 3 & 0 & One of rank three\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first row follows by circuit extraction and repeated application
-of Proposition~\ref{prop:rankone}. The second follows from
-Theorem~\ref{thm:rankthree}. Why can rank-one search miss the only
-available move in the second row but succeed in the first?
+\paragraph{The eight pairs in the literal circuit.}
+Write $a_1,a_2,a_3$ for the first three Hadamard bits,
+$u_i,v_i$ for the two bits introduced at controlled gate $i$,
+and $b_1,b_2,b_3$ for the last three. The phase is
+\[
+\begin{aligned}
+ &u_1(a_1+a_3+v_1)+u_2(a_3+a_2+v_2)+u_3(v_1+a_2v_2+v_3)\\
+ &\quad+u_4(v_2+v_3a_2+v_4)+u_5(a_2+v_3v_4+v_5)
+       +b_1v_3+b_2v_5+b_3v_4 .
+\end{aligned}
+\]
+Only seven variables occur in the cubic monomials. No two of those
+monomials share a pair of variables, so their contractions force
+all seven components of a radical vector to vanish. This gives
+radical dimension nine. Sum successively over
+$a_1,a_3,v_1,v_2,a_2$. At each step the coefficient of the summed
+bit is the next $u_i$, which is set to zero. Summing over $v_3,v_5,v_4$
+then sets $b_1,b_2,b_3$ to zero, respectively. These are eight
+rank-one reductions by Proposition~\ref{prop:rankone}.
+
+\paragraph{Uniqueness in the contracted circuit.}
+All signs at $b=0$ are positive, so a sign-reversing move must fix
+every $(a,0)$. An affine map preserving $b$ and fixing this fiber
+has the form $(a,b)\mapsto(a+Tb,b)$ for some linear $T$. The three
+quadratic terms of $Q$ give, over $\F$,
+\[
+ f(a+Tb,b)+f(a,b)=b^\top Q(Tb)+\det(b,a,Tb).
+\]
+The left side must equal $\mathbf1_{\{Tb\ne0\}}$, independently of
+$a$. Thus $Tb$ lies in the span of $b$ for each $b\ne0$. Testing
+the basis vectors and their pairwise sums forces $T=0$ or $T=I$.
+Theorem~\ref{thm:rankthree} verifies the latter, the only productive
+choice.
 
 \paragraph{Factorization and confluence (Theorem~\ref{M1:thm:chronology}).}
 Consider a cubic presentation in which every nonzero subspace
@@ -169,14 +199,28 @@ persists under reduction. All maximal sequences from this input
 end in a single affine isomorphism class. Both the condition and a
 terminal representative can be computed in polynomial time.
 
-The key is to choose one Hadamard bit that cancels correlations
-for half the directions in $L$ at once. Applied to the displacement
-space of a move, this splits off one rank. Appendix~\ref{M1:app:chronology}
-proves the factorization and shows how to join competing rank-one
-reductions. In the second row, the mixed-difference condition fails
-already for $L=K$. Contracting the Toffoli gates used nonlinear
-substitutions, so the second presentation lies outside the affine
-reductions of the first.
+Here is the mechanism. Write $h(x)=Mx+\beta$ for the displacement
+of the given move. Take $L=\im M$ and let $\alpha$ be the nonzero
+linear functional on $L$ given by the mixed differences along $e$.
+Comparing the reversal identity at $x$ and $x+e$ first forces
+$Me\ne0$. At a fixed point the same comparison and constancy on
+its displacement coset give $\alpha(Me)=1$. The projection
+\[
+ h'(x)=h(x)+\alpha(h(x))Me
+\]
+drops one rank and still gives a cancellation. Iterating these
+projections and executing the resulting quotients in reverse order
+recovers the original surviving cosets.
+
+The subtlety is that a witness $e$ might move the bit $b$ set to
+zero in a rank-one reduction $ab+g(b,z)$. Appendix~\ref{M1:app:chronology}
+lifts the remaining hidden directions to a graph in the $a$ coordinate.
+On that graph the first witness has zero mixed differences and
+can be added to a second witness to cancel its $b$ component.
+This proves inheritance and permits a fresh choice at each step.
+In the contracted circuit the condition fails already for $L=K$.
+The nonlinear substitutions used to contract the Toffoli gates lie
+outside the affine reductions of the literal history.
 
 \subsection{Finding disjoint copies of the contracted block}
 
@@ -230,11 +274,11 @@ quotient removes the six core coordinates. Coordinate-axis complements
 leave every remaining core in the same separated form, up to a further
 coordinate permutation. Repeating identifies and removes all $m$
 cores. If a spectator component also matches, it too is a valid
-cancellation and may be removed; this can only add successful moves.
+cancellation and may be removed. This can only add successful moves.
 The amplitude statement for the product family follows by applying
 Theorem~\ref{thm:balanced} to its $m$ rank-three reductions.
 \end{proof}
 
 An invertible affine change of variables can hide these connected
 components. The procedure finds separated cores up to permutation.
-General rank-three discovery remains open.
+This test gives no general algorithm for finding rank-three moves.

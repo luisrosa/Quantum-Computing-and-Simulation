@@ -36,6 +36,12 @@ Checked 25 December 2026. Searches included the manuscript title and author, gra
 
 Among the sources reviewed, we found no result giving the same **one-sided input**, graph-pair promise and exact sign output. A more general result would imply this claim only if it also explained how to dispense with the nonconstant right coefficients and the unknown coordinates.
 
+## Estimating the value
+
+[Corollary 6](../papers/mixed_representation/estimate.tex) combines the recovered space with existing small-bias methods. [Alon, Goldreich, Håstad and Peralta, Construction 3 and Proposition 3](https://johanhastad.se/almostindep.pdf) give the finite-field directions. [Viola, proof of Lemma 3](https://www.cs.columbia.edu/~viola/papers/d.pdf#page=3) uses the squared Fourier weights to control an average over shifts in an inductive proof. In our application the remaining polynomial after taking a difference has degree at most two. Hence every inner sum can be evaluated exactly. We need a single small-bias direction, averaged over all its seeds. We assign no independent novelty to the sampling construction or the Parseval estimate.
+
+The relationship between the two polynomials is essential. It gives a squared bias of one cubic in place of a general normalized Forrelation instance. The estimator applies to a dense hidden graph just as it does to a sparse one. At modest accuracy a width bound may already make the correction negligible.
+
 ## Reproduction
 
 Run from the repository root with Python 3.10 or later and assertions enabled.
@@ -45,3 +51,5 @@ python3 -B research/cubic_walsh/check_readout.py
 ~~~
 
 All three routes are tested on 24 graph pairs of widths 37 to 61 under seeded dual shears. The tests recover the subspaces $A$ and $B_0$ and compare the output against Proposition 3. Eight cases have padding, eight have isolated vertices, and six include a right constant flip. The last comparison is different. It forms the entire Walsh sum for 28 small pairs whose polynomial $P$ consists of disjoint triples. Both centroid routes apply to all 28. The four width-17 pairs also have the global contraction-rank gap for the direct route. No small Walsh check is used as evidence for the asymptotic state lower bound.
+
+The same command also covers 961 additional full transforms on width-nine inputs with varying radicals and checks both estimator branches against the exact three-vertex edgeless formula.

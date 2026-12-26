@@ -46,6 +46,9 @@ In the number field of Section~\ref{wq:sec:purified} consider
  \mathcal Z=a\sum_{z:\,Dz=\rho} i^{F(z)}\prod_j w_j(z_j).
 \end{equation}
 A zero table or inconsistent equations give zero immediately.
+Absorb zero-bit tables into the scalar. If no blocks remain, the
+sum is a single term. Otherwise the lower bound $\eta$ on all
+block probabilities below necessarily satisfies $\eta\le1/2$.
 Write $m_j=\|w_j\|_1$, $\mu_j=|w_j|/m_j$ and
 $\theta_j=w_j/|w_j|$ on its support. Assume
 $\mu_j(u)\ge\eta>0$ at every block value and
@@ -141,8 +144,9 @@ The difference between the restricted exponent and $F_L$ has
 no cross-block terms. Absorb the constant into $a$ and the local
 phases into the remaining tables.
 
-Write the equations as $D_Rz_R=\rho-D_0x$, removing redundant
-rows, and put $a_D=\rank D$. Convolve the remaining tables on the
+Put $a_D=\rank D$. For each fixed $x$, solve
+$D_Rz_R=\rho-D_0x$. Skip inconsistent choices of $x$ and remove
+redundant rows in consistent systems. Convolve the remaining tables on the
 joint syndrome $(Hz_R,D_Rz_R)$, starting with unit mass at zero.
 Each assignment to a block adds its syndrome and multiplies the
 coefficient by its table entry. Thus the final table sums exactly

@@ -3,7 +3,9 @@
 Inputs are real rational Gaussian sums in the ordered bit convention of
 ``controlled_hybrid.GSum``.  Production routines never enumerate an address
 table.  Pair and four-atom Gaussian contractions discover columns by conditional
-expectations.  Every residual is rebuilt from selected ORIGINAL columns.
+expectations.  The default search rebuilds residuals from original columns.
+The trace variant scores prefixes using contractions of the original list.
+Both report an explicit final residual for each attempted cut.
 
 The tensor-train constructor selects subspaces independently at original cuts,
 then composes their projectors from the largest prefix to the smallest.  Its
@@ -130,18 +132,28 @@ def choose_column(value: GSum, split: int, *, work=None):
         raise ValueError("a nontrivial matrix cut is required")
     work = work if work is not None else WorkLedger()
     work.terms(len(value.terms))
-    mass = _mass(value, split, (), work)
+
+    def stats(prefix):
+        mass = _mass(value, split, prefix, work)
+        if not prefix and mass <= 0:
+            raise ValueError("a nonzero Gaussian matrix is required")
+        return mass, _four_mass(value, split, prefix, work)
+
+    return _select(value.n - split, stats, work)
+
+
+def _select(bits, stats, work):
+    """Descend using (squared mass, sum of capture numerators) per prefix."""
+    mass, purity = stats(())
     if mass <= 0:
         raise ValueError("a nonzero Gaussian matrix is required")
-    purity = _four_mass(value, split, (), work)
     if purity <= 0:
         raise ArithmeticError("a nonzero matrix has positive purity")
     parent_mass, parent_q = mass, purity
     prefix = ()
     address = 0
-    for i in range(value.n - split):
-        left_mass = _mass(value, split, prefix + (0,), work)
-        left_q = _four_mass(value, split, prefix + (0,), work)
+    for i in range(bits):
+        left_mass, left_q = stats(prefix + (0,))
         right_mass, right_q = parent_mass - left_mass, parent_q - left_q
         if min(left_mass, right_mass, left_q, right_q) < 0:
             raise ArithmeticError("negative exact conditional statistic")
@@ -191,6 +203,52 @@ def _residual(original, columns, row_factors, gram_inverse, work):
     return _sum(original.n, terms, work)
 
 
+def _cross(xs, ys, work, equations=()):
+    return tuple(tuple(_overlap(x, y, work, equations) for y in ys) for x in xs)
+
+
+def _trace_product(X, Y):
+    return sum((x * Y[j][i] for i, row in enumerate(X)
+                for j, x in enumerate(row)), F(0))
+
+
+def _trace_stats(value, split, rows, H, work):
+    """Prefix statistics for (I-C H C^T)V with rows of C^T V supplied.
+
+    H=(C^T C)^-1.  Cache A C for A=V V^T, then form B C for
+    B=V[:,D] V[:,D]^T by restricting the suffix bits to each prefix D.
+    Four copies are taken only of the original list.
+    """
+    left = tuple(range(split, value.n))
+    right = tuple(range(value.n - split))
+
+    def apply(row, prefix):
+        # Multiply V by the suffix vector V^T c, restricted to D.
+        tests = tuple(Affine(1 << i, b) for i, b in enumerate(prefix))
+        work.charge(len(value.terms) * len(row.terms))
+        restricted = tuple(BoundaryKernel(u.boundary_bits, u.phase,
+                                          u.support + tests, u.kappa)
+                           for u in row.terms)
+        terms = (sew(v, u, left, right)[0]
+                 for v in value.terms for u in restricted)
+        return _sum(split, terms, work)
+
+    AC = tuple(apply(row, ()) for row in rows)
+    HAH = mm(mm(H, _cross(rows, rows, work)), H)
+
+    def stats(prefix):
+        constraints = tuple(Affine(1 << i, b) for i, b in enumerate(prefix))
+        BC = tuple(apply(row, prefix) for row in rows) if prefix else AC
+        CBC = _cross(rows, rows, work, constraints)
+        mass = _mass(value, split, prefix, work) - _trace_product(H, CBC)
+        score = (_four_mass(value, split, prefix, work)
+                 - 2 * _trace_product(H, _cross(AC, BC, work))
+                 + _trace_product(HAH, CBC))
+        return mass, score
+
+    return stats
+
+
 def bicriteria_budget(total, tolerance, target_rank):
     """Integer upper bound 4*r*ceil(log2(T/tolerance))+1; no float tests."""
     total, tolerance = F(total), F(tolerance)
@@ -206,12 +264,13 @@ def bicriteria_budget(total, tolerance, target_rank):
 
 
 def extract_columns(value: GSum, split: int, tolerance, *, max_rank: int,
-                    work=None):
+                    work=None, use_trace=False):
     """Certified orthogonal column projection, or an honest exhausted cap.
 
     ``tolerance`` bounds squared Frobenius error.  No rank-tail premise is
-    assumed by the verifier.  The inherited bicriteria theorem supplies a
-    sufficient cap when the best-rank-r squared tail is <= tolerance/2.
+    assumed by the verifier.  The bicriteria theorem supplies a sufficient
+    cap when the best-rank-r squared tail is <= tolerance/2. With use_trace,
+    score the projected matrix via contractions of the original atoms.
     """
     tolerance = F(tolerance)
     if (not isinstance(split, int) or not 0 < split < value.n or
@@ -226,7 +285,13 @@ def extract_columns(value: GSum, split: int, tolerance, *, max_rank: int,
     addresses, columns, rows, grams, steps = [], [], [], [], []
     gi = ()
     while current > tolerance and len(columns) < max_rank:
-        choice = choose_column(residual, split, work=work)
+        if use_trace and columns:
+            stats = _trace_stats(original, split, rows, gi, work)
+            choice = _select(value.n - split, stats, work)
+            if choice["source_squared_norm"] != current:
+                raise ArithmeticError("inconsistent trace mass")
+        else:
+            choice = choose_column(residual, split, work=work)
         address = choice["column"]
         column = _column(original, split, address)
         if address in addresses:
@@ -240,14 +305,19 @@ def extract_columns(value: GSum, split: int, tolerance, *, max_rank: int,
         columns.append(column)
         rows.append(_contract_left(column, original, split, work))
         gi = inv(tuple(tuple(row) for row in grams))
-        residual = _residual(original, columns, rows, gi, work)
-        new = _mass(residual, split, (), work)
+        if use_trace:
+            new = total - _trace_product(gi, _cross(rows, rows, work))
+        else:
+            residual = _residual(original, columns, rows, gi, work)
+            new = _mass(residual, split, (), work)
         if new < 0 or current - new != choice["captured_squared_norm"]:
             raise ArithmeticError("orthogonal residual failed its exact certificate")
         steps.append({"column": address, "before": current, "after": new,
                       "purity": choice["purity"],
                       "captured": choice["captured_squared_norm"]})
         current = new
+    if use_trace and columns:
+        residual = _residual(original, columns, rows, gi, work)
     return {"status": "certified" if current <= tolerance else "rank_cap_exhausted",
             "split": split, "rank": len(columns), "columns": tuple(columns),
             "column_addresses": tuple(addresses), "row_factors": tuple(rows),
@@ -262,7 +332,7 @@ def _zero_train(n):
 
 
 def approximate_train(value: GSum, tolerance, *, target_rank: int,
-                      max_rank=None, work=None):
+                      max_rank=None, work=None, use_trace=False):
     """Static Gaussian-sum -> TT with sum-of-original-cut-errors certificate.
 
     If every unfolding has best-rank-r squared tail <= tolerance/[2(n-1)],
@@ -270,6 +340,7 @@ def approximate_train(value: GSum, tolerance, *, target_rank: int,
     the explicitly supplied WorkLedger resource caps.  Otherwise
     the routine may still succeed, or returns the failing cap and its actual
     residual.  It does not assert an optimal-rank lower bound on cap failure.
+    Set use_trace=True for expanded trace scores after the first pivot.
     """
     tolerance = F(tolerance)
     if (value.n < 1 or tolerance <= 0 or not isinstance(target_rank, int)
@@ -294,7 +365,8 @@ def approximate_train(value: GSum, tolerance, *, target_rank: int,
            if max_rank is None else max_rank)
     cuts = []
     for split in range(1, value.n):
-        result = extract_columns(value, split, per_cut, max_rank=cap, work=work)
+        result = extract_columns(value, split, per_cut, max_rank=cap, work=work,
+                                 use_trace=use_trace)
         cuts.append(result)
         if result["status"] != "certified":
             return {"status": "rank_cap_exhausted", "cut": split,
@@ -325,3 +397,65 @@ def approximate_train(value: GSum, tolerance, *, target_rank: int,
             "error_squared_bound": error, "cuts": tuple(cuts),
             "source_squared_norm": total, "rank_cap": cap,
             "work": work.snapshot()}
+
+
+def verify_train(value: GSum, train: TT, addresses, *, work=None):
+    """Verify a proposed static train using only the source, cores and addresses.
+
+    Give one list of suffix integers per cut.  For the zero approximation
+    or the one-site case give no lists.  Return a rational squared-error
+    upper bound.  Reject invalid witnesses with ValueError.  Work caps
+    raise WorkCapExceeded.  A different gauge need not pass the core test.
+    """
+    if value.n != train.n:
+        raise ValueError("source and train lengths differ")
+    work = work if work is not None else WorkLedger()
+    work.terms(len(value.terms))
+    try:
+        addresses = tuple(tuple(group) for group in addresses)
+    except TypeError as exc:
+        raise ValueError("expected a sequence of address lists") from exc
+    if not addresses:
+        if not train.mass():
+            return _overlap(value, value, work)
+        if value.n == 1:
+            work.point_queries += 2
+            if all(train.value(i) == value.value(i) for i in (0, 1)):
+                return F(0)
+        raise ValueError("missing cut addresses or invalid one-site core")
+    if len(addresses) != value.n - 1:
+        raise ValueError("expected one address list per internal cut")
+
+    total = _overlap(value, value, work)
+    loss = F(0)
+    prev = gram = None
+    for t, group in enumerate(addresses, 1):
+        if (len(group) != len(train.cores[t-1][0][0]) or
+                any(type(b) is not int or not 0 <= b < 1 << (value.n-t)
+                    for b in group) or len(set(group)) != len(group)):
+            raise ValueError("invalid suffix address list")
+        cols = tuple(_column(value, t, b) for b in group)
+        # Verify G_{t-1} A_t(z) = K_t(z), without replaying selection.
+        for z, mat in enumerate(train.cores[t-1]):
+            if t == 1:
+                work.point_queries += len(cols)
+                ok = mat == (tuple(c.value(z) for c in cols),)
+            else:
+                slices = tuple(c.slice({t-1: z}) for c in cols)
+                ok = mm(gram, mat) == _cross(prev, slices, work)
+            if not ok:
+                raise ValueError(f"core at site {t} disagrees with selected columns")
+        gram = _cross(cols, cols, work)
+        try:
+            H = inv(gram)
+        except ArithmeticError as exc:
+            raise ValueError("dependent selected columns") from exc
+        rows = tuple(_contract_left(c, value, t, work) for c in cols)
+        # Frobenius loss = ||V||^2 - tr(G^-1 (C^T V)(C^T V)^T).
+        loss += total - _trace_product(H, _cross(rows, rows, work))
+        prev = cols
+
+    for z, mat in enumerate(train.cores[-1]):
+        if mm(gram, mat) != _cross(prev, (value.slice({value.n-1: z}),), work):
+            raise ValueError("terminal core disagrees with selected columns")
+    return loss

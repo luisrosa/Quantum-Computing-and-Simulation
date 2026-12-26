@@ -142,6 +142,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 6.3 | Derivation | The observable is [Forrelation](https://arxiv.org/abs/1411.5729). The four control cases give a formula whose sign is the phase at the supplied point. |
 | 6.4 | Contribution | The same restrictions preserve CCZ copies and a matching across the physical cut. The resulting product bound uses the CCZ estimate valid at every length in the preprint by [Labib and Russo, Theorem 1](https://arxiv.org/pdf/2612.22763v1#page=2). That estimate is an external mathematical dependency. |
 | 6.5 | Contribution | Under the graph-pair promise with unknown dual bases, the left coefficients and the right constant determine the sign in polynomial time. The [comparison](../literature/M6-readout.md) separates this input restriction from general tensor decomposition and full layout recovery. |
+| 6.6 | Derivation | Combine Proposition 3 and Theorem 5 with a [small-bias set](https://doi.org/10.1002/rsa.3240030308) and exact quadratic sums. The approximation guarantee follows from Parseval. The elementary cutoff is an optional shortcut. |
 
 ## M7 · Why do the quadratic terms matter?
 
@@ -154,6 +155,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 7.3 | Contribution | We reduce efficient edge domination to exact recognition with disjoint volume triples and reversal quadratics. [Cardoso et al.](https://doi.org/10.1016/j.dam.2008.01.021) supply the source hardness. |
 | 7.4 | Derivation | The reduction’s overlap bound excludes its nonempty yes-instances from the promised sign problem. |
 | 7.5 | Derivation | Branching on free columns and [treewidth algorithms](https://arxiv.org/abs/1304.6321) on the constructed constraints give the stated componentwise running time. |
+| 7.6 | Contribution | Under the path promise, the left coefficients, width and right constant suffice for the exact signed overlap in unknown dual bases. The distinctive step is recovering the needed shift from restricted quadratic sums. We use standard Walsh transforms, centroid decomposition and finite-state counting. |
 
 ## Scope of the credit decisions
 

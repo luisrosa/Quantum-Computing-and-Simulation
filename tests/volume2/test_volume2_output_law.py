@@ -249,6 +249,44 @@ class FiberLawTests(unittest.TestCase):
         counts = Counter(law.sample_conditioned(event, TicketSource(t)) for t in range(5))
         self.assertEqual(counts, {0: 4, 1: 1})
 
+    def test_infeasible_slice_still_charges_its_branches(self):
+        # k1(1+xy)+k2(1+(1+y)z) forces opposite values of y. No affine
+        # combination detects this. Add t tests on disjoint pairs of bits.
+        for t in range(7):
+            d, b = 2+t, 3+2*t
+            x, y, z = (1 << (d+i) for i in range(3))
+            terms = {1, 1 | x | y, 2, 2 | z, 2 | y | z}
+            for j in range(t):
+                terms.add((1 << (2+j)) | (3 << (d+3+2*j)))
+            law = compile_fiber_law(d, b, frozenset(terms), require_normalized=False)
+            self.assertFalse(law.slices)
+            self.assertEqual(law.mass(), 0)
+            self.assertEqual(law.charged_branches, 2 << t)
+            with self.assertRaises(WorkCapExceeded):
+                compile_fiber_law(d, b, frozenset(terms), require_normalized=False,
+                                  max_branches=(2 << t)-1)
+
+    def test_infeasible_slice_in_a_normalized_law(self):
+        # An extra endpoint bit w turns on a nondegenerate pairing. One
+        # unused hidden bit makes w=1 have mass one. The impossible w=0
+        # slice is still expanded and charged, as in the previous test.
+        for t in range(7):
+            m = 2 + t
+            d, b = 2*m + 1, 4 + 2*t
+            x, y, z, w = (1 << (d+i) for i in range(4))
+            terms = {1, 1 | x | y, 2, 2 | z, 2 | y | z}
+            for j in range(t):
+                terms.add((1 << (2+j)) | (3 << (d+4+2*j)))
+            for i in range(m):
+                terms.add(w | (1 << i) | (1 << (m+i)))
+            law = compile_fiber_law(d, b, frozenset(terms))
+            self.assertTrue(law.normalized)
+            self.assertEqual(law.charged_branches, (2 << t) + 1)
+            self.assertEqual(law.gauss_calls_per_query, 1)
+            self.assertEqual(law.minimum_random_bits, b-1)
+            self.assertEqual(law.mass((Affine(8),)), 0)
+            self.assertEqual(law.mass((Affine(8, 1),)), 1)
+
     def test_normalization_and_caps_are_explicit(self):
         with self.assertRaises(ValueError):
             compile_fiber_law(1, 1, frozenset())

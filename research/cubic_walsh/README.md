@@ -6,9 +6,11 @@ Use these small examples with [M6](../../papers/mixed_representation/README.md) 
 python3 research/cubic_walsh/run_checks.py
 python3 research/cubic_walsh/check_reversal.py --repo
 python3 research/cubic_walsh/check_readout.py
+python3 research/cubic_walsh/check_path_readout.py
+python3 research/cubic_walsh/check_bias_square.py
 ```
 
-The first command runs the mixed approximation, complex frame, switch, graph, dual and isolation checks. Its [reference output](checks.log) includes diagnostics on small related examples. The labels refer to the example being tested. The second command isolates the role of the quadratic constraints in the 20-vertex example. The third tests the [sign calculation](one_sided_readout.py) in scrambled coordinates, including unused variables. The promised sign problem and the full layout problem have different inputs and outputs. Keep Python assertions enabled.
+The first command runs the mixed approximation, complex frame, switch, graph, dual and isolation checks. Its [reference output](checks.log) includes diagnostics on small related examples. The labels refer to the example being tested. The second command isolates the role of the quadratic constraints in the 20-vertex example. The third tests the [sign calculation](one_sided_readout.py) in scrambled coordinates, including unused variables, and the additive estimator with and without shortcuts. The fourth compares [exact path overlaps](path_readout.py) with full transforms on 40 inputs and separately counts transitions. The fifth tests the [squared-bias estimator](bias_square.py) against exhaustive sums, including signed derivatives and the character biases of the direction set. Both one-sided methods use a promise about the complete pair. The promised sign problem and the full layout problem have different inputs and outputs. Keep Python assertions enabled.
 
 ## Solver contract
 

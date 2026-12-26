@@ -1,8 +1,9 @@
 \section{A larger Gaussian quotient and its additive regime}\label{m4:sec:gaussian}
 Section~\ref{m4:sec:closed} eliminates directions in the radical
 of both the tests and the phase. We now eliminate the full
-common radical of the tests. This can remove more variables at
-the price of raising the degree of the remaining phase to four.
+common radical of the tests. The elimination may remove more variables and raise the degree of
+the remaining phase to four. In this appendix $c$ denotes an affine
+codimension, distinct from the core defect in the main text.
 
 \begin{theorem}[Constrained Gaussian quotient]\label{thm:constraint-gauss}
 For the input $\mathcal C$ in Section~\ref{sec:constraints}, let
@@ -23,7 +24,8 @@ There is a deterministic polynomial construction of a Boolean polynomial $P$ of 
 \end{equation}
 Its uniform-average coefficient has absolute value
 $|\kappa|2^{n-b-r/2}$.
-If affine saturation of the output tests produces codimension $c$, the final coefficient is
+If affine saturation leaves a nonempty affine domain of codimension
+$c$, the absolute value of the final coefficient is
 \begin{equation}\label{eq:constraint-normalization}
  \boxed{M=|\kappa|2^{n-b-r/2-c}.}
 \end{equation}
@@ -63,7 +65,34 @@ The rank identity follows by pairing the $b$ nondegenerate cross directions and 
 No cubic coefficient contains two of these internal directions, because $R$ is a common radical of the test polarizations. Constant-polarization elimination therefore gains $b+r/2$ in the normalization exponent.
 
 \paragraph{Estimating the signed bias.}
-For fixed degree $D$, a Boolean polynomial on $s$ bits, and error $0<\eta<1$, Viola's generator has seed length $O(D\log(s+2)+D2^D\log(1/\eta))$, is uniformly evaluable in polynomial work, and approximates the expectation of its $\{-1,1\}$ phase to error $\eta$ under a uniform seed~\cite[Theorem 2 and following seed-length bound]{viola}. Enumerating all seeds gives $\poly(s,1/\eta)$ work when $D=4$. The error is additive for the signed bias. It may be large relative to the mass on the constraint set. 
+For a degree-four phase on $s$ bits we need a deterministic
+approximation to the uniform average of its sign. We give the
+construction to make the dependence on the tolerance explicit.
+A distribution on $\F^s$ has bias at most $\xi$ if the expected
+sign of each nonzero linear form has absolute value at most $\xi$.
+Viola's theorem~\cite[Definition~1 and Theorem~2]{viola} states
+that the sum of four independent such strings estimates the
+signed bias of every polynomial of degree at most four to error
+at most $16\xi^{1/8}$. This is an additive error for the whole
+average, which may be large relative to a rare event.
+
+We use the finite-field construction of Alon et al.\
+\cite[Construction~3]{m4:aghp}. For error $0<\eta<1$ and
+$s\ge1$, set $\xi=(\eta/16)^8$.
+Choose the least positive $h$ with $2^h>s/\xi$ and fix a nonzero
+binary linear functional $\ell$ on $\mathbb F_{2^h}$. For uniform
+independent field elements $a,b$, take the $s$ bits
+$\ell(ba^j)$ for $0\le j<s$. A nonzero linear form in these bits
+equals $\ell(bp(a))$ for a nonzero polynomial $p$ of degree less
+than $s$. Conditional on $p(a)\ne0$, averaging over $b$ gives
+zero signed bias. The remaining probability is at most
+$(s-1)2^{-h}<\xi$ by the root bound. Four independent copies
+therefore use $8h$ seed bits. Enumerating all seeds, including
+construction of the field by a search for an irreducible polynomial
+of degree $h$, costs $\poly(s,1/\eta)$ bit operations for dyadic
+$\eta$ of length $O(1+\log(1/\eta))$. The irreducibility test in
+Theorem~\ref{thm:field-transport} applies at any degree. When
+$s=0$ the single sign is exact.
 
 \begin{corollary}[Deterministic approximation after the constrained quotient]\label{cor:constraint-approx}
 For a supplied rational additive accuracy $0<\varepsilon\le1$, the representation produced by Theorem~\ref{thm:constraint-gauss} is deterministically approximable to error $\varepsilon$ in
@@ -78,7 +107,8 @@ Introduce independent uniform multiplier bits $t_j$. Character orthogonality rew
 \[
  \Psi(y,t)=P(y)+\sum_jt_js_j(y),\qquad \deg\Psi\le4.
 \]
-Viola's fixed-degree generator gives a deterministic additive-$\eta$ estimate of this bias in $\poly(N,1/\eta)$ work by enumeration of its logarithmic-length seed~\cite{viola}.
+The construction above gives a deterministic additive-$\eta$ estimate
+of this bias by enumerating the seeds in $\poly(N,1/\eta)$ work.
 If $M\le\varepsilon$, output zero directly. Otherwise take a dyadic $\eta$ between $\varepsilon/(2M)$ and $\varepsilon/M$, multiply the estimate by the exact coefficient $\alpha$, and charge its polynomial bit length. Then $1/\eta=O(M/\varepsilon)$, which proves the stated bound also when $M<1$.
 \end{proof}
 The implementation computes the quotient and reports its exact coefficient.

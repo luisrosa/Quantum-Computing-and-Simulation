@@ -19,7 +19,7 @@ exact counting, not constant-additive-error evaluation.
 \begin{proof}
 Prepare the $n$ input bits uniformly with Hadamards and reversibly
 evaluate $C$ using NOT, CNOT, and Toffoli gates. A fresh work bit for
-each intermediate result gives polynomial overhead; the input registers
+each intermediate result gives polynomial overhead. The input registers
 and all work records are retained. Replace each of the $r$ reversible
 gates by $H_{\rm target}DH_{\rm target}$ with $D=Z$, $CZ$, or $CCZ$.
 Let $a_j$ be the intermediate target value after the first Hadamard and
@@ -31,7 +31,7 @@ $g_j$ the Boolean control function, the gate phase is
 Here $o_j$ and the control values are earlier chronological variables
 or constants. Thus $\deg Q_j\le2$, and the equations $Q_j=0$ determine
 each $s_j$ from the input and the previous $s$ values. No later gate
-uses $a_j$: this intermediate value is overwritten by $s_j$.
+uses $a_j$. This intermediate value is overwritten by $s_j$.
 The full phase is $f(x,s,a)=\sum_{j=1}^r a_jQ_j(x,s)$, with
 $t=n+2r$, and the endpoint is independent of $a$.
 
@@ -50,7 +50,7 @@ endpoint therefore has amplitude
 $2^{-(n+2r)/2}2^r=2^{-n/2}$. Summing their probabilities over accepting
 endpoints proves the formula. The number of satisfying inputs of a
 Boolean circuit is the canonical complete counting task for
-$\#\mathsf P$; multiplication of the exact probability by $2^n$
+$\#\mathsf P$. Multiplication of the exact probability by $2^n$
 recovers that count. All states in the construction arise from
 normalized unitary circuits.
 \end{proof}

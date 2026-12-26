@@ -21,8 +21,8 @@ python3 benchmarks/continuations/run.py --check
 ~~~
 
 1. **Store a phase.** The first machine stores two parities. Measuring one disturbs the other. The second machine tracks signed paths. Of 64 equally likely random tapes, 36 yield `000` and four yield each other three-qubit outcome, exactly as the Born rule predicts. Its table doubles with each additional qubit.
-2. **Change the final measurement.** The second command compares the thirteen requests above and the extra Hadamard. The signed representations reproduce both signs.
-3. **Allow feedback.** The last command measures a qubit and uses the record to choose the next gate. It compares the probabilities of complete records, including the first measurement.
+2. **Change the final measurement.** The second command compares the thirteen requests above and the extra Hadamard. The amplitude methods start from the gates and reproduce both signs. The probability compiler receives the history polynomial directly.
+3. **Allow feedback.** The last command measures a qubit and uses the record to choose the next gate. It compares the probabilities of complete records, including the first measurement. For these two preparations at a fixed width, remembering the phase choice costs one bit. The direct sampler shows how that bit changes the record.
 
 ## Three ways through the [eight papers](papers/README.md)
 
@@ -32,7 +32,7 @@ python3 benchmarks/continuations/run.py --check
 | What can we reuse when the next instruction changes? | [M1](papers/affine_cancellation/main.pdf), Figure 1 and Section 4, for cancellation that preserves amplitudes | [M4](papers/quadratic_compatibility/README.md) for the cost of retaining amplitudes or sampling a distribution |
 | How can we find a compact representation? | [M5](papers/gaussian_tensor_trains/README.md) for construction of tensor trains | [M7](papers/hidden_layout/README.md) for deciding whether two polynomials admit compatible coordinates |
 
-In M6 the sign takes one polynomial evaluation given the graph and shift. Under a promise, even after an unknown dual linear change of variables, the left polynomial and the right constant term suffice. The exponential approximation bound applies in the original physical coordinates and their permutations. All eight papers specify their own input assumptions. Whether classical computers can simulate general quantum circuits efficiently remains open, as does **P versus BQP**.
+In M6 the sign takes one polynomial evaluation given the graph and shift. Under a promise, even after an unknown dual linear change of variables, the left polynomial and the right constant term suffice. Averaging quadratic sums also estimates the overlap to any additive tolerance, even on dense graphs. On a different promised family, [M7, Section 7](papers/hidden_layout/main.pdf) computes the exact signed value from the same type of input. The exponential approximation bound applies in the original physical coordinates and their permutations. All eight papers specify their own input assumptions. Whether classical computers can simulate general quantum circuits efficiently remains open, as does **P versus BQP**.
 
 ## Evidence and attribution
 

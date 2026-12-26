@@ -102,12 +102,12 @@ $S_y=\sum_{\pi(u)=y}(-1)^{f(u)}$. Expanding its square gives
 Indeed, the second member of a pair with the same endpoint is uniquely
 $u+h$ for $h\in K$. This proves \eqref{M1:eq:prefix-mass}, integrality,
 and nonnegativity. The preimage $\pi^{-1}(C)$ is affine or empty.
-For fixed $h$, the cubic difference has degree at most two; affine
+For fixed $h$, the cubic difference has degree at most two. Affine
 parametrization followed by Lemma~\ref{M1:lem:gauss} computes its sum.
 Enumerating the hidden space accounts for all $2^d$ calls.
 
 Choose $b$ independent rows of $A$. The corresponding endpoint bits
-determine every endpoint in $x_0+\im A$: all other rows are linear
+determine every endpoint in $x_0+\im A$ because all other rows are linear
 combinations of the selected rows, and their offsets are known. Thus
 one may use these bits as coordinates for the endpoint image, without
 assuming that every coordinate value has positive probability.
@@ -115,7 +115,7 @@ Balance gives $N_{\rm all}=2^t$. Draw a uniform integer
 $R\in\{0,\ldots,2^t-1\}$ from $t$ independent fair bits.
 At a prefix $C$ of positive mass, maintain $0\le R<N_C$. Let $C_0,C_1$
 be its two children. Compute $N_{C_0}$ by
-\eqref{M1:eq:prefix-mass}; exact partition gives
+\eqref{M1:eq:prefix-mass}. Exact partition gives
 $N_{C_1}=N_C-N_{C_0}$. If $R<N_{C_0}$ choose $C_0$ and retain $R$.
 Otherwise choose $C_1$ and replace $R$ by $R-N_{C_0}$.
 Zero-mass children are never selected. After $b$ decisions, reconstruct

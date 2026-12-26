@@ -1,18 +1,9 @@
-\section{The path example}\label{app:path}
-Use the layout of Section~1 with $m\ge1$, $r=s=2m+1$, $k=2m$
-and $L=M=I$. Index the $r$ data bits from zero and the $k$ control
-bits from one. For a shift $v\in\mathbb F_2^r$ set
-\[
-\begin{aligned}
- P(a)&=a_0\sum_{j=1}^m a_{2j-1}a_{2j},&
- P_1(a)&=P(a), & P_2(d)&=P(d+v)+P(v),\\
- F(b)&=v\cdot b,& G(c)&=v\cdot c,&
- H(h)&=J(h)=\sum_{j=1}^m h_{2j-1}h_{2j},\\
- (Q_0)_{2j-1}(b)&=b_{2j-1}b_{2j-2},&
- (Q_0)_{2j}(b)&=(1+b_{2j-1})b_{2j}.
-\end{aligned}
-\]
-Let $R_0$ swap the outputs of $Q_0$ within each pair.
+\section{Structure and overlap of the path pair}\label{app:path}
+We prove the two facts used in Theorem~\ref{thm:path}. The path
+in~\eqref{eq:path} has a unique register split and its signed
+overlap reduces to the collision probability in~\eqref{eq:collision}.
+Both statements can be checked in the displayed coordinates because
+a dual basis change transports the split and preserves the pairing.
 
 \paragraph{The two indecomposable summands.}
 On the $a$ block the polar form of $\sum_j a_{2j-1}a_{2j}$ is
@@ -54,15 +45,20 @@ The remaining sum is character orthogonality. Here
 $\lambda_1\lambda_2=0$, so the product enforces $Q_0(b)=Q_0(c)$.
 
 \paragraph{Collision probability.}
-The sums over $a,d$ have the same frequency $z=b+c$. Let
+The control sum contributes $2^{3m}$ and each of the sums over
+$a,d$ contributes $2^r$ times a normalized Walsh coefficient.
+Since $n=2r+2m$, the remaining normalization is $2^{-r}$.
+Both sums have frequency $z=b+c$. Let
 $w(z)=\mathbb E_a(-1)^{P(a)+z\cdot a}$. By Parseval,
 $\sum_z w(z)^2=1$, and
 \[
  (-1)^{P(v)}\Phi=\sum_z w(z)^2\Pr_b[Q_0(b)=Q_0(b+z)].
 \]
+\par\begingroup\interlinepenalty=10000
 Let $e_0$ be the unit vector at bit zero. Averaging the $m$
 quadratic pairs gives $w(0)=(1+2^{-m})/2$ and
 $w(e_0)=(1-2^{-m})/2$. The first shift always gives a collision.
 The second affects only the first edge and gives a collision exactly
 when $b_1=0$. Thus $|\Phi|\ge w(0)^2+w(e_0)^2/2\ge3/8$ and
 $|\Phi|\le1-w(e_0)^2/2<1$.
+\par\endgroup

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the same folded word at the target and on complete shifted grids."""
+"""Compare complete grids with direct evaluation, then withhold selected nodes."""
 import argparse
 import csv
 from fractions import Fraction as F
@@ -12,11 +12,48 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "code"))
-from clifford_reconstruction import (cosine_family, evaluate_jet, aliased_ghz,
-                                      perturbed_family, reconstruct_circuit)
+from clifford_reconstruction import (JetResult, aliased_ghz, certify_bandwidth,
+                                      cosine_family, evaluate_jet, perturbed_family,
+                                      reconstruct, reconstruct_circuit)
 from weighted_quadratic.certificate_rationals import encode_rational
 
 ETA = F(1, 1 << 24)
+
+
+def withheld_examples():
+    """Both reconstruction modes get identical retained jets. Charge all 16 attempts."""
+    keep_ghz = [0, 1, 3, 4, 6, 8, 9, 11, 15]
+    eta, zeta = F(1, 1 << 52), F(1, 1 << 80)
+    for name, circuit, keep, order, sign in (
+            ("ghz_plus", aliased_ghz(1), keep_ghz, 1, 1),
+            ("ghz_minus", aliased_ghz(-1), keep_ghz, 1, -1),
+            ("shifted_phase", cosine_family(1, phase_pi=F(1, 16)), [3, 4, 5, 6, 7], 0, 1)):
+        degree = certify_bandwidth(circuit).degree
+        started = time.perf_counter()
+        full = [evaluate_jet(circuit, F(2*j+1, 16), order, 0, degree, eta) for j in range(16)]
+        if not all(j.ok for j in full):
+            raise AssertionError("expected all nodes to be available before withholding")
+        data = [j if k in keep else JetResult("erasure", j.anchor_pi, order, degree)
+                for k, j in enumerate(full)]
+        default = reconstruct(degree, data, order, zeta=zeta)
+        tested = reconstruct(degree, data, order, zeta=zeta, residual_bits=192)
+        if default.status != "erasure" or tested.sign != sign:
+            raise AssertionError((name, default.status, tested.as_dict()))
+        cert = tested.certificate
+        yield {
+            "family": name, "qubits": circuit.n, "cap": 0, "degree": degree,
+            "attempted": 16, "available_before_withholding": len(full), "retained_indices": keep,
+            "order": order, "eta": encode_rational(eta), "zeta": encode_rational(zeta),
+            "default_status": default.status, "default_reason": default.reason,
+            "attempted_bits": cert["attempted_bits"], "residual_bound": cert["residual_bound"],
+            "data_error_multiplier": cert["data_error_multiplier"], "sign": tested.sign,
+            "interval_lo": encode_rational(tested.interval.lo),
+            "interval_hi": encode_rational(tested.interval.hi),
+            "radius": encode_rational(tested.interval.radius),
+            "created_terms": sum(j.stats["total_created_terms"] for j in full),
+            "amplitude_evaluations": sum(j.stats["total_amplitude_evaluations"] for j in full),
+            "elapsed_seconds": time.perf_counter()-started,
+        }
 
 
 def cases():
@@ -112,6 +149,7 @@ def main():
                              "Fallback raises it explicitly. Timings include reconstruction "
                              "for grids. Work counters cover jet evaluation only."),
         "records": records,
+        "simulated_erasures": list(withheld_examples()),
     }
     output.write_text(json.dumps(report, indent=2) + "\n")
     with output.with_suffix(".csv").open("w", newline="") as f:

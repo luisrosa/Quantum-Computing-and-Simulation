@@ -82,11 +82,13 @@ Adding $bc$ gives a space with three-dimensional support and no
 common row direction.
 No single linear equation makes all three of the latter tests affine. Any two-dimensional kernel in that three-dimensional support has a nonzero restriction of some alternating form.
 
-The same result evaluates a large affine cell in the dual label space collectively. For $\lambda=\lambda_0+T\theta$, summing $\theta$ first gives
+We can also sum over many dual labels at once. Parametrize an affine
+cell of labels injectively by $\lambda=\lambda_0+T\theta$ with
+$\theta\in\F^e$. Summing $\theta$ first gives
 \[
  \sum_{\theta,x}(-1)^{Q(x)+\lambda_0^\top\mathbf q(x)
                       +\theta^\top T^\top\mathbf q(x)}
- =2^{\dim\theta}\sum_x(-1)^{Q(x)+\lambda_0^\top\mathbf q(x)}
+ =2^e\sum_x(-1)^{Q(x)+\lambda_0^\top\mathbf q(x)}
                     \1_{T^\top\mathbf q(x)=0}.
 \]
-If the polarization span of these combined tests satisfies the theorem, the entire cell takes at most four calls, even when it contains exponentially many dual labels. The original dual coefficient $2^{-m}$ and the displayed factor $2^{\dim\theta}$ remain part of its normalization.
+If the polarization span of these combined tests satisfies the theorem, the entire cell takes at most four calls, even when it contains exponentially many dual labels. The original dual coefficient $2^{-m}$ and the displayed factor $2^e$ remain part of its normalization.

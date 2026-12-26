@@ -126,25 +126,32 @@ register throughout.
 \begin{theorem}[Computing the output distribution]
 \label{m4:law:full-law}
 For the input of Subsection~\ref{m4:law:setup}, let $s$ be the
-rank of the linear part of $B(z)$. After affine saturation on each
-slice with constant polarization, suppose the remaining polarization
-space has a rank-two core of defect at most $c_j$ on slice $j$.
-Empty slices may be discarded.  A deterministic algorithm constructs the nonnegative squared-fiber masses,
-checks their normalization, and answers arbitrary affine-event and
-parity-weighted-event queries. On unit total mass it returns a probability
-law. Otherwise it reports the normalization failure.  Its construction work is
+rank of the linear part of $B(z)$. Index by $\mathcal J$ the
+constant-polarization slices on which affine saturation does not
+detect inconsistency. For $j\in\mathcal J$, suppose the remaining
+test-polarization span contains a rank-two core of defect at most
+$c_j$. Let $\mathcal J_+\subseteq\mathcal J$ index the slices
+with positive total mass.
+
+A deterministic algorithm constructs the nonnegative masses,
+checks their normalization, and answers affine-event and
+parity-weighted-event queries. It returns a probability law if
+the total mass is one and reports a normalization failure otherwise.
+The construction costs
 \begin{equation}\label{m4:law:construction-work}
  \operatorname{poly}(N)\left(2^s+
-                   \sum_j2^{c_j+O(1)}\right),
+                   \sum_{j\in\mathcal J}2^{c_j+O(1)}\right).
 \end{equation}
-and each subsequent query costs
+Each subsequent query costs
 \begin{equation}\label{m4:law:query-work}
- \operatorname{poly}(N)\sum_j4\cdot2^{c_j}.
+ \operatorname{poly}(N)\left(1+\sum_{j\in\mathcal J_+}4\cdot2^{c_j}\right).
 \end{equation}
 All arithmetic is exact rational arithmetic with polynomial coefficient
-bit lengths.  In particular $s+\max_jc_j=O(\log(N+2))$ is a sufficient
-polynomial regime.  Neither the hidden dimension nor the number of
-independent radical tests must be logarithmic.
+bit lengths. Include the event description in $N$ for each query.
+In particular $s+\max_{j\in\mathcal J}c_j=O(\log(N+2))$ suffices for
+polynomial work, with the empty maximum taken as zero. The hidden
+dimension and the number of independent radical tests can be larger
+than logarithmic.
 The bounds $c_j$ may be supplied per slice.  Alternatively, the core
 finder can be run at caps $0,1,2,\ldots$ until its first success on
 each slice. Then the same bound holds with $c_j$ equal to its minimum
@@ -162,24 +169,29 @@ at the minimum defect because the zero core is available by the full
 polarization-space dimension.  Summing the bounds of the earlier
 searches is a geometric sum of order $2^{c_j+O(1)}$.
 
-For an affine endpoint event, pull every equation back through the
-retained affine embedding.  An endpoint parity also pulls back to
-an affine sign, which may be added to each quadratic phase.  Contract
-each Gaussian term once and multiply by $2^{d-r_j-b}$. Summing over
-the disjoint slices gives the requested query.  The same
-calculation with no event checks normalization and identifies
-zero-mass slices.  They are empty feasible slices because their
-underlying indicators are nonnegative, even if their expansions
-contain signed terms.
+To determine $\mathcal J_+$, sum each symbolic indicator over
+its local variables and multiply by $2^{d-r_j-b}$. The indicator
+is nonnegative despite the signed expansion. Its sum vanishes
+exactly when the slice has no feasible endpoint. Thus we can
+discard all zero-mass slices after charging their searches and
+contractions. Summing the remaining masses checks normalization.
 
-The construction and query bounds count each slice, each core
-candidate, and every planned Fourier branch, including inconsistent
-branches.  Bounded-degree ANFs and binary matrices have polynomial
-descriptions.  All dyadic exponents are bounded by the variable and
-test dimensions, and sums over these finite binary spaces have
-polynomial integer bit lengths.  No exponential-precision request is
-hidden in the arithmetic.  Multiple adaptive queries reuse the same
-constructed data and pay their individual displayed costs.
+For an affine endpoint event, pull each equation back through the
+retained embedding on each $j\in\mathcal J_+$. An endpoint parity
+pulls back to an affine sign and can be added to each quadratic
+phase. Contract each Gaussian term once and multiply by
+$2^{d-r_j-b}$. Summing over disjoint slices gives the requested
+query. The additive one in~\eqref{m4:law:query-work} covers
+the fixed overhead even if no slice survives.
+
+The initial $2^s$ term pays for slicing and affine saturation.
+Each search, planned Fourier branch and normalization contraction
+on $\mathcal J$ fits within~\eqref{m4:law:construction-work}.
+The ANFs and binary matrices have polynomial descriptions.
+All weights are dyadic with exponents bounded by the variable
+and test dimensions. Even before cancellation, adding the terms
+over all branches and slices requires only polynomially many
+bits because the logarithm of their count is polynomial.
 \end{proof}
 
 We can choose the method separately on each slice. For a
@@ -188,6 +200,36 @@ $2^{a_j}$ terms and avoids the core search. If the caller supplies a common cap 
 one search per slice. Its worst-case
 search cost per attempted slice is $2^{C+O(1)}\poly(N)$ even
 if it finds a better core.
+
+\paragraph{An empty slice can dominate construction.}
+For $m=t+2$ hidden bits and distinct output bits
+$x,y,z,u_j,v_j$, consider the phase
+\[
+ F=k_1(1+xy)+k_2(1+(1+y)z)+
+       \sum_{j=1}^t k_{j+2}u_jv_j .
+\]
+The hidden polarization is zero. The first two radical tests
+force $y=1$ and $y=0$, respectively. The quadratic parts of all
+$m$ tests are independent, so affine saturation misses this
+contradiction. The first two polarizations span a common-factor
+core of dimension two. The other $t$ forms live on disjoint
+pairs. Any sum involving one of them and another nonzero block
+has rank at least four. Hence no larger core exists and the
+defect is $t$.
+
+The same cost occurs for a normalized input. Add an output bit $w$,
+$m$ hidden bits $h_i$ and one unused hidden bit. Use the phase
+\[
+ f=F+w\sum_{i=1}^m k_i h_i .
+\]
+At $w=0$ the same impossible tests remain. At $w=1$ the hidden
+polarization has rank $2m$ and the unused bit spans its radical. Since $d=2m+1$, every endpoint with $w=1$ has mass
+$2^{1-b}$. Thus the law is uniform on that half of the register.
+For $t=0,\ldots,6$ the implementation charged $2^{t+1}$ planned
+branches on the discarded slice and one on the retained slice.
+All subsequent queries used a single term. The example satisfies
+normalization alone. Translation along the unused bit preserves
+the phase, so the stronger balance condition fails.
 
 \begin{corollary}[Explicit affine-cell law at zero defect]
 \label{m4:law:zero-defect}
@@ -253,10 +295,12 @@ other child's count by subtraction.  After $b$ decisions, endpoint
 $z$ has received exactly its $N_z$ indices.
 
 For conditioning, first draw a uniform integer below $N_A$ and run
-the same prefix subdivision with $A$ imposed on every query.  Drawing
-from the next power of two and rejecting oversized integers has
-acceptance probability greater than one half.  There is no repeated
-physical simulation until the event occurs.  If $N_A$ is not a power
+the same prefix subdivision with $A$ imposed on every query.
+The event count costs one query in addition to the $b$ prefix
+queries. Draw $\lceil\log_2 N_A\rceil$ bits per attempt, using
+zero bits when $N_A=1$. Rejecting oversized integers succeeds
+in fewer than two attempts on average. Each accepted integer
+has the conditional uniform law on $\{0,\ldots,N_A-1\}$.  If $N_A$ is not a power
 of two, the conditional distribution can be non-dyadic and a
 uniformly bounded fair-bit guarantee is not claimed.
 \end{proof}
@@ -309,8 +353,8 @@ coordinates, and let $k_1,\ldots,k_m$ be hidden.  Set
  f(k,x,y)=\sum_{i=1}^m k_i(y_i+x_0x_i).
 \]
 The law is uniform on the graph $y_i=x_0x_i$.  Here $d=m$,
-$b=2m+1$, $s=0$, and the $m$ radical tests have a rank-two
-common-factor polarization span.  Fixing $x_0$ gives two affine
+$b=2m+1$, $s=0$, and the $m$ radical tests have a common-factor
+polarization span of upper rank two.  Fixing $x_0$ gives two affine
 cells.  Construction and sampling are polynomial in $m$, despite
 the growing hidden dimension and independent test count.  The
 optimal fair-bit budget is $B_*=m+1$, the number of free $x$ bits.

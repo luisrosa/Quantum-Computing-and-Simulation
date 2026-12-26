@@ -55,58 +55,67 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For one Pauli expectation $E$ of a Clifford+$T$ circuit on a basis
-input, we either certify $|E|\le 2^{-p}$ or compute $E$ exactly.
-The same independent linear forms that bound the magnitude give
-coordinates for exact summation. We intersect path constraints
-with a common row space before taking their affine hull. Pairing
-complementary split indicators then gives a common weight
-$2^{-h_0/2}$. With $d$ free bits remaining, put
-$e=\max(0,d-\lfloor h_0/2\rfloor)$. The deterministic algorithm
-uses $2^{O(e+p)}\poly(N,p)$ bit operations for input length $N$.
-We also analyze the cost of Fourier expansion. One family has a connected
-interaction graph and just two surviving terms. For an $n$-qubit
-identity circuit, the Fourier mass bound of the given expansion
-is at least $2^n$ even after redistributing local phases at fixed
-magnitudes.
+Given a Clifford+$T$ circuit on a basis state and a signed Pauli
+observable, we either compute its expectation $E$ exactly or
+certify $|E|\le 2^{-p}$. The algorithm intersects constraints on
+the same linear observations of a Pauli path before taking their
+affine hull. Pairing complementary split indicators then extracts
+a common factor $2^{-h_0/2}$. For $d$ remaining bits, let
+$e=\max(0,d-\lfloor h_0/2\rfloor)$. A single choice of independent
+observations either proves the magnitude bound or reduces the
+calculation to $2^{O(e+p)}$ quadratic Gauss sums. The deterministic
+bit cost is $2^{O(e+p)}$ times a polynomial in the circuit size
+and $p$. We also bound the cost of a Fourier expansion of the same
+sum. A connected family has only two compatible Fourier terms,
+whereas an $n$-qubit identity circuit has an absolute Fourier
+mass bound of at least $2^n$ under local phase changes.
 \end{abstract}
 
 \section{Introduction}
-Rotate one qubit through $\pi/4$ about $X$, then $Y$, then $X$.
-Starting in $|0\rangle$, what is the final expectation of $Y$?
-The input matrix element leaves four candidate paths in the
-backward Pauli expansion, indexed by two bits $(u,v)$. One rotation rules out $11$, another rules out
-$10$. Each test alone leaves three points spanning the whole
-binary plane. Together they force $u=0$
-(Figure~\ref{wq:fig:plane}). We can discard a variable before
-evaluating a single path.
+Prepare $|0\rangle$, rotate through $\pi/4$ about $X$, then $Y$,
+then $X$, and measure $Y$. Four paths in the backward Pauli
+expansion satisfy the input condition. Index them by two bits
+$(u,v)$. The first rotation rules out $11$ and the second rules
+out $10$. Either test alone leaves three points spanning the
+whole binary plane. Together they force $u=0$
+(Figure~\ref{wq:fig:plane}). The two surviving terms give
+$E=-(1+1/\sqrt2)/2$.
 
-\paragraph{From a pair of tests to the whole expectation.}
-A rotation about a Pauli axis leaves a commuting Pauli unchanged.
-An anticommuting Pauli splits into two terms of magnitude $1/\sqrt2$.
-Each rotation therefore supplies both a constraint on the branch
-choice and a weight. We group constraints expressed in different
-coordinates on the same row space. We also pair complementary split
-indicators. Exactly one indicator in each pair is one, so the pair
-contributes a factor $1/\sqrt2$ to every surviving path.
+\paragraph{From the circuit to an exact answer or a bound.}
+The main algorithm has three steps. They require only the path
+expansion and binary linear algebra, followed when necessary
+by quadratic summation.
 
-After these reductions, each nonconstant factor either attenuates
-one value of a bit or excludes one point of a binary plane. Select
-factors whose row spaces form a direct sum. Their observations are
-independent under the uniform distribution on the remaining bits.
-A sufficiently large selection certifies a small expectation.
-Otherwise, a maximal selection fixes all weights once we condition
-on its values. Every remaining plane reduces to at most a line, so
-its allowed set is affine or empty. Each conditional sum is then a
-quadratic Gauss sum.
+\begin{enumerate}
+\item \textbf{Keep the split indicators.}
+Section~\ref{wq:sec:purified} assigns a bit to each rotation.
+A commuting Pauli passes through unchanged. An anticommuting
+Pauli splits into two terms of magnitude $1/\sqrt2$.
+Whether a split occurs is an affine function of later choices.
+A linear system selects the paths that can contribute on the input.
+\item \textbf{Intersect before taking affine hulls.}
+Section~\ref{wq:sec:multi-profile} puts constraints with a common
+row space in the same coordinates, including their offsets.
+It then extracts a common weight $2^{-h_0/2}$ by counting
+constant splits and pairing complementary indicators.
+With $d$ bits left, the smallest nonnegative integer $e$ satisfying
+$2^{d-h_0/2}\le2^e$ bounds the loss from summing absolute values.
+For the three rotations above, grouping lowers $e$ from two to zero.
+\item \textbf{Choose independent observations.}
+Each remaining factor attenuates one value of a bit or excludes
+one point of a plane. Select factors whose row spaces form a direct
+sum. A large selection certifies small magnitude. Otherwise,
+conditioning on a maximal selection fixes every weight and cuts
+each plane to a line or a point. Each surviving slice is affine,
+so one quadratic Gauss sum evaluates it.
+\end{enumerate}
 
-Theorem~\ref{wq:thm:packing-approx} gives both outcomes in
-$2^{O(e+p)}\poly(N,p)$ bit operations. Here $e$ is the smallest nonnegative integer with
-$2^d 2^{-h_0/2}\le2^e$, where $2^d$ counts candidate paths and
-$2^{-h_0/2}$ is their common weight factor. For the three rotations above,
-grouping reduces $e$ from two to zero. On the promise $|E|\ge1/3$,
-choosing $p=2$ forces the exact outcome. The cost still depends
-exponentially on $e$.
+Theorem~\ref{wq:thm:packing-approx} proves the bit bound.
+Appendix~\ref{wq:sec:pauli-cocycle} verifies the ordered signs and
+Appendix~\ref{pc:app:gauss} evaluates the Gauss sums.
+On the promise $|E|\ge1/3$, choosing $p=2$ forces the exact answer.
+The work still depends exponentially on $e$, which can change
+when the same circuit is rewritten.
 
 \paragraph{The cost of a representation.}
 Rotate a qubit through $\pi/4$ about each of $X,Z,-Z,-X$ in
@@ -153,16 +162,12 @@ example uses code duality \cite{forneydual}. We also apply
 Vyalyi's counting result \cite{vyalyi} to exact answers at
 several points.
 
-\paragraph{Guide to the proofs.}
-Sections~\ref{wq:sec:purified}--\ref{wq:sec:multi-profile} prove
-the main result. Appendix~\ref{wq:sec:pauli-cocycle} verifies the
-Pauli signs and Appendix~\ref{pc:app:gauss} evaluates the Gauss sums.
-Section~\ref{wq:sec:pauli-dual} uses the full-support estimates
-from the analysis of weighted quadratic sums in this collection.
-Appendix~\ref{pc:app:estimates} gives a self-contained proof of the
-case needed here. The direct-sum argument is also shared. The single
-conditioning step for the entire expectation uses the specific
-Pauli constraints.
+The companion manuscript \emph{Exact and additive contraction
+of weighted quadratic sums} treats the general direct-sum argument
+and bounds for independent tables. Appendix~\ref{pc:app:estimates}
+proves the full-support estimate used here. Appendices~\ref{wq:sec:partial-fourier-full}
+and~\ref{sec:conditional-fourier} track the scalar, dimensions and
+consistency equations for partial transforms.
 
 \input{papers/pauli_contraction/sections/05_pauli_interface.tex}
 \input{papers/pauli_contraction/sections/06_grouped_pauli.tex}

@@ -2,13 +2,29 @@
 \label{m5:sec:scope}
 
 \subsection{Checking a proposed train}
-The certificate for Theorem~\ref{m5:thm:approx-tt} consists of the
-selected suffix addresses at each cut, alongside the proposed cores.
-From the original sum we recompute the Gram matrices, projection
-residuals and adjacent overlaps. Checking the core formulas then ties
-the error bound to the supplied train. This verification uses the
-construction history and avoids a general contraction between a train
-and a Gaussian sum.
+The implementation in \texttt{controlled\_collective.py} uses rational
+coefficients. It allocates a squared tolerance $\varepsilon$ uniformly
+over the $n-1$ cuts and uses a common target rank. It stops if an
+explicit resource limit on list lengths or Gauss calls is reached,
+even when the rank hypothesis holds. The separate routine
+\texttt{verify\_train} takes the original sum, proposed cores and
+selected suffix addresses. It checks the equations in the proof of
+Theorem~\ref{m5:thm:approx-tt} and recomputes the squared error bound.
+A change of basis on a bond can leave the tensor unchanged while
+invalidating this particular certificate.
+
+As a check of the two score calculations, take $v(a,b)=(-1)^{a\cdot b}$
+with two bits each in $a,b$, in that order. The middle unfolding is
+a Walsh matrix with Gram matrix $4I$. At target rank four and squared
+tolerance $1/100$, both calculations produced identical cores and all
+sixteen entries agreed exactly with the input. Direct residual scoring
+used 1424 Gauss calls, including 1164 four-copy calls. The trace
+calculation used 270, including 24 four-copy calls. These counts cover
+construction alone. The separate verifier returned zero loss. This
+small example tests equivalence and illustrates how the contraction
+order affects the count.
+
+\subsection{An exact rank of 256 and a bond-one approximation}
 
 For the spiked diagonal in Example~\ref{m5:ex:rank-separation}
 at $m=8$, the rank-one candidate has squared error below $1/256$
@@ -33,10 +49,15 @@ imposed cap one and relative squared tolerance $1/8$, so the
 absolute budgets differ by the ratio of the squared input norms.
 Both spiked runs certified squared error at most $3331/65536$.
 An independent calculation using the original diagonal support
-and the train's full norm gave $255/65536$. Each run used 3014
-Gauss sums, including 2160 for the four-copy statistic.
+and the train's full norm gave $255/65536$. Each spiked run used 3014
+Gauss calls, including 2160 for the four-copy statistic. All three
+runs used direct residual scoring. Since each spiked cut took just
+one pivot, the trace method would use the same four-copy statistic
+at every cut. The gain seen for the Walsh matrix requires later
+pivots.
 
-Removing the spike left a residual of $1/512$ on the first cut,
+The flat input $2^{-8}\1_{a=b}$ used 40 calls, including 16
+four-copy calls. Its residual was $1/512$ on the first cut,
 greater than the entire budget of $1/2048$. The stopping rule
 measures the error of the chosen space. It supplies no general
 lower bound on the error of other choices.

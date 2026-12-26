@@ -1,4 +1,4 @@
-"""M6 Theorem 5. Recover a signed overlap on a promised graph pair.
+"""M6 Theorem 5 and Corollary 6. Sign and estimate on a promised graph pair.
 
 The rank test and the single-centroid method take a width, a *left* ANF as
 a set of integer monomial masks, and one bit (the right constant). A third
@@ -8,12 +8,15 @@ An answer is no certificate of membership.
 """
 
 from dataclasses import dataclass
+from fractions import Fraction
 from itertools import combinations
 
 if __package__:
+    from .bias_square import estimate_square
     from .hidden_layout import (basis, indices, kernel, linear_combination,
                                 projections, standard, tensor, triple, value)
 else:
+    from bias_square import estimate_square
     from hidden_layout import (basis, indices, kernel, linear_combination,
                                projections, standard, tensor, triple, value)
 
@@ -133,3 +136,62 @@ def centroid_readout(n, f, g):
     _, right_switch = _recover(n, tensor(n, g))
     probes = tuple(kernel(right_switch, n))
     return _read(f, value(g, 0), long_space, probes)
+
+
+def _centered_bias(f, vectors):
+    """Enumerate the centered restriction with a binary subset transform.
+
+    A linear substitution preserves degree at most three. Recover the ANF
+    from the low-weight inputs first, then evaluate it on the whole space.
+    """
+    r = len(vectors)
+    table = bytearray(1 << r)
+    constant = value(f, 0)
+    for degree in range(1, min(r, 3) + 1):
+        for subset in combinations(range(r), degree):
+            mask = x = 0
+            for j in subset:
+                mask |= 1 << j
+                x ^= vectors[j]
+            coefficient = value(f, x) ^ constant
+            sub = (mask - 1) & mask
+            while sub:
+                coefficient ^= table[sub]
+                sub = (sub - 1) & mask
+            table[mask] = coefficient
+    for j in range(r):
+        step = 1 << j
+        for start in range(step, len(table), 2 * step):
+            for x in range(start, start + step):
+                table[x] ^= table[x - step]
+    return Fraction(len(table) - 2 * sum(table), len(table))
+
+
+def estimate(n, f, right_constant, eta, *, shortcuts=True):
+    """Return (rational coefficient of sqrt(2), method) for Corollary 6.
+
+    No graph or degree bound is supplied. With shortcuts=False the
+    computation always uses the small-bias directions, even at low accuracy.
+    """
+    if not isinstance(eta, Fraction) or not 0 < eta < 1:
+        raise ValueError("eta must be a Fraction strictly between 0 and 1")
+    result = readout(n, f, right_constant)
+    leading = Fraction(result.sign, 4)
+    r = len(result.long_space)
+    if shortcuts:
+        lower = 3
+        while lower**2 + 11*lower + 3 < n:
+            lower += 1
+        if Fraction(3, 8)**(4*lower) <= 8*eta**2:
+            return leading, "leading"
+        if r <= 20:
+            bias = _centered_bias(f, result.long_space)
+            return leading * (1 + bias**2), "exact"
+
+    constant = value(f, 0)
+
+    def p(mask):
+        return value(f, linear_combination(result.long_space, mask)) ^ constant
+
+    correction = estimate_square(r, p, eta)
+    return leading * (1 + correction), "quadratic"

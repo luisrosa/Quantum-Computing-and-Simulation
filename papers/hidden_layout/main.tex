@@ -42,18 +42,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can we put two Boolean cubics into prescribed block forms by
-changing their variables in dual bases? We prove that recognizing
-a compatible partition is $\mathsf{NP}$-complete even when the
+We study simultaneous block decompositions of two Boolean cubics in dual bases. Recognizing a compatible partition is $\mathsf{NP}$-complete even when the
 cubic terms on each side form disjoint triples and the only
 quadratic terms form a matching on one side.
 Deleting the matching reverses the answer on a 20-vertex example.
 If both third differences have zero radical, we reduce recognition
 to integer linear equations on bits and Boolean clauses of arity at
-most four. Under this hypothesis, logarithmic rational nullity or
+most three. Under this hypothesis, logarithmic rational nullity or
 logarithmic treewidth of the constraint graph suffices for polynomial
 time. Every nonempty yes-instance of the hardness reduction has
-Forrelation magnitude below $1/3$.
+Forrelation magnitude below $1/3$. For a separate path family with
+magnitude at least $3/8$, the left polynomial and the right constant
+term determine the exact signed overlap in polynomial time, even in
+unknown dual bases.
 \end{abstract}
 
 \section{One choice of basis for two polynomials}
@@ -88,10 +89,13 @@ and $F,G,H,J,Q_0,R_0$ have degree at most two. The widths may be
 zero. The only forbidden quadratic couplings are between $a$ and $h$
 and between $d$ and $i$.
 
-Given the two coefficient lists, we ask whether such a layout exists.
+We ask for existence of a layout, with the widths free.
+The input lists the squarefree coefficients and specifies the
+ambient dimension explicitly, with input size at least $n$.
+We count bit operations.
 A witness specifies the register subspaces and a choice of dual bases.
 Even a unique split need not identify the bases that generated the input.
-We impose no promise on $\Phi$.
+The recognition problem imposes no promise on $\Phi$.
 
 \paragraph{The role of the quadratic terms.}
 Give each directed edge of a cubic graph one coordinate. The
@@ -107,39 +111,14 @@ changes of basis. When both third differences have zero radical,
 the $a$ and $d$ registers must be sums of indecomposable blocks.
 Integer equations enforce the cubic patterns. Mixed second differences
 then detect the forbidden quadratic terms. Section~\ref{sec:meaning}
-shows what a unique split reveals about a large overlap.
+gives a family with a unique split but two possible signs. A partial
+quadratic sum recovers the missing sign from one polynomial and one bit.
 
 \input{switch_review}
 \input{recognition}
 \input{switch_hardness}
 
-\section{What a layout determines}\label{sec:meaning}
-A satisfying assignment gives the three projections and hence
-dual bases. When both radicals vanish, the constraints cover every
-dual change of basis, so an unsatisfiable system rules out a layout.
-
-\paragraph{A unique split with either sign.}
-Consider the path construction in Appendix~\ref{app:path}.
-For each $m\ge1$ it has a unique register split, even in unknown
-dual bases. In the displayed coordinates we use the cubic
-$P(a)=a_0\sum_{j=1}^m a_{2j-1}a_{2j}$ and its translate by $v$.
-The two phases give
-\[
- \Phi=(-1)^{P(v)}\Pr[Q_0(b)=Q_0(b+Z)],\qquad 3/8\le|\Phi|<1.
-\]
-Here $b$ is uniform and the independent shift $Z$ has the squared
-Walsh coefficients of $(-1)^P$ as its probabilities. The collision
-probability is positive, so changing $v$ can reverse the sign.
-The calculation uses the specified shift and pairings within
-the registers. Recovering the subspaces alone supplies neither.
-
-\paragraph{The large-overlap promise.}
-The quadratic terms in Figure~\ref{fig:reversal} change feasibility
-without changing either third difference. Corollary~\ref{cor:swnopromise}
-shows that every nonempty yes-instance in the reduction violates
-$|\Phi|\ge1/3$. How hard is recognition under this promise?
-Does it restrict the nullity or treewidth of the resulting system?
-The reduction leaves both questions open.
+\input{path_readout}
 
 \appendix
 \input{path_example}

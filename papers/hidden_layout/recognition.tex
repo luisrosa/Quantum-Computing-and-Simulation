@@ -1,14 +1,15 @@
 \section{Recognizing a layout when both radicals vanish}\label{sec:model}
-The input gives $n$ explicitly and lists the coefficients
-of the squarefree representatives of $f$ and $g$ (algebraic normal form). Write $\Delta_x f(u)=f(u+x)+f(u)$ and
+We use the unique squarefree representatives of $f$ and $g$
+(algebraic normal form). Write $\Delta_x f(u)=f(u+x)+f(u)$ and
 $T_f(x,y,z)=\Delta_x\Delta_y\Delta_z f(0)$. This alternating
 trilinear form has radical $\{x:T_f(x,-,-)=0\}$. Define $T_g$
 likewise.
 
 \begin{theorem}[Hidden layout from a Boolean system]\label{thm:swcsp}
 Suppose both third differences have zero radical. One can construct in
-deterministic polynomial time a system of integer linear equalities and
-Boolean clauses of arity at most four whose satisfying assignments give
+deterministic polynomial time a system with integer linear equalities on at most
+four bits each and Boolean clauses on at most three bits each.
+Its satisfying assignments give
 exactly the rectangular layouts up to bases within registers. No gap
 assumption is needed.
 

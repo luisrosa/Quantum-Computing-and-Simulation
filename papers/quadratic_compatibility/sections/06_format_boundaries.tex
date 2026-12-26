@@ -33,13 +33,13 @@ In the paired history, write the first base coordinate as $(c,z)$, the second as
 \]
 The $d$ sum forces $a=0$ and supplies a factor two. The $c$ sum gives another factor two and the displayed constraint. This proves the expression and its coefficient.
 
-At dual label zero, the $w,p$ polarization block is nonsingular and $z$ is free, giving rank $4k$. Summing $p$ forces $w=0$, so its normalized bias is $2^{-2k}$. At dual label one, a polar-kernel vector first has $p=0$ from the $z$ equations, then $w=0$ from the $w$ equations, and then $z=0$. The rank is $6k$. Summing $z$ forces $p=0$, while $\sum_w(-1)^{q(w)}=2^k$; the constant-one term gives bias $-2^{-3k}$. Therefore
+At dual label zero, the $w,p$ polarization block is nonsingular and $z$ is free, giving rank $4k$. Summing $p$ forces $w=0$, so its normalized bias is $2^{-2k}$. At dual label one, a polar-kernel vector first has $p=0$ from the $z$ equations, then $w=0$ from the $w$ equations, and then $z=0$. The rank is $6k$. Summing $z$ forces $p=0$, while $\sum_w(-1)^{q(w)}=2^k$. The constant-one term gives bias $-2^{-3k}$. Therefore
 \[
  E_k=\frac{2^{2k}}2\left(2^{-2k}-2^{-3k}\right)
      =\frac12(1-2^{-k}).
 \]
 \end{proof}
-Appending $X=HZH$ on the output flips the expectation without changing the unsigned rank data. Discarding both large-rank terms would lose an order-one expectation. The correctly normalized contributions have magnitudes $1/2$ and $2^{-k-1}$: retaining the first gives approximation $1/2$ with error exactly $2^{-k-1}$. The single dual bit also gives an inexpensive exact route. The example shows why a truncation rule must include the prefactor.
+Appending $X=HZH$ on the output flips the expectation without changing the unsigned rank data. Discarding both large-rank terms would lose an order-one expectation. The correctly normalized contributions have magnitudes $1/2$ and $2^{-k-1}$. Retaining the first gives approximation $1/2$ with error exactly $2^{-k-1}$. The single dual bit also gives an inexpensive exact route. The example shows why a truncation rule must include the prefactor.
 
 \subsection{A promised obstruction to the mixed linear-slice bound}
 For the following pair of cube maps from the Gold family~\cite{gold},
@@ -63,7 +63,7 @@ A slice with $h=m$ and $\rho(P)=0$ exists, so $\min_P(h+\rho(P))=m$ exactly. Eve
 \begin{proof}
 Cubing is a permutation of $F$, since $\gcd(3,2^m-1)=1$. Its coordinates are quadratic because squaring is binary linear and multiplication is bilinear. There is one $y$ for each $x$ in~\eqref{eq:gold-constraint}, proving $Z_a=1$.
 
-For circuit provenance, implement the permutation $G(x)=x^3$ reversibly as $U_G$, with clean ancillary registers. Both $G$ and its inverse field power have polynomial-size Boolean arithmetic circuits: the inverse exponent is $(2^{m+1}-1)/3$, with $O(m)$ bits. Compute $G(x)$ into a zero register, swap the two registers, and reversibly erase $x$ by computing $G^{-1}$ from the new first register. All working bits can be uncomputed. NOT, CNOT, and Toffoli expand in the declared alphabet. The circuit $H^{\otimes m}U_GH^{\otimes m}$ preserves the zero input on its data register, and its $Z^a$ parity expectation is
+For circuit provenance, implement the permutation $G(x)=x^3$ reversibly as $U_G$, with clean ancillary registers. Both $G$ and its inverse field power have polynomial-size Boolean arithmetic circuits. The inverse exponent is $(2^{m+1}-1)/3$, with $O(m)$ bits. Compute $G(x)$ into a zero register, swap the two registers, and reversibly erase $x$ by computing $G^{-1}$ from the new first register. All working bits can be uncomputed. NOT, CNOT, and Toffoli expand in the declared alphabet. The circuit $H^{\otimes m}U_GH^{\otimes m}$ preserves the zero input on its data register, and its $Z^a$ parity expectation is
 \[
  \langle+|U_G^\dagger X^aU_G|+\rangle
    =2^{-m}\sum_{x,y}\1_{G(x)+G(y)=a}.
@@ -88,14 +88,14 @@ To prove the bound for arbitrary slices, write $W=\ker P$, $d=\dim W=2m-h$. Defi
  \{b^2u+bu^2+c^2v+cv^2:(b,c),(u,v)\in W\}\subseteq F,
 \]
 where $\operatorname{span}_{\F}$ means binary linear span under the convention $\F=\mathbb F_2$. The restricted forms are the trace characters of this bilinear image, hence $\rho(P)=\dim_{\F}S(W)$.
-If $d\le m$, then $h=2m-d\ge m$ already. Suppose $d>m$. The subspace $W$ contains a vector $(b,c)$ with $b,c$ nonzero and distinct. To prove this, suppose instead that $W$ is contained in the union of the two axes and the diagonal. If it lies in one of those spaces, its dimension is at most $m$. Otherwise it contains nonzero vectors from two of them. Closure under addition forces their nonzero field coordinates to agree: for example $(b,0)+(0,c)$ lies in the union only if $b=c$. The same argument for the other pairs then restricts every vector to the four-point span of $(b,0),(0,b)$, of dimension two. Both alternatives contradict $d>m$.
+If $d\le m$, then $h=2m-d\ge m$ already. Suppose $d>m$. The subspace $W$ contains a vector $(b,c)$ with $b,c$ nonzero and distinct. To prove this, suppose instead that $W$ is contained in the union of the two axes and the diagonal. If it lies in one of those spaces, its dimension is at most $m$. Otherwise it contains nonzero vectors from two of them. Closure under addition forces their nonzero field coordinates to agree. For example, $(b,0)+(0,c)$ lies in the union only if $b=c$. The same argument for the other pairs then restricts every vector to the four-point span of $(b,0),(0,b)$, of dimension two. Both alternatives contradict $d>m$.
 
 Fix such a $(b,c)\in W$ and consider
 \[
  T_{b,c}:F^2\longrightarrow F,\qquad
  T_{b,c}(u,v)=b^2u+bu^2+c^2v+cv^2.
 \]
-The image of $u\mapsto b^2u+bu^2$ is $b^3\ker\operatorname{Tr}$: substitute $u=bt$, and use that $t\mapsto t+t^2$ has kernel $\{0,1\}$ and image the trace-zero hyperplane. The two component images are distinct hyperplanes. Indeed their annihilators under the trace pairing are the distinct binary lines generated by $b^{-3}$ and $c^{-3}$, since cubing is injective. Their sum is $F$, so $\rank T_{b,c}=m$ and $\dim\ker T_{b,c}=m$.
+The image of $u\mapsto b^2u+bu^2$ is $b^3\ker\operatorname{Tr}$. To see this, substitute $u=bt$ and use that $t\mapsto t+t^2$ has kernel $\{0,1\}$ and image the trace-zero hyperplane. The two component images are distinct hyperplanes. Indeed their annihilators under the trace pairing are the distinct binary lines generated by $b^{-3}$ and $c^{-3}$, since cubing is injective. Their sum is $F$, so $\rank T_{b,c}=m$ and $\dim\ker T_{b,c}=m$.
 Consequently
 \[
  \rho(P)\ge\dim T_{b,c}(W)\ge d-m,
@@ -110,16 +110,16 @@ The rank-only tail bound is also insufficient here. The sum has $\Gamma=2^m$ and
 \[
  \Gamma2^{-m}(2^m-1)2^{-(m-1)}=2-2^{1-m}.
 \]
-In fact every one of those Gauss sums is zero: $f_\lambda(r_\lambda)=\operatorname{Tr}(1)=1$, so translation by its radical vector reverses the sign. The zero character contributes one. This establishes exact cancellation by a uniform algebraic argument, whereas the absolute rank bound loses that information.
+In fact every one of those Gauss sums vanishes. Indeed, $f_\lambda(r_\lambda)=\operatorname{Tr}(1)=1$, so translation by its radical vector reverses the sign. The zero character contributes one. This establishes exact cancellation by a uniform algebraic argument, whereas the absolute rank bound loses that information.
 
 \subsection{A checked nonlinear transport that resolves the obstruction}
 The preceding family has a polynomially verifiable nonlinear change of variables. The next theorem includes nonzero phases and arbitrary exact rational coefficients.
 
 \begin{theorem}[Certified finite-field transport]\label{thm:field-transport}
 Supply an odd positive integer $m$, an irreducible monic binary polynomial $p$ of degree $m$, and maps $G,H:F\to F$ each declared to be the identity or cubing in the resulting polynomial-basis field $F$. Supply also $a\in F$, an exact rational $\kappa$, quadratic tests $q_i(x,y)$, a phase $Q(x,y)$ of degree at most four, and a quadratic image phase $R(u,v)$.
-Assume the following full polynomial identities are verified:
+We check two conditions on the full polynomials.
 \begin{enumerate}[label=(\roman*)]
-\item the binary span of the tests, including all affine and constant coefficients, equals the span of the coordinates of $G(x)+H(y)+a$.
+\item The binary span of the tests, including all affine and constant coefficients, equals the span of the coordinates of $G(x)+H(y)+a$.
 \item $Q(x,y)=R(G(x),H(y))$ as complete Boolean ANFs.
 \end{enumerate}
 The field validity and both properties are checkable in polynomial bit work. On acceptance,
@@ -130,7 +130,7 @@ The field validity and both properties are checkable in polynomial bit work. On 
 One quadratic Gauss call evaluates the result exactly. Its coefficient for a normalized bias routine is $\kappa2^m$.
 \end{theorem}
 \begin{proof}
-First verify irreducibility by binary polynomial arithmetic:
+First verify irreducibility by checking the following polynomial identities.
 \[
  X^{2^m}=X\pmod p,\qquad
  \gcd\bigl(p,X^{2^{m/\ell}}-X\bigr)=1

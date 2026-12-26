@@ -228,6 +228,12 @@ class PackingFourierTests(unittest.TestCase):
         self.assertEqual(result.stats["pruned"], 1)
 
     def test_full_fourier_and_phase_redistribution(self):
+        # Pauli contraction, Corollary A.4. The observation sees only y1.
+        # No frequency can cancel (-1)**y2, even though ker D is trivial.
+        incompatible = WeightedSum(Phase.zero(2).add_bit(2, 2), (Factor((1,), (1, 2)),))
+        self.assertEqual(brute_weighted(incompatible), ZERO)
+        self.assertEqual(full_fourier(incompatible).scalar, ZERO)
+
         rng = random.Random(3202)
         vals = [0, 1, -1, I, LAMBDA, F(1, 2)]
         for _ in range(35):

@@ -52,21 +52,22 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Every graph edge constraint $x_ix_j=0$ has rank two, yet counting their
-common zeros counts independent sets. We study the span of the
-constraint polarizations over $\F$. In $2^{c+O(1)}\poly(N)$ bit
-operations we find a largest subspace in which every form has
-rank at most two, where $c$ is its codimension. At most
-$4\cdot 2^c$ quadratic phases on affine supports then represent
-the constrained sum simultaneously at every value of the free
-variables. For a cubic phase quadratic in the hidden bits at
-each output, we compute the distribution by partitioning the outputs into $2^s$ affine slices, where $s$ is
-the rank of the linear part of the hidden polarization map. Each
-slice incurs its own subspace search. For a normalized
-distribution we attain the minimum worst-case number of fair bits
-for exact sampling. Conditioning on a positive-probability affine
-event has an expected cost independent of the reciprocal event
-probability.
+Each edge constraint $x_ix_j=0$ has rank two, yet counting their
+common zeros counts independent sets. We study the binary span of
+the constraint polarizations. Given a basis of this span, we find
+a largest subspace whose forms all have rank at most two in
+$2^{c+O(1)}\poly(N)$ bit operations, where $c$ is its codimension.
+We use this subspace to express a constrained quadratic sum as at
+most $4\cdot2^c$ quadratic signs on affine supports, with equality
+at every value of the free variables. For a cubic circuit phase
+quadratic in $d$ hidden bits at each of $2^b$ outputs, we construct
+the output law by grouping outputs with equal hidden polarization.
+Construction pays for the search on each group, including groups
+later found to have zero mass. If $r_*$ is the largest hidden
+polarization rank on a positive-mass group, the normalized law
+requires exactly $b-d+r_*$ fair bits in the worst case. We also
+give an exact conditional sampler for affine events whose expected
+cost has no inverse event-probability factor.
 \end{abstract}
 
 \input{papers/quadratic_compatibility/sections/01_introduction.tex}

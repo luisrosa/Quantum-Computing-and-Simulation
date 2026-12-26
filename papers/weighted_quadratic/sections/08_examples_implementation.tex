@@ -1,10 +1,46 @@
 \section{Examples and executable algorithms}\label{wq:sec:examples}
 
-We compare two sums we can evaluate by inspection. The dense
-phase uses only one syndrome bit. The sparse matching has many
-independent pivots and a small value. A third example shows why
-the recursion for overlapping observations can evaluate one branch
-exactly and discard another.
+\subsection{The same sum in two orders}
+We evaluate Example~\ref{wq:ex:frontier-cancellation} at
+$\varepsilon=2^{-10}$ for $b=8,64,256$. In order $x,y,z$, the three
+cuts in Table~\ref{wq:tab:cuts} require respectively $8,6,0$ updates
+inside the suffix convolutions. Reaching the cuts costs $0,2,8$
+transitions, respectively. These counts omit the cost per rational operation,
+which depends on $b$. All nine runs return $1/2$ exactly.
+
+Hold the sum fixed and order the blocks $y,z,x$. After the same
+two transitions, the two choices of $y$ enforce different values
+of $z$. Their rows have disjoint supports, so both survive.
+The mass stays at $2^{b+1}-1$. The algorithm makes two calls at
+the original sufficient precision. After $y,z$ the two compatible assignments
+induce the same sign $(-1)^x$ and each contributes weight $1/4$.
+The resulting row has coefficient $1/2$, so
+$B_2=2^b(1/2)(2-2^{-b})=2^b-1/2$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Prefix & Transitions & Peak rows & $B_t$ & $p_t$ & Calls\\
+\midrule
+$x$   & 2 & 1 & $1$ & 10 & 1\\
+$y$   & 2 & 2 & $2^{b+1}-1$ & 267 & 2\\
+$x,y$ & 4 & 2 & $1$ & 10 & 2\\
+$y,z$ & 6 & 2 & $2^b-1/2$ & 266 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Order comparison at $b=256$. Peak rows count the largest
+retained dictionary through the given prefix, including the initial
+state. Calls count normalized suffix sums. Both orders finish exactly
+in eight transitions if continued through all three bits.}
+\label{wq:tab:orders}
+\end{table}
+
+Table~\ref{wq:tab:orders} also shows why one should distinguish the
+row count from the precision. After two blocks both orders have
+reached a peak of two rows. The order leaving the fewest current
+rows requires the higher precision. This small test supplies no
+general rule for choosing an optimal order.
 
 \subsection{Dense interactions with a small syndrome}
 For $n\ge1$, take independent fair bits and the phase
@@ -28,7 +64,9 @@ Let $c,y_1,\ldots,y_m$ be independent fair bits and let $g_j(c,y_j)$ be one exce
 \[
 2^{-(m+1)}\sum_{c,y}\prod_jg_j(c,y_j)=\frac12+2^{-(m+1)}.
 \]
-The observation planes all contain the $c$ direction. A maximal initial packing therefore has one plane. After conditioning on that plane, the $c=0$ branches have constant factors and are summed exactly. In the $c=1$ branch the remaining one-dimensional constraints are independent; a sufficiently large collection is discarded with its declared error bound. The returned value can be $1/2$, which is nonzero and differs from the exact answer. Thus different branches of Theorem~\ref{wq:thm:general-packing} can stop for different reasons.
+The observation planes all contain the $c$ direction. A maximal initial packing therefore has one plane. After conditioning on that plane, the $c=0$ branches have constant factors and are summed exactly. Of the two $c=1$ branches, one vanishes immediately.
+In the other the remaining one-dimensional constraints are independent.
+A sufficiently large collection is discarded with its declared error bound. The returned value can be $1/2$, which is nonzero and differs from the exact answer. Thus different branches of Theorem~\ref{wq:thm:general-packing} can stop for different reasons.
 
 \subsection{Exact implementation and measured state counts}
 The accompanying Python implementation uses the fixed field
@@ -56,25 +94,7 @@ returns no estimate. The tests check every cut of 50 small sums
 against independent enumeration, including translated constraints
 and signed tables.
 
-For Example~\ref{wq:ex:frontier-cancellation} we use order $x,y,z$ and target
-error $\varepsilon=2^{-10}$. For each $b=8,64,256$ we start each
-run from the original sum and count even the transitions that cancel.
-\begin{center}\small
-\renewcommand{\arraystretch}{1.24}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Cut & Transitions & $B_t$ & $p_t$ & Suffix calls & Convolution updates\\
-\midrule
-Before $x$ & 0 & $2^{b+1}-1$ & $b+11$ & 1 & 8\\
-After $x$ & 2 & $1$ & $10$ & 1 & 6\\
-After $z$ & 8 & $1/2$ & --- & 0 & 0\\
-\bottomrule
-\end{tabular}
-\end{center}
-All nine runs return $1/2$ exactly. These operation counts omit the
-cost per rational operation, which depends on $b$.
-
-The scaling script also runs the three preceding families for
+The scaling script also runs the dense, matching and shared-bit families for
 $n=8,16,32,64,128$. At $n=128$ the dense phase requires one
 pivot, rank-one completion, four assignments and at most two
 syndrome states, with 2,008 convolution updates. For the matching,

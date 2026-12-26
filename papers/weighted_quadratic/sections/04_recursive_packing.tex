@@ -1,4 +1,9 @@
 \section{Recursive packing for overlapping observations}\label{wq:sec:general-packing}
+We now leave the disjoint-block model. The variables are uniform
+before weighting, the factors may depend on overlapping linear
+observations, and $\eta$ measures a drop in table magnitude. The
+prefix bound $B_t$ and the spread conditions play no role here.
+
 Suppose every table sees the same bit $c$ and a different bit $y_j$.
 The tables overlap even though each sees only two bits. In
 Section~\ref{wq:sec:examples}, setting $c=0$ makes all these tables
@@ -47,12 +52,49 @@ Normalize the sum by $2^d$, assigning the same normalized error budget $\varepsi
 \[
 s_r=\left\lceil 2^r(e+p+1)/\eta\right\rceil ,
 \]
-the previous lemma and $(1-u)^v\le \exp(-uv)$ show that the magnitude of the entire normalized contribution is at most $\varepsilon$, so replace it by zero. Otherwise the completed packing is maximal and its sum has dimension at most $rs_r$. Enumerate all evaluations of its basis, restrict to their affine fibers, and recurse. All fibers have equal size by surjectivity; the original normalized sum is the arithmetic average of the restricted normalized sums, with any constant multiplier of modulus at most one. Hence the same error budget on each child suffices for the parent's average. Every child has maximal nonconstant observation rank at most $r-1$ by the lemma. At rank zero there are only constant factors, and the normalized quadratic Gauss sum is computed exactly by Theorem~\ref{wq:thm:gauss}.
+Lemma~\ref{wq:lem:general-packing} and $(1-u)^v\le \exp(-uv)$ show that the magnitude of the entire normalized contribution is at most $\varepsilon$, so replace it by zero. Otherwise the completed packing is maximal and its sum has dimension at most $rs_r$. Enumerate all evaluations of its basis, restrict to their affine fibers, and recurse. By surjectivity all fibers have equal size. If $h=\dim S$,
+$c$ is the extracted constant and $A_b$ is the normalized sum on
+fiber $b$, the parent value is $c\,2^{-h}\sum_{b\in\F^h}A_b$.
+Replacing every $A_b$ by an estimate with error at most
+$\varepsilon$ costs at most $|c|\varepsilon\le\varepsilon$ in the
+parent. Thus no factor counting the number of branches enters the
+error budget. Every child has maximal nonconstant observation rank at most $r-1$ by the lemma. At rank zero there are only constant factors, and the normalized quadratic Gauss sum is computed exactly by Theorem~\ref{wq:thm:gauss}.
 
-There are at most $k$ levels and at most $2^{rs_r}$ children at a rank-$r$ node. Their product is bounded by $2^{O(k2^k(e+p+1)/\eta)}$. All restrictions of the phase remain quadratic by Lemma~\ref{wq:lem:affine-phase}; all linear-algebra and table operations have polynomial cost in the explicit description and accuracy parameters. Exact intermediate bit lengths are polynomial in $N,e,p$: each leaf uses a product of at most one entry from each original factor table and an integer Gauss sum divided by a power of two of exponent at most $d$ when expressed in the original normalized sum. In a fixed number field a common denominator can be chosen from the product of denominators of all original explicit entries and $2^d$ (with the scalar coefficient's denominator included for the final multiplication); the number of disjoint branches is at most $2^d$. Thus the arithmetic cost per node remains polynomial. A rational final approximation can be obtained with extra accuracy budget by increasing $p$ by one. Multiplication by $\kappa 2^d$ converts the normalized error to at most $2^{-p}$.
+There are at most $k$ branching levels and at most $2^{rs_r}$
+children at rank $r$. Since
+\[
+ \sum_{r=1}^k r s_r \le
+ \frac{e+p+1}{\eta}\sum_{r=1}^k r2^r+\frac{k(k+1)}2
+ =O\bigl(k2^k(e+p+1)/\eta\bigr),
+\]
+the product of the branching factors gives the stated exponential
+term. All restrictions of the phase remain quadratic by
+Lemma~\ref{wq:lem:affine-phase}. Linear algebra and table operations
+cost polynomial work per node.
+
+Exact intermediate bit lengths are polynomial in $N,e,p$. Each leaf uses a product of at most one entry from each original factor table and an integer Gauss sum divided by a power of two of exponent at most $d$ when expressed in the original normalized sum. In a fixed number field a common denominator can be chosen from the product of denominators of all original explicit entries and $2^d$ (with the scalar coefficient's denominator included for the final multiplication). The number of disjoint branches is at most $2^d$. Thus the arithmetic cost per node remains polynomial. A rational final approximation can be obtained with extra accuracy budget by increasing $p$ by one. Multiplication by $\kappa 2^d$ converts the normalized error to at most $2^{-p}$.
 \end{proof}
 
-One observation of rank $k$ can involve arbitrarily many input bits.
-The cost depends on $k$ and $\eta$. Eliminating variables invisible
-to all factors preserves the gap and cannot increase $\Delta$.
-Marginalizing an observed variable can raise the rank or close the gap.
+\paragraph{Eliminating variables invisible to every factor.}
+One observation of rank $k$ can involve many input bits. Suppose
+$K\le\bigcap_j\ker L_j$ and choose a complement $Y$ in $W$.
+Summing over $K$ leaves the same factors on $Y$, multiplied by
+the partial Gauss sum $S_K(y)$ from
+Theorem~\ref{wq:thm:phase-only-support}. Its support in $Y$ is
+affine. Return zero if that support is empty. Otherwise write it
+as $y_0+V$. For each $v\in V$ the character $B(v,\cdot)$ on $K$
+is trivial on $R_K$. The pairing on $K/R_K$ is nondegenerate, so
+linear elimination gives a linear map $T:V\to K$ with
+$B(Tv,k)=B(v,k)$ for all $k\in K$. By coset invariance and
+polarization,
+\[
+ S_K(y_0+v)=S_K(y_0+v+Tv)
+ =S_K(y_0)\varphi(v+Tv)B(y_0,v+Tv).
+\]
+This is a constant times a quadratic phase. Compute the constant
+exactly by Theorem~\ref{wq:thm:gauss}. Its magnitude is at most
+$2^{\dim K}$ and $\dim V\le d-\dim K$, so the logarithmic bound
+$\Delta$ cannot increase. Restricting the factors to $y_0+V$
+preserves the attenuation gap and cannot increase their ranks.
+The argument requires the eliminated directions to lie in every
+observation kernel.

@@ -1,8 +1,11 @@
 \section{Cancellation across independent blocks}\label{wq:sec:product-model}
 \subsection{Input model and minimum parity probability}
-We take absolute values and normalize each table separately. This
-makes the blocks independent under the resulting product law. We
-retain every equation as an indicator inside the expectation.
+We first analyze one sum with disjoint blocks. A table may couple
+all the bits within its own block. Normalizing the absolute entries
+of each table separately gives a product law across blocks. We retain
+every affine equation as an indicator inside the expectation. The
+prefix algorithm in Section~\ref{wq:sec:hybrid-frontier} calls this
+evaluator once per surviving row.
 
 Let $V=\bigoplus_{j=1}^{s}V_j$, with $V_j=\F^{k_j}$ and $1\le k_j\le k$. Zero-dimensional blocks are extracted as scalar factors. Each $w_j:V_j\to\mathbb K$ is an explicit table. The scalar target is
 \begin{equation}
@@ -41,7 +44,10 @@ For the first statement use the images of the block restrictions $L_j$ and their
 For full support, choose $r_L$ pivot coordinates of $L$. Given all nonpivot coordinates, the equation fixes every pivot bit uniquely if it is consistent. A block containing $t$ pivot bits has at least $2^t-1$ alternative assignments with conditional mass at least $\eta$ each. Conditioning divides each atom by a probability at most one. Thus its required conditional probability is at most $1-(2^t-1)\eta\le(1-\eta)^t$. Independence across the conditioned blocks gives the stronger bound.
 \end{proof}
 
-More precisely, the first proof gives a product of the maximal point probabilities of the block projections into $S_j/S_{j-1}$. We can compute them from the tables. This allows unequal spreads and heterogeneous observation ranks without changing the argument.
+More precisely, the first proof bounds the probability by the product
+of the largest point probabilities of the block projections into
+$S_j/S_{j-1}$. Summing upper bounds from the explicit tables allows
+different spreads and observation ranks at each step.
 
 \subsection{Cancellation across a cut}
 Partition the blocks into two disjoint collections with coordinates $X,Y$. The phase is $F_X(X)+F_Y(Y)+2X^\top B_{XY}Y$, where $B_{XY}$ is the cross-block polarization matrix. After absorbing local coefficient phases, a constant phase and linear twists into unit-modulus functions $u,v$, the unconstrained normalized expectation has the form
@@ -91,7 +97,15 @@ For any subset $J'\subseteq J$, the corresponding linear forms on $X+X'$ have ra
 
 In the minimum-parity-probability case the difference $X+X'$ has independent block law. For a nonzero block form whose bit-one probability is $p\in[\eta,1-\eta]$, the difference bit-one probability is $2p(1-p)\ge 2\eta(1-\eta)$, and its bit-zero probability is at least $1/2$. Thus its minimum parity probability is at least $\eta'=2\eta(1-\eta)$. Apply the first half of Lemma~\ref{wq:lem:linear-concentration} to the rank-$|J'|$ system on the difference. The expanded product is bounded by $(1-2\eta+2\eta(1-\eta')^{1/k})^r$. Use $(1-\eta')^{1/k}\le1-\eta'/k$ and $\eta'\ge\eta$ for the exponential estimate.
 
-For the constrained target, remove redundant equations after consistency testing. If $a_D=\rank D$, the indicator is an average of $2^{a_D}$ binary characters multiplied by signs depending on $\rho$. Each term is an unconstrained expectation with an additional linear twist. The uniform magnitude bound is preserved by averaging. The algorithm never enumerates these twists.
+For the constrained target, test consistency and remove redundant
+equations. With $a_D=\rank D$ we have
+\[
+ \1_{Dz=\rho}=2^{-a_D}\sum_{\lambda\in\F^{a_D}}
+                (-1)^{\lambda^\top(Dz+\rho)}.
+\]
+Each summand twists the two within-side phases by characters, up
+to a constant sign. The uniform bound on the magnitude survives
+averaging. The algorithm never enumerates these twists.
 \end{proof}
 
 Only the interaction across the cut enters this estimate. For full support one can use the slightly stronger atom bound of the difference law itself. If a block has $2^{k_j}$ atoms each at least $\eta$, write its law as $\eta$ on each atom plus nonnegative residual mass $1-2^{k_j}\eta$. Its self-convolution has each atom at least $2\eta-2^{k_j}\eta^2$. The previous calculation then gives $(1-2\eta\eta_{\rm diff})^r$ in place of $(1-2\eta^2)^r$, with any common lower bound $\eta_{\rm diff}$ on these difference atoms.
@@ -102,6 +116,13 @@ construct a low-rank polarization.
 
 \section{Low-rank symmetric completion and deterministic approximation}
 \label{wq:sec:completion}
+We retain the independent tables, affine equations and modulo-four
+phase of \eqref{wq:eq:product}. Large minors already certify a small
+answer by Theorem~\ref{wq:thm:cut}. We now show how a failed search
+instead yields an exact computation. The two relevant ranks are
+those of the phase after completion and of the constraints on the
+unconditioned variables.
+
 \subsection{Greedy extraction of cross-block pivots}
 For scalar blocks, the interpolation step below appears in Keil
 \cite[Lemma~4.2]{keil} and in the proof of Karam's comparison of
@@ -132,7 +153,9 @@ L_0=B_{R,J}M^{-1}B_{I,R}
 \]
 agrees with $B$ on each pair of coordinates in distinct remaining blocks. It has rank at most $r$. If $r=0$ take $L_0=0$. Thus $S=L_0+L_0^\top$ is block diagonal with alternating blocks and $\rank S\le2r$.
 
-For any alternating matrix $S_j$ of rank $2h_j$, a symplectic basis on its nondegenerate quotient, extended by a radical basis, puts it by congruence into $h_j$ copies of $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and a zero block. In these coordinates let $T_j$ consist of $h_j$ copies of $\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ and zero elsewhere. Transform it back by the same congruence. This constructs a matrix of rank $h_j$ satisfying $T_j+T_j^\top=S_j$. Let $T$ be their block-diagonal sum. Then $\rank T=\rank S/2\le r$. The matrix $L=L_0+T$ is symmetric, agrees with $B$ between distinct blocks, and has rank at most $2r$. Each step is binary linear algebra.
+For any alternating matrix $S_j$ of rank $2h_j$, a symplectic basis on its nondegenerate quotient, extended by a radical basis, puts it by congruence into $h_j$ copies of $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and a zero block. In these coordinates let $T_j$ consist of $h_j$ copies of $\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ and zero elsewhere. If $P^\top S_jP$ is the displayed normal form and $T'_j$ the
+chosen upper triangular part in that basis, set
+$T_j=P^{-\top}T'_jP^{-1}$. This constructs a matrix of rank $h_j$ satisfying $T_j+T_j^\top=S_j$. Let $T$ be their block-diagonal sum. Then $\rank T=\rank S/2\le r$. The matrix $L=L_0+T$ is symmetric, agrees with $B$ between distinct blocks, and has rank at most $2r$. Each step is binary linear algebra.
 \end{proof}
 
 We have changed only within-block couplings and conditioned on no additional blocks.
@@ -140,12 +163,12 @@ We have changed only within-block couplings and conditioned on no additional blo
 \begin{corollary}[Comparison with the maximum cut rank]\label{wq:cor:maxcut}
 Let $\Gamma$ be the maximum rank of $B_{X,Y}$ over all bipartitions of the blocks. For a maximal minor of size $r$,
 \[
-r\le\Gamma\le(2k+2)r.
+r\le\Gamma\le(2k+1)r.
 \]
 Consequently the polynomial-time greedy procedure produces a constant-factor certificate for maximum block-cut rank at fixed $k$.
 \end{corollary}
 \begin{proof}
-The minor gives a cut of rank at least $r$. For any cut, delete its rows and columns belonging to the at most $2kr$ coordinates of the used blocks. The remaining cross matrix agrees with a submatrix of $L_0$ from the preceding proof, even before symmetrization, and so has rank at most $r$. Reinstating a deleted row or column adds at most one to the rank. This gives the slightly sharper $\Gamma\le(2k+1)r$ and hence the stated bound. We need the symmetric matrix $L$ for the phase calculation below.
+The minor gives a cut of rank at least $r$. For any cut, delete its rows and columns belonging to the at most $2kr$ coordinates of the used blocks. The remaining cross matrix agrees with a submatrix of $L_0$ from the preceding proof, even before symmetrization, and so has rank at most $r$. Reinstating a deleted row or column adds at most one to the rank. This proves $\Gamma\le(2k+1)r$. We need the symmetric matrix $L$ for the phase calculation below.
 \end{proof}
 One cut of sufficiently high rank can certify
 cancellation. Rank-width asks a different question. It minimizes the
@@ -173,7 +196,11 @@ bit work, where $N$ is the explicit description length. The number $2r+a_D$ can 
 \begin{proof}
 For fixed $x$, associate each remaining block assignment $z_j$ with its syndrome $(H_jz_j,D_jz_j)$ in the product of the phase quotient and the constraint space. Here $H_j,D_j$ are the restrictions of $H,D_R$ to that block. Form its weighted table on syndromes, adding coefficients of assignments with the same syndrome. The weights are $w_j(z_j)i^{f_{x,j}(z_j)}$.
 
-Successively convolve these tables over the binary syndrome group, starting at the delta table at zero. By induction, the table at a partial collection of blocks gives the sum of their weights conditional on their summed syndrome. At the last block retain only entries whose constraint syndrome equals $\rho-D_0x$, and multiply each by the phase $i^{\overline F_L}$ of its phase syndrome. Sum those entries and multiply by the fixed weights and phase of $x$ and the original scalar. This is exactly the sum over the conditioned subspace. The table size is at most $2^{l+a_D}$, or $2^{\rank(H,D_R)}$ if represented on the image of the joint map. Each table update uses at most the explicit block table size times that number of states. Summing over the at most $2^{2kr}$ conditioned choices proves the operation count, since $l\le2r$.
+Successively convolve these tables over the binary syndrome group, starting at the delta table at zero. By induction, the table at a partial collection of blocks gives the sum of their weights conditional on their summed syndrome. At the last block retain only entries whose constraint syndrome equals $\rho-D_0x$, and multiply each by the phase $i^{\overline F_L}$ of its phase syndrome. Sum those entries and multiply by the fixed weights and phase of $x$ and the original scalar. This is exactly the sum over the conditioned subspace. The table size is at most $2^{l+a_D}$. To attain the smaller
+$2^{\rank(H,D_R)}$ bound, store coordinates in an image basis of
+the joint map. For each occupied final syndrome, choose any preimage
+under $H$ and evaluate $F_L$ there. This avoids constructing a
+separate quotient table. Each table update uses at most the explicit block table size times that number of states. Summing over the at most $2^{2kr}$ conditioned choices proves the operation count, since $l\le2r$.
 
 The arithmetic is in the common fixed field, with polynomial bit lengths. For each block a common denominator may be taken to be a product of all its explicit entry denominators. Their product across blocks is a common denominator for every full assignment. Fixed-field multiplication and addition of at most $2^d$ terms yield numerator bit lengths polynomial in the explicit input size. The same bound holds for partial convolution tables and their sums. Thus the operation count gives the stated bit-work bound.
 \end{proof}

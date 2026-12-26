@@ -12,6 +12,14 @@ Now measure $x_1$. If it is zero apply $H(x_0)$, otherwise apply $Z(x_0)$. Repor
 
 For $m=1,2,3$, the code constructs the actual signed state from the gates, branches and continues it exactly. Independently, it enumerates all fair tapes in the ticket emulator, including the unused last bit on one branch. It checks both joint laws and every static probability against the compiled law. A deterministic choice of next instruction given only the static probabilities could never distinguish these preparations. The returned compiler object also stores the source phase for provenance. Reading that phase again would be an additional operation beyond the probability interface.
 
+## How much memory does this example require?
+
+Fix the width and these two preparations. A single bit $s$ identifying the phase choice suffices to distinguish them and is necessary for exact prediction. This counts the information retained about the preparation. It excludes the common circuit description, the sampled output and the working space used to produce it.
+
+The [direct sampler](run.py) draws a uniform tail $u$ of $m$ bits and a fair control $c$. It reports $a=u_1$, keeps $u$ and outputs $y=cu$. When $a=1$, the last gate is diagonal, so the final control is $c$. When $a=0$ and $u\ne0$, the two values of $c$ have different $y$, so the Hadamard gives a fresh fair control. When $u=0$ the amplitudes interfere and the control is $s$.
+
+For $m\ge2$ choose a nonzero tail with $a=0$. Each of its four records has probability $2^{-(m+2)}$. A fair-bit decision tree with maximum depth $b$ can be padded to exactly $b$ flips, so this probability forces $b\ge m+2$. The sampler attains that bound. At $m=1$ there is no such tail, and two bits suffice and are necessary because a record has mass $1/4$. These are worst-case budgets conditional on the preparation. The test compares the direct sampler with both other implementations on every record at the three indicated sizes.
+
 ## Let the next instruction vary
 
 Run `python3 benchmarks/continuations/interfaces.py` for the [matched data](interfaces.json). The [runner](interfaces.py) handles both phase choices for $m=1,2,3,4$. It takes one terminal parity, then 12 affine events conditioned on individual tail bits, then a separate continuation applying $H(x_0)$ and reading the parity of $x_0$. Each conditional query computes both the joint and the marginal mass. Every comparison is exact. The two phases give the same answers through the first 13 requests.

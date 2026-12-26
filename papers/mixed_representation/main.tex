@@ -4,7 +4,7 @@
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx}
 \newcommand{\DoNotLoadEpstopdf}{} % No EPS files in this manuscript.
-\usepackage{xcolor,fancyhdr}
+\usepackage{tikz,fancyhdr}
 \definecolor{ink}{HTML}{132E45}
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
@@ -49,23 +49,22 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can two representations approximate a state efficiently together
-when each alone is expensive?
-We approximate a state by a linear combination of $J$ stabilizer
-states plus a matrix product state or binary tree tensor network
-of maximum bond dimension $D$. We construct pairs of cubic phase
-states for which approximating either state to any fixed Euclidean
-error below one requires $\max\{J,D\}\ge 2^{\Omega(n)}$.
-The bound holds for every qubit order and tree in the original
-physical coordinates.
-Sparse kernel vectors control cancellation between the two terms.
-The exponent follows from a stabilizer rank estimate
-in a preprint by Labib and Russo.
-Yet the signed Walsh overlap has magnitude at least $1/(2\sqrt2)$,
-and we compute its sign in $O(n)$ word operations given the graph
-and shift. Even after an unknown dual linear change of coordinates,
-the left polynomial and the right constant term suffice for
-polynomial-time sign recovery on the promised family.
+A stabilizer sum and a tensor network can each have large norm
+while their sum stays bounded. Can this cancellation make a state
+easy to approximate? We construct pairs of cubic phase states on $n$
+qubits for which every approximation of either state by $J$ stabilizers
+plus one matrix product state or binary tree tensor network of maximum
+bond $D$ requires $\max\{J,D\}\ge 2^{\Omega(n)}$ at any fixed Euclidean
+error below one. This holds for every order and tree in the physical
+coordinates. Sparse kernel vectors eliminate the network while limiting
+the number of stabilizers combined. A quantitative CCZ bound of Labib
+and Russo supplies the exponential rate. Yet the signed Walsh overlap
+has magnitude at least $1/(2\sqrt2)$, and its sign takes linear work
+given the graph and shift. Under unknown dual linear changes, the left
+polynomial and the right constant suffice for polynomial-time sign
+recovery on this family. Averaging quadratic sums gives a
+deterministic additive estimate in time polynomial in the input length
+and inverse error.
 \end{abstract}
 
 \section{The approximation question}
@@ -122,7 +121,9 @@ depend on the stabilizers and the error tolerance.
 Theorem~\ref{th:readout} recovers the sign from the coefficients
 of the first polynomial and one bit of the second, even under
 unknown dual linear changes of variables. This requires a promise
-that the pair belongs to our family. A wire permutation preserves
+that the pair belongs to our family. Corollary~\ref{cor:estimate}
+uses the recovered subspace to estimate the overlap itself, even for
+dense graphs. A wire permutation preserves
 the approximation bound above. A general linear change of variables
 can change the ranks across physical cuts.
 
@@ -212,7 +213,10 @@ three-bit interactions. We exploit the relation between the two
 polynomials to compute the sign deterministically. Deger et al.\
 \cite{Deger} give examples of efficient simulation despite large
 physical resource measures by changing the encoding. Here we evaluate
-one specified overlap from the graph and shift.
+one specified overlap. With hidden coordinates the sign still
+requires only the left phase and the right constant. Corollary~\ref{cor:estimate}
+applies a classical small-bias construction to estimate the remaining
+scalar from that same input.
 Theorem~\ref{th:readout} then removes both inputs by identifying a
 control bit from the ranks of third-difference contractions.
 
@@ -261,7 +265,7 @@ complex rescaling. For $s\ge 0$ let
  \norm{c-\textstyle\sum_j v_j}_2,
  \qquad d_0(c)=\norm{c}_2 .
 \]
-All index sets are finite. A fiber $G_{:,i,j}$ is the vector obtained
+Here $s$ is an integer. All index sets are finite. A fiber $G_{:,i,j}$ is the vector obtained
 by fixing $i,j$. Array norms are Frobenius norms.
 Empty singular-value tails have value zero.
 
@@ -465,6 +469,7 @@ upper bound.
 On $A$, the surviving cubic terms are exactly the $b_*$ disjoint triples.
 All extra terms on $A$ have degree at most two. There are no terms
 coupling $A$ to $x$ since $b,h$ and the other group bits are fixed.
+Figure~\ref{fig:slice} shows both kinds of surviving variables.
 The normalized target factors as $c_A\otimes W$, where $c_A$ is a
 diagonal Clifford image of $C_{b_*}$. Conditioning a stabilizer state on computational-basis
 outcomes gives zero or a scaled stabilizer state on the remaining
@@ -476,13 +481,16 @@ case the measured qubit factors out on every nonzero branch.
 Thus fixing $l,r'$ leaves at most $J$ stabilizers on $A$.
 Clifford invariance gives the first factor of \eqref{eq:generic}.
 
+\input{papers/mixed_representation/slice_figure}
+
 Up to row and column signs,
 $W_{l,r'}=2^{-m/2}(-1)^{l^\top B_t r'}$, where $B_t$ is the crossing
 matrix of edges with $t_e=1$. Let $k_t=\rk_{\F}B_t$. Invertible
 binary changes on the two sides permute rows and columns and reduce
 the pairing to $k_t$ matched bits. The resulting matrix is the tensor
 product of a normalized Walsh matrix scaled by $2^{-k_t/2}$ with a
-rank-one all-ones matrix of Frobenius norm one. Its $2^{k_t}$ positive
+rank-one matrix obtained by dividing the all-ones matrix by its
+Frobenius norm. Its $2^{k_t}$ positive
 singular values are all $2^{-k_t/2}$. The tail in Lemma~\ref{lem:sparse}
 therefore equals $\Pplus{1-D2^{-k_t}}$.
 
@@ -549,6 +557,7 @@ Conversion from $m$ to $n$ proves the theorem.
 \end{proof}
 
 \input{papers/mixed_representation/readout}
+\input{papers/mixed_representation/estimate}
 
 \section{Scope and reproducibility}
 \paragraph{Extensions.}
@@ -586,6 +595,18 @@ pairs, including padding, isolated vertices and both signs.
 On smaller variants with disjoint triples, full Walsh sums check
 both centroid calculations on 28 inputs. Four of these also meet the
 global rank threshold and check the direct calculation.
+At width nine we also test each of the 15 possible radical lines.
+On the three-dimensional quotient choose the cubic monomial and
+any of the 64 linear and quadratic parts. Including $P=0$ gives
+961 further comparisons of both centroid methods with full sums.
+
+For the edgeless graph on three vertices, the error in dropping
+$\beta^2$ is $(3/8)^6/(2\sqrt2)$. With the same hidden input the
+implementation therefore returns the leading term at tolerance
+$1/1000$ and sums over $2^{18}$ points at tolerance $1/1024$.
+With both shortcuts disabled, the same example also exercises the
+quadratic sums. Separate small cases compare 297 squared-bias
+estimates with exhaustive averages.
 
 \paragraph{Conclusion.}
 The sign depends on one evaluation of $P$. Even in hidden coordinates,
@@ -600,7 +621,7 @@ keep both budgets small.
 \input{papers/mixed_representation/alternatives}
 
 \begin{thebibliography}{99}\small
-\setlength{\itemsep}{.21em}
+\setlength{\itemsep}{.14em}\setlength{\parsep}{0pt}
 \bibitem{m6:AA} S. Aaronson and A. Ambainis.
 Forrelation: A problem that optimally separates quantum from classical computing.
 \href{https://doi.org/10.1137/15M1050902}{SIAM J. Comput.} (2018).
@@ -698,6 +719,14 @@ Congruence of multilinear forms. Preprint, \arx{0710.0834}, Theorem~9.
 \emph{Linear Algebra and its Applications} (2023), 160--176. \arx{2110.07915}.
 \bibitem{CFJ} S. Canino, C. Flavi and J. Jelisiejew.
 Detecting Direct Sums of Tensors and Their Limits. Preprint (2025). \arx{2512.05215v1}.
+\bibitem{AGHP} N. Alon, O. Goldreich, J. H{\aa}stad and R. Peralta.
+\href{https://doi.org/10.1002/rsa.3240030308}{Simple constructions of almost
+$k$-wise independent random variables}.
+\emph{Random Structures \& Algorithms} \textbf{3}, 289--304 (1992).
+\bibitem{viola} E. Viola.
+\href{https://doi.org/10.1007/s00037-009-0273-5}{The sum of $d$ small-bias
+generators fools polynomials of degree $d$}.
+\emph{Computational Complexity} \textbf{18}, 209--217 (2009).
 \end{thebibliography}
 \par\medskip
 \begingroup\small

@@ -62,7 +62,8 @@ Otherwise apply Theorem~\ref{m5:thm:rank} to every unfolding $V_t$.
 Any rejection excludes bond $R$, because an exact train factors the
 unfolding through its bond. On success, let $I_t,K_t$ be the selected
 prefix and suffix addresses, $s_t$ their common size, and
-$M_t=V_t[I_t,K_t]$. Put $I_0$ equal to the empty prefix and set
+$M_t=V_t[I_t,K_t]$. Let $I_0$ be the one-element list containing
+the empty prefix. Set
 \begin{align*}
  A_t(z)&=v(I_{t-1},z,K_t)M_t^{-1}\quad(1\le t<n),\\
  A_n(z)&=v(I_{n-1},z).
@@ -100,7 +101,12 @@ cores. A selected prefix or suffix gives a smaller train, and a product
 of two slices on opposite sides of a cut is their concatenation with a
 bond of one. Thus $V-CM^{-1}D$ in the rank algorithm is a sum of
 polynomially many such trains, with polynomial temporary bonds. The
-same norm test and prefix descent apply.
+same norm test and prefix descent apply. For the bit bound, clear
+denominators separately in each transfer matrix. A product of $n$ such
+matrices has a common denominator dividing the product of these
+denominators, and each entry sums at most $(D^2)^{n-1}$ path products.
+The logarithm of that count and the bit lengths of the factors add
+only polynomially to the length of an entry.
 
 To rebuild the cores, use the formula in Theorem~\ref{m5:thm:exact-tt}.
 If the actual amplitudes have height at most $B$, the minors and hence

@@ -59,24 +59,39 @@ is included.
 \paragraph{Certified transcendental arithmetic.}
 The code encloses $\pi$ using Machin's identity
 $\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating rational series with an
-explicit next-term remainder.  Angles are reduced modulo $2\pi$ by exact
-rational arithmetic.  Sine and cosine are evaluated by a rational Taylor
-polynomial on a bounded interval, with Taylor's real remainder bound.  Every
-arithmetic operation rounds outward to a declared dyadic precision.  Square
-roots of two use integer square-root bounds.  Thus a certificate does not
-depend on the platform's floating-point rounding mode.
-Interval constructors convert integer endpoints to exact fractions
-and reject binary floating-point endpoints. The shared rational
-serializer uses hexadecimal numerator and denominator strings for
-large entries, so a decimal conversion limit cannot interrupt
-certificate replay.
+explicit next-term remainder. Exact quadrant reduction leaves an
+argument of magnitude at most $\pi/4$. On this interval, powers
+of the argument in Horner's rule cannot amplify high-order coefficient
+errors. The code uses rational Taylor polynomials with a real remainder
+bound, integer square-root bounds for $\sqrt2$, and outward dyadic
+rounding for interval operations. The final weighted sum and the
+Gaussian-rational solve use exact rational arithmetic.
 
-If the resulting intervals exceed the requested tolerance, we
-increase precision up to an explicit cap.  Insufficient
-precision, a failed branch cap, or a declared term-work cap produces an erasure.
-The implementation stores the current branch list. This preserves
-the work bound and requires space proportional to the list size
-times a polynomial in the word length.
+\paragraph{Interval endpoints and export.}
+The implementation converts integer endpoints to fractions before
+computing midpoints and rejects binary floating-point endpoints.
+For example, the samples of $\sin^2\theta$ on a six-point grid are
+$(1/4,1,1/4)$ twice. The target is zero. With singleton rational
+data the returned interval contains zero and supplies no sign.
+The JSON encoder preserves rational entries and integer metadata
+separately. Above 2048 bits it uses tagged hexadecimal strings.
+A rotation about $Z$ at frequency $2^{15000}$ with observable $Z$
+on $|0\rangle$ illustrates the distinction. The answer is $[1,1]$
+at effective degree zero but the recorded raw degree is $2^{15001}$.
+The export test recovers that integer, the interval, and a separately
+supplied large jet normalization after a JSON round trip.
+
+\paragraph{Work limits.}
+When an interval is too wide the evaluator doubles its precision
+within a declared budget. An exhausted precision, expansion or
+term budget erases the node. The term budget is per node across
+all precision attempts. It includes the initial term and is checked
+before each new term. The peak counts pending terms, including
+unprocessed siblings and partial output lists when evaluation
+stops. This logical count excludes the memory overhead of list storage.
+The implementation stores the current branch list, so its space
+is proportional to the list size times a polynomial in the word
+length and arithmetic precision.
 
 \paragraph{Independent checks.}
 The tests compare quadratic sums and affine solution spaces with
@@ -97,4 +112,5 @@ python3 benchmarks/clifford_reconstruction/run_benchmark.py
 \end{verbatim}
 Only the independent dense tests require \texttt{mpmath}. The
 benchmark records the circuit parameters, source hashes and
-work done by this implementation.
+work done by this implementation. The JSON report separates the 22
+matched direct controls from the three controlled erasures.

@@ -1,4 +1,3 @@
-% Self-contained circuit application; detailed cocycle proof is in Appendix D.
 \section{Circuit inputs and grouped coefficient factors}
 \label{wq:sec:purified}
 
@@ -32,11 +31,27 @@ Set
  0,&j\ge\ell .
  \end{cases}
 \]
-These symplectic products determine which rotations split.
-Propagate $P_a$ backward from $m$ to 1. At step $j$ set $c_j=1$
-for anticommutation, and $b_j=1$ to select the second term of a
-split. Without a split, $b_j=0$. Only later choices affect $c_j$,
-so $c(b)=s+Cb$ with $C$ strictly upper triangular. The phase exponent is
+Propagate $P_a$ backward from $m$ to 1. At rotation $j$,
+let $c_j=1$ indicate anticommutation and let $b_j$ select a term
+of the pullback. Write $P$ for the current Pauli, omitting its
+scalar coefficient. The table gives all allowed local choices.
+\[
+\begin{array}{cccc}
+ \toprule
+ c_j&b_j&\text{new operator}&\text{weight}\\
+ \midrule
+ 0&0&P&1\\
+ 1&0&P&1/\sqrt2\\
+ 1&1&iP_jP&1/\sqrt2\\
+ \bottomrule
+\end{array}
+\]
+Thus $b_j(1+c_j)=0$. Only later choices affect $c_j$,
+so $c(b)=s+Cb$ with $C$ strictly upper triangular.
+The final $X$ label is $u_a+Ab$. It must vanish for the
+matrix element on $|x\rangle$ to survive. The phase of the
+ordered product, including this matrix element on the surviving
+paths, is $i^{Q(b)}$ with
 \begin{equation}
 \begin{aligned}
 Q(b)&=\eta_a+2z_a^\top x
@@ -70,7 +85,7 @@ expectation is
  \qquad c(b)=s+Cb .
 \end{equation}
 If the endpoint fiber $\mathcal F=\{b:Ab=u_a\}$ is nonempty, choose
-$b_0$ in it and let $K=\ker A$.  In coordinates $b=b_0+Ny$ on this
+$b_0$ in it and let $K=\ker A$.  If the columns of $N$ form a basis of $K$, then in coordinates $b=b_0+Ny$ on this
 fiber, every local coefficient depends on the two affine forms
 $\alpha_j(y)=b_j$ and $\gamma_j(y)=c_j(b)$.  Its values lie in
 $\mathbb Q(i,\sqrt2)$, its modulus is at most one, and the remaining
@@ -96,15 +111,16 @@ in polynomial time.
 \end{proof}
 
 \paragraph{Propagating one constraint at a time.}
-The single-event algorithm maps the current affine fiber to each
+An inexpensive first test maps the current affine fiber to each
 pair $(b_j,c_j)$ and intersects its image with
 $\{(0,0),(0,1),(1,1)\}$. It pulls back the affine hulls of these
-intersections, restricts the fiber to their common preimage and repeats.  It preserves all admissible
-histories and terminates after at most $m$ dimension drops.  If its
-final direction space is $K_*$, write $q_*=\dim C(K_*)$.
-The grouped construction below can improve on this quantity because
-it intersects constraints sharing an observation space before taking
-their affine hull.
+intersections, restricts the fiber to their common preimage and repeats.  An empty intersection gives exact zero. Otherwise the procedure
+retains all admissible histories and terminates after at most $m$
+dimension drops. If the final direction space is $K_*$, then
+$q_*=\dim C(K_*)$ bits specify the entire split pattern.
+Proposition~\ref{wq:prop:refine} uses this to evaluate $E$ in
+$2^{q_*}$ times polynomial work. The next example shows what
+single-event refinement can miss.
 
 \paragraph{Three rotations on one qubit.}
 Use the chronological axes $(X,Y,X)$ in $R_j=\exp(-i\pi P_j/8)$,

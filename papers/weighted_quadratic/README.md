@@ -6,7 +6,7 @@ L. F. Rosario Freytes · Research draft
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Attribution and proof guide](REVIEW.md)
 
-Two contributions can both be large and nearly cancel. We recognize when they multiply the same remaining sum, even if the signs agree only after we impose the affine constraints. In Figure 1 two transitions save $b+1$ requested bits at dyadic target accuracy. Theorem 6.2 tells us how to account for the cost of finding that cancellation.
+Table 1 compares three ways of evaluating the same sum. Two transitions reduce the sufficient precision from 267 bits to 10 because the affine equation makes the two future rows differ by a sign. For the proof, start with the row classification and exact recurrence in Section 5. Proposition 6.1 proves monotonicity after merging and Theorem 6.2 charges the work on both sides of the cut. Sections 3–4 supply the cost of one normalized suffix call.
 
 ## From an explicit sum to an error bound
 
@@ -43,22 +43,26 @@ import sys
 from fractions import Fraction as F
 sys.path[:0] = ["code/controlled_contraction", "code/weighted_quadratic"]
 from controlled_cubic import Affine
-from controlled_trellis import WeightedGaussianChart
+from controlled_trellis import WeightedGaussianChart, reorder_blocks
 from prefix_suffix import evaluate_cut
 
-b = 64
+b = 256
 fair = (F(1, 2), F(1, 2))
 chart = WeightedGaussianChart(
     (1, 1, 1), frozenset({3, 5}), (Affine(6, 1),),
     ((1, 1-F(1, 2**b)), fair, fair), 2**b,
 )
-for cut in (0, 1, 3):
-    result = evaluate_cut(chart, cut, F(1, 1024), regime="full")
-    print(cut, result.certificate["suffix_precision"], result.value)
+for order in ((0, 1, 2), (1, 2, 0)):
+    ordered = reorder_blocks(chart, order)
+    for cut in range(4):
+        r = evaluate_cut(ordered, cut, F(1, 1024), regime="full")
+        print(order, cut, r.stats["prefix_transitions"],
+              max(r.stats["retained_rows"]), r.certificate["mass_bound"],
+              r.certificate["suffix_precision"], r.stats["suffix_calls"], r.value)
 ```
 
-The phase is $(-1)^{x(y+z)}$, and the equation is $y+z=1$. At cuts zero and one the sufficient precisions are 75 and 10 bits. The complete trellis uses eight transitions. All three return $1/2$ exactly. The precision reduction alone gives no timing advantage.
+The phase is $(-1)^{x(y+z)}$ and the equation is $y+z=1$. Table 2 compares orders. Starting with $x$ leaves one row after two transitions, with a 10-bit target. Starting with $y$ uses the same two transitions but leaves two rows, each at 267 bits. Both orders finish exactly in eight transitions. Every cut here returns $1/2$ exactly. The change in the sufficient precision budget alone establishes no runtime advantage.
 
-The benchmark writes `build/benchmarks/weighted_quadratic/scaling_results.json`. It contains 15 scaling cases and nine runs comparing the three cuts at $b=8,64,256$. The record includes source hashes and machine-dependent timings. Use `--output PATH` to choose another JSON file or `--refresh` to replace the [tracked run](../../benchmarks/weighted_quadratic/scaling_results.json).
+The benchmark writes `build/benchmarks/weighted_quadratic/scaling_results.json`. It contains 15 scaling cases and nine runs comparing the three cuts in Table 1 at $b=8,64,256$. The code above reproduces the additional order comparison. The record includes source hashes and machine-dependent timings. Use `--output PATH` to choose another JSON file or `--refresh` to replace the [tracked run](../../benchmarks/weighted_quadratic/scaling_results.json).
 
 For certificate replay, [decode_rational](../../code/weighted_quadratic/certificate_rationals.py) accepts ordinary fraction strings and `qhex1:NUM/DEN`, whose two integers use base 16. The latter format is emitted when either integer exceeds 2048 bits. No interpreter-wide limits are changed.

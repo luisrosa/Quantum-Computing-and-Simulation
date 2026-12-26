@@ -87,11 +87,14 @@ an open Gaussian sum covered by Lemma~\ref{m5:lem:gauss}. Finally,
  CCZ_{ijk}=I-2\Pi_{x_i=x_j=x_k=1}.
 \]
 The second term intersects the atom support with three affine equations.
-This proves the two-term update, including the scalar $-2$.
+On the intersection the two terms add with coefficients $1$ and
+$-2$, giving the required sign reversal. All other amplitudes are
+unchanged.
 \end{proof}
 
-For circuits over this gate set, a useful exact arithmetic convention avoids a square
-root in each update. Replace every Hadamard by its integer kernel and count
+For a basis-input circuit over these gates, let $N$ count the wires,
+the input and the explicitly indexed gate sequence. To avoid a square
+root in each update, we use the following convention. Replace every Hadamard by its integer kernel and count
 the processed Hadamards $h$. The represented numerator is
 $w=2^{h/2}\psi$, and all its actual amplitudes are integers, with
 $\|w\|^2=2^h$ for a normalized basis-input circuit. A physical probability
@@ -99,9 +102,11 @@ or expectation numerator is divided by $2^h$. This rescaling preserves support, 
 
 \begin{corollary}[Detecting returns to a single atom]
 \label{m5:cor:returns}
-For a basis-input circuit over these gates, let $k$ be the largest number
-of $CCZ$ gates between consecutive actual one-Gaussian prefixes, including
-the initial and final tails. An exact Gaussian-list algorithm discovers the
+For a basis-input circuit over these gates, mark every prefix whose
+state is a single Gaussian, including the initial state. Append the
+final prefix if unmarked. Let $k$ be the maximum number of $CCZ$ gates
+in an interval between successive marks, counting the gate at its
+right endpoint and taking $k=0$ if there are no intervals. An exact Gaussian-list algorithm discovers the
 returns, evaluates a selected parity in $4^k\poly(N)$ work, and retains at
 most $2^k$ atoms. A supplied cap $K$ gives a complete test of $k\le K$.
 \end{corollary}

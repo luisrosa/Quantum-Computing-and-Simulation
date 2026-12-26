@@ -4,7 +4,7 @@
 
 **What changes if we give the algorithm the answer to one of its intermediate problems?** Give it a low-rank basis, and several conversion formulas are standard. Give it only the circuit or a list of coefficients, and it still has to discover that basis or explain why it cannot. We use that distinction throughout the comparisons.
 
-The [statement-by-statement record](../papers/LITERATURE.md) assigns credit for all 148 numbered results. The [preprint chronology](PREPRINTS.md) lists 90 public arXiv records, links the other public preprints used in M6 and separates submission dates from the versions used in the comparisons. The [proof index](../formal/STATEMENTS.md) records what Lean verifies. Each answers a different question.
+The [statement-by-statement record](../papers/LITERATURE.md) assigns credit for all 150 numbered results. The [preprint chronology](PREPRINTS.md) lists 90 public arXiv records, links the other public preprints used in M6 and separates submission dates from the versions used in the comparisons. The [proof index](../formal/STATEMENTS.md) records what Lean verifies. Each answers a different question.
 
 Two focused comparisons address the [chronological rank-one theorem](M1-chronology.md) and [one-sided sign recovery](M6-readout.md). Both specify the input and equivalence relation before comparing conclusions.
 

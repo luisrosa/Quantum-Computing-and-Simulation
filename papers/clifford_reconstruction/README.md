@@ -30,7 +30,7 @@ For $b\ge1$ the sufficient condition implies $M\ge2bd$. The surviving values alo
 
 For positive degree, Theorem 5.5 uses any `d` distinct successful grid values and constructs Lagrange weights bounded by `M^(d-1)`. The error bound becomes `d*M^(d-1)*eta + zeta`. Accuracy `epsilon` then needs `O(D log M + log(D/epsilon))` bits. This helps when the evaluator can increase its precision at polynomial cost in the number of bits. With fixed noisy data the amplification may make the bound useless. All attempts and higher-precision reruns count.
 
-Section 5 gives the finite-precision proofs. Appendix A gives the Clifford arithmetic. Appendix B optimizes a rational relaxation by linear programming. Appendix C gives the rounding bound for Lagrange weights, then describes the implemented arithmetic and tests. The runtime implements stable grid reconstruction and an L1 residual check. Arbitrary-node reconstruction and the Parseval L2 refinement are proved only.
+Section 5 gives the finite-precision proofs. Appendix A gives the Clifford arithmetic. Appendix B optimizes a rational relaxation by linear programming. Appendix C gives the rounding bound for Lagrange weights, then describes the implemented arithmetic and tests. The runtime checks an L1 residual on the stable grid. It can also try one solve on surviving rows after the coverage test fails. The explicit Lagrange construction and Parseval L2 refinement are proved only.
 
 ## Run
 
@@ -84,6 +84,10 @@ For a separately supplied anchor, the standalone jet theorem additionally charge
 
 `reconstruct` and `verify_weights` are lower-level interfaces for **already certified** interval data and a valid Fourier-degree/norm bound. They check anchor, derivative order, and normalization metadata. Supplied intervals are mathematical hypotheses at this interface. Rerunning the node evaluator supplies those hypotheses from circuit syntax.
 
+## When coverage fails
+
+The default call returns an erasure if the stable-grid condition fails. With `residual_bits=192` the same call tries one solve on the retained rows when there are at least `d` of them and `max_bits` permits it. Failed attempts count. The success certificate has `regime="verified_residual"` in this case. `zeta` covers only the Fourier residual. Read the returned interval and the actual `data_error_multiplier` before using the result. The interval can still include zero. Neither this option nor the default mode claims success for arbitrary supplied precision and term limits.
+
 ## What is certified
 
 The runtime uses rational interval endpoints with outward dyadic rounding. It encloses pi using Machin's formula and alternating rational arctangent series, and encloses sine/cosine using bounded-interval Taylor remainders. Clifford amplitudes are evaluated exactly as a power of square root of two times an eighth root of unity, or zero, by binary affine elimination and modulo-four quadratic Gauss elimination. No dense state vector is used.
@@ -98,7 +102,7 @@ The reconstruction weights are Gaussian rationals. An exact rational linear solv
 
 `verify_weights` recomputes the interval from these weights and the certified node data without trusting the original linear solve. The actual final interval is a rational weighted sum of the data, enlarged by a proved Fourier residual. It is intersected with `[-1,1]`.
 
-`result.sign` is `+1` only if the interval lies strictly above zero, `-1` only if it lies strictly below zero, and `None` when it remains unresolved. An unresolved interval is still a valid certified output. A failed expansion cap, node-work cap, precision cap, or sufficient coverage test produces `status="erasure"`. The result contains no substituted point estimate.
+`result.sign` is `+1` only if the interval lies strictly above zero, `-1` only if it lies strictly below zero, and `None` when it remains unresolved. An unresolved interval is still a valid certified output. If a required check fails within the stated budgets, the call returns `status="erasure"`. The result contains no substituted point estimate.
 
 ## Implementation scope
 
@@ -110,7 +114,8 @@ The reconstruction weights are Gaussian rationals. An exact rational linear solv
 | Capped normalized jets for rational-multiple-of-pi affine angles | Implemented with outward intervals |
 | Value and Hermite reconstruction with entire-node erasures | Implemented |
 | Rational-weight L1 residual verification | Implemented and independently rechecked in tests |
-| Arbitrary-successful-node interpolation | Proved with a precision construction. Unimplemented. |
+| Single solve outside the sufficient coverage bound | Opt in with `residual_bits`. Accepted by actual residual and weighted input intervals. |
+| Lagrange construction for arbitrary surviving values | Proved with a precision construction. Unimplemented. |
 | Parseval L2 residual refinement | Proved. The runtime uses its valid L1 bound. |
 | Optimal interval linear program in the manuscript | Proved. Optimizer unimplemented. |
 | External gate-set synthesis or optimized frequency selection | External preprocessing |
@@ -119,15 +124,19 @@ The implementation retains the current branch list. This gives the same work reg
 
 ## Verification and benchmark record
 
-The 15 tests compare Gauss sums with enumeration, Clifford amplitudes with dense matrices and derivatives with high-precision calculations. They cover expansion and precision caps, missing nodes, degree zero, integer endpoints, a physical response with exact target zero and serialized certificates with large rational weights. `RI` converts integer endpoints to fractions and rejects Python floats. Use `decode_rational` from `clifford_reconstruction` for certificate entries. It accepts ordinary fractions and `qhex1:NUM/DEN` for signed base-16 numerator and positive base-16 denominator when either exceeds 2048 bits.
+The 19 tests compare Gauss sums with enumeration, Clifford amplitudes with dense matrices and derivatives with high-precision calculations. They cover expansion and precision caps, missing nodes, degree zero, integer endpoints, a physical response with exact target zero and serialized certificates with large rational weights. `RI` converts integer endpoints to fractions and rejects Python floats. Use `decode_rational` from `clifford_reconstruction` for certificate entries. It accepts ordinary fractions and `qhex1:NUM/DEN` for signed base-16 numerator and positive base-16 denominator when either exceeds 2048 bits.
+
+Call `decode_metadata(json.loads(json.dumps(result.as_dict())))` before reading large integer fields. The metadata codec uses `ihex1:` followed by signed hexadecimal digits above 2048 bits, independently of rational strings. Tests cover a raw degree of $2^{15001}$ and an effective degree of zero. The strict `max_terms` limit includes the initial term and all retries per node. `max_live_terms` counts pending terms, including partial lists at cutoff.
 
 The benchmark writes JSON and CSV under `build/benchmarks/clifford_reconstruction/`. Use `--output PATH.json` for a custom destination or `--refresh` to replace the tracked [JSON](../../benchmarks/clifford_reconstruction/results.json) and [CSV](../../benchmarks/clifford_reconstruction/results.csv). JSON includes the input tolerance, source hashes and platform information. The two direct controls evaluate the same folded word at zero and $\pi$ with the same expansion cap. Each requests the grid's achieved radius, or the original tolerance for a failed reconstruction. Counts include precision retries. Grid timings include reconstruction. Amplitude counts cover sample production.
 
 | Word | Grid records | Direct control |
 |---|---|---|
-| Original, 3 to 65 qubits, zero or one perturbed pair | 16 certified positive intervals. At 65 qubits, first derivatives use 406 terms and 14 amplitudes without perturbation, 472 terms and 56 amplitudes with one perturbation. | All 16 succeed with fewer amplitudes. The odd grids already include $\pi$. |
+| Original, 3 to 65 qubits, zero or one perturbed pair | 16 certified positive intervals. At 65 qubits, first derivatives use 304 terms and 10 amplitudes without perturbation, 352 terms and 40 amplitudes with one perturbation. | All 16 succeed with fewer amplitudes. The odd grids already include $\pi$. |
 | Shifted phase $\varphi=\pi/16$, 65 qubits | Both orders recover a positive sign at $K=0$. | Erased at $K=0$. Two amplitudes suffice at $K=1$. |
 | Four-qubit GHZ pair | All 16 nodes succeed in each of four runs. Values alone are ambiguous. First derivatives recover both target signs at $K=0$. | Both words erase at $K=0$. At $K=4$ each takes 16 amplitudes, versus 80 for its grid with derivatives. |
+
+The JSON field `simulated_erasures` records three additional tests. All 16 nodes were generated and charged at `K=0`. The default rule declined each withheld subset. A single 192-bit solve on the same retained rows certified both GHZ signs from nine value–slope pairs and the three-qubit shifted cosine from five consecutive values. The input multipliers were 3.09 and 239.07 respectively. These are deliberate omissions, separate from natural cap failures.
 
 Try the two signs on the same accessible grid.
 

@@ -44,9 +44,10 @@ which individual edge ranks cannot detect.
     \node at (0,-1.2) {Rank four in the span.};
   \end{scope}
 \end{tikzpicture}
-\caption{Every edge has rank two. In the first two graphs every sum
-of edges still has rank at most two, even though no vertex belongs
-to every edge of the triangle. Two disjoint edges violate the bound.}
+\caption{Every edge has rank two. The star on the left has a common
+factor $a$. The triangle illustrates the three-dimensional support
+case. In both graphs all sums of edge forms have rank at most two.
+On the right the sum of two disjoint edges has rank four.}
 \label{m4:fig:graphs}
 \end{figure}
 
@@ -90,8 +91,9 @@ $2^{c+O(1)}\poly(N)$ bit operations for input length $N$.
 For $c<\dim\mathcal B$, every core of codimension at most $c$
 meets any
 $(c+1)$-dimensional subspace nontrivially. The row space of
-a rank-two form in that intersection gives three possible common
-factors to test, or a plane to extend by solving a linear system.
+a rank-two form in that intersection is a plane with just three
+possible nonzero common factors. A linear system tests whether the
+plane extends to a three-dimensional support.
 
 After a change of generators, fixing at most two linear coordinates
 makes the core constraints affine. Expanding the remaining $c$ constraints in Fourier
@@ -100,7 +102,7 @@ characters gives at most $4\cdot2^c$ terms
 quadratic sign on an affine support, which we call a
 \emph{Gaussian atom}. Summing out $x$ preserves this form, so
 the expansion holds at every $u$ (Corollary~\ref{m4:open:core}).
-With $L$ terms, each affine-event sum or quadratic moment costs
+With $L\ge1$ terms, each affine-event sum or quadratic moment costs
 $L\poly(N)$. A single query may favor direct expansion into
 $2^{\dim\mathcal B}$ terms, which avoids the search.
 Section~\ref{m4:sec:closed} gives optional preprocessing for
@@ -112,14 +114,15 @@ $b$ output bits is quadratic in $k$ at each $z$. Let $B(z)$
 be its polarization in $k$ and $s$ the rank of the linear part
 of $z\mapsto B(z)$. On each of the $2^s$ affine slices where
 $B(z)$ is constant, quadratic constraints determine which
-outputs have positive probability. Write $c_j$ for the minimum
-defect on slice $j$ after solving the affine constraints.
-Theorem~\ref{m4:law:full-law} gives separate bounds for construction and use.
-\[
- \text{construction}\quad \poly(N)\left(2^s+\sum_j 2^{c_j+O(1)}\right),
- \qquad
- \text{one affine query}\quad \poly(N)\sum_j4\cdot 2^{c_j}.
-\]
+outputs have positive probability. Let $\mathcal J$
+index the slices still under consideration after solving affine
+equations. Write $c_j$ for the minimum defect on each such slice.
+Only a subset $\mathcal J_+\subseteq\mathcal J$ may have positive
+mass. Theorem~\ref{m4:law:full-law} gives the following costs.
+\begin{align*}
+ \text{Construction}\quad &\poly(N)\left(2^s+\sum_{j\in\mathcal J}2^{c_j+O(1)}\right),\\
+ \text{One affine query}\quad &\poly(N)\left(1+\sum_{j\in\mathcal J_+}4\cdot 2^{c_j}\right).
+\end{align*}
 We check total mass before sampling. For a normalized law with
 largest hidden polarization rank $r_*$ on a positive-mass slice,
 the optimal worst-case number of fair bits is $b-d+r_*$

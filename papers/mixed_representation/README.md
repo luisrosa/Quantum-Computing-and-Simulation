@@ -8,6 +8,8 @@ Two vectors with very large norms can nearly cancel. We allow a sum of $J$ stabi
 
 **What if no one supplies the graph or shift?** On a promised pair in unknown dual linear coordinates, Theorem 5 needs only the left polynomial and the right constant bit. It identifies the control bit by a rank test, removes the unused positions by a second radical, then solves for the part of the shift that determines the sign. [Read the proof](readout.tex) · [Alternative proofs](alternatives.tex) · [Compare prior work](../../literature/M6-readout.md).
 
+[Corollary 6](estimate.tex) estimates the value on the same inputs without a degree bound on the graph. The squared bias is a mean of quadratic sums. Its Fourier weights are nonnegative and sum to one, so it suffices to average over a small-bias set of directions. Two shortcuts omit a provably small correction or enumerate a register of at most 20 bits.
+
 ## How the proof fits together
 
 | Result | Role |
@@ -40,4 +42,4 @@ python3 -B research/cubic_walsh/check_readout.py
 
 The build writes **build/standalone/mixed_representation/main.pdf**. The second command requires NumPy and enabled assertions. It checks cofactor contractions with a coordinate dictionary and graph biases at small sizes. The CCZ estimate is an external theorem.
 
-The last command uses the standard library. It compares the [rank and centroid methods](../../research/cubic_walsh/one_sided_readout.py) against the known graph sign on 24 transformed pairs. It separately computes complete Walsh sums on 28 smaller variants. Inputs outside the promised family can give arbitrary answers. Neither method certifies membership.
+The last command uses the standard library. It compares the [rank and centroid methods](../../research/cubic_walsh/one_sided_readout.py) against the known graph sign on 24 transformed pairs. It separately computes complete Walsh sums on 28 disjoint-triple variants and 961 additional width-nine examples. The estimator runs with and without the two shortcuts. The general method streams a number of quadratic sums proportional to the square of the ratio of register width to tolerance. For example, $r=22$ and tolerance $1/2000$ require over four billion sums in this implementation. This is a bit-complexity guarantee with a substantial practical cost. Inputs outside the promised family can give arbitrary answers. Neither method certifies membership.

@@ -1,15 +1,16 @@
-"""Check M6's three sign readouts. Run from the project root with Python 3.10+.
+"""Check M6's three sign readouts and additive estimator. Run from the project root with Python 3.10+.
 
 Graph cases use Proposition 3 as oracle. Separate small variants replace
 the graph cubic by disjoint monomials and evaluate the entire Walsh sum.
 Only the width-17 variants satisfy the global rank threshold.
 """
 from collections import Counter
+from fractions import Fraction
 from itertools import combinations
 from random import Random
 
 from hidden_layout import basis, value
-from one_sided_readout import centroid_readout, readout, single_centroid_readout
+from one_sided_readout import centroid_readout, estimate, readout, single_centroid_readout
 
 
 def mask(*bits):
@@ -102,6 +103,17 @@ def case(m, edges, trial, rng):
     assert all(old_address(x, steps) & ~(active << r) == 0 for x in B0)
     assert (old_address(a_star, steps) ^ shift) & active == 0
     assert sign == (-1) ** (value(P, shift) ^ cf ^ cg)
+    if m == 3 and not edges and trial == 3:
+        # The graph has all vertices isolated, hence beta = (3/8)^3.
+        short, mode = estimate(n, f, cg, Fraction(1, 1000))
+        assert mode == "leading" and short == Fraction(sign, 4)
+        exact, mode = estimate(n, f, cg, Fraction(1, 1024))
+        assert mode == "exact" and exact == short * (1 + Fraction(3, 8)**6)
+        assert Fraction(1, 1024)**2 < 2*(exact - short)**2 <= Fraction(1, 1000)**2
+        approx, mode = estimate(n, f, cg, Fraction(1, 4), shortcuts=False)
+        assert mode == "quadratic" and 2*(approx - exact)**2 <= Fraction(1, 4)**2
+        assert abs(4*(approx - exact)) <= Fraction(1, 4)
+        print("M6 additive tolerance checks passed (leading, exact and quadratic)")
     return n, pad, len(unused) - pad, sign
 
 
@@ -201,8 +213,57 @@ def full_walsh_cases():
     print(counts)
 
 
+def radical_cases():
+    """One coordinate chart for each of 15 radical lines, and the zero cubic."""
+    rng = Random(70212)
+    counts = Counter()
+    for z in range(16):
+        j = z.bit_length() - 1
+
+        def compress(x):
+            if not z:
+                return 0
+            y = x ^ (z if (x >> j) & 1 else 0)
+            return (y & ((1 << j) - 1)) | ((y >> (j+1)) << j)
+
+        for k in (range(64) if z else (0,)):
+            def p(x):
+                a, b, c = ((compress(x) >> i) & 1 for i in range(3))
+                terms = (a, b, c, a*b, b*c, c*a)
+                return (a*b*c + sum(t*((k >> i) & 1) for i, t in enumerate(terms))) % 2
+
+            P = [p(x) for x in range(16)]
+            assert all(P[x] == P[x ^ z] for x in range(16))
+            v, s, t = rng.randrange(16), rng.randrange(2), rng.randrange(2)
+            steps = [rng.sample(range(9), 2) for _ in range(27)]
+
+            def q(x):
+                return int(x & 3 == 3) ^ int(x & 12 == 12)
+
+            def left(x):
+                a, b, h = x & 15, (x >> 4) & 15, x >> 8
+                return s ^ P[a] ^ (((a ^ v) & b).bit_count() % 2) ^ (h*q(b))
+
+            def right(y):
+                c, d, i = y & 15, (y >> 4) & 15, y >> 8
+                return t ^ P[d ^ v] ^ P[v] ^ (((d ^ v) & c).bit_count() % 2) ^ (i*(1 ^ q(c)))
+
+            f = [left(old_address(x, steps)) for x in range(512)]
+            g = [right(old_address(y, steps, dual=True)) for y in range(512)]
+            F, G = coefficients(f), coefficients(g)
+            ans = single_centroid_readout(9, F, g[0])
+            assert ans.sign == centroid_readout(9, F, G).sign
+            assert len(ans.probes) == (3 if z else 0)
+            raw = sum(x*(-1)**y for x, y in zip(fwht([(-1)**a for a in f]), g))
+            assert raw*ans.sign == (1 << 12) + 16*sum((-1)**a for a in P)**2
+            counts[ans.sign] += 1
+    assert counts.total() == 961
+    print("M6 additional full Walsh tests by sign", counts)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
     graph_cases()
     full_walsh_cases()
+    radical_cases()

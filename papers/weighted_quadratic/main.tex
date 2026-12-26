@@ -55,17 +55,17 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We study Boolean quadratic sums with affine constraints and rational
-weights on disjoint blocks. After summing a prescribed prefix exactly,
-we combine proportional rows, keeping their relative signs on each
-affine fiber. The resulting
-bound $B_t$ on the absolute value of the sum never increases as the
-prefix grows. If $B_t\le\varepsilon$, zero meets the error tolerance.
-Otherwise, accuracy $\varepsilon/B_t$ suffices for each remaining
-normalized sum. We bound the bit cost of reaching the cut and evaluating
-these sums. Only the remaining blocks require a lower bound on atom
-or parity probabilities. For overlapping observations we give a separate
-algorithm under an attenuation hypothesis.
+We bound the cost of estimating a Boolean quadratic sum with
+affine constraints and rational weights on disjoint blocks. After
+summing a prescribed prefix exactly, we merge proportional rows
+with their relative signs on the affine fiber. The resulting bound
+$B_t$ on the magnitude of the sum never increases as the prefix
+grows. If $B_t\le\varepsilon$, zero meets the tolerance. Otherwise
+accuracy $\varepsilon/B_t$ suffices for each normalized remaining
+sum. We charge for reaching the cut and evaluating each surviving
+row. Only the remaining blocks need a lower bound on atom or parity
+probabilities. A separate algorithm treats overlapping linear
+observations under a bound on table magnitudes.
 \end{abstract}
 \input{papers/weighted_quadratic/sections/01_introduction.tex}
 \input{papers/weighted_quadratic/sections/02_preliminaries.tex}

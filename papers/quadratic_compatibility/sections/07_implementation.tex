@@ -1,8 +1,8 @@
 \section{What the next experiment requires}
 \label{m4:sec:implementation}
-The implementation offers three choices. The initial linear restriction,
-if any, is supplied. The algorithm finds the core from the coefficients
-of the restricted tests.
+The quantity we must store depends on the intended measurement.
+The implementation accepts a supplied initial linear restriction,
+if any, and finds a core from the restricted test coefficients.
 
 \begin{center}\small
 \renewcommand{\arraystretch}{1.16}
@@ -28,7 +28,9 @@ every failed search. For the eight constraints $y_i=x_0x_i$,
 this procedure needs two branches. A single feasibility test
 with cap eight permits the zero core and gives 256 planned
 branches. We count even the branches that later vanish.
-Exhausting the work budget leaves the question undecided.
+The implementation caps the number of slices, the search work
+per slice and the total number of planned branches independently.
+Exhausting a work budget leaves the question undecided.
 A completed negative search excludes the specified defect,
 but we give no short rejection certificate in general.
 
@@ -38,6 +40,8 @@ checked 915 expansions pointwise, and compared output probabilities
 with direct sums of squared amplitudes. For small normalized examples
 we exhausted all random indices. We also tested conditioning on a
 rare affine event and on an event with non-dyadic conditional law.
+Both the empty and normalized examples following
+Theorem~\ref{m4:law:full-law} check the cost of discarded slices.
 The symbolic reduction in Appendix~\ref{m4:sec:gaussian} reports
 the coefficient before any further affine restriction. We use the
 pseudorandom generator only in the proof.

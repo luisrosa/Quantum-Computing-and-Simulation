@@ -14,11 +14,13 @@ The scalar sum is `κ sum_x (-1)^Q(x) product_i 1[q_i(x)=0]`, with explicit quad
 |---|---|---|
 | Scalar preprocessing | Explicit quadratic phase and constraints | Solve affine equations and sum over the common radical in polynomial time. Track the absolute bound at each step. |
 | Direct Fourier expansion | Supplied rank-h slice P | At most `2**(h+rho(P))` Gaussian terms/calls. The slice can mix internal and boundary coordinates. |
-| Subspace search | Defect cap c for the entire test-polarization space | Decide and construct in `2**(c+O(1))*poly(N)`; return a core basis and zero/common-factor/three-dimensional-support description. |
+| Subspace search | Defect cap c for the entire test-polarization space | Decide and construct in `2**(c+O(1))*poly(N)`. Return a core basis and zero/common-factor/three-dimensional-support description. |
 | Expansion using a core | Verified core of defect c | At most `4*2**c` terms, or `4*2**(h+c)` after a supplied initial rank-h slice. All affine parts and character factors are retained. |
-| Reusable queries | An L-term Gaussian expansion | Affine-event sums and quadratic moments cost `L*poly(N)` per query; products of independent expansions charge the pair count. |
-| Output distribution | Cubic f(k,z), quadratic on each hidden fiber | With rank s for the linear part of the hidden polarization map and slice defects c_j, setup is `poly(N)*(2**s + sum_j 2**(c_j+O(1)))`; query work is `poly(N)*sum_j 4*2**c_j`. |
-| Exact sampling | Unit total squared-fiber mass checked | One uniform b-bit integer and b event queries; the optimal worst-case budget is `B*=b-d+r_*`. Positive-mass affine conditioning has expected work independent of inverse event probability. |
+| Reusable queries | An L-term Gaussian expansion | Affine-event sums and quadratic moments cost `L*poly(N)` per nonempty list. Products of independent expansions charge the pair count. |
+| Output distribution | Cubic f(k,z), quadratic on each hidden fiber | For hidden-polarization map rank $s$, construction costs $\mathrm{poly}(N)(2^s+\sum_{j\in\mathcal J}2^{c_j+O(1)})$. A query costs $\mathrm{poly}(N)(1+\sum_{j\in\mathcal J_+}4\cdot2^{c_j})$. |
+| Exact sampling | Unit total squared-fiber mass checked | A uniform integer of $B_*=b-d+r_*$ bits and at most $b$ prefix queries suffice. This bit budget is optimal in the worst case. Positive-mass affine conditioning has expected work independent of inverse event probability. |
+
+Here $\mathcal J$ contains every slice that reaches the search after affine restrictions, even if the resulting indicator vanishes. The defect $c_j$ controls that search. Only the positive-mass slices $\mathcal J_+$ contribute to subsequent queries and to the maximum hidden rank $r_*$. The [two examples after Theorem 7.2](sections/08_output_laws.tex) include a normalized law with one surviving term despite $2^{t+1}$ planned branches on a discarded slice. The [output-law tests](../../tests/volume2/test_volume2_output_law.py) check both families through $t=6$.
 
 Direct Fourier expansion remains available. A smaller repeated-query bound does not imply smaller setup cost for every instance. By default `compile_fiber_law` finds the minimum defect on each slice. Failed attempts count toward the same per-slice work cap. Passing an integer `max_core_defect` instead runs a single feasibility test. A loose cap can allow an unnecessarily large expansion. See the [matched query and feedback experiments](../../benchmarks/continuations/README.md).
 
@@ -66,6 +68,6 @@ The [implementation](../../code/controlled_contraction/) separates the following
 | `controlled_constraint_quotient` | Computes the quartic phase and its exact coefficient before further affine restriction. |
 | `controlled_field_transport` | Verifies the supplied finite-field change of variables and the phase identity. |
 
-Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 14 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. The separate witness checker compares 22,600 decisions in four variables, 3,134 in five and 1,458 on larger inputs. The checks cover overlapping test populations.
+Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 16 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. The separate witness checker compares 22,600 decisions in four variables, 3,134 in five and 1,458 on larger inputs. The checks cover overlapping test populations.
 
 The code computes the quartic phase symbolically. The pseudorandom generator appears only in the proof. Reaching a work limit leaves the requested value undecided.

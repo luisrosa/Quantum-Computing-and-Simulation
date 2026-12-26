@@ -1,0 +1,68 @@
+\begin{corollary}[Additive estimation in unknown dual bases]\label{cor:estimate}
+Under the promise of Theorem~\ref{th:readout}, the same input and
+a rational tolerance $0<\eta<1$ suffice to approximate $\Phi(F,G)$
+deterministically to additive error $\eta$ in time polynomial in the
+input length and $1/\eta$. The output lies in $\mathbb Q(\sqrt2)$.
+There is no bound on the maximum degree of the graph.
+\end{corollary}
+\begin{proof}
+Let $\sigma$ be the recovered sign and let $B$ map $\F^r$
+isomorphically onto the recovered subspace $A$. In hidden coordinates
+this subspace consists of the vectors $(a,0,0)$. Thus
+\[
+ p(x)=F(Bx)+F(0),\qquad s(x)=(-1)^{p(x)},\qquad
+ \E_x s(x)=2^{-r}\sum_a(-1)^{P(a)}=\beta .
+\]
+All expectations on vector spaces use the uniform distribution.
+By Proposition~\ref{prop:scalar} we only need $\beta^2$. A product
+of two independent means would give this number. Averaging over the
+difference of their arguments instead lowers the degree by one.
+
+Write $\widehat s(z)=\E_x s(x)(-1)^{z\cdot x}$. Orthogonality gives
+\[
+ C(h)=\E_x(-1)^{p(x)+p(x+h)}
+     =\sum_z\widehat s(z)^2(-1)^{z\cdot h},\qquad
+ \E_h C(h)=\widehat s(0)^2=\beta^2 .
+\]
+The weights are nonnegative and sum to one by Parseval. Hence for
+any random direction $H'$ with
+$|\E(-1)^{z\cdot H'}|\le\eta$ for all $z\ne0$,
+\[
+ \left|\E C(H')-\beta^2\right|
+ \le\eta\sum_{z\ne0}\widehat s(z)^2\le\eta .
+\]
+This is the small-bias argument used in polynomial fooling
+\cite[proof of Lemma~3]{viola}. Here each individual $C(h)$ is
+available exactly.
+
+For completeness, use Construction~3 of Alon et al.\
+\cite{AGHP}. Take the least power of two $q>(r-1)/\eta$ and a
+nonzero binary linear functional $\lambda$ on $\mathbb F_q$.
+For each pair $a,b\in\mathbb F_q$ take the direction
+$h_j=\lambda(ba^j)$, $0\le j<r$, counting repetitions. For $z\ne0$
+the average over $b$ vanishes unless $\sum_j z_j a^j=0$, which holds
+for at most $r-1$ values of $a$. These $q^2$ directions therefore
+meet the bias bound. Each parity average is the fraction of roots,
+so for this construction the estimate of $\beta^2$ is also an upper
+bound. A field presentation can be found in polynomial
+time in $q$ by trial division of binary polynomials of degree $\log_2 q$.
+
+Since $p$ is cubic, the derivative in $C(h)$ is quadratic. Recover
+its coefficients from inputs of weight at most two. Eliminate a
+coupled pair $u,v$ by averaging $(-1)^{uv+uL+vM}$ over it, obtaining
+$(-1)^{LM}/2$ for affine $L,M$ in the remaining bits. Repeat until
+the phase is affine and evaluate its mean directly. The sum is dyadic
+with $O(r)$ bits. Averaging over all directions gives a rational
+$\widehat c$ in polynomial bit work. Returning
+$\sigma(1+\widehat c)/(2\sqrt2)$ incurs error at most $\eta/(2\sqrt2)$.
+\end{proof}
+
+\paragraph{Two shortcuts.}
+For the simple graph in~\eqref{eq:cubic}, $n\le m^2+11m+3$.
+Let $m_0$ be the smallest integer at least three satisfying this
+inequality in place of $m$. If $(3/8)^{2m_0}/(2\sqrt2)\le\eta$,
+return $\sigma/(2\sqrt2)$ using the bias bound in
+Proposition~\ref{prop:scalar}. Squaring makes the comparison rational.
+For a small data register one can instead compute $\beta$ exactly
+by enumerating $A$. The implementation uses this option only for
+$r\le20$ and otherwise uses the quadratic sums when the first test fails.

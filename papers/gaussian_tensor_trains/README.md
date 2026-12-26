@@ -11,7 +11,7 @@ A rank-one matrix can hide its only nonzero entry among exponentially many zeros
 | Task | What we compute | What the certificate establishes |
 |---|---|---|
 | [Exact conversion, §4](sections/03_exact_tensor_trains.tex) | We find original rows and columns by searching the residual. | The train meets the bond cap, or a nonsingular minor excludes every train within that cap in the supplied order. |
-| [Approximate conversion, §5](sections/04_collective_approximation.tex) | We choose original columns using two- and four-copy contractions, then form the cores from overlaps. | The selected addresses let us recompute the squared error bound. Stopping early only reports the residual of the spaces we tried. |
+| [Approximate conversion, §5](sections/04_collective_approximation.tex) | We choose original columns using two- and four-copy contractions, then form the cores from overlaps. | Given the proposed cores and the selected addresses, we check the core equations and recompute the squared error bound. Stopping early only reports the residual of the spaces we tried. |
 
 In Example 5.6 the exact middle rank is 256, yet one diagonal entry accounts for all but $255/65536$ of the squared mass. For arbitrary inputs, if the best squared rank-$r_t$ error at every cut is at most $e_t/2$, we guarantee total squared error at most $\sum_t e_t$. The returned bonds can exceed the target ranks. We count the values of the rank bounds, the input length and the tolerance bit lengths over a fixed real number field.
 
@@ -32,6 +32,33 @@ python3 -m unittest discover -s tests/volume2 -p 'test_volume2_goal_residual.py'
 ~~~
 
 The [matched comparison](../../benchmarks/continuations/README.md) records measured costs. An absolute squared tolerance of 1/8 gave cap 29 and achieved bond one. With cap one and relative squared tolerance 1/8, the spiked diagonal succeeded and the flat diagonal stopped at the first cut. Section 8 relates the [residual calculation](../../code/controlled_contraction/controlled_goal_residual.py) to one chosen output.
+
+## Check the cores independently of column selection
+
+The [Python implementation](../../code/controlled_contraction/controlled_collective.py) uses rational arithmetic and splits the total squared tolerance evenly among the cuts. It accepts a common target rank and an optional cap on the returned bonds. The separate `WorkLedger` limits Gaussian calls and list sizes. The theorem permits a fixed real number field and different tolerances and target ranks at different cuts.
+
+Run the following from the repository root. The masks 5 and 10 give the two products $a_1b_1$ and $a_2b_2$ in the phase of a four-bit Walsh matrix.
+
+~~~sh
+PYTHONPATH=code/controlled_contraction python3 - <<'QCS'
+from fractions import Fraction
+from controlled_collective import approximate_train, verify_train
+from controlled_gaussian_kernels import BoundaryKernel
+from controlled_hybrid import GSum
+
+source = GSum(4, (BoundaryKernel(4, frozenset({5, 10})),))
+for mode in (False, True):
+    result = approximate_train(source, Fraction(1, 100), target_rank=4, use_trace=mode)
+    assert result["status"] == "certified"
+    addresses = tuple(cut["column_addresses"] for cut in result["cuts"])
+    bound = verify_train(source, result["train"], addresses)
+    print(mode, bound, result["work"]["gauss_calls"], result["work"]["four_copy_calls"])
+QCS
+~~~
+
+Both runs return a bound of zero. The default construction uses 1,424 Gaussian calls including 1,164 four-copy calls. With `use_trace=True` the corresponding counts are 270 and 24. These counts exclude verification. The trace calculation reuses contractions of the original input at each pivot. Simplifying the residual may favor the default for other inputs.
+
+The verifier takes no proposed residual or rank-tail estimate. It rejects inconsistent addresses or cores in the prescribed basis. For an exact one-site train or a zero approximation, pass `()` for the addresses. For general inputs compare the returned squared error bound to your requested tolerance. Resource limits can interrupt either calculation.
 
 ## Rebuild the paper
 

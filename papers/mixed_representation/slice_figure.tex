@@ -1,0 +1,31 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+ live/.style={circle,fill=sea,inner sep=2.7pt},
+ fixed/.style={rectangle,draw=ink,fill=ink!8,inner sep=2.7pt}]
+ \draw[ink!55,dashed] (0,-.18)--(0,2.58);
+ \node[ink,above] at (-1.45,2.35) {Left};
+ \node[ink,above] at (1.35,2.35) {Right};
+ \node[anchor=east,ink] at (-3.15,1.93) {Five-bit group};
+ \foreach \x in {-2.45,-1.6,-.75} {\node[live] at (\x,1.93) {};}
+ \foreach \x in {.75,1.6} {\node[fixed] at (\x,1.93) {};}
+ \draw[sea] (-2.45,1.74)--(-2.45,1.6)--(-.75,1.6)--(-.75,1.74);
+ \node[sea,anchor=west] at (2.2,1.93) {One surviving triple};
+ \node[anchor=east,ink] at (-3.15,.60) {Vertex bits};
+ \draw[sea,thick] (-1.6,1.02)--(1.6,1.02);
+ \draw[ink!60,densely dotted,thick] (-1.6,.16)--(1.6,.16);
+ \foreach \x in {-1.6,1.6} {
+   \foreach \y in {.16,1.02} {\node[live] at (\x,\y) {};}
+ }
+ \node[fill=white,inner sep=1.5pt] at (0,1.02) {$t_e=1$};
+ \node[fill=white,inner sep=1.5pt] at (0,.16) {$t_{e'}=0$};
+ \node[anchor=west,sea] at (2.2,1.02) {Edge present};
+ \node[anchor=west,ink] at (2.2,.16) {Edge absent};
+\end{tikzpicture}
+\caption{One physical cut and one computational-basis restriction.
+Disks remain free and squares are fixed. The upper row leaves a CCZ
+phase up to a Clifford correction. The lower rows show two crossing
+edges in the induced matching. Their fixed edge bits determine which
+couplings survive. All vertex bits remain free.}
+\label{fig:slice}
+\end{figure}

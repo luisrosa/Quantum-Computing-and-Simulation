@@ -68,7 +68,9 @@ actual minimum in $2^{c_*(\mathcal S)+O(1)}\poly(N)$ work.
 \end{theorem}
 \begin{proof}
 Write $r=\dim\mathcal S$, $d=r-c$ and $U=V^*$. For $d\le0$,
-return the zero core. Otherwise choose any $(c+1)$-dimensional
+return the zero core. Otherwise it suffices to find a core of
+dimension exactly $d$, since every larger core contains one.
+Choose any $(c+1)$-dimensional
 subspace $\mathcal C\le\mathcal S$, for instance the span of the
 first $c+1$ basis forms. Every qualifying core $\mathcal A$ satisfies
 \[
@@ -86,7 +88,7 @@ $\mathcal S\cap(\ell\wedge U)$ by
 Lemma~\ref{m4:core:intersection}. Return that intersection if its
 dimension is at least $d$. This finds every feasible common-factor
 case, since the factor of a core containing $B$ must lie in $R$.
-A rank-two space of dimension one or two has a common factor.
+Every core of dimension one or two has a common factor.
 In dimension two the two basis row planes meet in a line, which
 supplies the factor. Dimensions at least four force a common factor
 by Lemma~\ref{m4:core:structure}.
@@ -118,8 +120,10 @@ $d=3$, at most one extension test. Each test takes polynomial
 binary linear algebra. Elimination expresses the returned core
 basis in the supplied coordinates. A verifier checks membership,
 independence, dimension and containment in the indicated space.
-The bound for minimum defect follows by trying $c=0,1,\ldots$
-until success and summing the geometric series.
+The witness certifies the returned dimension. To establish maximality
+we also need the failed searches at smaller caps. Trying $c=0,1,\ldots$
+until success and summing the geometric series gives the minimum-defect
+bound.
 \end{proof}
 
 \paragraph{Comparison with exhaustive search.}
@@ -149,7 +153,7 @@ values, on each of which every original test is affine, including its
 constant and linear terms. Solve them. Each nonempty solution is an
 affine cell, and distinct selector values make the cells disjoint.
 A cell of dimension $e$ has $2^e$ points. Additional affine equations
-are imposed by linear elimination; a quadratic signed moment takes
+are imposed by linear elimination. A quadratic signed moment takes
 one Gauss sum per remaining cell. For sampling, draw a uniform integer
 below the total count, assign intervals of lengths $2^e$ to the cells,
 and use the chosen cell's affine parametrization. Rejection from the

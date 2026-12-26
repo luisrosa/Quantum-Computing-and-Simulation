@@ -53,20 +53,42 @@ sets before taking the affine hull leaves $00$ and $01$, so $u=0$.}
 Restrict the current affine fiber by imposing $L_Uy\in\operatorname{aff}(D_U)$ for every group $U$. If a $D_U$ is empty, return an empty fiber. Reparametrize after each proper refinement and repeat. This algorithm terminates in polynomial time, retains every admissible endpoint history, and returns a subset of the single-event affine relaxation of Proposition~\ref{wq:prop:refine}. At a nonempty fixed point every group domain is either the full observation space or exactly three points of a two-dimensional binary plane.
 \end{theorem}
 \begin{proof}
-Each refinement is affine and contains all satisfying histories because it relaxes their exact group constraints. A proper nonempty refinement decreases dimension; computing common row spaces, four-point domain intersections and affine inverse images uses binary Gaussian elimination and polynomial work. At a fixed point, surjectivity of $L_U$ forces $\operatorname{aff}(D_U)=\F^k$ for every group; otherwise its inverse image would be proper. For $k=0,1$ this means the full space, and for $k=2$ it means either three or four points.
+An admissible history maps into each $D_U$, hence into its
+affine hull. Every proper nonempty update decreases the dimension,
+which starts at most $m$. Reduction of row spaces to echelon form,
+tests on at most four points per group, and solution of the resulting
+affine equations take polynomial work in each round.
 
-For comparison with single-event refinement, the allowed group domain lies inside the preimage of each individual event's allowed domain; its affine hull therefore maps into the affine hull of that event's allowed pair image. The grouped update is contained in the single-event update on the same fiber. The latter update is monotone under inclusion of affine fibers, because images, intersections with the allowed-pair set, and affine hulls are monotone. Iterating the two updates from the same initial fiber and using stability gives the claimed inclusion.
+At a fixed point, $L_U$ is onto, so any proper affine hull would
+still cut the fiber. A spanning subset in dimensions zero and one
+is the entire space. In dimension two it has three or four points.
+
+To compare the two algorithms, write $G(H)$ and $P(H)$ for the
+grouped and single-event updates on a fiber $H$. The affine map
+from common coordinates to each pair $(b_j,c_j)$ sends the group
+domain into that pair's allowed values. It therefore sends the
+group hull into the single-event hull. This proves
+$G(H)\subseteq P(H)$. Moreover $P$ is monotone under inclusion
+of affine fibers, since images, intersections with the allowed
+set and affine hulls are monotone. Starting from the same fiber,
+induction gives $G^i(H)\subseteq P^i(H)$ for every $i$, hence at
+stability as well.
 \end{proof}
 
 At a nonempty fixed point, use coordinates $W=\F^d$ on the remaining
-affine fiber. Each surviving constraint group $U\in\mathcal U$ is a
-plane. Its indicator $I_U(L_Uy)=\mathbf1_{\{L_Uy\in D_U\}}$ excludes
-one value out of four. All other constraints hold throughout the
+affine fiber. Let $\mathcal U$ consist of the planes $U$ for
+which $D_U$ has three points. For each such plane the indicator
+$I_U(L_Uy)=\mathbf1_{\{L_Uy\in D_U\}}$ excludes one value out of four. All other constraints hold throughout the
 fiber. The indicators still matter because the admissible histories
 need not form an affine set.
 
 \subsection{Cancellation of complementary affine forms}
-Put $\lambda=2^{-1/2}$. The weight of an admissible path is $\lambda^{h(y)}$, where $h(y)=\sum_{j=1}^m\gamma_j(y)$ is an ordinary integer count. Let $h_{\rm const}$ count the constant-one patterns. For each nonzero linear form $\ell\in W^*$ occurring among the pattern linear parts, let $m_{\ell,0}$ count patterns equal to $\ell(y)$, and let $m_{\ell,1}$ count patterns equal to $1+\ell(y)$ over $\F$. Define
+Knowing an entire split pattern determines its weight, but the
+weight only depends on the number of splits. For example, two
+indicators $\ell(y)$ and $1+\ell(y)$ contribute exactly one split
+for either value of $\ell(y)$.
+
+Put $\lambda=2^{-1/2}$. The weight of an admissible path is $\lambda^{h(y)}$, where $h(y)=\sum_{j=1}^m\gamma_j(y)$ is an ordinary integer count. Let $h_{\rm const}$ count the constant-one indicators. For each nonzero linear form $\ell\in W^*$ occurring among the linear parts of the indicators, let $m_{\ell,0}$ count indicators equal to $\ell(y)$, and let $m_{\ell,1}$ count indicators equal to $1+\ell(y)$ over $\F$. Define
 \[
 h_0=h_{\rm const}+\sum_{\ell}\min(m_{\ell,0},m_{\ell,1}),\qquad
 a_\ell=|m_{\ell,0}-m_{\ell,1}|.
@@ -78,14 +100,11 @@ For every $y\in W$,
 \[
 h(y)=h_0+\sum_{\ell\in\mathcal L}a_\ell\widetilde\ell(y).
 \]
-Let $L_{\rm unbal}=\operatorname{span}_{\F}\mathcal L\le W^*$. The translations preserving $h(y)$ for all $y$ are exactly $L_{\rm unbal}^\perp$. In particular the normalization is constant on the whole fiber iff $\mathcal L$ is empty. This criterion is independent of the chosen affine coordinates.
+Let $L_{\rm unbal}=\operatorname{span}_{\F}\mathcal L\le W^*$. The translations preserving $h(y)$ for all $y$ are exactly $L_{\rm unbal}^\perp$. In particular the attenuation is constant on the whole fiber if and only if $\mathcal L$ is empty. This criterion is independent of the chosen affine coordinates.
 \end{proposition}
 \begin{proof}
-Each complementary pair contributes one. Counting the remaining copies gives the displayed formula. As an ordinary real function, each $\widetilde\ell(y)$ equals $(1-(-1)^{\epsilon_\ell}(-1)^{\ell(y)})/2$. Distinct nonzero characters are linearly independent by orthogonality, and each coefficient of a character with $\ell\in\mathcal L$ is nonzero. Translation by $v$ multiplies its coefficient by $(-1)^{\ell(v)}$. It preserves the function exactly when all those factors equal one. An affine reparametrization transports the forms by an invertible dual map and may exchange the two counts of a complementary pair; their balance and the translation annihilator are unchanged.
+Each complementary pair contributes one. Counting the remaining copies gives the displayed formula. As an ordinary real function, each $\widetilde\ell(y)$ equals $(1-(-1)^{\epsilon_\ell}(-1)^{\ell(y)})/2$. Distinct nonzero characters are linearly independent by orthogonality, and each coefficient of a character with $\ell\in\mathcal L$ is nonzero. Translation by $v$ multiplies its coefficient by $(-1)^{\ell(v)}$. It preserves the function exactly when all those factors equal one. An affine reparametrization transports the forms by an invertible dual map and may exchange the two counts of a complementary pair. Their balance and the translation annihilator are unchanged.
 \end{proof}
-A complementary pair makes this distinction easy to see. Both bits
-can flip and their sum still contributes one to $h(y)$. Reproducing
-the weight can take less information than reproducing the pattern.
 
 Let $F:W\to\mathbb Z/4\mathbb Z$ be the quadratic phase obtained by restricting $Q$ to the fixed point of grouped constraint propagation, as in Appendix~\ref{pc:app:gauss}. The exact expectation now has the form
 \begin{equation}\label{wq:eq:grouped-sum}
@@ -93,7 +112,15 @@ E=\lambda^{h_0}\sum_{y\in W}i^{F(y)}
  \prod_{\ell\in\mathcal L}\lambda^{a_\ell\widetilde\ell(y)}
  \prod_{U\in\mathcal U} I_U(L_Uy).
 \end{equation}
-The reduction is exact even when $\mathcal U$ is nonempty. All factors apart from the phase have absolute value at most one after extraction of the common normalization.
+Three distinct objects remain in \eqref{wq:eq:grouped-sum}.
+The quadratic phase records the ordered signs. Each unary factor
+has values $1$ and $\lambda^{a_\ell}$, possibly in either order.
+Each plane indicator has three entries equal to one and one zero.
+For the circuit in Figure~\ref{wq:fig:plane}, no plane survives,
+and the formula becomes
+\[
+ E=\lambda^2\sum_{v\in\F} i^2\lambda^v .
+\]
 
 \subsection{Exact summation by conditioning}
 \begin{definition}[Conditioning subspace]\label{wq:src:11_primal_contraction:L335}
@@ -117,7 +144,7 @@ A different choice of forms can reduce $k_S$ further. We only need
 an upper bound, so the construction need not minimize $k_S$.
 
 \subsection{Additive approximation of Pauli expectations}
-Fixing a basis of $S$ costs one quadratic sum per assignment.
+Conditioning on a basis of $S$ costs one quadratic sum per assignment.
 We first test whether the very same observations certify a small
 value. A successful test saves the entire enumeration.
 
@@ -153,10 +180,10 @@ matroid increase strictly with $a_\ell$. With planes present, any
 maximal selection suffices for the following lemma.
 
 \begin{lemma}[Conditioning on a maximal direct-sum packing]\label{wq:lem:pack-resolve}
-If a packing is inclusion-maximal among the factor subspaces, its sum $S$ is a conditioning subspace in the sense of Theorem~\ref{wq:thm:resolving}.
+If a packing is inclusion-maximal among the factor subspaces, its sum $S$ is a conditioning subspace as in Definition~\ref{wq:src:11_primal_contraction:L335}.
 \end{lemma}
 \begin{proof}
-If an unbalanced form $\ell$ does not lie in $S$, its one-dimensional space intersects $S$ trivially and can be added to the packing. Maximality rules this out, so $L_{\rm unbal}\subseteq S$. If a remaining plane $U$ has $S\cap U=\{0\}$, it too can be added. Thus every such plane meets $S$ nontrivially. These are precisely the conditioning conditions.
+If an unbalanced form $\ell$ does not lie in $S$, its one-dimensional space intersects $S$ trivially and can be added to the packing. Maximality rules this out, so $L_{\rm unbal}\subseteq S$. If a remaining plane $U$ has $S\cap U=\{0\}$, it too can be added. Thus every such plane meets $S$ nontrivially. Thus a basis of $S$ fixes every unary weight and cuts every plane.
 \end{proof}
 
 \begin{theorem}[A magnitude certificate or an exact expectation]\label{wq:thm:packing-approx}

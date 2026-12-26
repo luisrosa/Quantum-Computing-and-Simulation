@@ -1,0 +1,153 @@
+\section{A path with a one-sided overlap algorithm}\label{sec:meaning}
+
+The hardness reduction gives a poor test of what happens at large
+overlap. Its positive instances fall below the promise. Here we give
+a family above the threshold with a unique register split and both
+possible signs. The split by itself loses the sign. Retaining the
+coefficients of just one polynomial changes the answer.
+
+\subsection{The promised input}
+
+Use the layout of Section~1 with $m\ge1$, $r=s=2m+1$, $k=2m$,
+$n=6m+2$ and $L=M=I$. Number the data bits from zero and the control
+bits from one. For a shift $v\in\mathbb F_2^r$, put
+\begin{equation}\label{eq:path}
+\begin{aligned}
+ P(a)&=a_0\sum_{j=1}^m a_{2j-1}a_{2j},&
+ P_1(a)&=P(a), & P_2(d)&=P(d+v)+P(v),\\
+ F(b)&=v\cdot b,& G(c)&=v\cdot c,&
+ H(h)&=J(h)=\sum_{j=1}^m h_{2j-1}h_{2j}.
+\end{aligned}
+\end{equation}
+The two adjacent edges at each odd vertex give a pair of outputs
+\[
+ (Q_0)_{2j-1}(b)=b_{2j-1}b_{2j-2},\qquad
+ (Q_0)_{2j}(b)=(1+b_{2j-1})b_{2j}.
+\]
+Let $R_0$ exchange the outputs within each pair of $Q_0$. The odd
+bit selects which edge can contribute. This makes the product of
+the two outputs identically zero, a fact used twice below.
+
+\begin{theorem}[Exact overlap from one path polynomial]\label{thm:path}
+Let $f,g$ be the path pair above. For an unknown invertible binary
+matrix $S$ and bits $\varepsilon,\delta$, write
+\[
+ \widetilde f(x)=f(Sx)+\varepsilon,\qquad
+ \widetilde g(y)=g(S^{-\mathsf T}y)+\delta.
+\]
+The pair has a unique rectangular register split. Its overlap has
+magnitude in $[3/8,1)$ and can have either sign for each $m$. Given
+only $n$, the squarefree coefficient list of $\widetilde f$ and
+$\widetilde g(0)$, one can compute $\Phi(\widetilde f,\widetilde g)$
+exactly in deterministic polynomial time.
+\end{theorem}
+
+This is a promise about the entire pair, including its lower terms.
+No test of membership in that family is implied. The right constant
+is necessary when $\delta$ is free, since flipping it reverses the sign.
+
+\subsection{Finding the sign without a supplied shift}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+Appendix~\ref{app:path} establishes uniqueness of the register split
+and the collision identity
+\begin{equation}\label{eq:collision}
+ \Phi(f,g)=(-1)^{P(v)}\sum_z w(z)^2 C(z),\qquad
+ C(z)=\Pr_b[Q_0(b)=Q_0(b+z)] ,
+\end{equation}
+where $b$ is uniform and $w(z)=\mathbb E_a(-1)^{P(a)+z\cdot a}$.
+The sum belongs to $[3/8,1)$. Thus $v=0$ and $v=e_0+e_1+e_2$
+give opposite signs with the same split. The dual change preserves
+the pairing, and the constant flips multiply the overlap by
+$(-1)^{\varepsilon+\delta}$.
+
+\paragraph{Two summands on the left.}
+The left third difference has two indecomposable summands of
+different dimensions, as shown in Appendix~\ref{app:path}.
+Use the centroid computation of Section~4 to find $A$ of dimension
+$2m+1$ and $U$ of dimension $4m+1$. In the hidden coordinates these
+are the $a$ space and the joint $(b,h)$ space. There is no need to
+identify individual $b$ coordinates.
+
+\paragraph{Recovering the control space.}
+For $a\in A$ and $u\in U$ compute
+\[
+ B(a,u)=\widetilde f(a+u)+\widetilde f(a)+\widetilde f(u)+\widetilde f(0).
+\]
+In the hidden coordinates $u=(b,h)$, and the only term seen by
+this difference is $a\cdot b$. Hence $B$ is bilinear, has full row
+rank and has right kernel $K$ equal to the control space. A basis
+of $K$ follows by elimination.
+
+\paragraph{Reading a linear functional.}
+For each vector $u$ of a basis of $U$, compute
+\[
+ D(u)=\sum_{k'\in K}(-1)^{\widetilde f(u+k')+\widetilde f(0)} .
+\]
+The hidden control part of $u$ only permutes the summands. Writing
+$\lambda=Q_0(b)$, we obtain
+\[
+ D(u)=(-1)^{v\cdot b}\prod_{j=1}^m
+ \sum_{p,q\in\mathbb F_2}
+ (-1)^{pq+p\lambda_{2j-1}+q\lambda_{2j}}
+ =2^m(-1)^{v\cdot b}.
+\]
+Each local sum is $2(-1)^{\lambda_{2j-1}\lambda_{2j}}=2$ by the
+selector property. We can evaluate $D(u)$ in the supplied coordinates.
+On $u+K$ the phase is quadratic with nondegenerate polar form.
+Recover its constant, linear and quadratic coefficients by evaluating
+at zero, basis vectors and their pairwise sums in coordinates on $K$.
+Split off pairs with polar product one by binary elimination, replacing
+each remaining direction by its orthogonal projection along the pair.
+The same two-bit sum evaluates each resulting plane. This takes
+polynomial work even though $K$ has $2^{2m}$ elements.
+
+The signs determine the linear functional $\ell(u)=v\cdot b$ on $U$.
+Solve $B(a_*,u)=\ell(u)$ on the chosen basis. The unique solution in
+$A$ has hidden data coordinate $v$. Since $g(0)=0$, the required sign is
+\[
+                 (-1)^{\widetilde f(a_*)+\widetilde g(0)} .
+\]
+
+\paragraph{Computing the magnitude.}
+For $z=(z_0,t)$ put $q(t)=\sum_{j=1}^m t_{2j-1}t_{2j}$.
+Conditioning on $a_0$ and summing the independent pairs gives
+\[
+ w(z)=\tfrac12\left(\mathbf1_{t=0}+2^{-m}(-1)^{z_0+q(t)}\right).
+\]
+In $w(z)^2$ the constant term $2^{-2m-2}$ is half the uniform mass.
+Only $z=0,e_0$ have an additional term. Since $C(0)=1$ and
+$C(e_0)=1/2$, equation~\eqref{eq:collision} yields
+\begin{equation}\label{eq:path-magnitude}
+ |\Phi|=\frac38+2^{-m-2}+\frac12\Pr[Q_0(b)=Q_0(b')],
+\end{equation}
+where $b,b'$ are independent and uniform. In particular the magnitude
+depends only on the width.
+
+Track the two most recent even bits $(x,y)$ of $b,b'$. For the next
+pair $(u,w')$ of even bits the number of choices of the intervening
+odd bits giving equal outputs is
+\[
+ N_{xy,uw'}=\mathbf1_{x=y}+\mathbf1_{u=w'}
+       +\mathbf1_{x=w'=0}+\mathbf1_{y=u=0}.
+\]
+These terms correspond to the odd-bit pairs $11,00,10,01$,
+respectively. Begin with count one for each possible initial pair.
+Multiply the row of four counts by $N$ once per edge pair, sum the
+final entries and divide by $4\cdot16^m$. This gives the collision
+probability in~\eqref{eq:path-magnitude}. All counts have $O(m)$ bits.
+Together with the binary linear systems and quadratic sums above this
+proves the claimed bit complexity.
+\end{proof}
+
+\paragraph{Checks and limitations.}
+For $m=1,2$ the magnitudes are $11/16$ and $133/256$. A full Walsh
+transform agrees with the signed result on all eight and all 32
+shifts, respectively, using a fresh dual change of basis for each shift
+and independent constant flips. These small checks exercise the sign as well as
+the count. For a general rectangular pair neither the disjoint
+selector property nor the two distinguished left summands is assured.
+
+The graph reduction leaves two questions open. Does exact recognition
+remain hard when $|\Phi|\ge1/3$? Does this promise constrain the rational
+nullity or treewidth of the compatibility system?

@@ -12,8 +12,17 @@ field $\mathbb K\subset\mathbb C$ containing $i$. The input gives
 rational coordinates in a fixed basis and certified rational bounds on
 attenuation or spread where needed. Addition, multiplication, equality
 tests and certified real comparisons in this field have polynomial bit
-cost. We fix the field because a compositum can have large degree
+cost. For denominator bounds we may first convert to a fixed integral
+basis. Its multiplication constants are integers, so a product of the
+input denominators suffices for a product of field elements.
+We fix the field because a compositum can have large degree
 even when the individual coefficients have small degrees.
+A sum of absolute values can involve several square roots outside
+the field. In the independent-block estimates we therefore use
+certified rational upper bounds on masses and lower bounds on
+probabilities. The exact prefix calculation in
+Section~\ref{trellis:sec:input} uses rational weights, whose absolute
+values are themselves rational.
 
 \begin{definition}[Binary quadratic phase]\label{wq:def:binary-phase}
 A binary quadratic phase on $W=\F^d$ is
@@ -105,7 +114,11 @@ depend on the presentation. We handle a zero scalar before taking
 logarithms.
 
 For independent tables we use the absolute mass
-$\mathcal M=|\kappa|\prod_j\sum_z|w_j(z)|$. We use a certified integer upper bound on the relevant logarithm.
+$\mathcal M=|\kappa|\prod_j\sum_z|w_j(z)|$. The symbol $e$ below
+is a nonnegative integer upper bound on $\log_2\mathcal M$ for
+independent tables and on $\Delta$ for overlapping observations.
+These normalizations agree for unit-modulus tables on disjoint
+blocks covering all variables. They can differ substantially otherwise.
 The following table lists the assumptions to check before choosing
 a method.
 

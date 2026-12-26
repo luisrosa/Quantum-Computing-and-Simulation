@@ -26,14 +26,18 @@ We give deterministic algorithms that start with a signed list of binary quadrat
 | Rank discovery without a dense tensor | Every new pivot selects a row and column of the original unfolding. A nonzero Schur complement supplies a new row/column and a larger nonsingular original minor. The fixed cut/order is part of a rejection certificate. |
 | Exact field inverses and coefficient size | Fixed-degree exact field arithmetic and original minor bounds control bit lengths. No numerical-conditioning hypothesis is silently substituted for exact algebra. Incoming train gauges are charged before original-amplitude recanonicalization. |
 | Recursive symbolic growth | Exact residuals have at most `J + s^2 J^2` atoms, and orthogonal residuals at most `J + s^2 J^3`, because each is rebuilt from original columns and original Grams. A projected state is not repeatedly expanded as a new Gaussian list. |
+| Scoring after projection | The trace identity after Theorem 5.2 uses $O(J^4+s^2J^6)$ Gauss calls per prefix for $s$ selected columns. The [tests](../../tests/volume2/test_volume2_collective.py) compare both statistics to dense calculations on every prefix for nonorthogonal selected columns and compare both construction methods on a Walsh input. |
 | Approximate extraction | Column selection by conditional expectations captures at least `1/(4r)` of the current residual mass while that mass exceeds `e` and the original rank-`r` tail is at most `e/2`. The attained residual is exactly checked. Search-cap failure has no best-rank lower-bound interpretation. |
 | Projection-chain error | The proof bounds the final squared error by the sum of residuals of the original vector under each projector. It also derives `eta <= 4S`. These data are distinguished from observed norm loss along an iterative computation. The relation to the quantum union-bound literature is cited. |
 | Train rank and explicit cores | Descending prefix projections preserve ranks already imposed at larger cuts. Adjacent original-column Gram overlaps give the explicit core formula, including the two-site case. |
+| Checking the supplied train | `verify_train` rebuilds the selected spaces from addresses, tests the core equations and returns the sum of the original projection losses. It checks a specific choice of basis. A change of basis can break this certificate while preserving all tensor entries. |
 | Normalization and output law | Selected-observable error uses the original norm denominator. The separate normalized-law lemma derives the sharper `TV <= sqrt(epsilon/T)` bound by distance to the span of the approximate vector. |
 | Random bits | General exact sampling has expected polynomial work and potentially unbounded bits. A verified dyadic denominator gives bounded sampling by a single random integer. The specified circuits satisfy this condition. |
 | Switching between exact representations | Gaussian recognition precedes format loss, so return counters refer to the actual states. A failure includes the first violating prefix, a rank minor, and replay provenance. Every failed cap stage is included in the adaptive bound. |
 | Independent factors and pruning | Components are constructed from the literal gate-support graph. The backward light cone is a conservative causal support calculation. Full-law sampling retains every component. |
 | Repeated approximation | The approximation theorem applies to one input state. The rotating-line example explains why small observed norm loss alone cannot control a long computation independently of its length. |
+
+The [reproduction guide](README.md) distinguishes the rational implementation with uniform tolerances and explicit resource caps from the more general theorem.
 
 ## Two examples to check by hand
 

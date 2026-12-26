@@ -52,7 +52,7 @@ $cc^\top V/\|c\|^2$ is exactly that quotient.
 
 \begin{theorem}[Bicriteria column subset selection]
 \label{m5:thm:bicriteria}
-Let $e>0$ be rational and $r\ge1$. If the best squared rank-$r$
+Let $e>0$ be rational and $r\ge1$ an integer. If the best squared rank-$r$
 Frobenius error to $V$ is at most $e/2$ and $T>e$, a deterministic
 algorithm finds independent original columns spanning a space of dimension
 \[
@@ -101,6 +101,35 @@ no need to expand the previous residual.
 We use singular values only to bound the number of iterations. The selected columns, their Gram
 matrix and the attained residual suffice to check the result.
 \end{proof}
+
+\paragraph{Computing the score from the original atoms.}
+The four-copy contraction need never use the expanded residual list.
+Fix $s>0$ selected columns $C$, write $H=(C^\top C)^{-1}$,
+$R=CHC^\top$, $W=(I-R)V$ and set $A=VV^\top$. For a prefix $D$
+of column addresses, put $V_D=V[:,D]$ and $B=V_DV_D^\top$.
+The two statistics of Lemma~\ref{m5:lem:purity} for $W$ satisfy
+\begin{align*}
+ m_W(D)&=\tr B-\tr(HC^\top BC),\\
+ q_W(D)&=\|W^\top W[:,D]\|_F^2
+         =\tr((I-R)A(I-R)B)\\
+       &=\tr(AB)-2\tr(HC^\top ABC)
+                     +\tr(HC^\top AC\,H C^\top BC).
+\end{align*}
+Indeed, $I-R$ is an orthogonal projector. Expand the trace, cyclically
+permute the factors and transpose one of the two equal mixed terms.
+In particular $\tr(AB)=q_V(D)$ involves only the original list.
+
+To count calls, write $U=V^\top C$ and $U_D=U[D,:]$. Each column
+of $U$ has at most $J^2$ atoms. The matrices $C^\top AC$ and
+$C^\top BC$ are $U^\top U$ and $U_D^\top U_D$. For the mixed term,
+form $AC=VU$ and $BC=V_DU_D$, each with at most $J^3$ atoms per
+column, and contract $(AC)^\top(BC)$. We can reuse $AC$ and
+$H C^\top AC H$ across the search at this step. Thus one prefix
+uses $O(J^4+s^2J^6)$ Gauss calls and $O(s^3)$ additional matrix
+arithmetic operations, including setup. At $s=0$ we use the original
+score. This avoids a fourth power of the worst-case residual list
+length $J+s^2J^3$. For a short simplified residual the direct
+contraction can still cost less.
 
 \subsection{Combining the cuts}
 We select each column space using the original tensor. Applying the
@@ -182,12 +211,15 @@ $\|(I-P_t)v\|^2\le e_t$. Define
 \[
  \widetilde v=P_1P_2\cdots P_{n-1}v.
 \]
-The largest prefix acts first. Immediately after $P_t$ acts, rank at cut
-$t$ is at most $s_t$. Every subsequent $P_j$, with $j<t$, acts wholly
-on the left side of that cut and cannot increase its rank. This proves
-all final rank bounds. Lemma~\ref{m5:lem:projection-chain}, in the
-actual descending order, proves the error bound. Projection is contractive,
-so the norm bound follows as well.
+The largest prefix acts first. On three sites the order is
+\[
+ v\xrightarrow{\ P_2\ }\underbrace{P_2v}_{\rank_{12|3}\le s_2}
+  \xrightarrow{\ P_1\ }\underbrace{P_1P_2v}_{\rank_{1|23}\le s_1,\ \rank_{12|3}\le s_2}.
+\]
+In general $P_t$ bounds the rank at cut $t$ by $s_t$. Every later
+$P_j$ with $j<t$ acts entirely on the left of this cut and cannot
+increase its rank. Apply Lemma~\ref{m5:lem:projection-chain} in
+descending order for the error bound and use contractivity for the norm.
 
 To write the cores we need only overlaps between adjacent cuts.
 For $2\le t<n$ and $z\in\F$ define
@@ -216,10 +248,20 @@ number of cuts. Minor bounds on the original Gram matrices control all
 coefficient lengths. Using adjacent overlaps avoids repeatedly expanding
 a projected state into a new Gaussian list.
 
-To check the result, recompute the Gram matrices and residuals from the selected
-suffix addresses, then check the formulas for the cores. This certifies
-the total error even if computing the overlap of an arbitrary train with
-a Gaussian sum is expensive.
+For verification, reconstruct $C_t$ from the suffix addresses, check
+that $G_t$ is invertible, and compute
+\[
+ \ell_t=T-\tr(G_t^{-1}U_t^\top U_t),\qquad U_t=V_t^\top C_t .
+\]
+This is $\|(I-P_t)v\|^2$ by the mass identity above, with $D$ the
+whole suffix space. Check the first core directly and test
+$G_{t-1}A_t(z)=K_t(z)$ for interior sites and
+$G_{n-1}A_n(z)=d_n(z)$ at the last site. Invertibility ensures that
+these equations determine the cores uniquely in the displayed basis.
+The verified bound is $\sum_t\ell_t$. For a zero approximation, a
+zero train norm and the original mass $T$ suffice. Neither check
+requires replaying the search or contracting a general train against
+the input sum.
 \end{proof}
 
 \begin{corollary}[Uniform accuracy allocation]

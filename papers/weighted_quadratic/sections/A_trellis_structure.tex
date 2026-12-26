@@ -57,7 +57,7 @@ row and column repetition counts, up to unit phases and a common
 scale. Since Walsh rows are orthogonal with equal length, all
 $R=2^w$ nonzero singular values are equal. A rank-$k$ approximation,
 $0\le k\le R$, therefore has minimum relative Frobenius error
-$\sqrt{1-k/R}$: projecting onto $k$ left singular directions retains
+$\sqrt{1-k/R}$. Projecting onto $k$ left singular directions retains
 $k/R$ of the squared norm, and no $k$-dimensional column space
 captures more. Variable table magnitudes can change the spectrum.
 Even the flat spectrum only constrains approximation of the complete
@@ -135,7 +135,7 @@ whole branch to $X^s$. Hence
  =(-1)^{a^\top s_{\rm ket}}\1_{s_{\rm bra}=s_{\rm ket}}.
 \]
 The equations match total Fourier shifts on each wire. The phase is linear. Between consecutive gate pairs only the two
-overlapping wire directions cross the cut; inside a ket/bra pair at most
+overlapping wire directions cross the cut. Inside a ket/bra pair at most
 its three wire directions cross. Thus $w_t\le3$ for all $b$.
 
 For $b=48$ the compiler produces 92 blocks and 276 Fourier bits. The
@@ -161,7 +161,7 @@ already compiled coefficient tensor gives maximum width three.
 For $m=3$, the prototype rejects width nine under an eight-state cap
 before any transition and returns no value. The new order has
 width three and gives one. Exact rank for the original unfolding
-is therefore not an algorithmic lower bound.
+therefore constrains representations preserving that specific cut.
 \end{example}
 
 \begin{proposition}[NP-hardness of optimal ordering for a constant sum]
@@ -190,7 +190,7 @@ On the other hand,
 \[
  \sum_{u,v\in\F}w(t,u,v)=\1_{t=0}.
 \]
-For $t=0$, the sum is $3/4+1/4+1/4-1/4=1$; for $t=1$, it is
+For $t=0$, the sum is $3/4+1/4+1/4-1/4=1$. For $t=1$, it is
 $1/4-1/4-1/4+1/4=0$. Consequently
 \[
  Z=\sum_{t:\,At=0}\prod_j\1_{t_j=0}=1

@@ -9,7 +9,8 @@ states themselves.
 
 Fix a basis-input circuit of length $L$ over the indexed alphabet
 $H,Z,CZ,CCZ$, on $n\ge1$ ordered wires. Let $v_t$ be its normalized
-physical state after $t$ gates, and let $\chi_t$ be the maximum rank of
+physical state after $t$ gates. The input size $N$ counts the wires,
+the basis input and the indexed gate sequence. Let $\chi_t$ be the maximum rank of
 its contiguous unfoldings, taking $\chi_t=1$ for $n=1$. Let $g_t$ be
 the number of $CCZ$ gates since its most recent single-Gaussian prefix,
 with $g_t=0$ if the current prefix is Gaussian. This counter differs
@@ -28,7 +29,7 @@ The condition is monotone in both caps and refers to the supplied order.
 There is a deterministic algorithm deciding \eqref{m5:eq:cover} in
 $\poly(N,2^k,R)$ bit work. On success it constructs an exact final
 Gaussian sum or tensor train, evaluates a selected diagonal parity, and
-samples exactly from the output distribution in bounded time. On failure it identifies
+provides an exact sampler using a bounded number of fair bits. On failure it identifies
 the first prefix with $g_t>k$ and $\chi_t>R$, including a nonsingular
 $(R+1)$-minor of an unfolding of its actual numerator state. A capped
 replay verifies the return history, first-failure location, and minor

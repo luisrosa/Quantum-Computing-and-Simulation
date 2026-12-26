@@ -113,12 +113,14 @@ if __name__ == "__main__":
         raise SystemExit("Enable assertions")
     repeats = 1 if opts.check else 3
     rows = []
-    for size in ((1, 2) if opts.check else (1, 2, 3, 4)):
+    for size in (1, 2, 3, 4):
         a, b = (requests(size, phase, repeats) for phase in (0, 1))
         assert a["conditional"] == b["conditional"]
         rows.extend((a, b))
     if opts.check:
-        print("All conditioned and coherent comparisons passed.")
+        values = [row["methods"]["signed"]["coherent_parity"] for row in (a, b)]
+        print(f"{2*size+1} wires. All {1+len(a['conditional'])} static answers agree. "
+              f"After H the two parities are {values[0]} and {values[1]}.")
     else:
         out = Path(__file__).parent if opts.refresh else ROOT / "build/benchmarks/continuations"
         out.mkdir(parents=True, exist_ok=True)

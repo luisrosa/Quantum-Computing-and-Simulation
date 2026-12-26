@@ -2,7 +2,7 @@
 
 [All eight papers](../README.md) · [Priority review](../../literature/M2A-M2B-M3.md) · [Formal scope](../../formal/STATEMENTS.md)
 
-L. F. Rosario Freytes · Research draft
+L. F. Rosario Freytes
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Attribution and proof guide](REVIEW.md)
 
@@ -23,7 +23,11 @@ Section 2 makes the effect concrete on one qubit. Rotate about $X,Y,X$ chronolog
 
 The theorem starts from an explicit Clifford+T circuit, a computational basis input and a signed Hermitian Pauli output. Rewriting the circuit can change the parameters even when the requested expectation stays fixed.
 
-## Reproducing the draft
+## Checking the Fourier calculation
+
+First solve the radical compatibility equations. Corollary A.4 counts compatible frequencies as $2^{t-a_R}$ only when a solution exists. For the phase $2y_2$ modulo four and the table $g(y_1)=(1,2)$, the homogeneous kernel has dimension zero but no frequency can cancel the sign in $y_2$. The sum vanishes. The [regression test](../../tests/weighted_quadratic/test_algorithms.py) compares direct summation with the full Fourier transform on this example.
+
+## Reproducing the paper
 
 From the repository root, with pdfLaTeX and TikZ installed, run
 
@@ -41,7 +45,7 @@ for pass in 1 2 3; do
 done
 ```
 
-In this repository, the existing weighted-sum tests cover the signed-axis implementation.
+The weighted-sum tests cover the signed-axis implementation.
 
 ```sh
 python3 -m unittest discover -s tests/weighted_quadratic -v

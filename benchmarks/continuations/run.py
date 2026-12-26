@@ -67,6 +67,20 @@ def split(m, event):
     return F(points, 1 << (m+1))
 
 
+def feedback_sample(m, phase_bit, tape):
+    """Direct sampler for this family. The tape holds 2 bits at m=1, else m+2."""
+    tail = tape & ((1 << m) - 1)
+    control = (tape >> m) & 1
+    outcome = tail & 1
+    if outcome:
+        final_control = control
+    elif tail:
+        final_control = (tape >> (m+1)) & 1
+    else:
+        final_control = phase_bit
+    return outcome, final_control | (tail << 1) | ((tail * control) << (m+1))
+
+
 def transcript(m, phase_bit):
     """Compare the actual ticket device, the exact signed state and the law.
 
@@ -104,6 +118,10 @@ def transcript(m, phase_bit):
             if (amp := branch.value(z)):
                 feedback[(a, original)] = amp**2 / (total * (1 if a else 2))
     assert sum(feedback.values()) == 1
+    bits = 2 if m == 1 else m+2
+    samples = Counter(feedback_sample(m, phase_bit, t) for t in range(1 << bits))
+    assert {out: F(c, 1 << bits) for out, c in samples.items()} == feedback
+    assert max(p.denominator for p in feedback.values()) == 1 << bits
     ordinary, adaptive = Counter(), Counter()
     for tape in tapes(n+m+1):
         machine = Tickets(n, tape)
@@ -207,7 +225,7 @@ if __name__ == "__main__":
         raise SystemExit("Enable assertions")
     checks = [check_feedback(m) for m in (1, 2, 3)]
     if args.check:
-        print("Complete joint laws agree across the signed and ticket implementations.", checks)
+        print("Complete joint laws agree across signed, ticket and direct implementations.", checks)
     else:
         data = dict(python=platform.python_version(), system=platform.system(),
                     machine=platform.machine(), feedback=checks, repeats=3,

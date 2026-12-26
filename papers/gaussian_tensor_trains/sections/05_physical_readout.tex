@@ -1,10 +1,10 @@
 \section{Expectations and sampling}
 \label{m5:sec:readout}
 
-We use the train in two ways. To estimate one expectation we can divide
-the approximate quadratic form by the original mass $T$. To sample an
-output we must divide by the mass of the train itself. These two
-normalizations give different error bounds.
+Projection can reduce the norm of the train. For a selected expectation
+we retain the known denominator $T=\|v\|^2$. To sample a probability law
+from a nonzero train we instead normalize its squared amplitudes by
+$\|\widetilde v\|^2$. We give bounds for both uses.
 
 \begin{corollary}[Selected-observable error]
 \label{m5:cor:observable}
@@ -17,7 +17,7 @@ most $\varepsilon$. For $\|O\|_{\rm op}\le1$,
 \]
 For a supplied product observable with exact field entries, including a
 diagonal parity, the train expression is polynomial-work evaluable. In a
-sign promise $|E|\ge\gamma$ for $E=\langle v,Ov\rangle/T$, the conditions
+real sign promise $|E|\ge\gamma>0$ for $E=\langle v,Ov\rangle/T$, the conditions
 $\varepsilon\le T\gamma^2/64$ and an additional readout error at most
 $\gamma/4$ suffice to determine the sign.
 \end{corollary}

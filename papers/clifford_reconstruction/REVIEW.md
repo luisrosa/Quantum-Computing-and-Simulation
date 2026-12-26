@@ -34,6 +34,7 @@ For `D>0` and `r=0`, Theorem 5.5 uses any `d` distinct structurally successful g
 | Capped normalized derivatives | Theorem 4.1 counts branches, failed work and precision. Implemented. |
 | Hermite conditioning and bit work | Theorem 5.3 treats aliasing and erasures. Corollary 5.4 specializes to values. Both are implemented. |
 | Common residual certificate | Propositions 5.1–5.2 give the Parseval L2 bound. The runtime uses the valid L1 bound. |
+| Single solve after failed coverage | Section 5 applies Proposition 5.2 to the retained rows at a specified precision. Implemented and tested, with no uniform multiplier guarantee. |
 | Arbitrary successful grid nodes | Theorem 5.5 and Corollary 5.6 give precision bounds. This construction is unimplemented. |
 | Interval optimization | Appendix B proves optimality within a rational relaxation. The optimizer is unimplemented. |
 
@@ -65,6 +66,10 @@ Two observations limit the sample-count claim.
 ## Fixed-cap controls
 
 Section 6 includes two cases where evaluating at zero or its period translate $\pi$ fails at $K=0$. The shifted cosine is recoverable from values, while the four-qubit GHZ pair agrees at every accessible angle. Its derivatives separate the signs. This is ordinary aliasing realized by a particular circuit and fold. The input words identify their phases explicitly, and a larger cap solves either directly. In the original family the direct controls already beat grid reconstruction in amplitude counts. The recorded timings are local measurements.
+
+## Controlled omissions
+
+Section 7 also compares the default rule and one 192-bit solve after withholding successful samples. For the GHZ pair, retaining nine values with their slopes yields an interval of radius below $2.00\cdot 10^{-26}$ per sign. For the shifted three-qubit cosine, five consecutive values give a radius below $9.85\cdot 10^{-23}$ despite a multiplier exceeding 239. These are instance-specific interval checks. Both reconstruction rules see identical data. The benchmark charges all generated nodes and records attempts separately in `simulated_erasures` in the JSON file.
 
 ## Reproduction
 

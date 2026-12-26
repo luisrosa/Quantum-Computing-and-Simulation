@@ -2,9 +2,11 @@
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Chronology review](../../literature/M1-chronology.md) · [Formal scope](../../formal/STATEMENTS.md)
 
-We reduce a history twice with one affine involution. First we restrict to the fixed points, then we identify surviving copies that must carry the same sign. [Theorem 3.1](main.pdf) starts with an affine involution that preserves the output and reverses signs away from its fixed points. If the phase has zero correlation with every nonzero shift in the endpoint kernel, a displacement of rank `r` removes `2r` history variables. The quotient keeps every normalized amplitude and inherits the correlation condition.
+**When is rank-one search complete?** For a basis input to a circuit over `H/Z/CZ/CCZ`, record one history bit per Hadamard. [Theorem E.1](main.pdf) factors any given affine cancellation of displacement rank $r$ into $r$ rank-one reductions with exactly the same surviving classes. Every maximal sequence from that input gives one terminal history up to affine relabeling preserving phase and endpoint. A representative can be computed in polynomial time. Its hidden dimension can still be arbitrarily large.
 
-**Theorem E.1 distinguishes literal circuits from contracted blocks.** Every productive affine cancellation on a literal basis-input `H/Z/CZ/CCZ` history factors through rank-one steps. Every maximal sequence gives the same terminal history up to an affine relabeling preserving phase and endpoint. Appendix E gives a polynomial test for the simultaneous mixed differences that make this possible. Terminal hidden dimension can remain arbitrarily large.
+Section 4.3 gives two presentations of the same circuit. The literal history admits eight rank-one reductions. Contracting a reversible block first gives a six-bit history whose only productive affine cancellation has rank three. The difference is a simultaneous mixed-difference identity that the literal history retains.
+
+The proof starts with the normalized quotient in Theorem 3.1. For signs orthogonal under hidden translations, an affine involution preserving the output and reversing signs away from fixed points removes $2r$ variables. Restricting to fixed points removes $r$, and identifying equal signs on each surviving displacement coset removes another $r$. The quotient preserves every amplitude and inherits orthogonality.
 
 ## Reading route
 
@@ -14,7 +16,7 @@ Section 6 uses exact prefix masses to sample a normalized cubic history. With hi
 
 ## Read and reproduce
 
-Run all commands from the repository root. Python 3.10 or later is sufficient; the code has no third-party dependencies.
+Run all commands from the repository root. Python 3.10 or later is sufficient. The code has no third-party dependencies.
 
 ```bash
 python3 papers/build.py affine_cancellation
@@ -27,7 +29,7 @@ The build writes `build/standalone/affine_cancellation/main.pdf`. Discovery runs
 
 ## What is implemented
 
-The backend is `code/affine_cancellation/cancellation.py`. It uses squarefree ANF polynomials and binary Gaussian elimination; quotient construction does not enumerate histories.
+The backend is `code/affine_cancellation/cancellation.py`. It uses squarefree ANF polynomials and binary Gaussian elimination. Quotient construction does not enumerate histories.
 
 The manuscript assigns degree zero to the zero polynomial. `BooleanPolynomial.degree` returns **`-1` for the zero polynomial as an implementation sentinel**, distinguishing an empty ANF from the constant one. These conventions accept the same inputs in every degree-at-most-`D` interface used here.
 
@@ -43,8 +45,8 @@ The manuscript assigns degree zero to the zero polynomial. `BooleanPolynomial.de
 | `find_separated_rank_three_certificate` | An unannotated phase and endpoint map become one recognized core certificate or `None`. | Complete for separated coordinate-permuted copies of the displayed six-variable core, subject to the endpoint condition. |
 | `reduce_separated_blocks` | Repeatedly recognizes, verifies, and removes those cores. | Does not recognize arbitrary affine coordinate mixing or arbitrary rank-three involutions. |
 | `evaluate_terminal_parity` | A terminal history and output parity become an exact `Fraction`. | Uses `2**dim(K)` quadratic Gauss calls, includes the affine endpoint sign, and raises on an exceeded work cap. |
-| `endpoint_mass_numerator` | Affine conditions on output bits become the integer mass multiplied by `2**t`. | At most `2**dim(K)` Gauss calls; exact zero for inconsistent conditions. |
-| `sample_terminal_endpoint` | A normalized terminal history and a source of uniform bit strings become an exact endpoint sample. | Checks normalization and the full Gauss-call cap before randomness; one `t`-bit draw, no rejection loop, and at most `(rank(A)+1)*2**dim(K)` Gauss calls. |
+| `endpoint_mass_numerator` | Affine conditions on output bits become the integer mass multiplied by `2**t`. | At most `2**dim(K)` Gauss calls. Returns exact zero for inconsistent conditions. |
+| `sample_terminal_endpoint` | A normalized terminal history and a source of uniform bit strings become an exact endpoint sample. | Checks normalization and the full Gauss-call cap before randomness. Uses one `t`-bit draw, no rejection loop, and at most `(rank(A)+1)*2**dim(K)` Gauss calls. |
 
 ### Comparing a supplied move with its factors
 
@@ -52,7 +54,7 @@ Call `direct = apply_sequence(history, [certificate])` and `split = factor_affin
 
 ## Interpreting the results
 
-The mathematical quotient theorem applies at any fixed phase degree `D`; the public cancellation/history implementation currently accepts cubic phases. An arbitrary coefficient list is **not** automatically certified balanced. For such an input, passing the direct descent check still certifies the amplitude identity, while balance inheritance requires the stated hypothesis.
+The mathematical quotient theorem applies at any fixed phase degree `D`. The implementation currently accepts cubic phases. An arbitrary coefficient list is **not** automatically certified balanced. For such an input, passing the direct descent check still certifies the amplitude identity, while balance inheritance requires the stated hypothesis.
 
 On general balanced presentations, ranks two and three strictly extend **common-radical deletion**, as shown by explicit examples whose common cubic radical is zero. The comparison concerns a first rank-one step before any branching. A supplied rank-`r` shear can also be handled in at most `2**r` branches. The Gold obstruction applies to the affine cancellation rule and survives affine relabelings of the history with the endpoint map transported along them. Its output is elementary, and a polynomial-size nonlinear arithmetic map performs complete cleanup.
 
@@ -69,6 +71,6 @@ The same reversible block has different affine moves in its two presentations. T
 | Literal | 16 | 13 | 9 | Eight of rank one |
 | Contracted | 6 | 3 | 0 | One of rank three |
 
-The separated-family benchmark reaches 16 blocks, 96 history variables, and 48 hidden variables. It discovers and verifies all 16 rank-three moves and returns exact final parity one. Independent small examples compare every endpoint amplitude before and after quotienting; finite Gold tests check field dimensions five and seven. A separate exact Gauss test handles 80 variables by elimination.
+The separated-family benchmark reaches 16 blocks, 96 history variables, and 48 hidden variables. It discovers and verifies all 16 rank-three moves and returns exact final parity one. Independent small examples compare every endpoint amplitude before and after quotienting. Finite Gold tests check field dimensions five and seven. A separate exact Gauss test handles 80 variables by elimination.
 
 These finite computations check normalization, signs, offsets, code paths, and explicit examples. The manuscript supplies the mathematical proofs. The timings measure discovery and reduction on the stated family. They give no relative speed ranking of symbolic path-sum rewriters.

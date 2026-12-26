@@ -29,7 +29,7 @@ If the word has $h$ Hadamards, its specified amplitude is therefore
 with $a_j,c\in\mathbb Z/4\mathbb Z$ and $b_{jk}\in\F$.
 All data have polynomial size.  Solve $Av=t$ by binary elimination.  In the
 consistent case substitute an affine parametrization of its solution space.
-This preserves the displayed quadratic form: for a parity $L$, its integer
+The quadratic form persists under this substitution. For a parity $L$, its integer
 value modulo four is the sum of its participating bits minus twice all pair
 products.  Terms of degree at least three have coefficients divisible by four.
 A factor $2LL'$ only needs its product modulo two.
@@ -42,7 +42,7 @@ $a_jv_j+2v_jL(w)$.  Then
    =(1+\ii^{a_j})\ii^{-a_j L(w)}.
 \]
 The scalar is $\sqrt2\e^{\ii\pi/4}$ for $a_j=1$ and
-$\sqrt2\e^{-\ii\pi/4}$ for $a_j=3$; the remaining exponent is again quadratic.
+$\sqrt2\e^{-\ii\pi/4}$ for $a_j=3$. The remaining exponent is again quadratic.
 If every linear coefficient is even and a cross term is present, select a pair
 and write its sign exponent as
 $uv+uL(w)+vM(w)$.  Direct summation gives
@@ -50,7 +50,7 @@ $uv+uL(w)+vM(w)$.  Direct summation gives
  \sum_{u,v\in\F}(-1)^{uv+uL+vM}=2(-1)^{LM}.
 \]
 This eliminates two variables.  With no cross terms, a nonzero even linear
-coefficient makes the sum zero; otherwise each remaining variable contributes
+coefficient makes the sum zero. Otherwise each remaining variable contributes
 two.  Every step reduces the variable count and uses polynomial binary or
 modulo-four algebra.  The scalar form in the statement follows.
 

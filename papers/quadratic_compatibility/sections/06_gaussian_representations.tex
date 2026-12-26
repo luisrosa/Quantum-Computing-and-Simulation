@@ -122,8 +122,8 @@ ANFs. No boundary value is summed or enumerated.
 
 \begin{theorem}[Fourier expansion on a complement of the core]
 \label{m4:core:contraction}
-Suppose a rank-two core of the test-polarization space has defect $c$.
-For any quadratic phase $Q$ and any affine event $A$, the sum
+Let a rank-two core of defect $c$ in the test-polarization space
+be given. For any quadratic phase $Q$ and affine event $A$, the sum
 \[
  \sum_{x\in A}(-1)^{Q(x)}\prod_{i=1}^m\mathbf1_{\{q_i(x)=0\}}
 \]
@@ -149,9 +149,9 @@ cell.  Apply the exact character identity
 \]
 Each resulting phase remains quadratic on an explicitly parametrized
 affine cell.  This proves the Gauss bound and retains the factor
-$2^{-c}$.  Omitting $A$ from this construction leaves a
-pointwise signed Gaussian expansion to which later event equations
-can be added.
+$2^{-c}$.  Taking $A$ to be the full space and $Q=0$ yields a
+pointwise signed Gaussian expansion of the indicator. Subsequent
+queries can impose their own event equations and phase.
 \end{proof}
 
 At positive defect, individual terms can be negative even though
@@ -262,13 +262,14 @@ One can also expand all $c'$ exceptional tests before removing
 dependencies on a slice. In~\eqref{m4:open:eq:atom-scalar} this
 requires $2^{-c'}$ in place of $2^{-\rho}$.
 
+Write $\mathcal S$ for the original test-polarization span.
 Taking $P_0=0$ gives a pointwise expansion in time
 \[
  2^{c_*(\mathcal S)+O(1)}\poly(N).
 \]
-When every form in the joint polarization span has rank at most two,
-at most one, two, or four atoms suffice, independently of the number
-of boundary values.
+When $\mathcal S$ has upper rank at most two, the zero, common-factor
+and three-dimensional cases give bounds of one, two and four atoms,
+respectively, independently of the number of boundary values.
 
 \begin{corollary}[Supplied cover by rank-two spaces]
 \label{m4:open:core-cover}
@@ -298,13 +299,14 @@ produce an optimal cover.
 \subsection{Queries and further contraction}
 \begin{corollary}[Affine queries and Gaussian operations]
 \label{m4:open:queries}
-An explicit expansion with $L$ atoms supports point evaluation, exact
+An explicit expansion with $L\ge1$ atoms supports point evaluation, exact
 affine-event sums, and quadratic signed moments in $L\poly(N)$ work.
 Affine changes of boundary coordinates, affine restrictions, multiplication
 by one supplied quadratic sign, and marginalization of chosen boundary
 registers produce at most $L$ atoms with polynomial work per input atom.
-The inner product of two expansions with $L_1,L_2$ atoms takes
-$L_1L_2\poly(N)$ work.
+The inner product of two expansions with $L_1,L_2\ge1$ atoms takes
+$L_1L_2\poly(N)$ work. An empty list represents zero and can be
+handled separately.
 \end{corollary}
 \begin{proof}
 An event restricts each support by affine equations and a quadratic

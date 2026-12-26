@@ -54,23 +54,24 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Canceling opposite signs in a quantum path sum leaves a normalization
-problem. We show how to preserve every endpoint amplitude. Assume that
-the signs are orthogonal under nonzero translations in the endpoint
-kernel. An endpoint-preserving affine involution that reverses signs
-off its fixed set then removes twice its displacement rank in history
-bits. Restriction to the fixed set accounts for half the reduction,
-and identifying equal signs within each displacement coset accounts
-for the rest. The quotient inherits translation orthogonality.
+For a basis input to a circuit over $H,Z,CZ,CCZ$, record one bit for
+each Hadamard in execution order. Consider an affine involution that
+preserves the output and reverses signs away from its fixed set.
+If its displacement has rank $r$, the associated cancellation removes
+$2r$ bits. We prove that $r$ successive rank-one reductions give
+exactly the same quotient, including the phase and output on each
+surviving class. All maximal sequences
+from a fixed history have affinely isomorphic terminal presentations.
+A representative can be found in polynomial time, although its hidden
+dimension can be arbitrarily large.
 
-For basis inputs to circuits over $H,Z,CZ,CCZ$, record one bit per
-Hadamard. Every productive affine cancellation then factors into
-rank-one steps with the same quotient up to affine isomorphism.
-All maximal sequences from a given presentation yield the same
-terminal class, which we compute in polynomial time. Contracting
-a reversible block first can leave a rank-three cancellation with
-no rank-one first step. Even a unique terminal class can retain
-arbitrarily many hidden bits.
+The proof separates two properties. Orthogonality of the signs under
+hidden translations forces agreement on surviving displacement cosets
+and preserves every normalized amplitude under reduction. A single
+mixed-difference witness for each nonzero hidden subspace gives
+factorization and persists on the quotient. Contracting a reversible
+block can destroy this second property. In one six-bit presentation the
+only productive affine move has rank three.
 \end{abstract}
 
 
@@ -97,13 +98,13 @@ A. Montanaro,
 \emph{Quantum circuits and low-degree polynomials over $\mathbb F_2$},
 Journal of Physics A: Mathematical and Theoretical
 \textbf{50}, 084002 (2017).
-\href{https://arxiv.org/abs/1607.08473}{arXiv:1607.08473};
+\href{https://arxiv.org/abs/1607.08473}{arXiv:1607.08473}.
 \href{https://doi.org/10.1088/1751-8121/aa565f}{doi:10.1088/1751-8121/aa565f}.
 
 \bibitem{amy-hh}
 M. Amy, \emph{Towards large-scale functional verification of universal
-quantum circuits}, preprint (2018).
-\href{https://arxiv.org/abs/1805.06908}{arXiv:1805.06908}.
+quantum circuits}, EPTCS \textbf{287}, 1--21 (2019).
+\href{https://doi.org/10.4204/EPTCS.287.1}{doi:10.4204/EPTCS.287.1}.
 
 \bibitem{carlet}
 C. Carlet, \emph{Boolean Functions for Cryptography and Coding Theory},
@@ -115,7 +116,7 @@ M. Amy and L. S. Stinchcombe,
 \emph{Polynomial-Time Classical Simulation of Hidden Shift Circuits via
 Confluent Rewriting of Symbolic Sums},
 Quantum \textbf{9}, 1926 (2025).
-\href{https://arxiv.org/abs/2408.02778}{arXiv:2408.02778};
+\href{https://arxiv.org/abs/2408.02778}{arXiv:2408.02778}.
 \href{https://doi.org/10.22331/q-2025-12-02-1926}
 {doi:10.22331/q-2025-12-02-1926}.
 

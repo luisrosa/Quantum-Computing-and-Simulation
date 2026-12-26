@@ -11,7 +11,7 @@ P=i^\eta X^uZ^z,\qquad
 u,z\in\F^n,\quad \eta\in\mathbb Z/4\mathbb Z,
 \quad \eta\equiv u^\top z\pmod 2,
 \]
-where $X^u=\bigotimes_{k=1}^n X_k^{u_k}$ and similarly for $Z^z$. Here $i=\sqrt{-1}$, and the exponent $u^\top z$ in the Hermiticity condition is evaluated modulo two. The phase exponent $\eta$ is retained; a binary label alone does not identify the signed operator. A label is the pair $p=(u,z)$ in the vector space $V=\F^{2n}$. On labels the symplectic form is
+where $X^u=\bigotimes_{k=1}^n X_k^{u_k}$ and similarly for $Z^z$. Here $i=\sqrt{-1}$, and the exponent $u^\top z$ in the Hermiticity condition is evaluated modulo two. The phase exponent $\eta$ is retained. A binary label alone does not identify the signed operator. A label is the pair $p=(u,z)$ in the vector space $V=\F^{2n}$. On labels the symplectic form is
 \[
 \omega((u,z),(u',z'))=u^\top z'+z^\top u'\in\F.
 \]
@@ -36,13 +36,13 @@ Process the original gates in chronological order. Initially take $D=I$ and no r
 \exp(-i\pi Z_k/8)D
 =D\exp(-i\pi D^\dagger Z_kD/8).
 \]
-This appends a rotation with axis $D^\dagger Z_kD$. Clifford conjugation of every Pauli, including its sign, is computable using a signed symplectic tableau; polynomially many such operations suffice. The final Clifford acts on the observable rather than the input. The reduction leaves the initial basis state $|x\rangle$ unchanged.
+This appends a rotation with axis $D^\dagger Z_kD$. Clifford conjugation of every Pauli, including its sign, is computable using a signed symplectic tableau. Polynomially many such operations suffice. We conjugate the observable by the final Clifford, leaving the initial basis state $|x\rangle$ unchanged.
 \end{proof}
 Write $p_j=(u_j,z_j)$ and $\eta_j$ for the label and phase exponent of $P_j$. Write $a=(u_a,z_a)$ and $\eta_a$ for those of $P_a$. The scalar to be evaluated is
 \[
 E=\langle x|R_1^\dagger\cdots R_m^\dagger P_aR_m\cdots R_1|x\rangle .
 \]
-The description may instead be supplied directly as signed Pauli rotations; each such rotation has a polynomial-length Clifford+$T$ synthesis by Clifford transport of a nonidentity Pauli to a single $Z$ (a negative axis uses $T^\dagger$, obtainable from Clifford+$T$). Identity rotations contribute only global phase.
+The description may instead be supplied directly as signed Pauli rotations. Each such rotation has a polynomial-length Clifford+$T$ synthesis by Clifford transport of a nonidentity Pauli to a single $Z$ (a negative axis uses $T^\dagger$, obtainable from Clifford+$T$). Identity rotations contribute only global phase.
 
 \subsection{Pauli path expansion}
 For a Hermitian Pauli $P$ with $P^2=I$, and a scalar multiple $Q$ of another Pauli, direct multiplication of $\cos(\pi/8)I\pm i\sin(\pi/8)P$ gives
@@ -56,11 +56,11 @@ Q,&PQ=QP,\\
 This is the local backward Pauli transfer in the common frame. We retain the branch record before summing histories that reach equal labels.
 
 \begin{definition}[Pauli path and ordered anticommutation pattern]\label{wq:src:07_backward_paths:L56}
-Let $b=(b_1,\ldots,b_m)\in\F^m$ be a branch word. The coordinate $b_j=1$ requests the second term $iP_jQ/\sqrt2$ at rotation $j$; $b_j=0$ requests the unshifted term. During backward propagation the label just before pulling back through rotation $j$ is
+Let $b=(b_1,\ldots,b_m)\in\F^m$ be a branch word. The coordinate $b_j=1$ requests the second term $iP_jQ/\sqrt2$ at rotation $j$. The choice $b_j=0$ requests the unshifted term. During backward propagation the label just before pulling back through rotation $j$ is
 \[
 v_j(b)=a+\sum_{\ell>j}b_\ell p_\ell.
 \]
-Define the binary anticommutation pattern $c(b)\in\F^m$ by $c_j(b)=\omega(p_j,v_j(b))$; $c_j=1$ means anticommutation. Set
+Define the binary anticommutation pattern $c(b)\in\F^m$ by $c_j(b)=\omega(p_j,v_j(b))$. Here $c_j=1$ means anticommutation. Set
 \[
 s_j=\omega(p_j,a),\qquad
 C_{j\ell}=
@@ -82,9 +82,12 @@ P_1^{b_1}\cdots P_m^{b_m}P_a,
 where $|b|$ and $|c|$ denote ordinary integer Hamming weights.
 \end{proposition}
 \begin{proof}
-In backward order $m,\ldots,1$, all selected axes at later indices have already added their labels to the target. Bilinearity of $\omega$ gives the formula for $c_j$. A commuting pullback has one term, so $b_j$ must vanish; an anticommuting pullback has two terms with the same factor $1/\sqrt2$. This is exactly \eqref{wq:eq:admissible}. Every selected branch left-multiplies the current Pauli product by $iP_j$. Iterating in backward order gives the displayed ordered product and scalar. No choices of phase convention enter admissibility, but they enter the product.
+In backward order $m,\ldots,1$, all selected axes at later indices have already added their labels to the target. Bilinearity of $\omega$ gives the formula for $c_j$. A commuting pullback has one term, so $b_j$ must vanish. An anticommuting pullback has two terms with the same factor $1/\sqrt2$. This is exactly \eqref{wq:eq:admissible}. Every selected branch left-multiplies the current Pauli product by $iP_j$. Iterating in backward order gives the displayed ordered product and scalar. No choices of phase convention enter admissibility, but they enter the product.
 \end{proof}
-The order of indices is indispensable. Replacing $C$ by the symmetric matrix of pairwise anticommutation would lose which operations precede others. In particular $C+C^\top$ is the full symplectic Gram matrix of the axes, but $C$ is not generally determined by its rank.
+The full symplectic Gram matrix of the axes is $C+C^\top$.
+Given chronological indices, take its strict upper triangle.
+Using the full matrix in $c(b)$ would let earlier choices affect
+a later split in the backward calculation.
 
 \subsection{Linear endpoint constraints}
 On the input $|x\rangle$, a Pauli with label $(u,z)$ has zero expectation unless $u=0$. Define the input-supported label subspace $B_0=\{(0,z):z\in\F^n\}$ and the quotient map $\pi:V\to V/B_0$, identified with $\pi(u,z)=u$. Define the linear aggregation map
@@ -98,7 +101,7 @@ Ab=u_a .
 The aggregate label determines this condition. We must still check which branch words producing the label are admissible.
 
 \begin{definition}[Affine space of endpoint-compatible paths]\label{wq:src:07_backward_paths:L98}
-Let $K=\ker A$ and let $\mathcal F=\{b:Ab=u_a\}$. If $\mathcal F\ne\varnothing$, choose any solution $b_0$; then $\mathcal F=b_0+K$. This affine space retains all candidate branch words, including inadmissible ones.
+Let $K=\ker A$ and let $\mathcal F=\{b:Ab=u_a\}$. If $\mathcal F\ne\varnothing$, choose any solution $b_0$. Then $\mathcal F=b_0+K$. This affine space retains all candidate branch words, including inadmissible ones.
 \end{definition}
 
 Gaussian elimination decides whether $u_a$ is in the image of $A$ and supplies a basis of $K$. An empty endpoint fiber gives $E=0$. A nonempty fiber may still have no admissible path or a vanishing coherent sum.
@@ -114,20 +117,21 @@ Use the quadratic phase $Q:\F^m\to\mathbb Z/4\mathbb Z$ defined in \eqref{wq:eq:
 Here $b_j$ in integer expressions is represented by $0$ or $1$. The coefficients of all mixed quadratic terms are even. This phase includes the signs of the transported axes, the target sign, the signs from commuting $Z$ past $X$, and the basis input.
 
 \begin{theorem}[Exact Pauli path-sum formula]\label{wq:thm:fiber-identity}
-For the circuit and input above,
+If the endpoint fiber is empty then $E=0$. Otherwise choose $b_0$
+in the fiber. For the circuit and input above,
 \begin{equation}\label{wq:eq:fiber-identity}
 \boxed{ E=\sum_{c\in s+Cb_0+C(K)}2^{-|c|/2}
 \sum_{b\in\mathcal F_c}i^{Q(b)}. }
 \end{equation}
-The expression is zero when the candidate fiber is empty, and an empty inner sum contributes zero.
+Each empty inner sum contributes zero.
 \end{theorem}
 \begin{proof}
-By Proposition~\ref{wq:prop:branch-admissibility}, every admissible word has its declared ordered product and normalization. Successively applying \eqref{wq:eq:purified-product} to that product produces the cross phase $2\sum_{j<\ell}(z_j^\top u_\ell)b_jb_\ell$, the contribution $2\sum_j(z_j^\top u_a)b_j$ from the target on the right, and the explicit $i^{|b|}$ and axis phases. The remaining label is $a+\sum_jb_jp_j$. Its $X$ part vanishes exactly on \eqref{wq:eq:endpoint}; there the basis expectation of the remaining $Z$ part adds $2(z_a+\sum_j b_jz_j)^\top x$ to the phase. This is \eqref{wq:eq:phase-explicit}. On each pattern fiber the normalization is constant, and the admissible members are precisely \eqref{wq:eq:profile-fiber}. Summing the expansion yields the identity.
+By Proposition~\ref{wq:prop:branch-admissibility}, every admissible word has its declared ordered product and normalization. Successively applying \eqref{wq:eq:purified-product} to that product produces the cross phase $2\sum_{j<\ell}(z_j^\top u_\ell)b_jb_\ell$, the contribution $2\sum_j(z_j^\top u_a)b_j$ from the target on the right, and the explicit $i^{|b|}$ and axis phases. The remaining label is $a+\sum_jb_jp_j$. Its $X$ part vanishes exactly on \eqref{wq:eq:endpoint}. There the basis expectation of the remaining $Z$ part adds $2(z_a+\sum_j b_jz_j)^\top x$ to the phase. This is \eqref{wq:eq:phase-explicit}. On each pattern fiber the normalization is constant, and the admissible members are precisely \eqref{wq:eq:profile-fiber}. Summing the expansion yields the identity.
 \end{proof}
 Every individual surviving path is Hermitian after incorporating its phase factor, so the full scalar is real. It is nevertheless convenient to compute the sums in complex exact arithmetic.
 
 \subsection{Polarization of the Pauli phase}
-We retain the ordered rotation normal form, axis labels $(u_j,z_j)$, phase exponents $\eta_j$, affine pattern $c(b)=s+Cb$ and endpoint map $A$ of Section~\ref{wq:sec:purified}. Write $Z_*=(z_1,\ldots,z_m)$ for the matrix of $Z$ parts, so $A=(u_1,\ldots,u_m)$ and both have $n$ rows. The polynomial $Q(b)$ is given by \eqref{wq:eq:phase-explicit}; this is the phase of the signed ordered product, including the basis input. The resulting scalar formula is \eqref{wq:eq:expectation}.
+We retain the ordered rotation normal form, axis labels $(u_j,z_j)$, phase exponents $\eta_j$, affine pattern $c(b)=s+Cb$ and endpoint map $A$ of Section~\ref{wq:sec:purified}. Write $Z_*=(z_1,\ldots,z_m)$ for the matrix of $Z$ parts, so $A=(u_1,\ldots,u_m)$ and both have $n$ rows. The polynomial $Q(b)$ is given by \eqref{wq:eq:phase-explicit}. This is the phase of the signed ordered product, including the basis input. The resulting scalar formula is \eqref{wq:eq:expectation}.
 The shared circuit origin couples the quadratic phase to the ordered anticommutation matrix. An arbitrary weighted quadratic sum need not satisfy this relation.
 
 \begin{theorem}[Coupled polarization and admissibility identity]\label{wq:thm:coupled}
@@ -157,7 +161,7 @@ On $Ab=u_a$ the two terms involving $u_a^\top Z_*b$ cancel. The remaining parity
 
 
 \subsection{Enumerating patterns and refining the affine fiber}
-Let $q=\rank(C|_{\ker A})$. There are exactly $2^q$ attainable patterns because their affine image is $s+Cb_0+C(\ker A)$. For a fixed pattern, \eqref{wq:eq:profile-fiber} is an affine system.
+Assume the endpoint fiber is nonempty. Let $q=\rank(C|_{\ker A})$. There are exactly $2^q$ attainable patterns because their affine image is $s+Cb_0+C(\ker A)$. For a fixed pattern, \eqref{wq:eq:profile-fiber} is an affine system.
 \begin{proposition}[Fixed-pattern evaluation]\label{wq:thm:comm-rank}
 The designated expectation is exactly computable in $2^q\poly(n,m,L)$ bit operations by enumerating attainable patterns and applying quadratic Gauss summation.
 \end{proposition}
@@ -166,7 +170,7 @@ Enumerate a basis parametrization of the affine pattern image, solve each system
 \end{proof}
 For an affine fiber $F$, map it by each pair $b\mapsto(b_j,c_j(b))$, intersect its image with $D=\{(0,0),(0,1),(1,1)\}$, take the affine hull, and pull that hull back to $F$. Intersect all these inverse images and repeat. An empty domain terminates the procedure.
 \begin{proposition}[Single-event affine refinement]\label{wq:prop:refine}
-This procedure terminates in polynomial time at an empty set or an affine fiber $F_*=b_*+K_*$. It retains every admissible endpoint history. Its pattern rank $q_* = \dim C(K_*)$ is at most $q$, and the fixed-pattern algorithm remains valid with $q_*$ in place of $q$.
+This procedure terminates in polynomial time at an empty set or an affine fiber $F_*=b_*+K_*$. It retains every admissible endpoint history. In the nonempty case its pattern rank $q_* = \dim C(K_*)$ is at most $q$, and the fixed-pattern algorithm remains valid with $q_*$ in place of $q$.
 \end{proposition}
 \begin{proof}
 Each pair image has at most four points. Its affine hull and inverse image are computed by binary elimination. A proper nonempty update decreases dimension, so at most $m$ such updates occur. Every admissible history lies in each pulled-back allowed set and therefore survives. The directions only shrink. Enumerating patterns on the final fiber and imposing the original admissibility equations exactly gives the same sum and arithmetic bound as the preceding proposition.

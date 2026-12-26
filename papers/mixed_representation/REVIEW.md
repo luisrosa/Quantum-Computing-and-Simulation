@@ -39,3 +39,9 @@ The [local check](check_complex.py) covers 352 numerical frame and dictionary ca
 The [independent sign checks](../../research/cubic_walsh/check_readout.py) validate both recovered spaces in hidden coordinates, including their dimensions, and compare with the one- and two-sided centroid calculations. The 24 graph cases have widths 37–61. The smaller cases replace the graph by disjoint triples, so complete Walsh sums are feasible at widths 9, 13 and 17. Only the four width-17 variants meet the sufficient global rank condition used by the direct routine.
 
 In [Lean](../../formal/PvBQP/MixedReadout.lean), the graph rank inequalities, the tensor description of the hidden register and the validity of the supplied coordinate change enter as hypotheses. The proofs verify the threshold consequence, test for the $a$ register, second polar, restricted probes, one-sided margin and reindexing. The construction of the spaces from coefficients and the bit bound remain on paper.
+
+## From a sign to an additive estimate
+
+[Corollary 6](estimate.tex) uses the centered restriction to the recovered subspace. Its sign function has autocorrelation with nonnegative Fourier coefficients of total mass one. An average over small-bias directions therefore estimates its squared mean. Every derivative is quadratic and can be summed exactly. The method works for dense graphs. The [Lean proof](../../formal/PvBQP/HiddenEstimate.lean) checks centering, the cutoff error and the weighted inequality conditional on their inputs.
+
+The check at width 37 crosses the cutoff between $1/1000$ and $1/1024$. A separate set of 961 complete Walsh sums tests Appendix B at width nine, including every radical line, all lower nonconstant coefficients on each quotient and the zero case. These are checks on the centroid argument, which has different hypotheses from the graph rank gap.

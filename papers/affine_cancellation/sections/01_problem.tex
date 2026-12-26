@@ -1,10 +1,19 @@
 \section{The history model and the reduction problem}
 \label{sec:setup}
 
-Two histories with opposite signs at the same endpoint contribute
-zero. The challenge is to turn the surviving histories into a
-smaller sum with the correct normalization. A five-bit example
-shows why simply deleting the canceled paths falls short.
+A three-wire circuit admits two useful path sums. With one bit per
+Hadamard, we can reduce its sixteen-bit history to a single term
+by eliminating eight successive pairs. Contract the reversible gates
+first and just six bits remain. Now the only productive affine
+cancellation removes all six at once. Section~\ref{M1:sec:comparison} derives both
+counts. What makes elimination one pair at a time complete in the
+first presentation?
+
+We prove that keeping the order of the Hadamards supplies a common
+finite-difference identity for each subspace of hidden directions.
+It lets us factor any given affine cancellation and proves uniqueness
+of the terminal presentation up to affine isomorphism. First we need
+to understand how many bits a cancellation removes.
 
 Take $(a_1,a_2,b_1,b_2,w)$ from Example~\ref{ex:ranktwo}.
 We observe $(b_1,b_2,w)$, so each output
@@ -55,11 +64,6 @@ Theorem~\ref{thm:balanced} shows that translation orthogonality
 forces the signs to agree \emph{within} each surviving coset. We
 identify those equal copies and retain the relative signs between
 cosets. This restores the normalization and lets us repeat the reduction.
-
-Can we always do this one pair of bits at a time? Section~\ref{sec:examples}
-compares two presentations of the same circuit. Recording every Hadamard
-allows eight successive rank-one reductions. Contracting a reversible block
-first leaves just one rank-three reduction.
 
 \subsection{Inputs, normalization, and target observables}
 
@@ -196,34 +200,35 @@ degree-at-most-three ANF arithmetic, so the extraction cost is polynomial.
 \end{proof}
 
 We call the resulting presentation a \emph{chronological history}.
-The proof uses a fresh Hadamard bit to cancel a correlation.
-Section~\ref{sec:examples} exploits the fact that the same bit
-can cancel many correlations at once.
+The proof gives more than balance. Fix a nonzero subspace of
+the new kernel. If $A_i h$ is nonzero somewhere on its projection,
+the same fresh bit $z$ pairs opposite signs in the correlation for
+\emph{every} $h$ with $A_i h=1$. Otherwise the entire projection
+lies in the old kernel and we can look back one gate. This simultaneous
+choice is the hypothesis of Theorem~\ref{M1:thm:chronology}.
 
 \subsection{Relation to symbolic simulation}
 
 Montanaro expresses a circuit amplitude as a normalized sum of
-low-degree Boolean signs~\cite[Proposition~1]{montanaro}. The
-rank-one summation in Section~\ref{sec:examples} is the standard
-Hadamard-pair rule~\cite[Section~3.2]{amy-hh}. We choose affine
-coordinates that reduce its substitution to setting a bit to zero,
-which also fits the restricted rule of Amy and
-Stinchcombe~\cite[Definition~10]{amy}. They prove confluence
-modulo simple equivalence for a symbolic rewrite system and
-apply it to hidden-shift circuits. Their Example~6 illustrates
-why arbitrary affine changes can obscure syntactically available
-substitutions. We test all hidden directions intrinsically and
-compare the resulting quotients up to affine relabeling. Our
-rank-one joining argument has a close precedent in their
-common-kernel argument~\cite[Lemma~17 and Theorem~19]{amy}.
-We ask when a \emph{higher-rank} cancellation factors into
-these steps with the same surviving cosets, phase, and endpoint
-map. Equality of the final amplitudes alone would leave the
-intermediate representation undetermined.
-Vilmart proves equational completeness for the
-Toffoli--Hadamard fragment~\cite[Theorem~5.3]{vilmart}.
+low-degree Boolean signs~\cite[Proposition~1]{montanaro}. Once an
+affine change of coordinates exposes a pair $a,b$ with phase
+$ab+g(b,z)$ and endpoint independent of $a$, eliminating the pair
+is the usual Hadamard-pair rule~\cite[Section~3.2]{amy-hh}. The
+substitution $b=0$ also fits the restricted rule of Amy and
+Stinchcombe~\cite[Definition~10]{amy}.
 
-Our result concerns the structure of the resulting history.
+Amy and Stinchcombe prove confluence modulo simple equivalence for
+their symbolic rewrite system~\cite[Theorem~19]{amy}. Their Example~6
+shows how changing coordinates can obscure an available substitution.
+We allow arbitrary affine relabeling and test all hidden directions by
+linear algebra. Our proof that two rank-one choices can be joined
+uses the same common-kernel idea as their Lemma~17. The additional
+question here is whether a \emph{specified higher-rank involution}
+can be replaced by such steps while identifying exactly its surviving
+cosets. Equality of the final amplitudes, as in an equational
+completeness result for the Toffoli--Hadamard fragment
+\cite[Theorem~5.3]{vilmart}, leaves those identifications undetermined.
+
 Given a sign-reversing involution, we derive constancy on the
 surviving displacement cosets and identify the translations for
 which orthogonality descends. For comparison, when $K=V$ the

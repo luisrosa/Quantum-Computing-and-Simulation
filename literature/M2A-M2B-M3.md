@@ -110,6 +110,8 @@ In fact, whenever $b\ge1$ this sufficient condition implies $M\ge2bd$. The avail
 
 **Attribution.** Theorem 2.2 contributes the combined certificate for supplied circuit syntax, all attempts, finite precision and the actual surviving data. The Hermite estimate is a finite-grid specialization of established sampling and matrix arguments. For a comparison, keep the same simplified circuit, angle family, target error and node cap. Measure successful nodes, work spent on erasures, sizes of actual reconstruction weights and total bit work. Compare direct evaluation at zero, value-only interpolation and normalized derivatives. The accuracy required for a poor subset can overwhelm its apparent savings in sample count.
 
+The implementation also offers a single optional solve when a surviving set misses the sufficient coverage bound. A proposed set of weights must pass the same interval residual and data-error test. This a posteriori test does not extend the uniform frame theorem. The erasure controls in the benchmark deliberately suppress otherwise available data.
+
 ## Search record and limits
 
 The search covered public arXiv records and full texts, ECCC reports, publisher pages and author-hosted papers. The following searches cover the main comparisons.

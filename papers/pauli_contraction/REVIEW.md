@@ -4,7 +4,7 @@
 
 [Structured contraction of Clifford+T circuit expectations](main.pdf) · [Source](main.tex)
 
-We assign the central contribution to **Theorems 3.2, 3.5 and 3.8 together**. We identify equal row spaces on the current affine fiber, intersect the allowed path constraints before taking their hulls, and extract the common attenuation from complementary split indicators. One direct-sum selection then certifies a small expectation or reduces the entire remaining calculation to exact quadratic sums.
+**Theorems 3.2, 3.5 and 3.8** explain how one set of observations does two jobs. We identify equal row spaces on the current affine fiber, intersect the allowed path constraints before taking their hulls, and extract the common attenuation from complementary split indicators. One direct-sum selection then certifies a small expectation or reduces the entire remaining calculation to exact quadratic sums.
 
 ## Attribution by step
 
@@ -22,4 +22,12 @@ Every unbalanced weight depends on one bit. Every unresolved relation excludes o
 
 With $p=2$ and the promise $|E|\ge1/3$, the small-value certificate is impossible and the algorithm gives the exact answer. The cost still depends on $e$. The counting reduction uses several exact values. The identity example only limits phase redistribution at fixed magnitudes, scalar and summation space. Removing adjacent inverse gates solves it immediately.
 
-Two small checks isolate distinct issues. The one-qubit $X,Y,X$ example after Theorem 2.1 shows why intersecting before taking affine hulls can lower the deficit on an actual Pauli history. In Appendix B, a single factor $g(y)=(-1)^y$ has consistent Fourier support but incompatible marginalization equations. Theorem B.2 requires both consistency checks before its dimension formula applies.
+## Distinguishing three ways constraints can change a sum
+
+| Location | Check | Consequence |
+|---|---|---|
+| Theorem 2.1 and Figure 1 | Two admissibility tests exclude different points of the same plane. | Their intersection forces $u=0$. The deficit falls from two to zero for the $X,Y,X$ circuit. |
+| Corollary A.4 | With phase $2y_2$ and table $g(y_1)=(1,2)$, the restriction of the Fourier map to the radical has trivial kernel. Its image misses the required twist. | The affine system is empty and the sum is zero. A zero-dimensional nonempty space would have one word. |
+| Theorem B.2 | For $g(y)=(-1)^y$ and constant phase, Fourier support requires $\xi=1$ while marginalization requires $\xi=0$. | Test both support and compatibility. The codimension $h$ in Theorem B.2 counts only the support equations. |
+
+The [full transform test](../../tests/weighted_quadratic/test_algorithms.py) checks the empty system in Corollary A.4. The paper derives the local Pauli conjugation formulas in Appendix D. The formal path theorem accumulates the supplied branch weights and establishes the affine commutation bits.

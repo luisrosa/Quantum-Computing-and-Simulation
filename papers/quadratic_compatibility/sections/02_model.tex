@@ -19,7 +19,7 @@ For any quadratic Boolean $p$, define its alternating polarization
 \[
 B_p(u,v)=p(u+v)+p(u)+p(v)+p(0).
 \]
-The radical $\rad B_p$ is the kernel of its binary matrix. Its rank is even. For linear forms $a,b$, the alternating product is $(a\wedge b)(u,v)=a(u)b(v)+a(v)b(u)$. The notation $a\wedge W^*$ denotes the subspace of all such products with $b\in W^*$. An affine restriction means substitution of an injective affine parametrization of a solution space. It changes neither counting multiplicities nor the scalar $\kappa$.
+The rank of $B_p$ is even. Its radical $\rad B_p$ is the kernel of its binary matrix. For linear forms $a,b$, the alternating product is $(a\wedge b)(u,v)=a(u)b(v)+a(v)b(u)$. The notation $a\wedge W^*$ denotes the subspace of all such products with $b\in W^*$. An affine restriction means substitution of an injective affine parametrization of a solution space. It changes neither counting multiplicities nor the scalar $\kappa$.
 
 \begin{lemma}[Quadratic Gauss sums]\label{m4:lem:gauss}
 For explicit quadratic $p$ and affine equations $Ax=b$, the integer
@@ -54,7 +54,7 @@ For a simple graph $G=(V,E)$ without isolated vertices, introduce bits $u_i$ for
  Z_G=2^{-(|V|+|E|)}\sum_{u,x}
        (-1)^{\sum_{e=\{i,j\}}x_eu_i u_j}
 \]
-has independent cubic monomials, each supported on three coordinates, and its coordinate supports span all variables and meet pairwise in at most one coordinate. Its exact multiplier elimination gives
+has independent cubic monomials, each supported on three coordinates, and the union of their supports contains every variable. Distinct supports meet in at most one coordinate. Its exact multiplier elimination gives
 \begin{equation}\label{eq:graph-count}
  Z_G=2^{-|V|}\#\{I\subseteq V:I\text{ is independent in }G\}.
 \end{equation}

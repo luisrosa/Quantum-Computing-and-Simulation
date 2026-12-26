@@ -50,11 +50,11 @@ E(M)=2^{-(k+1)}\left[(1+\lambda)^{k+1}+(1-\lambda)^{k+1}\right].}
 \]
 \end{corollary}
 \begin{proof}
-The early forms span the entire $k$-dimensional history dual, so $q_*=k$. In the common Clifford frame, the late two layers contain $k$ independent late $X$ directions and $k$ independent differences of paired axes, all of the latter $Z$-type on the early qubits. At the cut after the early layer the prefix space contains $B_0$ and all early $X$ directions; its intersection with the suffix has dimension $k$, consisting of the late-pair differences. During the first late layer, adding $j$ of its $X$ directions increases the accessible late $X$ rank by $j$, while removing them from the suffix decreases the suffix's pure-$Z$ difference rank by $j$. The intersection remains of dimension $k$. Before the early layer is complete, its unprocessed independent early $X$ directions do not enter the intersection; after the first late layer the suffix has at most $k$ axes. Thus $r=k$.
+The early forms span the entire $k$-dimensional history dual, so $q_*=k$. In the common Clifford frame, the late two layers contain $k$ independent late $X$ directions and $k$ independent differences of paired axes, all of the latter $Z$-type on the early qubits. At the cut after the early layer the prefix space contains $B_0$ and all early $X$ directions. Its intersection with the suffix has dimension $k$, consisting of the late-pair differences. During the first late layer, adding $j$ of its $X$ directions increases the accessible late $X$ rank by $j$, while removing them from the suffix decreases the suffix's pure-$Z$ difference rank by $j$. The intersection remains of dimension $k$. Before the early layer is complete, its unprocessed independent early $X$ directions do not enter the intersection. After the first late layer the suffix has at most $k$ axes. Thus $r=k$.
 
 The $k+1$ early linear forms constitute a circuit of the binary vector matroid. Their sum is zero and every proper subfamily is independent. If the factor interaction graph decomposed, each form would be supported inside one coordinate component. The full dependence would then split into separate dependencies within the direct sum of those component dual spaces. Minimality of the dependence forces all forms to belong to one component. Since they span the whole history dual, there can be no additional isolated free coordinate. This argument survives any invertible affine coordinate change.
 
-The phase is constant, so its radical is the full history space. All $k+1$ weight forms are distinct and unbalanced, with no residual constraints. Hence $t=k+1$ and the dual map has rank $k$. Corollary~\ref{wq:cor:full-dual} gives $\delta=1$. The two Fourier index words in the kernel are zero and the all-ones word, since the sole dependence is the sum of all the forms. Their contributions give the displayed expression. Equivalently, it is the even-weight part of the binomial expansion normalized by $2^k$.
+The phase is constant, so its radical is the full history space and the zero frequency is compatible. All $k+1$ weight forms are distinct and unbalanced, with no residual constraints. Hence $t=k+1$ and the dual map has rank $k$. Corollary~\ref{wq:cor:full-dual} gives $\delta=1$. The two Fourier index words in the kernel are zero and the all-ones word, since the sole dependence is the sum of all the forms. Their contributions give the displayed expression. Equivalently, it is the even-weight part of the binomial expansion normalized by $2^k$.
 \end{proof}
 
 The factor graph stays connected in \emph{every} affine basis of
@@ -76,7 +76,13 @@ Let a code of length $s$ be given by a generator matrix in the column convention
 2^{r_M}E(M^{(j)})=W_{\mathcal C_M}(\lambda^{2j})
 =W_{\mathcal C_M}(2^{-j}).
 \]
-These are $s+1$ distinct rational interpolation points for a polynomial of degree at most $s$. Rational Vandermonde interpolation recovers its integer coefficients in polynomial bit time. The point denominators have $O(s)$ bits, the evaluated polynomial denominators divide $2^{js}$, and all coefficients have at most $r_M+1$ bits. The weight-enumerator coefficient oracle is $\mathsf{GapP}$-hard under the stated reduction by Vyalyi's Theorem 1 \cite{vyalyi}. Composition proves the claim.
+These are $s+1$ distinct rational interpolation points for a polynomial of degree at most $s$. Rational Vandermonde interpolation recovers its integer coefficients in polynomial bit time. The point denominators have $O(s)$ bits, the evaluated polynomial denominators divide $2^{js}$, and all coefficients have at most $r_M+1$ bits. Vyalyi proves $\mathsf P^{\mathrm{WE}}=\mathsf P^{\mathsf{GapP}}$
+\cite[Theorem~1]{vyalyi}, where $\mathrm{WE}$ gives the weight
+enumerator. In particular one can recover each bit of a
+$\mathsf{GapP}$ function by polynomial-time queries to
+$\mathrm{WE}$. There are polynomially many output bits, including
+the sign. Substituting the interpolation procedure for each query
+proves the claimed Turing reduction.
 \end{proof}
 
 Every circuit in this same family has $e=0$, so Theorem~\ref{wq:thm:packing-approx} gives a deterministic polynomial-time approximation scheme for its normalized expectation (polynomial in the circuit size and inverse additive accuracy). A direct proof for this family starts by choosing $r_M$ linearly independent rows of $M$. Under uniform $y$ these outputs are independent uniform bits, and the remaining factors only decrease the nonnegative value. Consequently

@@ -51,7 +51,9 @@ All maps, tests, and the character equation for $\eta$ are obtained by binary li
 Alternating affine saturation and Theorem~\ref{thm:constraint-joint} gives exact polynomial preprocessing which never increases $\Gamma$. It returns zero or a system whose constraint polarizations are linearly independent and whose phase and tests have trivial common radical. Every substantive nonzero step lowers $n$, so there are at most the initial $n$ such steps.
 \end{corollary}
 \begin{proof}
-An affine restriction of codimension $c$ leaves $\kappa$ unchanged and multiplies $\Gamma$ by $2^{-c}$. A nontrivial joint-radical quotient lowers dimension by $d>0$ and multiplies $\Gamma$ by $2^{-b}$. Delete redundant tests by coefficient elimination at each pass. All operations have polynomial description and bit cost. The scalar accumulates only powers of two with polynomial bit length. At a stable output, a dependence among the polarizations would give an affine combination, while a nontrivial common radical would give another quotient.
+An affine restriction of codimension $c$ leaves $\kappa$ unchanged and multiplies $\Gamma$ by $2^{-c}$. A nontrivial joint-radical quotient lowers dimension by $d>0$ and multiplies $\Gamma$ by $2^{-b}$. Delete redundant tests by coefficient elimination at each pass. All operations have polynomial description and bit cost. The scalar accumulates only powers of two with polynomial bit length. At termination the remaining tests are linearly independent as polynomials.
+A dependence among their polarizations would give a nonzero affine test
+to impose. A nontrivial common radical would allow another quotient.
 \end{proof}
 A stable result can still be inconsistent. For example,
 $xy+1=yz+1=xz=0$ is inconsistent, but its three polarizations are independent and have trivial common radical. The first two equations force $x=y=z=1$, contradicting the last.

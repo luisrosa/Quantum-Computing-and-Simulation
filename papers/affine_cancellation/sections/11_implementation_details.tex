@@ -15,7 +15,7 @@ and complements. None of the quotient operations stores a truth table.
 The public history object stores the phase, one matrix row per endpoint
 bit, and the endpoint offset. It accepts degree at most three, matching
 the circuit model and all supplied experiments. The mathematical
-verification and quotient theorems apply to any fixed degree; extending
+verification and quotient theorems apply to any fixed degree. Extending
 the public implementation beyond cubics would require changing that
 interface and its tests. The representation itself permits arbitrary
 degree ANF polynomials for auxiliary finite checks.
@@ -38,7 +38,7 @@ The rank-one finder solves the common-radical and endpoint-kernel
 equations, as in Proposition~\ref{prop:rankone}. The terminal evaluator
 enumerates kernel displacements and calls exact quadratic elimination.
 It returns a rational number including the target offset sign.
-A work cap is checked before displacement enumeration; exceeding the
+A work cap is checked before displacement enumeration. Exceeding the
 cap raises an explicit exception and supplies no numerical estimate.
 The code assumes balance only when justified by circuit extraction
 or a proof for the input family.
@@ -50,7 +50,7 @@ checks the total squared-amplitude mass, selects independent endpoint
 rows, and implements Theorem~\ref{M1:thm:prefix-sampling}. It checks
 the full $(b+1)2^d$ Gauss-call budget before requesting randomness or
 enumerating displacements. Its random-source argument receives $t$
-once and must return a uniform integer in $\{0,\ldots,2^t-1\}$; the
+once and must return a uniform integer in $\{0,\ldots,2^t-1\}$. The
 default is Python's \texttt{secrets.randbits}. Testing every possible
 ticket on small examples verifies the exact output multiplicities.
 The normalization test suffices for this sampling construction but
@@ -70,7 +70,7 @@ strict-extension example, affine offsets, nonzero $q=\rank(M|_K)$,
 every endpoint amplitude on small supplied reductions, invalid
 certificate rejection, and failure of fixed-coset coherence without
 balance. Independent truth-table calculations check quadratic Gauss
-sums and affine substitutions; independent integer state propagation
+sums and affine substitutions. Independent integer state propagation
 checks circuit extraction and all output parities of selected circuits.
 Random circuit tests use a fixed seed and explicitly verify every
 balance correlation on their small instances.

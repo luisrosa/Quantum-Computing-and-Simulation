@@ -91,6 +91,10 @@ scalar acquires at most $O(k)$ extra bits. Products add phases and concatenate
 affine equations before this same elimination.
 \end{proof}
 
+We count one \emph{Gauss call} for a single elimination of this kind,
+whether it returns a scalar or an atom with free indices. This counts
+contractions separately from the bit operations within each call.
+
 \begin{proposition}[Mass, overlap, and equality]
 \label{m5:prop:queries}
 For an affine set $D\subseteq\F^n$, the mass
@@ -128,6 +132,7 @@ $\operatorname{im}C$, and
 \[
  K-H^\top G^+H=(X-CB)^\top(X-CB)\succeq0.
 \]
+Here $G^+$ denotes the Moore--Penrose inverse.
 With exact entries in $\K$ the work is polynomial in the size of these
 matrices and their entries, even for an ill-conditioned Gram matrix.
 \end{proposition}
@@ -135,7 +140,7 @@ matrices and their entries, even for an ill-conditioned Gram matrix.
 $\ker G=\ker C$, so every vector in $\ker G$ is orthogonal to every
 column of $H$. Thus $GB=H$ is solvable and $C^\top(X-CB)=0$.
 This is the defining orthogonality of the projection. Expanding its residual
-Gram gives the formula. One may select independent columns by principal
+Gram with the particular solution $B=G^+H$ gives the formula. One may select independent columns by principal
 Gram rank tests, solve the resulting invertible system, and set unused
 coefficients to zero. Minor bounds give the bit claim.
 \end{proof}
