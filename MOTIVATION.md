@@ -14,6 +14,8 @@ Suppose we build the computer, its clock, its controls and the apparatus that re
 
 Our conjecture is that quantum behavior can arise at this scale because the available interactions leave some physically consequential distinctions unresolved. Averaging over them can give stochastic, history-dependent evolution. When a later interaction can bring those distinctions back into the record, a description that retains their relations can carry phase. We ask when the resulting laws of preparation, transformation and measurement admit a common quantum-state description.
 
+An unread record can also suppress interference. If two alternatives leave the same signal in the rest of the device, their signed contributions can cancel. If they leave distinguishable records there, ignoring the distinction at the display need not restore the cancellation. The physical question is which of these interactions the machine implements.
+
 A simple classical clock illustrates one part of the idea. Let it cycle through four positions $j=0,1,2,3$, displaying $1,0,-1,0$. A zero can precede either sign. The coordinate $i^j$ keeps exactly the distinction the display lost. Each tick multiplies it by $i$, and the display reads its real part. We have a complex phase and memory. We still have to explain why alternatives interfere, why probabilities follow the Born rule and how several systems compose.
 
 To test the conjecture, specify the microscopic dynamics, preparations and allowed couplings first. Compare two preparation histories by giving them **the same future experiment**. If any allowed continuation distinguishes them statistically, a predictive state must retain that difference. Histories that agree for every continuation can share a predictive state. This criterion tells us which distinctions matter. It gives no general reason for the resulting state space to have quantum geometry.
@@ -95,6 +97,27 @@ The block containing our ticket becomes its new address. A measurement reports t
 
 Here is the cost. The executable keeps a table of $2^n$ signed integers on $n$ wires and scans it for every gate. Each Hadamard uses one fresh fair bit. After $t$ Hadamards there are at most $2^t$ tickets on any branch, so each numerator and ticket index takes $O(t+1)$ bits. The current ticket alone cannot tell us where to split the next range. The model also allows joint updates across wires. It makes no claim of spatial locality.
 
+### Why the square?
+
+We can derive the weight from the ticket update. Give an address with signed integer count $a$ a weight $w(a)$, with $w(0)=0$ and $w(1)=1$. Use the same rule at every address and every stage. If appending a fair bit doubles the tickets and a Hadamard redistributes them within each pair, we need
+
+$$
+w(a+b)+w(a-b)=2w(a)+2w(b).
+$$
+
+Test the rule on arbitrary integer inputs. Setting $a=0$ gives evenness. Setting $b=1$ gives a constant second difference of two. Starting at zero and one, induction yields $w(a)=a^2$. This explains the detector weight under the accounting rule. We still assumed signed addition before detection and conservation of the doubled count for every input pair.
+
+### The same parity can leave two different states
+
+Prepare two qubits in $|++\rangle$. Use one of two devices.
+
+- **Measure the parity.** Start an extra qubit at zero and flip it once for each input bit equal to one. Measure the extra qubit.
+- **Measure both bits.** Read each input separately and report only their parity.
+
+Both devices give identical parity probabilities for every input. Apply a Hadamard to each original wire and read them. After the first device the two answers always agree. The even branch retained $(|00\rangle+|11\rangle)/\sqrt 2$ and the odd branch retained $(|01\rangle+|10\rangle)/\sqrt 2$. After the second device each branch is a mixture of its two strings. The final bits agree half the time.
+
+The [ticket experiment](examples/README.md) gives total variation distance $1/2$ between the complete records. Even knowing the probability of each parity on every input leaves the next observation undetermined. The simulator must specify how the measurement changes the state.
+
 ## What can we afford to forget?
 
 Fix the permitted future experiments. Identify two preparations if every such continuation gives the same distribution of records. This is the coarsest exact predictive description for that interface. Any sufficient description must distinguish different classes. After any observed event of positive probability, equality of joint laws implies equality of the conditional laws of the remaining records. This lets us update a class when the allowed experiments include those continuations. Neither finding the class nor updating it is automatically cheap.
@@ -102,6 +125,8 @@ Fix the permitted future experiments. Identify two preparations if every such co
 For linear predictions there is a useful equivalent test. Arrange the probabilities in a matrix with one row per preparation and one column per future experiment and record. A representation using $d$ real coordinates and linear readouts factors this matrix through dimension $d$, so its rank is at most $d$. A row basis attains the rank for those predictions. This does not supply efficient updates, finite precision or a positive stochastic realization.
 
 The [feedback experiment](benchmarks/continuations/README.md) makes the choice of columns concrete. A final phase flip leaves every terminal probability unchanged. After measuring a tail bit, the controller can sometimes bring the two control amplitudes together. The resulting joint laws differ by $2^{-m}$ in total variation. A description sufficient for all terminal queries fails on this single continuation. Yet with the width and two preparations fixed, one retained bit specifying the phase suffices. The direct sampler in the example separates that memory cost from the fresh random bits used to produce each record.
+
+[M6, Section 8](papers/mixed_representation/local_measurements.tex) gives another example. A classical sampler can answer any one of a family of local measurement requests exactly. A single replacement state built from a stabilizer sum and one matrix product state or binary tree tensor network needs an exponential budget to match them all to sufficiently small constant error. Even the exact local answers omit a shift that a different experiment can read in full.
 
 If we need a whole output record, [M1 and M4](papers/README.md) ask when we can cancel histories early or reuse work across probability queries. For one expectation, M2A, M2B and M3 track which terms and how much precision we actually need. M5 and M6 ask how far a compact state description takes us. M7 asks what it costs to find useful coordinates.
 

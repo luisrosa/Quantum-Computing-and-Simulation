@@ -23,6 +23,10 @@ Section 2 makes the effect concrete on one qubit. Rotate about $X,Y,X$ chronolog
 
 The theorem starts from an explicit Clifford+T circuit, a computational basis input and a signed Hermitian Pauli output. Rewriting the circuit can change the parameters even when the requested expectation stays fixed.
 
+Section 3 also reconstructs the joint distribution of $k$ commuting Pauli measurements. The $2^k-1$ nonempty products must retain their signs. At precision $p$ the total variation error is at most $\sqrt{2^k-1}\,2^{-p-1}$. Each product has its own deficit.
+
+The [code comparison](../../tests/examples/check_m2b.py) cross-checks all 682 binary matrices with one to three rows and columns. On the 13-qubit even-parity example the exact answer is $169/512$. The packing calculation uses 64 slices at $p=2$ and the dual expansion needs two terms.
+
 ## Checking the Fourier calculation
 
 First solve the radical compatibility equations. Corollary A.4 counts compatible frequencies as $2^{t-a_R}$ only when a solution exists. For the phase $2y_2$ modulo four and the table $g(y_1)=(1,2)$, the homogeneous kernel has dimension zero but no frequency can cancel the sign in $y_2$. The sum vanishes. The [regression test](../../tests/weighted_quadratic/test_algorithms.py) compares direct summation with the full Fourier transform on this example.

@@ -1,8 +1,7 @@
 \section{What the next experiment requires}
 \label{m4:sec:implementation}
-The quantity we must store depends on the intended measurement.
-The implementation accepts a supplied initial linear restriction,
-if any, and finds a core from the restricted test coefficients.
+The implementation applies any supplied linear restriction before
+searching for a core. What we store next depends on the measurement.
 
 \begin{center}\small
 \renewcommand{\arraystretch}{1.16}
@@ -46,6 +45,18 @@ The symbolic reduction in Appendix~\ref{m4:sec:gaussian} reports
 the coefficient before any further affine restriction. We use the
 pseudorandom generator only in the proof.
 
+\paragraph{What does a parity measurement leave behind?}
+Measuring $Z\otimes Z$ directly or reading both $Z$ bits and
+reporting their parity gives the same parity law on every input.
+The state updates differ. On $\lvert++\rangle$, accumulating parity
+in a fresh zero ancilla and measuring it leaves an equal superposition
+of the two strings with that parity. Reading both bits and forgetting
+their individual values leaves an equal mixture. After a Hadamard on
+each input wire the bits agree with certainty in the first case
+(both superpositions have $X\otimes X$ eigenvalue $+1$) and with
+probability $1/2$ in the second. The joint laws of parity and the
+two final bits differ by $1/2$ in total variation.
+
 \paragraph{Changing the experiment after compilation.}
 Prepare uniform bits $x_0,\ldots,x_m$ coherently, with $m$ further
 bits $y_i$ initially zero. Apply a Hadamard on each $y_i$, then
@@ -55,11 +66,9 @@ changes none of the event masses. In both preparations the expectation
 of $(-1)^{y_1}$ given $x_1=a$ is $1-a$.
 
 Measure $x_1$. Apply $H$ to $x_0$ on outcome zero and $Z$ on
-outcome one, then read all wires. The two branches of $x_0$ can
-interfere only when all $x_1,\ldots,x_m$ vanish, since otherwise
-the $y$ registers distinguish them. On this event the extra phase
-flips the result with certainty. Thus the two transcript laws have
-total variation distance $2^{-m}$, although their complete terminal
-laws before feedback agreed. The open amplitude representation
-preserves the distinction. We checked every transcript for
-$m=1,2,3$ by both signed propagation and enumeration of all random bit strings.
+outcome one, then read all wires. Unless all $x_1,\ldots,x_m$ vanish,
+the $y$ registers distinguish the two values of $x_0$ and prevent
+interference. On the all-zero event the extra phase flips the result
+with certainty. Thus the joint laws differ by $2^{-m}$ in total
+variation. For $m=1,2,3$ we checked every record by propagating
+signed amplitudes and independently enumerating all random bit strings.

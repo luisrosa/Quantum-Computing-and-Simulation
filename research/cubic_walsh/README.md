@@ -12,6 +12,12 @@ python3 research/cubic_walsh/check_bias_square.py
 
 The first command runs the mixed approximation, complex frame, switch, graph, dual and isolation checks. Its [reference output](checks.log) includes diagnostics on small related examples. The labels refer to the example being tested. The second command isolates the role of the quadratic constraints in the 20-vertex example. The third tests the [sign calculation](one_sided_readout.py) in scrambled coordinates, including unused variables, and the additive estimator with and without shortcuts. The fourth compares [exact path overlaps](path_readout.py) with full transforms on 40 inputs and separately counts transitions. The fifth tests the [squared-bias estimator](bias_square.py) against exhaustive sums, including signed derivatives and the character biases of the direction set. Both one-sided methods use a promise about the complete pair. The promised sign problem and the full layout problem have different inputs and outputs. Keep Python assertions enabled.
 
+## Local records and a second readout
+
+Run `python3 -B research/cubic_walsh/check_records.py` with NumPy for [M6, Corollary 7](../../papers/mixed_representation/local_measurements.tex). On a three-vertex path with the auxiliary bits fixed it compares five color settings with the exact classical rule at all $2^{20}$ addresses. On smaller complex inputs it checks 1,275 comparisons between local rejection events and the corresponding syndrome marginals. It then checks 64 tagged preparations, including ones with equal local records and different shift distributions. The asymptotic bound uses the proof in the paper.
+
+The [triangle test](../../tests/examples/check_m6.py) exercises a separate implementation decision in Corollary 6. After the leading-term test, the estimator uses a byte table through width 20. It can extend that table through width 24 if the subset transform uses no more additions than the number of quadratic sums. At width 22 and tolerance $1/2000$ this gives the exact answer with a 4 MiB table. The comparison counts operations and makes no timing prediction.
+
 ## Independent checks at larger widths
 
 Run the [extended comparison](check_extended_readout.py) from the repository root with NumPy installed.

@@ -87,7 +87,8 @@ def _sum(n, terms, work):
 
 def _overlap(left, right, work, equations=()):
     work.charge(len(left.terms) * len(right.terms))
-    return sum((gaussian_overlap(a, b, tuple(equations))
+    event = tuple(equations)
+    return sum((gaussian_overlap(a, b, event)
                 for a in left.terms for b in right.terms), F(0))
 
 

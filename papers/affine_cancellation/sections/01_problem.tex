@@ -5,15 +5,16 @@ A three-wire circuit admits two useful path sums. With one bit per
 Hadamard, we can reduce its sixteen-bit history to a single term
 by eliminating eight successive pairs. Contract the reversible gates
 first and just six bits remain. Now the only productive affine
-cancellation removes all six at once. Section~\ref{M1:sec:comparison} derives both
+cancellation preserving the output removes all six at once. Section~\ref{M1:sec:comparison} derives both
 counts. What makes elimination one pair at a time complete in the
 first presentation?
 
 We prove that keeping the order of the Hadamards supplies a common
 finite-difference identity for each subspace of hidden directions.
-It lets us factor any given affine cancellation and proves uniqueness
-of the terminal presentation up to affine isomorphism. First we need
-to understand how many bits a cancellation removes.
+This identity lets us factor any productive affine cancellation
+that preserves the output. Starting with one presentation, every
+maximal sequence of these reductions gives the same terminal
+presentation up to affine isomorphism.
 
 Take $(a_1,a_2,b_1,b_2,w)$ from Example~\ref{ex:ranktwo}.
 We observe $(b_1,b_2,w)$, so each output
@@ -63,7 +64,11 @@ In general an endpoint can contain several cosets.
 Theorem~\ref{thm:balanced} shows that translation orthogonality
 forces the signs to agree \emph{within} each surviving coset. We
 identify those equal copies and retain the relative signs between
-cosets. This restores the normalization and lets us repeat the reduction.
+cosets. This preserves the state for any later circuit acting on
+the output wires. If a device also records which history occurred,
+that record must be included in the output. Two opposite contributions
+with record vectors $v$ and $w$ now contribute a vector proportional
+to $v-w$. They cancel only when the records agree as vectors.
 
 \subsection{Inputs, normalization, and target observables}
 
@@ -229,7 +234,7 @@ cosets. Equality of the final amplitudes, as in an equational
 completeness result for the Toffoli--Hadamard fragment
 \cite[Theorem~5.3]{vilmart}, leaves those identifications undetermined.
 
-Given a sign-reversing involution, we derive constancy on the
+Given an endpoint-preserving affine sign reversal, we derive constancy on the
 surviving displacement cosets and identify the translations for
 which orthogonality descends. For comparison, when $K=V$ the
 orthogonality condition is bentness. A normal bent function is
@@ -244,9 +249,9 @@ a lower bound on derivation length in a complete rewrite system.
 In Section~\ref{sec:cv_gold_obstruction} we use a classical
 permutation phase~\cite[Proposition~1]{amy} built from the cube
 map of the Gold family~\cite{gold}. The point mass follows from
-character orthogonality. The obstruction to every productive
-affine move and the sharp degree for complete polynomial cancellation concern
-the allowed transformations of that presentation.
+character orthogonality. For that presentation we exclude every
+productive endpoint-preserving affine move and determine the minimum
+degree for complete polynomial cancellation.
 Appendix~\ref{M1:app:field-proofs} proves the field calculations.
 Appendix~\ref{app:gauss} gives the quadratic sum used in both the
 obstruction and the readout algorithm.

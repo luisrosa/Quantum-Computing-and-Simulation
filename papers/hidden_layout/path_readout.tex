@@ -3,8 +3,8 @@
 The hardness reduction gives a poor test of what happens at large
 overlap. Its positive instances fall below the promise. Here we give
 a family above the threshold with a unique register split and both
-possible signs. The split by itself loses the sign. Retaining the
-coefficients of just one polynomial changes the answer.
+possible signs. For this pair, the coefficients of one polynomial
+and the constant of the other suffice to recover the signed value.
 
 \subsection{The promised input}
 
@@ -42,9 +42,34 @@ $\widetilde g(0)$, one can compute $\Phi(\widetilde f,\widetilde g)$
 exactly in deterministic polynomial time.
 \end{theorem}
 
-This is a promise about the entire pair, including its lower terms.
-No test of membership in that family is implied. The right constant
-is necessary when $\delta$ is free, since flipping it reverses the sign.
+The inputs are classical descriptions with specified signs.
+Flipping $\delta$ reverses $\Phi$ while leaving the density operators
+of both phase states unchanged. No measurement on separately supplied
+copies can distinguish these two cases. An interference experiment
+would need control of the relative phase between the preparations.
+
+\paragraph{Why the path promise matters.}
+Take $m=1$, $v=(1,1,0)$, $S=I$ and $\varepsilon=\delta=0$.
+Keep $f$ fixed and set
+\[
+             g'=g+d_0+d_1+d_0d_1.
+\]
+The right constant and both cubic parts are unchanged. The cubic
+constraints in Appendix~\ref{app:path} still force the unique split
+of widths $(3,3,2)$, and the extra terms lie entirely in $d$.
+Yet the signs differ. Grouping the $256^2$ summands in the definition
+of $\Phi$ by the first two bits of $d$ gives
+\[
+\begin{array}{c|rrrr|r}
+(d_0,d_1)&00&10&01&11&\text{Total}\\ \hline
+(f,g)  &256&896&768&896&2816\\
+(f,g') &256&-896&-768&-896&-2304
+\end{array}
+\]
+since the added polynomial is one outside $00$. Dividing by $2^{12}$
+gives $11/16$ and $-9/16$. Even the gap and the unique split together
+cannot replace the promised relation between the lower terms.
+The algorithm assumes that relation without testing membership.
 
 \subsection{Finding the sign without a supplied shift}
 

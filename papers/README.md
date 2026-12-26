@@ -1,6 +1,6 @@
 # Eight questions about quantum circuit simulation
 
-L. F. Rosario Freytes · Research drafts · 25 December 2026
+L. F. Rosario Freytes · Research drafts · 26 December 2026
 
 [Why we study these questions](../MOTIVATION.md) · [Run the two machines](../examples/README.md) · [Citations](CITATIONS.bib) · [Literature and priority](../literature/README.md) · [Reproduction](../REPRODUCING.md)
 
@@ -8,7 +8,7 @@ The same circuit can pose very different problems. A detector might have to prod
 
 The [continuation experiment](../benchmarks/continuations/README.md) gives a common example. Two preparations have identical output probabilities. An extra gate reveals a relative phase. The papers ask what information each computation needs, whether we can find it and how much work the answer costs.
 
-For a first reading, start with **M6** for a single observable, **M1 and M4** for repeated queries, or **M5** for construction of a representation. Use the [statement directory](STATEMENTS.md) to look up the printed theorem number, source, attribution and scope of the corresponding Lean proof.
+For a first reading, start with **M6** for the cost of reproducing a measurement, **M1 and M4** for repeated queries, or **M5** for construction of a representation. Use the [statement directory](STATEMENTS.md) to look up the printed theorem number, source, attribution and scope of the corresponding Lean proof.
 
 ## Pick the question
 
@@ -25,6 +25,19 @@ The numbers identify the papers. You can start with any row. Each manuscript inc
 | [M6 · Approximating cubic phase states](mixed_representation/main.pdf) | How expensive can the state be to approximate when we can already decide the sign? | [Source](mixed_representation/main.tex) · [Review](mixed_representation/REVIEW.md) · [Checks](mixed_representation/README.md) |
 | [M7 · Compatible decompositions](hidden_layout/main.pdf) | Given two cubics in paired coordinates, can we tell whether a change of dual bases puts them in the required form? | [Source](hidden_layout/main.tex) · [Review](hidden_layout/REVIEW.md) · [Checks](hidden_layout/README.md) |
 
+## What each result needs
+
+| Paper | Supplied input | Required structure | Output | Main cost parameters |
+|---|---|---|---|---|
+| M1 | Gate list and basis input | Literal Hadamard history for completeness of rank-one search | Reduced history preserving endpoint amplitudes | Circuit size for reduction, remaining hidden dimension for sampling |
+| M2A | Quadratic phase, equations, block tables, order and cut | Stated independence or attenuation bounds | Exact sum or certified interval | Prefix transitions, suffix calls and precision |
+| M2B | Clifford+T circuit and Pauli observable | Grouped constraints derived from the circuit | Exact expectation or smallness certificate | Deficit and requested precision |
+| M3 | Rotation word, Pauli observable and grid | A certified set of surviving values or derivatives | Interval for one expectation | Degree, order, attempted nodes, expansion cap and precision |
+| M4 | Phase and constraint coefficients | For the output compiler, a cubic phase quadratic on each hidden fiber | Reusable masses and samples | Polarization rank and slice defects |
+| M5 | Signed sum, physical order and bond caps | Fixed field and explicit terms | Train, error certificate or exact rank witness as applicable | Term count, ranks and tolerance |
+| M6 | Graph and shift, or left coefficients and right constant | Graph-pair promise for hidden coordinates | Overlap sign or additive estimate | Width and inverse tolerance |
+| M7 | Both polynomials for recognition, or left polynomial and right constant for readout | Full path-pair promise for the latter | Layout decision or exact signed overlap | Register constraints for recognition, width for readout |
+
 ## Where to look closely
 
 - **M1.** Section 4 compares two presentations of one circuit. Theorem E.1 proves when rank-one steps suffice. Section 7 shows why a unique terminal class can still have many hidden bits.
@@ -32,7 +45,7 @@ The numbers identify the papers. You can start with any row. Each manuscript inc
 - **M3.** The four-qubit example separates values from derivatives under one evaluation rule. Compare the direct runs at their stated budgets. Appendix C gives the implementation details.
 - **M4.** Distinguish finding a subspace of low-rank forms on one slice from constructing the entire output distribution. The final feedback experiment shows when probabilities alone cease to suffice.
 - **M5.** A nonsingular minor can rule out an exact bond cap. A failed approximate conversion has a narrower meaning. The last figure illustrates the difference between one projection and a sequence of projections.
-- **M6.** Compare Proposition 3 with Theorem 5 to see which inputs the sign requires. The numerical lower bound in Theorem 4 uses [Labib and Russo’s public preprint, version 1](https://arxiv.org/abs/2612.22763v1). Corollary 6 estimates the signed value by averaging quadratic sums. Appendix B gives the alternative direct-sum argument for the sign.
+- **M6.** Compare Proposition 3 with Theorem 5 to see which inputs the sign requires. The numerical lower bound in Theorem 4 uses [Labib and Russo’s public preprint, version 1](https://arxiv.org/abs/2612.22763v1). Corollary 6 estimates the signed value by averaging quadratic sums. Corollary 7 contrasts exact sampling with the cost of a common state for local measurements. Appendix B gives the alternative direct-sum argument for the sign.
 - **M7.** Figure 1 and the integer certificate in Section 6 separate one failed choice from nonexistence. Corollary 6.2 explains why the graph reduction misses the large-overlap case. Theorem 7.1 recovers the exact signed overlap on a path family from just one polynomial and the right constant at known width. Appendix A proves the collision formula.
 
 These are research drafts. The review files explain the proof steps and the closest prior results. See the [implementations](../code/README.md) and [Lean statement index](../formal/STATEMENTS.md). The index records which parts of each argument have been formalized. Coverage is partial.

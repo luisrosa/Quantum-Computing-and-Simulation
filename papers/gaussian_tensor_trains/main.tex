@@ -9,7 +9,7 @@
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
 \hypersetup{pdftitle={Constructing tensor trains from sums of binary quadratic phases},pdfauthor={L. F. Rosario Freytes},
-  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+  pdfsubject={Research draft, 26 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
@@ -22,7 +22,7 @@
 \renewcommand{\headrulewidth}{0.3pt}
 \title{Constructing tensor trains from sums\\of binary quadratic phases}
 \author{L. F. Rosario Freytes}
-\date{Research draft, 25 December 2026}
+\date{Research draft, 26 December 2026}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{plain}
@@ -154,10 +154,13 @@ Another space may meet the tolerance.\\
 Exact conversion preserves every amplitude. We can therefore test for
 a return to a single Gaussian from a train.
 Section~\ref{m5:sec:hybrid} turns that observation into a circuit
-algorithm that tracks both budgets at every prefix of a fixed gate sequence. Approximate conversion
-has a different guarantee. It controls the error on the state used to
-select the columns. Figure~\ref{m5:fig:turn} shows how successive small
-losses on changing states can lead to an almost orthogonal final vector.
+algorithm that tracks both budgets at every prefix of a fixed gate
+sequence. For a single approximate conversion, the vector error controls
+the full record distribution of a common finite experiment, including
+one with feedback (Section~\ref{m5:sec:readout}). Repeated conversions
+require separate analysis. Figure~\ref{m5:fig:turn} shows how small
+successive losses on changing states can lead to an almost orthogonal
+final vector.
 
 \input{papers/gaussian_tensor_trains/sections/01_model_and_queries}
 \input{papers/gaussian_tensor_trains/sections/02_recognition}

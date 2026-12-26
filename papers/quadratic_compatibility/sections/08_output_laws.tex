@@ -259,8 +259,15 @@ Pull affine equations and parity characters back along the observation.
 Their degrees remain at most one and their descriptions remain
 polynomial. Added equations restrict existing affine supports and
 introduce no new terms.
-For sampling, sample $z$ and compute $y_0+Az$.
+For sampling, draw $z$ and compute $y_0+Az$.
 \end{proof}
+
+Later questions may depend on earlier answers if they all concern
+the same endpoint $z$. For example, after observing a parity one
+may choose a second parity and intersect the two equations. Drawing
+$z$ once and answering every question from it gives the joint law
+of this protocol. An intervening gate that mixes amplitudes can
+change which information is needed.
 
 \subsection{Exact sampling and the optimal bounded fair-bit budget}
 \label{m4:law:sampling}

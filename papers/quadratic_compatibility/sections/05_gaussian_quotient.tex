@@ -87,10 +87,14 @@ equals $\ell(bp(a))$ for a nonzero polynomial $p$ of degree less
 than $s$. Conditional on $p(a)\ne0$, averaging over $b$ gives
 zero signed bias. The remaining probability is at most
 $(s-1)2^{-h}<\xi$ by the root bound. Four independent copies
-therefore use $8h$ seed bits. Enumerating all seeds, including
-construction of the field by a search for an irreducible polynomial
-of degree $h$, costs $\poly(s,1/\eta)$ bit operations for dyadic
-$\eta$ of length $O(1+\log(1/\eta))$. The irreducibility test in
+therefore use $8h$ seed bits. Even the smallest permitted field
+gives a large enumeration. Its seed count satisfies
+\[
+ s^8(16/\eta)^{64}<2^{8h}\le 2^8s^8(16/\eta)^{64}.
+\]
+For dyadic $\eta$ of length $O(1+\log(1/\eta))$ the total bit cost
+is $\poly(s,1/\eta)$, including a search for an irreducible polynomial
+of degree $h$ to construct the field. The irreducibility test in
 Theorem~\ref{thm:field-transport} applies at any degree. When
 $s=0$ the single sign is exact.
 

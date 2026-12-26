@@ -36,6 +36,17 @@ Apply $H$ to each of three wires, apply $CCZ$ and repeat the Hadamards. The sign
 
 A signed path carries a sign and an address. Simply reporting the address gives the first column. The second column requires summing contributions from different runs. The ticket machine instead updates a full array of signed numerators, then moves one ticket between partner addresses at each Hadamard. It can report its current address directly. Its output counts equal the squares of the signed sums. The [derivation](../MOTIVATION.md) explains why.
 
+## What does the parity detector leave behind?
+
+On two wires in $|++\rangle$, run `parity_records` with a zero ancilla to collect the parity, then repeat with individual measurements that reveal only their parity to the controller. Apply $H$ on each original wire and read both. All four Hadamards use fair bits. The detector implementation is fixed for the whole run.
+
+| First measurement | Odd reports | Final bits agree | Full records |
+|---|---:|---:|---|
+| Parity ancilla | 8 of 16 | 16 of 16 | Each $(p,x,x)$ occurs four times |
+| Individual bits | 8 of 16 | 8 of 16 | Each $(p,x,y)$ occurs twice |
+
+Here $p$ is the public parity and $x,y$ are the final bits. The tests compare each record on all tapes. The [calculation](../MOTIVATION.md#the-same-parity-can-leave-two-different-states) explains the difference.
+
 ## Who can see what?
 
 `run` advances the program by one instruction at a time. An instruction can be a function of the report tuple. For example, run the following from the `examples` directory to prepare a correlated pair, read one wire, then use that report to reset the other.

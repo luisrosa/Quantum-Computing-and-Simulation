@@ -63,6 +63,9 @@ Let $m_0$ be the smallest integer at least three satisfying this
 inequality in place of $m$. If $(3/8)^{2m_0}/(2\sqrt2)\le\eta$,
 return $\sigma/(2\sqrt2)$ using the bias bound in
 Proposition~\ref{prop:scalar}. Squaring makes the comparison rational.
-For a small data register one can instead compute $\beta$ exactly
-by enumerating $A$. The implementation uses this option only for
-$r\le20$ and otherwise uses the quadratic sums when the first test fails.
+If this test fails, we can still compute $\beta$ exactly on a small
+register. A binary subset transform on $A$ takes $r2^{r-1}$ bit
+additions and a table of $2^r$ bytes in our implementation.
+We use it for $r\le 20$, and also for $20<r\le 24$ when
+$r2^{r-1}\le q^2$. The latter compares individual additions with
+whole quadratic sums and caps the table at 16 MiB. Otherwise we use the quadratic sums.

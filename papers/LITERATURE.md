@@ -40,7 +40,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | Statements | Decision | Scope |
 |---|---|---|
 | 2A.1–2A.3 | Background | Affine substitution, exact Gauss sums and their support and magnitude after partial summation. |
-| 2A.4 | Derivation | Conditioning on nonpivots bounds linear compatibility under the stated parity probabilities. |
+| 2A.4 | Derivation | Successive quotients by the earlier block images bound compatibility under the parity hypothesis. Conditioning on nonpivots gives the separate full-support estimate. |
 | 2A.5 | Contribution | We bound cancellation for independent blocks with the stated spread, disjoint block pivots, within-side phases and a retained affine indicator. A nonuniform block law need not factor over coordinates. |
 | 2A.6 | Contribution | [Keil](https://arxiv.org/abs/1308.6680) and [Karam](https://arxiv.org/abs/2207.08030) give the disjoint-minor interpolation step for scalar coordinates. We bound the extra rank needed to restore symmetry inside untouched blocks over the binary field. |
 | 2A.7–2A.8 | Derivation | Splitting off touched blocks bounds the cut rank. The explicit syndrome presentation then permits ordinary convolution. |
@@ -127,7 +127,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 5.12–5.13 | Contribution | We evaluate prefix sums of the residual score on implicit columns, choose actual columns deterministically and charge the required contractions. [Farahat, Ghodsi and Kamel, Eq. (17)](https://proceedings.mlr.press/v15/farahat11a.html), give the score. [Fornace–Lindsey](https://arxiv.org/abs/2407.01698) and [Chen et al.](https://arxiv.org/abs/2207.06503) give the associated selection and trace calculations. |
 | 5.14 | Background | Projection-chain loss bounds follow established tensor-train analysis and quantum union bounds. |
 | 5.15 | Contribution | We assemble and certify the approximation from the succinct coefficients with explicit bit work. [Shi, Ruth and Townsend](https://arxiv.org/abs/2111.10448) supply the neighboring-basis construction once the spaces are known. |
-| 5.16–5.22 | Derivation | Allocating accuracy and normalizing the state yield the selected-observable, output-law and sampling guarantees. The ticket bounds use dyadic arithmetic. |
+| 5.16–5.22 | Derivation | Allocating accuracy and normalizing the state yield the selected-observable, output-law and sampling guarantees. For one static conversion the same bound applies to a common adaptive experiment by the usual measurement-effect argument. The ticket bounds use dyadic arithmetic. |
 | 5.23 | Contribution | We verify the exact two-format alternative at every prefix, charge for recognizing switches and detect its first violation. The guarantee applies to that particular cover. |
 | 5.24–5.26 | Derivation | Doubling, factorwise compilation and backwards restriction to a conservative observable cone specialize standard strategies. |
 
@@ -143,6 +143,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 6.4 | Contribution | The same restrictions preserve CCZ copies and a matching across the physical cut. The resulting product bound uses the CCZ estimate valid at every length in the preprint by [Labib and Russo, Theorem 1](https://arxiv.org/pdf/2612.22763v1#page=2). That estimate is an external mathematical dependency. |
 | 6.5 | Contribution | Under the graph-pair promise with unknown dual bases, the left coefficients and the right constant determine the sign in polynomial time. The [comparison](../literature/M6-readout.md) separates this input restriction from general tensor decomposition and full layout recovery. |
 | 6.6 | Derivation | Combine Proposition 3 and Theorem 5 with a [small-bias set](https://doi.org/10.1002/rsa.3240030308) and exact quadratic sums. The approximation guarantee follows from Parseval. The elementary cutoff is an optional shortcut. |
+| 6.7 | Derivation | Apply the cut bound to every syndrome after fixing the auxiliary registers. Entropy subadditivity gives a constant average error on local tests. The measurement settings use [Zhu and Hayashi](https://doi.org/10.1103/PhysRevApplied.12.054047). See the [comparison with low-energy bounds](../literature/M5-M6.md#local-measurements-and-replacement-states). |
 
 ## M7 · Why do the quadratic terms matter?
 

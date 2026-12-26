@@ -4,7 +4,7 @@ The [statement index](STATEMENTS.md) pairs each manuscript claim with the Lean d
 
 Take the scalar identity in M6. In [Scalar](PvBQP/Scalar.lean) we start from two Walsh identities. In [MixedExtraWalsh](PvBQP/MixedExtraWalsh.lean) we start from the six-register overlap, evaluate those transforms and sum the four control cases. Both proofs give the same margin. Only the second checks the transforms for these registers. Neither constructs the expander used elsewhere in the paper.
 
-The index counts a statement once, even if several modules contribute to it. A link can cover a lemma inside a longer proof. In particular, a bound on arithmetic operations leaves open the cost of representing the numbers. The formalization covers selected steps in all eight papers.
+The index counts a statement once, even if several modules contribute to it. A link can cover a lemma inside a longer proof. In particular, a bound on arithmetic operations leaves open the cost of representing the numbers. The formalization covers selected steps in all eight papers. In particular, M6 Corollary 7 on local measurements and the adaptive continuation argument following M5 Corollary 6.3 currently have paper proofs only.
 
 The [gate witnesses](PvBQP/AffWitness.lean), [factor step](PvBQP/AffFactor.lean) and [local commutation](PvBQP/AffDiamond.lean) support M1's chronology theorem. The [readout proof](PvBQP/MixedReadout.lean) supports M6's hidden-coordinate sign theorem. Read the hypotheses alongside the [coverage notes](STATEMENTS.md). A successful build leaves the coordinate constructions and complexity analysis to the papers.
 

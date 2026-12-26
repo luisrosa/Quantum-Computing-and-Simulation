@@ -22,6 +22,8 @@ Every unbalanced weight depends on one bit. Every unresolved relation excludes o
 
 With $p=2$ and the promise $|E|\ge1/3$, the small-value certificate is impossible and the algorithm gives the exact answer. The cost still depends on $e$. The counting reduction uses several exact values. The identity example only limits phase redistribution at fixed magnitudes, scalar and summation space. Removing adjacent inverse gates solves it immediately.
 
+The commuting-measurement calculation following Corollary 3.9 uses ordinary Walsh inversion and Parseval's identity. Its error estimate applies to a single joint measurement, with a separate invocation of Theorem 3.8 for every nonempty product. The signed-axis implementation evaluates single expectations.
+
 ## Distinguishing three ways constraints can change a sum
 
 | Location | Check | Consequence |

@@ -28,8 +28,9 @@ condition, each productive endpoint-preserving affine cancellation
 of rank $r$ factors into $r$ successive rank-one cancellations with
 the same quotient up to affine isomorphism preserving phase and endpoint.
 The condition persists on all these quotients. Every maximal sequence
-of productive affine cancellations ends in the same affine isomorphism
-class. Both the condition and a terminal representative can be computed
+of productive endpoint-preserving affine cancellations from a given
+input ends in the same affine isomorphism class. We can test the
+condition and, when it holds, compute a terminal representative
 in polynomial bit work.
 \end{theorem}
 
@@ -69,8 +70,8 @@ nonzero functional on $L$. At most $\dim K$ successful steps suffice.
 This test uses cubic degree only in the calculation of $D_U$.
 
 \emph{Lowering one rank.}
-Write $h(x)=Mx+\beta$ for the displacement of a productive move and
-$L=\im M$. Existence of a fixed point gives $h(V)=L$. We have
+Write $h(x)=Mx+\beta$ for the displacement of a productive
+endpoint-preserving affine cancellation and $L=\im M$. Existence of a fixed point gives $h(V)=L$. We have
 $L\le K\cap\ker M$. Choose $e,\alpha$ as in \eqref{M1:eq:mixed} and
 put $u=Me$. If $u=0$, then $h(x+e)=h(x)$, so the difference along
 $e$ of $f(x+h(x))+f(x)=\mathbf1_{\{h(x)\ne0\}}$ is zero. It also

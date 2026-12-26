@@ -57,10 +57,13 @@ The $k+1$ early linear forms constitute a circuit of the binary vector matroid. 
 The phase is constant, so its radical is the full history space and the zero frequency is compatible. All $k+1$ weight forms are distinct and unbalanced, with no residual constraints. Hence $t=k+1$ and the dual map has rank $k$. Corollary~\ref{wq:cor:full-dual} gives $\delta=1$. The two Fourier index words in the kernel are zero and the all-ones word, since the sole dependence is the sum of all the forms. Their contributions give the displayed expression. Equivalently, it is the even-weight part of the binomial expansion normalized by $2^k$.
 \end{proof}
 
-The factor graph stays connected in \emph{every} affine basis of
-this history fiber. What makes the sum short is the single relation
-among the forms. This comparison concerns two ways to evaluate the
-same presentation. Rewriting the circuit could change both costs.
+Take $k=6$. The two terms give $169/512$, just below $1/3$.
+Removing the last row of $M$ gives $((1+\lambda)/2)^6\approx0.38671$,
+above $1/3$. For both circuits the packing test at $p=1$ certifies
+an error at most $1/2$ for zero. At $p=2$ it computes both
+expectations exactly. On the even-parity instance it evaluates 64
+slices where the Fourier expansion uses just two terms. Both costs
+refer to the displayed circuit.
 
 
 \subsection{Hardness of exact evaluation versus additive approximation}

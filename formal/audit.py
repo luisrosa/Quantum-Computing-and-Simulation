@@ -109,7 +109,7 @@ def check_index():
             if locations.get((module, name)) != int(pos):
                 sys.exit(f"Stale proof link in {number}: {module}.{name} line {pos}")
             anchors.add((module, name))
-    counts = {"1": 19, "2A": 20, "2B": 31, "3": 14, "4": 28, "5": 26, "6": 6, "7": 6}
+    counts = {"1": 19, "2A": 20, "2B": 31, "3": 14, "4": 28, "5": 26, "6": 7, "7": 6}
     required = {f"{i}.{j}" for i, count in counts.items() for j in range(1, count + 1)}
     if ordered and set(ordered) != identifiers:
         sys.exit(f"Check TeX statement coverage: {sorted(set(ordered) ^ identifiers)}")

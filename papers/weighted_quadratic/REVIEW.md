@@ -19,7 +19,7 @@ We locate the main contribution in **Theorem 6.2**. At a specified cut we use th
 ## Three details that control the result
 
 1. **Signs on affine fibers.** If $x_1+x_2=1$, then $(-1)^{x_1}$ and $(-1)^{x_2}$ differ by a minus sign. They induce the same kernel character. Merging without the sign changes the answer.
-2. **Independence.** We normalize each suffix table separately and keep the syndrome equation inside the sum. Replacing the product law with its conditional distribution would remove the basis for the cancellation estimate.
+2. **Independence.** Lemma 3.1 projects successive block images onto quotients to use a parity bound. Conditioning on nonpivot bits works for the stronger full-support hypothesis. We normalize each suffix table separately and keep the syndrome equation inside the sum. Replacing the product law with its conditional distribution would remove the basis for the cancellation estimate.
 3. **The two stopping rules.** In Theorem 6.2 a common pivot order gives identical rank tests on every compatible residual row. In Section 7 the restricted observations can differ across branches. The shared-bit example in Section 8 exhibits a mixture of exact and discarded contributions.
 
 Table 1 and Figure 1 illustrate a reduction in the sufficient precision. Table 2 holds the input fixed and varies the order. At equal transition cost, summing $y$ first reveals different syndromes and preserves both contributions. Summing $x$ first reveals a shared row with oppositely signed coefficients. A comparison of runtime also includes the cost of reaching the cut, any attempted orders and the alternative of sampling with the same reduced mass.

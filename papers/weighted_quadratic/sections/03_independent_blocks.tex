@@ -44,6 +44,10 @@ For the first statement use the images of the block restrictions $L_j$ and their
 For full support, choose $r_L$ pivot coordinates of $L$. Given all nonpivot coordinates, the equation fixes every pivot bit uniquely if it is consistent. A block containing $t$ pivot bits has at least $2^t-1$ alternative assignments with conditional mass at least $\eta$ each. Conditioning divides each atom by a probability at most one. Thus its required conditional probability is at most $1-(2^t-1)\eta\le(1-\eta)^t$. Independence across the conditioned blocks gives the stronger bound.
 \end{proof}
 
+The distinction matters even on two bits. A uniform block on
+$\{00,01,10\}$ has spread $1/3$. Conditioning on a second bit of one
+fixes the first bit to zero, so the pivot argument would fail.
+
 More precisely, the first proof bounds the probability by the product
 of the largest point probabilities of the block projections into
 $S_j/S_{j-1}$. Summing upper bounds from the explicit tables allows

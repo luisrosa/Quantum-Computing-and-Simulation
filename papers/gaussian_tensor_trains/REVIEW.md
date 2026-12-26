@@ -14,7 +14,8 @@ We give deterministic algorithms that start with a signed list of binary quadrat
 | Theorem 4.4 and Corollary 4.5 | [Pauli-basis trains](https://arxiv.org/abs/2401.16498) imply reconstruction given the cores. [Kalev et al., Proposition 1](https://arxiv.org/pdf/1808.10786v2#page=2) give the generator fidelity bound. | We recover the support equations, scale and phase using point values, prefix masses with at most one parity condition and individual Pauli expectations. |
 | Lemma 5.1 and Theorem 5.2 | [Farahat et al., Eq. (17)](https://proceedings.mlr.press/v15/farahat11a/farahat11a.pdf#page=4) give the greedy score. [Chen et al., Eq. (5.3)](https://arxiv.org/pdf/2207.06503v6#page=20) imply the mean decrease. | We evaluate the numerator and denominator summed over a prefix and choose a column attaining at least the mean. |
 | Lemma 5.3 and Theorem 5.4 | [Shi, Ruth and Townsend, Theorem 3.2](https://arxiv.org/pdf/2111.10448#page=6) give the adjacent basis construction and sum of losses. | We construct and certify the train using the addresses of the selected columns and their overlaps in the original field. |
-| Section 7 | Gaussian gate updates and train contractions are standard. | We decide the specified disjunction at every circuit prefix, including a replayable certificate at the first failed prefix. |
+| Section 6 | The effect bound is the pure-state trace distance estimate. | The same certificate controls the full record of a finite adaptive experiment. Conditioning on a true event of mass $p>\delta^2$ gives the bound $\delta/\sqrt p$ for vector error $\delta$. |
+| Section 7 | [Masot-Llima and Garcia-Saez](https://doi.org/10.1103/PhysRevLett.133.230601) represent coefficients in an evolving stabilizer basis. [Mello, Santini and Collura](https://doi.org/10.1103/PhysRevLett.133.150604) use conjugated rotations in a matrix product operator. | We test the physical state in a fixed order at each prefix and reset the CCZ count at every return to one Gaussian. A failed prefix has a replayable certificate. |
 
 ## Proof checks
 
@@ -39,8 +40,10 @@ We give deterministic algorithms that start with a signed list of binary quadrat
 
 The [reproduction guide](README.md) distinguishes the rational implementation with uniform tolerances and explicit resource caps from the more general theorem.
 
-## Two examples to check by hand
+## Three examples to check by hand
 
 In Example 5.6, take $m=8$ and squared tolerance 1/8. The middle matrix has rank 256. Keeping its first diagonal entry bounds the squared residual at every cut by 1/256. Summing over the fifteen cuts gives at most 15/256, less than half the requested tolerance. This checks the rank-one premise, without requiring the algorithm to return a rank-one train.
+
+For the two-bit matrix in §8.2, project $(1,0)$ onto the span of $(1,1)$. The residual $(1/2,-1/2)$ has squared norm $1/2$. The [alternative train](../../tests/examples/check_m5.py) attains $13/34$, so a stopped search can miss a feasible bond-one solution.
 
 In Figure 1, compare the last projection of the *original* vector with the last projection of the *current* vector. Only the latter loses little norm when the number of steps is large. This is why Section 7 switches representations exactly.

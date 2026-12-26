@@ -16,7 +16,7 @@ We classify when a pair of binary cubics can share a prescribed register structu
 
 ## What a single polynomial determines
 
-[Theorem 7.1](path_readout.tex) gives an exact signed overlap on the promised path pair, with either sign and magnitude at least $3/8$. The inputs are the width, the left polynomial and the right constant. We allow an arbitrary linear change on the left with its inverse transpose on the right. The unique register split alone leaves the sign undetermined. A quadratic sum on each control coset recovers the missing shift. Four counts determine the magnitude. [Appendix A](path_example.tex) proves the structural and collision identities.
+[Theorem 7.1](path_readout.tex) gives an exact signed overlap on the promised path pair, with either sign and magnitude at least $3/8$. The inputs are the width, the left polynomial and the right constant. We allow an arbitrary linear change on the left with its inverse transpose on the right. The [eight-bit comparison](../../tests/examples/check_m7.py) changes only lower terms on the right. The unique split, both cubic parts and the supplied inputs stay fixed, yet the overlaps are $11/16$ and $-9/16$. Only the first pair satisfies the full path promise. A quadratic sum on each control coset recovers the missing shift. Four counts determine the magnitude. [Appendix A](path_example.tex) proves the structural and collision identities.
 
 The [implementation](../../research/cubic_walsh/path_readout.py) returns an exact rational number. Its input omits the graph, shift and all nonconstant right terms. It cannot certify the pair promise. Compare [M6](../mixed_representation/readout.tex), which recovers just enough of a different shift to evaluate the sign.
 

@@ -65,7 +65,7 @@ Two observations limit the sample-count claim.
 
 ## Fixed-cap controls
 
-Section 6 includes two cases where evaluating at zero or its period translate $\pi$ fails at $K=0$. The shifted cosine is recoverable from values, while the four-qubit GHZ pair agrees at every accessible angle. Its derivatives separate the signs. This is ordinary aliasing realized by a particular circuit and fold. The input words identify their phases explicitly, and a larger cap solves either directly. In the original family the direct controls already beat grid reconstruction in amplitude counts. The recorded timings are local measurements.
+Section 6 includes two cases where evaluating at zero or its period translate $\pi$ fails at $K=0$. The shifted cosine is recoverable from values, while the four-qubit GHZ pair agrees at every accessible angle. Its derivatives separate the signs. This is ordinary aliasing realized by a particular circuit and fold. The input words identify their phases explicitly, and a larger cap solves either directly. In the original family the direct controls already beat grid reconstruction in amplitude counts. The [fixed-cap comparison](../../tests/examples/check_m3.py) evaluates eight pairs in one period and then five preselected pairs on that grid. The five-pair result relies on the residual calculation, since the uniform erasure condition fails. The recorded timings are local measurements.
 
 ## Controlled omissions
 

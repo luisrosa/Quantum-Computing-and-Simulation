@@ -9,7 +9,7 @@
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
 \hypersetup{pdftitle={Reconstructing quantum circuit expectations from values and derivatives},pdfauthor={L. F. Rosario Freytes},
-  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+  pdfsubject={Research draft, 26 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
@@ -22,7 +22,7 @@
 \renewcommand{\headrulewidth}{0.3pt}
 \title{Reconstructing quantum circuit expectations\\from values and derivatives}
 \author{L. F. Rosario Freytes}
-\date{Research draft, 25 December 2026}
+\date{Research draft, 26 December 2026}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{plain}
@@ -84,9 +84,10 @@ These sixteen angles modulo $2\pi$ are precisely the points where
 our evaluator can propagate the observable through either circuit
 without expanding a non-Clifford rotation. Section~\ref{m3:sec:examples} derives the responses from the
 gates. The ambiguity concerns the sample values. The two circuit
-descriptions themselves identify the phases. With four expansions
-allowed per branch, direct evaluation takes 16 Clifford amplitudes
-per circuit, compared with 80 for the grid of values and slopes
+descriptions themselves identify the phases. At the same zero
+expansion cap, five carefully chosen values with their slopes recover
+either target in 25 Clifford amplitude evaluations. Allowing four
+expansions per branch makes direct evaluation possible in 16
 (Table~\ref{m3:tab:controls}).
 
 \begin{figure}[htbp]
@@ -204,6 +205,14 @@ The selected scalar is
 It is real and lies in $[-1,1]$. The cost bound uses the specified
 preparation and observable. Arbitrary succinct descriptions of either
 would require a separate bound.
+
+We differentiate this expectation. For $|\psi(\theta)\rangle
+=U(\theta)|x\rangle$ the slope is
+$2\operatorname{Re}\langle\psi'(\theta)|Z|\psi(\theta)\rangle$.
+Preparing the normalized derivative of the state would give a
+different experiment. For instance, $|\psi(\theta)\rangle=
+\e^{\ii\theta}|0\rangle$ has constant Pauli $Z$ expectation and
+zero slope, while its normalized derivative has expectation one.
 
 Let $N$ include all qubit addresses, gate descriptions, rational numerators and
 denominators, integer frequencies, and the input address.  Exact tests involving
@@ -631,7 +640,14 @@ in polynomial bit work in $D,M$, the data bit lengths, and $\log(1/\zeta)$.  Wit
 $M=\lceil d/(r+1)\rceil$ suffices.  A constant polynomial requires one value.
 \end{theorem}
 
-\begin{proof}
+\paragraph{When does the guarantee save sample points?}
+For $b\ge1$, the hypothesis forces
+$M\ge 2b(r+1)d/\kappa_r^2\ge 2bd$. The surviving values alone
+then satisfy Corollary~\ref{interp:thm:stable}. The uniform saving
+in sample points applies to the complete grid. A particular
+incomplete grid can still pass the separate residual check below.
+
+\begin{proof}[Proof of Theorem~\ref{anchor:thm:hermite}]
 Multiply an order-$q$ datum by $\ii^{-q}/\sqrt M$.  Its matrix entries are
 \[
  A_{(j,q),k}=M^{-1/2}\e^{\ii k\theta_j}(k/D)^q,
@@ -717,10 +733,6 @@ polynomial is constant. The coverage condition ensures an available node.
 Its value estimates $E(0)$ to error at most $\eta$, with the stated
 additional rounding allowance.
 \end{proof}
-
-For $b\ge1$, the sufficient Hermite condition requires
-$M\ge 2b(r+1)d/\kappa_r^2\ge2bd$. The surviving values alone
-then satisfy Corollary~\ref{interp:thm:stable}.
 
 \input{papers/clifford_reconstruction/sections/precision_reconstruction.tex}
 
@@ -977,14 +989,29 @@ Circuit & $K$ & Calls & Same cap & Larger $K$ & Calls at larger $K$\\
 Cosine, 65 qubits & 1 & 10 & 1 & --- & ---\\
 One perturbed pair, 65 qubits & 3 & 40 & 4 & --- & ---\\
 Shifted cosine, 65 qubits & 0 & 32 & Erased & 1 & 2\\
-Four-qubit pair, per circuit & 0 & 80 & Erased & 4 & 16\\
+Four qubits, 16 pairs & 0 & 80 & Erased & 4 & 16\\
+Four qubits, 8 pairs & 0 & 40 & Erased & 4 & 16\\
+Four qubits, 5 pairs & 0 & 25 & Erased & 4 & 16\\
 \bottomrule
 \end{tabular}
 \caption{Clifford amplitude evaluations for first-order reconstruction
-and direct evaluation. When the direct call fails, the final columns
-give a separate run with a larger expansion budget.}
+and direct evaluation. The last three rows count calls per circuit
+for different sample schedules. They share the same direct controls
+at zero, with the larger cap tested separately.}
 \label{m3:tab:controls}
 \end{table}
+
+\paragraph{Fewer samples at the same cap.}
+The four-qubit responses have period $\pi$. Write $F(\phi)=E(\phi/2)$,
+of degree four, so $F'(\phi)/4=E'(\phi/2)/8$. At
+$\phi_j=(2j+1)\pi/8$, $0\le j<8$, all eight value--slope pairs
+succeed at $K=0$. The complete grid meets the stability bound.
+Requesting only indices $\{0,1,3,5,7\}$, fixed for both circuits,
+also succeeds by the 192-bit residual check. The two schedules
+use $\eta=\zeta=2^{-24}$. In both cases rational squaring verifies
+that the returned intervals contain the respective targets
+$\pm 1/\sqrt2$. These counts omit interpolation and verification
+work and give no optimality guarantee.
 
 \paragraph{Controlled erasures.}
 To separate reconstruction from the cost of obtaining samples, we

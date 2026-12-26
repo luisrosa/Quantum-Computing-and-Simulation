@@ -26,7 +26,7 @@ $$
 
 The error is at most `sqrt(2*d*(r+1))*eta/kappa + zeta`. At degree zero, one certified value suffices.
 
-For $b\ge1$ the sufficient condition implies $M\ge2bd$. The surviving values alone then meet the stable value-only test. The point-count saving from derivatives applies to a complete grid. The integer slopes also force period $\pi$ in this rotation convention. Section 2 explains how to use the reduced frequency set by changing the sampled angles. The code uses the original full grid.
+For $b\ge1$ the sufficient condition implies $M\ge2bd$. The surviving values alone then meet the stable value-only test. The point-count saving from derivatives applies to a complete grid. The integer slopes also force period $\pi$ in this rotation convention. Section 2 explains how to use the reduced frequency set by changing the sampled angles. The default routine uses the full grid. The [period comparison](../../tests/examples/check_m3.py) keeps $K=0$ and reduces the four-qubit example from 80 amplitude evaluations to 40 on a complete reduced grid or 25 with five selected pairs and an explicit residual check.
 
 For positive degree, Theorem 5.5 uses any `d` distinct successful grid values and constructs Lagrange weights bounded by `M^(d-1)`. The error bound becomes `d*M^(d-1)*eta + zeta`. Accuracy `epsilon` then needs `O(D log M + log(D/epsilon))` bits. This helps when the evaluator can increase its precision at polynomial cost in the number of bits. With fixed noisy data the amplification may make the bound useless. All attempts and higher-precision reruns count.
 
@@ -134,7 +134,7 @@ The benchmark writes JSON and CSV under `build/benchmarks/clifford_reconstructio
 |---|---|---|
 | Original, 3 to 65 qubits, zero or one perturbed pair | 16 certified positive intervals. At 65 qubits, first derivatives use 304 terms and 10 amplitudes without perturbation, 352 terms and 40 amplitudes with one perturbation. | All 16 succeed with fewer amplitudes. The odd grids already include $\pi$. |
 | Shifted phase $\varphi=\pi/16$, 65 qubits | Both orders recover a positive sign at $K=0$. | Erased at $K=0$. Two amplitudes suffice at $K=1$. |
-| Four-qubit GHZ pair | All 16 nodes succeed in each of four runs. Values alone are ambiguous. First derivatives recover both target signs at $K=0$. | Both words erase at $K=0$. At $K=4$ each takes 16 amplitudes, versus 80 for its grid with derivatives. |
+| Four-qubit GHZ pair | All 16 nodes succeed in each of four runs. Values alone are ambiguous. First derivatives recover both target signs at $K=0$. | Both words erase at $K=0$. At $K=4$ each takes 16 amplitudes, versus 80 for the full grid with derivatives. |
 
 The JSON field `simulated_erasures` records three additional tests. All 16 nodes were generated and charged at `K=0`. The default rule declined each withheld subset. A single 192-bit solve on the same retained rows certified both GHZ signs from nine value–slope pairs and the three-qubit shifted cosine from five consecutive values. The input multipliers were 3.09 and 239.07 respectively. These are deliberate omissions, separate from natural cap failures.
 

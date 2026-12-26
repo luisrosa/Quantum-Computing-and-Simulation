@@ -58,9 +58,23 @@ pivots.
 
 The flat input $2^{-8}\1_{a=b}$ used 40 calls, including 16
 four-copy calls. Its residual was $1/512$ on the first cut,
-greater than the entire budget of $1/2048$. The stopping rule
-measures the error of the chosen space. It supplies no general
-lower bound on the error of other choices.
+greater than the entire budget of $1/2048$.
+
+\paragraph{A feasible train missed by the search.}
+To see what a stop means, consider the two-bit unfolding $V$ and
+a rank-one competitor $U$,
+\[
+ V=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ U=\frac1{34}\begin{pmatrix}5\\3\end{pmatrix}
+                 \begin{pmatrix}5&8\end{pmatrix}.
+\]
+With a bond cap of one and squared tolerance $2/5$, both scoring
+methods select the second column of $V$ and stop. Projection onto
+that line loses $1/2$, yet $\|V-U\|_F^2=13/34<2/5$.
+The stop certifies the residual of the selected space only.
+Theorem~\ref{m5:thm:approx-tt} requires the best squared rank-one
+error to be at most $1/5$ for this target rank and tolerance.
+Here the smaller eigenvalue of $VV^\top$ is $(3-\sqrt5)/2>1/5$.
 
 \subsection{Why the approximation theorem is static}
 In Theorem~\ref{m5:thm:approx-tt} we choose every column space from

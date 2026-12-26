@@ -406,7 +406,8 @@ def recode_gaussian_sum(source: tuple[BoundaryKernel, ...],
 
 def gaussian_sum_mass(terms: tuple[BoundaryKernel, ...], *, equations=()) -> Fraction:
     """Exact affine-event probability mass of the unnormalized amplitude sum."""
-    return sum((gaussian_overlap(a, b, tuple(equations)) for a in terms for b in terms), Fraction(0))
+    event = tuple(equations)
+    return sum((gaussian_overlap(a, b, event) for a in terms for b in terms), Fraction(0))
 
 
 def _affine_hull_equations(point, columns, n):

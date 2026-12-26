@@ -2,27 +2,27 @@
   "algorithm": "SHA-256",
   "papers": {
     "affine_cancellation": {
-      "main.pdf": "27a0f788cd1a046f01d01e09d97f9e6871bb763f7ce252347cdf1dc521591343",
+      "main.pdf": "692403498bd273261469a68a13108422820e0699f2be4f34374ef368fc63fef9",
       "sources": {
-        "main.tex": "29531ef366d6921cb1d62f4ce7202a5fb36e86376652d90819451785d93382d3",
-        "sections/01_problem.tex": "2b88013b9a53eb902288fc4b5ab9b0e791c73db92cf0b8309e611be7662d7a0a",
-        "sections/02_affine.tex": "521b7fc1b8313aee3512ebde53d032ac3e69c8f27d7d3dfcf3123145a94e7f6b",
+        "main.tex": "44fc60a42f546ba75cdf5a1d07c9cc220d99e6e154100221d31903af3944376d",
+        "sections/01_problem.tex": "a8dfb9a5a23e7036092dc6b4c04136256fa5033fc1ae85dbf7bd201504dd8651",
+        "sections/02_affine.tex": "50673936bc92d5b484b835ae69d007737636258138d7254a3fa5f9871b24cb3d",
         "sections/03_quotient.tex": "907cddba9e8b2736042a3b73fad227ffd5a996a6388596f52db6da22052069a4",
-        "sections/04_radical.tex": "8dadf495d31bb60e4f78e64416aa5a722d53ac74fe7d26328c0cd6e30d940815",
+        "sections/04_radical.tex": "ab25cb9659a12e1edff329ad5683b6fa1673d9d9ff4c099d8b1159c39389061c",
         "sections/05_obstruction.tex": "5053e82e60591c73ee3df9d5b31a3d647494713adeb95d2b8128195c2961cb4c",
-        "sections/06_certificates.tex": "cf2b41337c8862b5ce7be8349aec811aad2e4bb0e060d651bb2f825f8c96f0f1",
-        "sections/07_implementation.tex": "af243907571cda7874fc5c905edd6041ba63bca7b6ce034746f14af568ec6bed",
+        "sections/06_certificates.tex": "9b5e197b4dea3fb3aee5c39c99220d10e3f0e54c4b08d6a3b95b3e6576ced18b",
+        "sections/07_implementation.tex": "b0ce3c64aba1e35ef418ac4021e051c6cf033cc309e8ab3857a76556c53ee171",
         "sections/08_gauss.tex": "9b4f2c14a6e139629a200544e461854aea8d79b6734ba18bdd4f47a2de4b1220",
         "sections/09_field_proofs.tex": "b9067bffac12ae37f810ab14b696d17265a94f6781cb17d93b7beb0ac439a046",
         "sections/10_counting_boundary.tex": "898f45a50c0b43274015a8bf35c197cf53a1924ca5a32859d5179b79556ab99e",
-        "sections/11_implementation_details.tex": "213a96bfa118ed705523a020611dbf0d59b0b9aa6266af9472dd370a541fe8d3",
-        "sections/12_chronology.tex": "2f993a7cbb70d052b95e12fe9ca4eb6571758b169945e36144465bcb3eb99a06"
+        "sections/11_implementation_details.tex": "2515821ebe287b0e56951809c09c5f77e30754f0e9b68b2a3af2b2d4190eb8a7",
+        "sections/12_chronology.tex": "af53af362cb14af53cdfab553af3e3abe628eedb5916953c0927770d6367fe59"
       }
     },
     "clifford_reconstruction": {
-      "main.pdf": "13ca0c460bc7274da896d24e00912735f08e53e0ab1629b603c63bbf2e434ece",
+      "main.pdf": "8a71425981aaa51064cd2545b08d51f626ddd94c559f0312d8d5d7cce069186d",
       "sources": {
-        "main.tex": "ae4ae5456a88969032342caf244e88f3318d57dfb8fec77957d9d06728373d7c",
+        "main.tex": "0785195f118ee9c4c8b8028f28b75ee9d6abdd6c66a1684837f8fb4aea655d95",
         "sections/A_clifford_primitives.tex": "32338ef5ceb9d9d811f5e9095efb34f96eec2b1c6b02cde886c51d63c9b96b4e",
         "sections/B_interval_optimization.tex": "921561219573052230d5dd187c340142859c47fcefb180c7a046f538417d47e5",
         "sections/C_implementation.tex": "d18d34ba213d1df154c4dd82fbb59718cb9edb4f3caf308667777aa1010fd19a",
@@ -30,87 +30,88 @@
       }
     },
     "gaussian_tensor_trains": {
-      "main.pdf": "cbcc3c6c7998be651d0821a77540b7acbc29a9f07b00ddb8b3dcc54bffc01118",
+      "main.pdf": "4e9519eb4f0859df9cfe24587477f4de46ba5263d83e0b4f13f014a63270b6b1",
       "sources": {
-        "main.tex": "885740816ba9b5183a4b661d148747276b201f071b75943e0aa609bf4cdb0d05",
-        "references.tex": "cb1f30629b8a972dc9bd6977cb7122fe365722da4b4564b14c41a161dddf013b",
+        "main.tex": "ba63f5c72a64f08399c48d0c3739c2849bbf1ddf9d9f79ad8560e1689ab5fc88",
+        "references.tex": "25571b7b2b08747387fa748f0688701e5a38ca7994d2ded87ebde9f85971648f",
         "sections/01_model_and_queries.tex": "571551bd6c56d8fbc2aa44e5f1278202d4f0d2622e8df0bb91f6ec64fb931e24",
         "sections/02_recognition.tex": "2441b144dd806b4978b0e7a361cae13021c9711baf07e8567db50b11f294dbda",
         "sections/03_exact_tensor_trains.tex": "c7ca222eeaf45e48090d3560f6d3efcdbaf281f2b3c7be49e3e168943f1aeb4a",
         "sections/04_collective_approximation.tex": "f59ee438eb25309ea9d0b4eec7aeeec1171bf5a75d0cff262aca90b9ca955403",
-        "sections/05_physical_readout.tex": "5b7f0ab0f2c811321fd6c92e6acb5da721f0babd909cb4f77618994fea2891e7",
-        "sections/06_exact_hybrid.tex": "e06df46889e04d5698912399d94244db79c91a50ff9ee05fc6e5094deb4b5adf",
-        "sections/07_implementation_scope.tex": "de740de1aa28a4f0c74dbf6c83f263cbc765e3352b038aca936a4de9508fc20b",
+        "sections/05_physical_readout.tex": "1bf3d3b540153eb22365ad0daf919106f985d77340ef228d077bf16aee36a2db",
+        "sections/06_exact_hybrid.tex": "b26d8ac17fdc9625b65d6d3430287270de55a2df38d9cda1110c83ec4038ea50",
+        "sections/07_implementation_scope.tex": "df3298f378f2ad4b8781d5f9a284211d61396e3ce5198d4956444b5ad85c4379",
         "sections/A_sampling.tex": "d3b79fd81757f666488fcf489a0d591076ab39d6cf4a36d13d6c7ad3a1129d22"
       }
     },
     "hidden_layout": {
-      "main.pdf": "f7534b0495d299f168c124fdfd0c45873eb6b12042440260751c859ad9b6daef",
+      "main.pdf": "8adde5c8db99576087c88d973bbd232fa1b2a9427235d8aa1d9018cd0703a21f",
       "sources": {
-        "main.tex": "b9e2a88264f9209d0b41846960d5898b88ccf8263f2a054ce3603788b63615a2",
+        "main.tex": "631008676486218bc45557640e8fe290e84a85403d2f2298c9ea2df90be0e795",
         "path_example.tex": "f03955422d4ef1b4f725655ed081f5b5ef9082592d6ecb8561970e23999ef9f9",
-        "path_readout.tex": "2c099027bb55f1427c5e37c4eb76f3a2e14f447201916405bad5e2c3065d43bd",
+        "path_readout.tex": "bf68b0238152a004551d5a8e6e013f392e59c375df2ae54757578b933a1fb2bd",
         "recognition.tex": "d6504107714c226d62b70ff200bd50936790b89edfba4ca10ddc5bc7ce82d892",
         "switch_bib.tex": "0341367841bb7b5944882b8a71ce3e704e18d679f5fb06bb098d97af0b083321",
-        "switch_hardness.tex": "1b766bbf08b57856cbcf3d571dddb40c65f5cd27483750128af80de1ec39d7ff",
+        "switch_hardness.tex": "10c62d21268f4365ad7266b86095102dbd5fa7e1f945cd2807be34361be9c3de",
         "switch_review.tex": "53c8c908684f9bed09a83030fea208666709003774ff1a79d26dad03fc158582"
       }
     },
     "mixed_representation": {
-      "main.pdf": "b714347bdab3a270534c22fc0e23b846409be25354236d58581bec98bb8de8e6",
+      "main.pdf": "d0c352c746807e53f5189d3bad2f65d1e0c6ee8bac3224bf20b90e3951b91c60",
       "sources": {
         "alternatives.tex": "f0ecca21df7bb32544c81a393b376690b60297f897961a2eb27726ddae4af006",
-        "estimate.tex": "56e243bef7b493f9af559ebdb1c915392d0571a116938a22402d544ac5434309",
-        "main.tex": "cc21953da8f2b9f37dd74636b002d3fc487d686ed59c0ecce6dec5dac9ce4556",
+        "estimate.tex": "fbe055f010a9bee041270a9f3c4744b5e59e499d21982166900727a6fe49e57b",
+        "local_measurements.tex": "d3b13ef5fb6421e9606190ec42eb3ca1ede099a3f3ff1d3327f166b55ed22f43",
+        "main.tex": "b21253c99166275a641c12ee8413b0725f3326bd463486249527926abdeeb204",
         "readout.tex": "95ab53460664073223ab3364704eb559b39b187f6e31d5ba0731bfe613f58425",
         "slice_figure.tex": "909f6f53b14410467785aabbd952ed69219872b9304e07f3b6e542018921edd9"
       }
     },
     "pauli_contraction": {
-      "main.pdf": "f8eedffbbc1801f7bf20e5f0ebac60c25a6f1b00ebedb2d4581b778d0f6c8a29",
+      "main.pdf": "90406306488578e64cded5504e39375c86bc4d8e31f2a9da25026cf5b9e1c09f",
       "sources": {
-        "main.tex": "5de08d1c682469bf86008a2ac7ee1b6875b8bb4339364f3067c7de9d1fd82b07",
+        "main.tex": "19d244311632816bf601d75da7364036313d915a5e26fb5d9afa5ef035920adc",
         "references.tex": "c090946186126e325546d72d97343fb8de1dc20e5c1995b61d15b0d652c9dc20",
         "sections/05_pauli_interface.tex": "809cb0e31f37d0f4e2b57dfe6f40135e2976a7a5faebc93a3dbb04004694f916",
-        "sections/06_grouped_pauli.tex": "6965a4f2112b4e826cd584b6b71cfdc907ccfc8ee279f1070eb4ef522a78c012",
+        "sections/06_grouped_pauli.tex": "f8ba7451e5dfef67fdca515ce12164bc7cd946bba07715fd92b2ac68d3829f76",
         "sections/07_pauli_fourier.tex": "824dfa2cb9d8919b899651a2d94fa56a02ebfa1cb675d45e6144d1021dca97be",
-        "sections/08_examples_implementation.tex": "aa7ce45f47fd1f4258225b641b501c6ede66e916b485b9f60b6ec49da927db9d",
+        "sections/08_examples_implementation.tex": "a5c74f7274a81c4366d2faa49c5361022ddd5f8d253a04120077d7c877a77c6b",
         "sections/A_partial_fourier.tex": "8aa9d965905004a27c35522203648dba3cfe0a6c2c5aca90e6a386a0383190af",
         "sections/B_conditional_fourier.tex": "6e839e5b26da637da36d2657f67e8984a3150b865c7e84322f93ad6851b250eb",
         "sections/C_quadratic_estimates.tex": "e91e89649bf1e43fccc71ceffe67189da10ee9b1366c3536154334825837a753",
-        "sections/D_pauli_cocycle.tex": "2dfb6c383ca6dbecba8a6bbae6807420d8993c16a6343906f6188c5fdcc21d80"
+        "sections/D_pauli_cocycle.tex": "2f3e833f69ec6cb3dbf148e3f2268edef11aa4431da5732d7cf9d8f962c75712"
       }
     },
     "quadratic_compatibility": {
-      "main.pdf": "c05bfaada3dc09ed77e0cf89dc862738b2b723fa5e91dcce40ee68ed1b5db830",
+      "main.pdf": "2e6994fe6366ed5c072bf69b8a203b6c08b86b03bfa8706218c19554a946507e",
       "sources": {
-        "main.tex": "2eb39cdff93a234340b0fea34a25fa4ef0e1b1f41fb41c94ec3d14e25f9f503a",
-        "references.tex": "f729076c3f201e7584b116d28faa6e42b652ac35e4c7c08ba20ed54f30efabfc",
+        "main.tex": "188210cdae98a3c0aa37774d24ef8ecdc82be65c20ea21423c95bc690d2887a8",
+        "references.tex": "4f9ff024bff910e83ed240c11fc29b7010c20db1387ec0372152be44c34256d2",
         "sections/01_introduction.tex": "81f04674ce051a5282a06147cad97303fc6347857bb2adb9bee840256f8ef1c3",
         "sections/02_model.tex": "0dabce2e6f4bb3addb911de4d5f552497681565d6a3f003cc6bf4f6a4c5b4b4f",
         "sections/03_closed_preprocessing.tex": "f4f76e0992907c88d938abaa61d6c134dba9a555eae1a52ffca906d285c270a6",
         "sections/04_mixed_recognition.tex": "719e095500550fe5772d2fdd90eb8eb198560df3b0f98670ddef271d7bee4f1f",
-        "sections/05_gaussian_quotient.tex": "ea24291780031595e2f1b57372068203a1a05ffd5fc1fc6ae71d4c9dfbc160fd",
+        "sections/05_gaussian_quotient.tex": "9f617974ae0f63b9c33360f4fa9d3aca89c7bd0ffad3c8ba4649f0d7d4babf47",
         "sections/05_rank_two_cores.tex": "55952a537c47fabfe52f53605d75a2e7da2266ad8f1323534af2eebadeaa8bd2",
         "sections/06_format_boundaries.tex": "b5a6a85ae7e9644184dd56b6d14c1d1e0d4884087b0ec44192b75a5263e6b23b",
         "sections/06_gaussian_representations.tex": "55ce67f8a22f08d8473e51284ef0c4d8d673c0abe051f0e66503695447c44b82",
-        "sections/07_implementation.tex": "60cf98c7a55cdf8f805963524e7f6de58d2bec04c340c3e280ac66f404e0ab18",
-        "sections/08_output_laws.tex": "c7c96ed56b04c6b394ae8edce7d88ece0256c4d41ae54e9a284a489d3ffe3ef2",
-        "sections/09_boundaries.tex": "33fe9e46a75ea5c793346f7556ffca2e44afc6fb16cb97f3ab929b9896a39c2b"
+        "sections/07_implementation.tex": "72dab78578bd284f881cb2bd0e7564a8030918fa5cbf8810a04d4aa001497b44",
+        "sections/08_output_laws.tex": "93c3194f28fa8005f620ac2f784a588751bc0f85413f50db43c75b91c278a828",
+        "sections/09_boundaries.tex": "748364b89ef2d133ef59c3cdbf1278d4bed39570944a55bc60a64e3cf701c4f8"
       }
     },
     "weighted_quadratic": {
-      "main.pdf": "f6f888e613da1e03a70091dea68b9755828e1734ad6bb97e720232f34937f24b",
+      "main.pdf": "1e1580f3f4ca5d2a808d4691c4387012cacd82e474bf8aad9bc1d4abdb2c1da2",
       "sources": {
-        "main.tex": "a072ec541c83e2cc494e76a9cd0376696583234835caa6553cd889daa372413b",
+        "main.tex": "f668239e707f3d0e30d7eb9d8bdb734392788010134588317e3c8b1874c1a773",
         "references.tex": "5024654a4711a0fd71163034aae9bf02e95588051dd926e3484ef62ec6dd2856",
-        "sections/01_introduction.tex": "010a53e086b213e6f2f41ecc418ff0c4ca47d5dbfe167fac7a91baea23e0f1d8",
+        "sections/01_introduction.tex": "17fe908878a89074f15135f571df4aeb707fbcd8669e30c623cc56dd39ac6461",
         "sections/02_preliminaries.tex": "a3c54a95726a420e804f76055b052dccfd6faccb018138f0fb644067b6777cda",
-        "sections/03_independent_blocks.tex": "3defaaeec9dc253794e53f534af95a6b260a0891a0b8bdbc58cb470d6e2c9219",
-        "sections/03b_exact_trellis.tex": "6ab55c367ed33f4ec8a26efd295bd1b3d1752846914ea2109ed2da59e221df4d",
+        "sections/03_independent_blocks.tex": "23f1d5d790bef49d1e7ae0fb038c17554186c79bfe8db046cf9a1dda82a0aa30",
+        "sections/03b_exact_trellis.tex": "4cd826b3929233368b1de8d9eb2c6a091c4f0579ea12189c7f2a3bce53f8526d",
         "sections/03c_prefix_approximation.tex": "6ba4595cbe66715e1ec4ba85b6a45d7a67dc29b44f33aa7df400c43b2447ac68",
         "sections/04_recursive_packing.tex": "b75a199ecb66dfeee33cb5f91cd931a1639a811ce7903ba3608ad9c8bd4754d7",
-        "sections/08_examples_implementation.tex": "794956899fe2de4303abf0da62a7632e5197cf79ad54ae4c6c6894b3cc0458bc",
+        "sections/08_examples_implementation.tex": "15437be10ff438312649a64e2f577abb347f3612402bb8d5ba6c30802bb7a20e",
         "sections/A_trellis_structure.tex": "846b1f0a8baf26554eaae5a5fb8bc64cabad6c1248202e5f88b354bee0fc192c"
       }
     }

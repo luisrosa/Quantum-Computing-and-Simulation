@@ -21,6 +21,9 @@ if __name__ == "__main__":
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         raise SystemExit("Run with assertions enabled.")
     run("examples/test_coarse_computer.py")
+    for script in sorted((ROOT / "tests/examples").glob("check_*.py")):
+        run(str(script.relative_to(ROOT)))
+    run("research/cubic_walsh/check_records.py")
     for group in ("affine_cancellation", "weighted_quadratic",
                   "clifford_reconstruction", "volume2"):
         run("-m", "unittest", "discover", "-s", f"tests/{group}")

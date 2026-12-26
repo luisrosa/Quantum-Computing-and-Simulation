@@ -4,8 +4,17 @@ from collections import Counter
 import unittest
 
 from coarse_computer import (
-    CIRCUIT, Pairs, Tickets, compare, parity_experiment, run, tapes,
+    CIRCUIT, Pairs, Tickets, compare, parity_experiment, parity_records, run, tapes,
 )
+
+
+class TestParityRecords(unittest.TestCase):
+    def test_same_report_different_updates(self):
+        preserved = parity_records(read_both=False)
+        resolved = parity_records(read_both=True)
+        self.assertEqual(preserved, {(p, x, x): 4 for p, x in tapes(2)})
+        self.assertEqual(resolved, {record: 2 for record in tapes(3)})
+        self.assertEqual(sum(abs(preserved[v] - resolved[v]) for v in tapes(3)), 16)
 
 
 class TestPairs(unittest.TestCase):

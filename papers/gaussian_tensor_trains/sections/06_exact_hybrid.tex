@@ -1,17 +1,25 @@
 \section{Switching representations during exact circuit simulation}
 \label{m5:sec:hybrid}
 
-A fixed gate sequence can reach its largest unfolding rank long before
-its longest run of prefixes requiring several Gaussian atoms. We exploit this separation by
-testing both descriptions at every step. Every change of representation
-in this section is exact, so we can discover the switch times from the
-states themselves.
+A circuit can reach its largest unfolding rank long before its longest
+run of prefixes requiring several Gaussian atoms. We exploit this
+separation by testing both representations at every step.
+
+The choice of basis matters. Masot-Llima and Garcia-Saez
+\cite{m5:stn} store the coefficients in an evolving stabilizer basis
+as a matrix product state. Mello, Santini and Collura
+\cite{m5:mpo} separate a Clifford factor and represent conjugated
+rotations by matrix product operators. Here we measure the ranks of
+the physical state itself in a fixed wire order. We test separately
+for a return to a single stabilizer state, which resets the cost of
+expanding subsequent gates.
 
 Fix a basis-input circuit of length $L$ over the indexed alphabet
 $H,Z,CZ,CCZ$, on $n\ge1$ ordered wires. Let $v_t$ be its normalized
 physical state after $t$ gates. The input size $N$ counts the wires,
-the basis input and the indexed gate sequence. Let $\chi_t$ be the maximum rank of
-its contiguous unfoldings, taking $\chi_t=1$ for $n=1$. Let $g_t$ be
+the basis input and the indexed gate sequence. Let $\chi_t$ be the
+largest rank of $v_t$ across cuts between successive wires, with
+$\chi_t=1$ for $n=1$. Let $g_t$ be
 the number of $CCZ$ gates since its most recent single-Gaussian prefix,
 with $g_t=0$ if the current prefix is Gaussian. This counter differs
 from the gap in Corollary~\ref{m5:cor:returns}. A $CCZ$ that restores

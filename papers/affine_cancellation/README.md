@@ -2,24 +2,30 @@
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Chronology review](../../literature/M1-chronology.md) · [Formal scope](../../formal/STATEMENTS.md)
 
-**When is rank-one search complete?** For a basis input to a circuit over `H/Z/CZ/CCZ`, record one history bit per Hadamard. [Theorem E.1](main.pdf) factors any given affine cancellation of displacement rank $r$ into $r$ rank-one reductions with exactly the same surviving classes. Every maximal sequence from that input gives one terminal history up to affine relabeling preserving phase and endpoint. A representative can be computed in polynomial time. Its hidden dimension can still be arbitrarily large.
+**When is rank-one search complete?** For a basis input to a circuit over `H/Z/CZ/CCZ`, record one history bit per Hadamard. [Theorem E.1](main.pdf) factors any productive endpoint-preserving affine cancellation of displacement rank $r$ into $r$ rank-one reductions with exactly the same surviving classes. Every maximal sequence of such moves from that input gives one terminal history up to affine relabeling preserving phase and endpoint. A representative can be computed in polynomial time. Its hidden dimension can still be arbitrarily large.
 
-Section 4.3 gives two presentations of the same circuit. The literal history admits eight rank-one reductions. Contracting a reversible block first gives a six-bit history whose only productive affine cancellation has rank three. The difference is a simultaneous mixed-difference identity that the literal history retains.
+Section 4.3 gives two presentations of the same circuit. The literal history admits eight rank-one reductions. Contracting a reversible block first gives a six-bit history whose only productive endpoint-preserving affine cancellation has rank three. The difference is a simultaneous mixed-difference identity that the literal history retains.
 
 The proof starts with the normalized quotient in Theorem 3.1. For signs orthogonal under hidden translations, an affine involution preserving the output and reversing signs away from fixed points removes $2r$ variables. Restricting to fixed points removes $r$, and identifying equal signs on each surviving displacement coset removes another $r$. The quotient preserves every amplitude and inherits orthogonality.
 
 ## Reading route
 
-Sections 1–3 give the model and the quotient. Section 4 characterizes rank one, states the factorization and confluence theorem beside two presentations of the same circuit, and gives a recognizer for disjoint rank-three blocks. On general balanced presentations the five-variable example shows how a search for a common-radical direction can miss a valid reduction. Appendix E rules this out on literal histories. Section 5 gives a limit in the other direction. For `Tr(a b³)` in odd field dimension at least five, the output is a point mass but no productive global affine move exists in the displayed coordinates.
+Sections 1–3 give the model and the quotient. Section 4 characterizes rank one, states the factorization and confluence theorem beside two presentations of the same circuit, and gives a recognizer for disjoint rank-three blocks. On general balanced presentations the five-variable example shows how a search for a common-radical direction can miss a valid reduction. Appendix E rules this out on literal histories. Section 5 gives a limit in the other direction. For `Tr(a b³)` in odd field dimension at least five, the output is a point mass but no productive endpoint-preserving affine move exists in the displayed coordinates.
 
 Section 6 uses exact prefix masses to sample a normalized cubic history. With hidden dimension `d`, one `t`-bit draw and at most `(rank(A)+1) * 2**d` quadratic Gauss calls suffice, including the normalization check. Section 7 closes with a family of terminal histories whose output is easy to sample. The appendices cover Gauss sums, field calculations, an exact-counting example, implementation details and the chronological factorization theorem. See the [source](main.tex) and [results and attribution](REVIEW.md).
 
+A later circuit on the output wires sees the same state. If another register tags a history, that register belongs in the endpoint whenever its state can affect a later experiment. Section 2 gives a two-bit counterexample to cancelling across endpoints.
+
 ## Read and reproduce
+
+The [affine checks](../../tests/examples/check_m1.py) and [circuit comparisons](../../tests/examples/check_histories.py) independently test the reductions and output probabilities.
 
 Run all commands from the repository root. Python 3.10 or later is sufficient. The code has no third-party dependencies.
 
 ```bash
 python3 papers/build.py affine_cancellation
+python3 -B tests/examples/check_m1.py
+python3 -B tests/examples/check_histories.py
 python3 -B -m unittest discover -s tests/affine_cancellation
 python3 benchmarks/affine_cancellation/run_scaling.py
 python3 code/affine_cancellation/cancellation.py --demo --blocks 16

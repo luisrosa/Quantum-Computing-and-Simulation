@@ -173,7 +173,7 @@ then sets $b_1,b_2,b_3$ to zero, respectively. These are eight
 rank-one reductions by Proposition~\ref{prop:rankone}.
 
 \paragraph{Uniqueness in the contracted circuit.}
-All signs at $b=0$ are positive, so a sign-reversing move must fix
+All signs at $b=0$ are positive, so an endpoint-preserving reversal must fix
 every $(a,0)$. An affine map preserving $b$ and fixing this fiber
 has the form $(a,b)\mapsto(a+Tb,b)$ for some linear $T$. The three
 quadratic terms of $Q$ give, over $\F$,
@@ -195,9 +195,10 @@ history of Lemma~\ref{M1:lem:extraction} satisfies this condition.
 Each productive endpoint-preserving affine cancellation of rank $r$
 then factors into $r$ rank-one steps with the same quotient up to
 an affine isomorphism preserving phase and endpoint. The condition
-persists under reduction. All maximal sequences from this input
-end in a single affine isomorphism class. Both the condition and a
-terminal representative can be computed in polynomial time.
+persists under reduction. All maximal sequences of these moves
+from the same input end in one affine isomorphism class. We can
+test the condition and, when it holds, compute a terminal
+representative in polynomial time.
 
 Here is the mechanism. Write $h(x)=Mx+\beta$ for the displacement
 of the given move. Take $L=\im M$ and let $\alpha$ be the nonzero

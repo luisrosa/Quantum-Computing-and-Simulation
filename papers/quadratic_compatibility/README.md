@@ -24,7 +24,7 @@ Here $\mathcal J$ contains every slice that reaches the search after affine rest
 
 Direct Fourier expansion remains available. A smaller repeated-query bound does not imply smaller setup cost for every instance. By default `compile_fiber_law` finds the minimum defect on each slice. Failed attempts count toward the same per-slice work cap. Passing an integer `max_core_defect` instead runs a single feasibility test. A loose cap can allow an unnecessarily large expansion. See the [matched query and feedback experiments](../../benchmarks/continuations/README.md).
 
-A signed expansion allows cancellation. The squared amplitudes ensure nonnegativity, and we check the total mass separately. This scalar check does not verify translation orthogonality. Output probabilities determine diagonal observables. A later interference experiment can require the amplitudes themselves. Merging outcomes can reduce the number of fair bits needed for sampling.
+A signed expansion allows cancellation. The squared amplitudes ensure nonnegativity, and we check the total mass separately. This scalar check does not verify translation orthogonality. Affine queries may depend on previous answers when all concern one fixed endpoint. If the next operation mixes amplitudes, the state left by a measurement matters. In [Section 9](sections/07_implementation.tex) two parity detectors have identical reports on every input yet produce different statistics after the same two Hadamards. Merging outcomes can reduce the number of fair bits needed for sampling.
 
 ## Search and certificates
 
@@ -49,6 +49,8 @@ Run from the repository root with Python 3.10 or later. Runtime code uses the st
 
 ```bash
 python3 papers/build.py quadratic_compatibility
+python3 -B examples/coarse_computer.py
+python3 -B tests/examples/check_histories.py
 python3 literature/check_m4.py --repo
 python3 code/controlled_contraction/controlled_constraints_checks.py --output-dir papers/quadratic_compatibility/verification
 python3 code/controlled_contraction/controlled_structure_checks.py
@@ -68,6 +70,6 @@ The [implementation](../../code/controlled_contraction/) separates the following
 | `controlled_constraint_quotient` | Computes the quartic phase and its exact coefficient before further affine restriction. |
 | `controlled_field_transport` | Verifies the supplied finite-field change of variables and the phase identity. |
 
-Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 16 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. The separate witness checker compares 22,600 decisions in four variables, 3,134 in five and 1,458 on larger inputs. The checks cover overlapping test populations.
+Current independent checks cover 4,168 exhaustive small phase/two-test systems, 6,545 rank-two triples, 2,825 alternating subspaces with 11,300 core decisions, 915 pointwise open-boundary comparisons, 16 focused output-law tests, 187 exact quotient checks, and 48 small field-transport comparisons plus the symbolic 62-variable example. The separate witness checker compares 22,600 decisions in four variables, 3,134 in five and 1,458 on larger inputs. The checks cover overlapping test populations. The [circuit comparison](../../tests/examples/check_histories.py) checks the compiled probabilities against direct integer evolution and independent affine reductions.
 
 The code computes the quartic phase symbolically. The pseudorandom generator appears only in the proof. Reaching a work limit leaves the requested value undecided.

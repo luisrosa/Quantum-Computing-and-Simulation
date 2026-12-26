@@ -42,6 +42,36 @@ reached a peak of two rows. The order leaving the fewest current
 rows requires the higher precision. This small test supplies no
 general rule for choosing an optimal order.
 
+\paragraph{Stopping after two transitions.}
+Set $b=64$. Append bits $L_1,\ldots,L_m,R_1,\ldots,R_m$ in that
+order, with $m=99$ and weights $(1/3,2/3)$ on each. Add
+\[
+ yL_1+\sum_{i=1}^m L_i(R_i+R_{i+1}),\qquad R_{m+1}=0,
+\]
+to the binary sign exponent. Keep the tolerance $2^{-10}$.
+Allow $65{,}536$ states in the prefix and in each suffix search,
+and $10^6$ prefix transitions. In this order the uncut suffix
+calculation hits its conditioning limit. The exact trellis reaches
+width $99$ and exceeds the state limit. Neither attempt returns a value.
+
+Summing $x$ first again reduces the mass to one. The remaining
+$L$--$R$ matrix is triangular with unit diagonal. Its rank $99$
+meets the implementation's cancellation threshold at $p=10$ and
+minimum atom mass $1/3$. Thus two prefix transitions and one suffix
+call certify $|Z|\le 2^{-10}$.
+
+Keeping $x,y,z$ first but interleaving $R_1,L_1,\ldots,R_m,L_m$
+gives an exact result in 798 transitions at width one.
+An independent check sums $y,z$ to force $L_1=0$ with weight $1/2$.
+Averaging $R_i$ gives one for equal successive $L$ bits and $-1/3$
+otherwise, with $L_0=0$. Starting from $(u,v)=(1/6,0)$, update
+the two masses for $L_i=0,1$ by
+\[
+ (u,v)\longmapsto \big((u-v/3)/3,\;2(v-u/3)/3\big)
+ \quad (2\le i\le m).
+\]
+Both exact calculations give $Z=u+v\approx-2.06729\cdot10^{-15}$.
+
 \subsection{Dense interactions with a small syndrome}
 For $n\ge1$, take independent fair bits and the phase
 \[

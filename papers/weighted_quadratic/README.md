@@ -23,6 +23,8 @@ Appendix C of the [Pauli paper](../pauli_contraction/main.pdf) uses the full-sup
 
 We take the order and cut as inputs. Trying several orders costs the sum of the attempts. The exact tensor rank equality assumes consistent equations, a nonzero scalar and nonzero local entries.
 
+The [201-bit example](../../tests/examples/check_m2a.py) in Section 8.1 shows when this precision saving changes the stopping decision. The original order exceeds the state limits for both direct methods. Two prefix transitions allow a zero estimate with error at most $2^{-10}$. Interleaving the remaining pairs gives an exact answer at width one.
+
 ## Reproduce
 
 Run from the repository root with Python 3 and a full TeX Live installation.

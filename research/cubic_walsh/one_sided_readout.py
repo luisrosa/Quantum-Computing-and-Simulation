@@ -12,11 +12,11 @@ from fractions import Fraction
 from itertools import combinations
 
 if __package__:
-    from .bias_square import estimate_square
+    from .bias_square import direction_degree, estimate_square
     from .hidden_layout import (basis, indices, kernel, linear_combination,
                                 projections, standard, tensor, triple, value)
 else:
-    from bias_square import estimate_square
+    from bias_square import direction_degree, estimate_square
     from hidden_layout import (basis, indices, kernel, linear_combination,
                                projections, standard, tensor, triple, value)
 
@@ -167,6 +167,17 @@ def _centered_bias(f, vectors):
     return Fraction(len(table) - 2 * sum(table), len(table))
 
 
+def _use_table(r, eta):
+    """Conservative work comparison, with a 16 MiB ceiling on the byte table."""
+    if r <= 20:
+        return True
+    if r > 24:
+        return False
+    # A direction requires an entire quadratic sum. Compare their number
+    # with the number of cheap XOR updates in the binary subset transform.
+    return r * (1 << (r - 1)) <= 1 << (2 * direction_degree(r, eta))
+
+
 def estimate(n, f, right_constant, eta, *, shortcuts=True):
     """Return (rational coefficient of sqrt(2), method) for Corollary 6.
 
@@ -184,7 +195,7 @@ def estimate(n, f, right_constant, eta, *, shortcuts=True):
             lower += 1
         if Fraction(3, 8)**(4*lower) <= 8*eta**2:
             return leading, "leading"
-        if r <= 20:
+        if _use_table(r, eta):
             bias = _centered_bias(f, result.long_space)
             return leading * (1 + bias**2), "exact"
 

@@ -15,7 +15,7 @@ The input is a rationally normalized quadratic phase subject to quadratic zero t
 3. **Full quadratic-fiber laws (Theorem 7.2).** A cubic phase quadratic in hidden fibers has masses `2**(d-r(z)-b)` on the vanishing-radical locus. Constant-polarization pencil slicing and core construction produce exact reusable affine queries. Positivity follows from the squared-fiber identity. Unit total mass is checked.
 4. **Sampling (Theorems 7.5 and 7.6).** Sampling by a uniform random integer gives bounded-work sampling and expected-work conditioning without inverse-event-probability dependence. The smallest positive point probability proves the exact optimal worst-case fair-bit budget `B*=b-d+r_*` for the original output distribution.
 
-A terminal law preserves diagonal output statistics. An open Gaussian conversion preserves the pointwise boundary function. Only the latter supports the continuation operations proved in Section 6.
+A terminal law preserves diagonal statistics and allows adaptive classical queries about the same endpoint. An open Gaussian conversion preserves the pointwise boundary function. The [parity experiment](../../examples/coarse_computer.py) in §9 illustrates why a coarse outcome needs a separate update rule when later gates can interfere. The prefix algorithm uses exact masses, but the denominator lower bound applies to every exact fair-bit sampler irrespective of how it generates its outputs.
 
 ## Setup versus queries
 
@@ -34,7 +34,7 @@ The direct mixed algorithm remains a baseline and fallback. Direct Fourier expan
 | [Gold](https://doi.org/10.1109/TIT.1968.1054106) | Classical binary-field cube map | Appendix B studies the mixed exponent for one presentation and gives a separately supplied nonlinear certificate. |
 | [Dehaene and De Moor](https://doi.org/10.1103/PhysRevA.68.042318) | Stabilizer/quadratic phase arithmetic | The boundary function must keep its original coordinates and exact scalar through the conversion. |
 | [Montanaro](https://arxiv.org/abs/1607.08473) | Low-degree circuit phase sums | Theorem 7.2 constructs the full law when the phase on each hidden fiber is quadratic. |
-| [Viola, Theorem 2](https://www.khoury.northeastern.edu/home/viola/papers/d.pdf#page=3) | Fixed-degree polynomial-bias PRG | Appendix A gives the small-bias strings, the $8h$-bit seed enumeration and the normalization coefficient of the quartic quotient. The implementation stops after the symbolic quotient. |
+| [Viola, Theorem 2](https://www.khoury.northeastern.edu/home/viola/papers/d.pdf#page=3) | Fixed-degree polynomial-bias PRG | Appendix A gives the small-bias strings, the $8h$-bit seed enumeration (more than $s^8(16/\eta)^{64}$ seeds for $s\ge1$) and the normalization coefficient of the quartic quotient. The implementation stops after the symbolic quotient. |
 
 A fair cost comparison fixes the input representation, output task and number of queries. Compare setup plus all queries against direct Fourier expansion and suitable bounded-width algorithms. A smaller expansion may still cost more for a single query.
 

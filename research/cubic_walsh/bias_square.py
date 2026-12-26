@@ -160,6 +160,12 @@ def _gauss_sum(constant, linear, polar):
     return (-1 if constant else 1) << exponent
 
 
+def direction_degree(r, eta):
+    """Return log2(q) for the small-bias construction at positive width."""
+    floor = (r - 1) * eta.denominator // eta.numerator
+    return max(1, floor.bit_length())
+
+
 def estimate_square(r: int, p: Callable[[int], int], eta: Fraction) -> Fraction:
     """Estimate (2**(-r) sum_x (-1)**p(x))**2 to additive error eta.
 
@@ -176,8 +182,7 @@ def estimate_square(r: int, p: Callable[[int], int], eta: Fraction) -> Fraction:
     derivatives = _coordinate_derivatives(r, p)
     if r == 0:
         return Fraction(1)
-    floor = (r - 1) * eta.denominator // eta.numerator
-    degree = max(1, floor.bit_length())
+    degree = direction_degree(r, eta)
     total = sum(_gauss_sum(*_derivative(derivatives, h))
                 for h in _directions(r, degree))
     return Fraction(total, 1 << (r + 2 * degree))

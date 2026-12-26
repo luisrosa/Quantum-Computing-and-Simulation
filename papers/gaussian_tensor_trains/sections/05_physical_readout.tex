@@ -67,10 +67,33 @@ The sampling algorithms only use ratios of squared masses, which
 belong to the original field.
 \end{proof}
 
-The preceding estimate compares two probability laws. We next account for
-the random bits required to draw a sample from the second law. Exact
-access to probabilities does not guarantee a bounded number of fair
-bits per draw.
+\paragraph{What if the measurement changes?}
+The same bound $\sqrt{\varepsilon/T}$ holds for the entire record
+of any common finite adaptive quantum experiment after the conversion.
+For each record $y$ let $K_{y,j}$ be its branch operators, including
+all gates and measurement updates along that path. The index $j$
+labels unreported alternatives. Completeness at every branch gives
+$\sum_{y,j}K_{y,j}^\dagger K_{y,j}=I$, even when later settings depend
+on earlier outcomes. Hence any set $A$ of records has an effect
+\[
+  E_A=\sum_{y\in A,j}K_{y,j}^\dagger K_{y,j},
+  \qquad 0\le E_A\le I.
+\]
+In Lemma~\ref{m5:lem:physical-tv} the eigenvector argument uses only
+$0\le P\le I$. Replacing $P$ by $E_A$ gives the asserted bound.
+
+Conditioning on a rare record can amplify error. In the notation of
+the lemma, suppose $A$ has true probability $p>\delta^2$. Stack its
+branch operators into a map $C$ with $C^\dagger C=E_A$. Then
+$\|Cu\|=\sqrt p$ and $\|Cu-Cw\|\le\delta$, so $Cw\ne0$.
+Apply the lemma to $Cu/\sqrt p$ and $Cw/\sqrt p$, retaining only
+the record index. The conditional laws differ by at most
+$\delta/\sqrt p$ in total variation.
+
+These estimates cover one initial approximation. They give no
+work bound for implementing an arbitrary later experiment.
+We now count the random bits needed for computational-basis sampling
+from the given representation.
 
 \begin{theorem}[Exact prefix sampling with fair bits]
 \label{m5:thm:sampling}
