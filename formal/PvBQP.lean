@@ -129,3 +129,5 @@ import PvBQP.AffFactor
 import PvBQP.MixedReadout
 import PvBQP.AffWitness
 import PvBQP.AffDiamond
+import PvBQP.PathReadout
+import PvBQP.HiddenEstimate
