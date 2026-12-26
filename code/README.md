@@ -1,5 +1,7 @@
 # Where the algorithms live
 
+For the [motivation](../MOTIVATION.md), begin with the [two executable machines](../examples/README.md). The implementations here address the specific problems in the [papers](../papers/README.md).
+
 Run commands from the repository root. The directories below contain independent research implementations. Several modules use local imports, so the test runner invokes them in separate Python processes.
 
 | Question | Entry point | Example |

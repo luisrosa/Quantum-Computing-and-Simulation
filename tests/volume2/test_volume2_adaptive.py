@@ -1,4 +1,4 @@
-"""Independent finite checks for Volume II's adaptive hybrid constructions.
+"""Independent finite checks for adaptive hybrid constructions.
 
 Run: python -m unittest discover -s tests/volume2 -p test_volume2_adaptive.py -v
 Dense enumeration is confined to this small oracle; the runtime never uses it.

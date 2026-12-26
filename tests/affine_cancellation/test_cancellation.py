@@ -4,7 +4,7 @@
 The affine verifier itself never enumerates histories. This suite deliberately
 uses independent small enumeration to test signs, normalization and dimension
 transport. Gold checks verify finite-field ingredients, not every affine map.
-Run from the PvBQP root or from any working directory; no legacy note import.
+The test locates the implementation relative to this file.
 """
 from __future__ import annotations
 
@@ -284,7 +284,7 @@ class AlgebraicIdentityChecks(unittest.TestCase):
         # Independent checks of the finite-field ingredients used to prove
         # that Tr(a*b^3), with K the a-space, has no nonidentity global
         # endpoint-preserving affine sign-reversing involution for odd m>=5.
-        # The actual no-involution conclusion is proved in the note; these
+        # M1 proves the no-involution result. These
         # checks are not an enumeration of all affine maps in 2m variables.
         for m, modulus in [(5, 0b100101), (7, 0b10000011)]:
             q = [field_multiply(field_multiply(b, b, m, modulus),

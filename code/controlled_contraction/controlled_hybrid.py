@@ -1,6 +1,6 @@
 """Exact rational two-mode reference. Site i is bit i; H is unnormalized.
-Only the fixed-order, bounded excursion/rank language is claimed. The
-proofs are in notes N6. No dense boundary enumeration in the API.
+The interface assumes a fixed order and bounds on excursions and rank.
+It avoids enumerating a dense boundary table.
 """
 from __future__ import annotations
 from dataclasses import dataclass

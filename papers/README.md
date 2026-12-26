@@ -2,17 +2,21 @@
 
 L. F. Rosario Freytes · Research drafts · 25 December 2026
 
-A circuit prepares a state on a hundred qubits. We want one number. Do we need a short description of the state to compute it?
+[Why we study these questions](../MOTIVATION.md) · [Run the two machines](../examples/README.md) · [Citations](CITATIONS.bib) · [Literature and priority](../literature/README.md) · [Reproduction](../REPRODUCING.md)
 
-Start with [M5](gaussian_tensor_trains/main.pdf). Given a signed sum, we try to build a tensor train without writing out the vector. If an exact rank cap fails, the algorithm returns a minor that proves it. Then read [M6](mixed_representation/main.pdf). Even when a sum of two representation types fails to approximate the state economically, one polynomial evaluation can give the sign of the requested overlap. [M7](hidden_layout/main.pdf) asks what it costs to recognize a useful choice of coordinates in the first place.
+The same circuit can pose very different problems. A detector might have to produce a sample, a controller might need the probability of its next observation, or we might only want the sign of one expectation. The cost depends on which distinctions the next operation can use.
 
-The remaining papers ask where to spend computation on the way to one expectation or many output probabilities. Each states its own input assumptions. The general P versus BQP question remains open.
+## Three ways through the papers
 
-[Citations](CITATIONS.bib) · [Literature and priority](../literature/README.md) · [Reproduction](../REPRODUCING.md)
+- **Follow an output from histories to measurements.** In [M1](affine_cancellation/main.pdf) we preserve each endpoint amplitude as we remove cancelling histories. In [M4](quadratic_compatibility/main.pdf) we ask when one calculation can serve many probability queries as we sample successive bits. Each paper specifies the structure its algorithm needs.
+- **Ask for one observable.** [M2A](weighted_quadratic/main.pdf) tracks the error left after summing some variables exactly. [M2B](pauli_contraction/main.pdf) follows the measured Pauli through the circuit. [M3](clifford_reconstruction/main.pdf) asks when a set of successful evaluations determines the answer and charges the cost of the failures too.
+- **Ask whether we need the state at all.** [M5](gaussian_tensor_trains/main.pdf) builds a tensor train from a signed sum or exhibits a minor that defeats the exact rank cap. [M6](mixed_representation/main.pdf) gives a family with an easy overlap sign and a costly state approximation in a specified model. [M7](hidden_layout/main.pdf) asks what it costs to recognize useful coordinates when nobody supplies them.
+
+These are related questions with different input assumptions. The proofs do not depend on the physical conjecture. The general P versus BQP question remains open.
 
 ## Pick the question
 
-The numbers identify the papers. You can start with any row. Each manuscript includes its definitions and derivations and cites the external results it uses. No project notes are required. The [attribution record](LITERATURE.md) assigns credit for every numbered statement.
+The numbers identify the papers. You can start with any row. Each manuscript includes its definitions and derivations and cites the external results it uses. The [attribution record](LITERATURE.md) assigns credit for every numbered statement.
 
 | Paper | Question | Further reading |
 |---|---|---|
@@ -30,7 +34,7 @@ The numbers identify the papers. You can start with any row. Each manuscript inc
 - **M2A.** Read the opening example and Theorem 6.2 together. Sections 5 and 6 explain what survives an exact prefix and how that changes the error budget.
 - **M2B.** Start with the four rotations that cancel on the first page. Figure 1 shows how two constraints can force an equality. Appendix C derives the estimates used for Fourier evaluation. The two papers overlap in the supporting quadratic estimates. Each includes the case it uses.
 - **M3 and M4.** Count the work needed to get the samples in M3. In M4, compare expanding the tests directly with doing the setup once for many queries.
-- **M5 and M6.** The last figure in M5 shows why small losses at individual projections need care. In M6, check the cancellation argument in Lemma 2 separately from the finite-error estimate imported from Labib and Russo. The latter is a recent preprint.
+- **M5 and M6.** The last figure in M5 shows why small losses at individual projections need care. In M6, check the cancellation argument in Lemma 2 separately from the finite-error estimate imported from Labib and Russo. The latter comes from a [public preprint, version 1](https://arxiv.org/abs/2612.22763v1).
 - **M7.** Check the equivalence in Theorem 3.1 against the 20-vertex example in Section 6. The reduction is about recognizing a layout without a promise. Corollary 6.2 explains why the graph reduction misses the large-overlap case.
 
 These are research drafts. The review files explain the proof steps and the closest prior results. See the [implementations](../code/README.md) and [Lean statement index](../formal/STATEMENTS.md). The index records which parts of each argument have been formalized. Coverage is partial.

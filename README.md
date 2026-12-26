@@ -1,42 +1,47 @@
 # Quantum Computing and Simulation
 
-**When can we compute one observable without finding a small description of the state?**
+**Can we build a classical machine whose own instruments see a quantum computer?**
 
-For a concrete example, start with [M6, Proposition 3](papers/mixed_representation/main.pdf). On a specified family of cubic phases, evaluating a single Boolean polynomial at a known point gives the sign of a quantum overlap. Yet approximating the state to fixed error in the paper’s model can require exponentially many resources. The two parts of the approximation can even cancel each other. The lower bound has to handle that cancellation.
+Give the machine a bit initialized to zero. Apply a Hadamard gate. A detector would now return zero or one with equal probability. Flip the phase and the odds stay exactly the same. Yet one more Hadamard turns the choice of whether to flip the phase into a perfectly readable bit. Where did that distinction survive?
 
-This repository contains eight research drafts by L. F. Rosario Freytes, their sources, implementations, finite checks and partial Lean 4 proofs. The papers study explicit input models for classical simulation. **P versus BQP remains open.**
+Our starting conjecture is that quantum behavior can emerge when the computer, its controls and its measuring apparatus all operate at a coarser scale than the dynamics that realize them. Finer distinctions can influence a later interaction even when the machine has no way to read them directly.
 
-[All eight papers and PDFs](papers/README.md) · [Literature and priority](literature/README.md) · [Preprint chronology](literature/PREPRINTS.md) · [Reproduction](REPRODUCING.md) · [Lean coverage](formal/README.md)
+We turn that conjecture into a design question. Can one set of classical update rules reproduce the records of every allowed experiment, including experiments that change course after a measurement? **What does it cost to produce the next record?**
 
-## Choose a starting point
+[Read the motivation and two constructions](MOTIVATION.md) · [Run the examples](examples/README.md) · [Browse all eight papers](papers/README.md)
 
-| If you want to understand… | Start here |
-|---|---|
-| How to turn a signed sum into a tensor train, or certify that a rank bound fails | [M5 · Constructing the train](papers/gaussian_tensor_trains/README.md) |
-| How an easy observable can coexist with a hard state approximation | [M6 · Coherent sums](papers/mixed_representation/README.md) |
-| Why finding a change of basis can itself be difficult | [M7 · Paired layouts](papers/hidden_layout/README.md) |
-| When cancellation can remove history bits while preserving every output | [M1 · Affine cancellation](papers/affine_cancellation/README.md) |
-| How much precision is needed after exact partial summation | [M2A · Weighted sums](papers/weighted_quadratic/README.md) and [M2B · Pauli paths](papers/pauli_contraction/README.md) |
-| What it costs to reconstruct an expectation when some evaluations fail | [M3 · Clifford reconstruction](papers/clifford_reconstruction/README.md) |
-| How to reuse the same calculation to answer several probability queries | [M4 · Quadratic constraints](papers/quadratic_compatibility/README.md) |
+## Try the experiment
 
-## Try a finite example
-
-From the repository root, with Python 3.10 or later, run
+Run from the repository root with Python 3.10 or later. The example uses only the standard library.
 
 ```sh
-python3 research/cubic_walsh/check_reversal.py --repo
+python3 examples/coarse_computer.py
 ```
 
-On the 20-vertex example in M7, the cubic constraints admit two assignments. Adding the reversal quadratics eliminates both. The script also checks all 593,775 candidate six-edge sets. The NP-completeness result concerns exact layout recognition. Its graph construction misses the large-overlap promise used in sign estimation.
+The first machine stores two parities. Reading one disturbs the other. The second machine follows three wires through a controlled phase flip and counts all 64 possible random tapes. Eight ordinary paths arrive at each output. After interference the detector must report `000` on 36 tapes and each other address on four. The machine does this exactly, at the cost of a table that doubles with each added wire.
 
-See the [implementations](code/README.md), [small benchmarks](benchmarks/README.md) and [reproduction guide](REPRODUCING.md) for the other checks.
+## What do we really have to compute?
+
+If we only want one number, can we avoid that table? [M6, Proposition 3](papers/mixed_representation/main.pdf) gives a sharp example. On a specified family, one polynomial evaluation gives the sign of a quantum overlap. Approximating the state to fixed error can still require exponentially many resources in the paper’s representation model.
+
+The eight papers pursue different parts of this question. Each can be read independently.
+
+| What the experiment requires | Where to start |
+|---|---|
+| Preserve interference while eliminating histories, then answer repeated probability queries | [M1 · Affine cancellation](papers/affine_cancellation/README.md) and [M4 · Quadratic constraints](papers/quadratic_compatibility/README.md) |
+| Compute one expectation with a controlled error budget | [M2A · Weighted sums](papers/weighted_quadratic/README.md), [M2B · Pauli paths](papers/pauli_contraction/README.md) and [M3 · Clifford reconstruction](papers/clifford_reconstruction/README.md) |
+| Construct a compact state description or determine what it cannot do | [M5 · Tensor trains](papers/gaussian_tensor_trains/README.md) and [M6 · Coherent sums](papers/mixed_representation/README.md) |
+| Find the coordinates that make a calculation tractable | [M7 · Paired layouts](papers/hidden_layout/README.md) |
+
+The physical conjecture motivates the work. The papers prove results under explicit mathematical assumptions. A general efficient classical emulator remains open, as does **P versus BQP**.
 
 ## Evidence and attribution
 
-These are research drafts. The [attribution record](papers/LITERATURE.md) distinguishes established results, derivations, contributions and examples for every numbered statement. The [statement index](formal/STATEMENTS.md) links paper statements to specific declarations and records hypotheses and outstanding steps. A checked lemma can cover just one part of a paper proof.
+Luis Fernando Rosario Freytes proposed the starting conjecture and the strategy of applying it to classical emulation. He is the author of the eight research drafts. OpenAI tools assisted with mathematical exploration, formalization, implementation, drafting and literature searches.
 
-OpenAI tools assisted with mathematical exploration, drafting, implementation, formalization and literature searches. Corrections, independent replications and earlier references are welcome. [How to contribute](CONTRIBUTING.md)
+The [literature review](literature/README.md) and [public preprint chronology](literature/PREPRINTS.md) document the comparisons. The [attribution record](papers/LITERATURE.md) assigns credit for each numbered statement. The [Lean index](formal/STATEMENTS.md) identifies the parts of each proof checked so far. Formal coverage is partial.
+
+[Implementations](code/README.md) · [Reproduction guide](REPRODUCING.md) · [Benchmarks](benchmarks/README.md) · [Contributing](CONTRIBUTING.md)
 
 For a mathematical claim, cite the individual draft and statement using [BibTeX](papers/CITATIONS.bib). For software, use [CITATION.cff](CITATION.cff) and record the commit you ran.
 

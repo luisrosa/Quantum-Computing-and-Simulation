@@ -2,7 +2,7 @@
 Sparse cancellation: exact rational row checks 300
 Five-cycle cut/control spectra: 960
 Five-bit group restrictions with cubic coefficient one: 40
-B.25 integer Walsh checks: 6 shifts with both signs
+Integer Walsh overlap checks: 6 shifts with both signs
 === complex ===
 Complex frames and dictionary tests: 352 (240 positive bounds)
 Bias identity: all 75 labelled graphs of orders 1 through 4

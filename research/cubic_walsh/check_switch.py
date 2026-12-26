@@ -1,4 +1,4 @@
-"""Finite regression tests for the path construction in path.tex.
+"""Finite regression tests for paired layouts on a path.
 
 Python 3.10+. Only the standard library is needed. Compare end-to-end discovery from ANF coefficients with the hidden layout. Feed the known primitive
 projectors through a random dual basis change; compare S1 and the lower-term

@@ -268,7 +268,7 @@ def run_checks():
             "candidate_transitions": scalable["work"]["candidate_transitions_inspected"],
             "planned_transitions": scalable["work"]["candidate_transitions_planned"],
             "physical_statevector_enumerated": False,
-            "scope": "Connected one-layer family, already tractable by the inherited E3 theorem.",
+            "scope": "Connected one-layer family with an exact quadratic derivative evaluation.",
         },
         "high_width_easy_target": {
             "identity_circuit_wires": n_identity, "known_exact_value": "1",

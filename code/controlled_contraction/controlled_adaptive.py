@@ -3,9 +3,8 @@
 The primitive rank and Gaussian tests are those of ``controlled_hybrid``.
 This module retains the failed rank minor, charges unsuccessful restart
 stages, and constructs syntactic independent components.  None of its
-entry points enumerates a dense boundary table.  The mathematical contract
-is Volume II, chapter 4.  Outside a supplied cap it certifies failure of
-that cover, not failure of other classical simulation methods.
+entry points enumerates a dense boundary table.  A failed cap rules out only
+the specified cover. Other simulation methods can still succeed.
 """
 from __future__ import annotations
 

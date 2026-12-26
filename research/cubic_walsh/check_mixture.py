@@ -125,7 +125,7 @@ def b25():
             total+=(-1)**(h*i)*int((f*(H@g@H)).sum())
         beta=sum((-1)**P(j) for j in range(1<<r))
         assert total==(-1)**P(v)*((1<<(3*r))+(1<<r)*beta**2)
-    print('B.25 integer Walsh checks: 6 shifts with both signs')
+    print('Integer Walsh overlap checks: 6 shifts with both signs')
 if __name__=='__main__':
     cancellation()
     graph_check()

@@ -6,7 +6,7 @@ therefore test q(v)+q(0), not q(v), on the polar radical.
 
 This diagnostic uses exhaustive sums and polarization from function values; it
 does not import the production Gauss-sum routines. It is a finite check, not a
-proof of the general theorem. Run directly from the PvBQP directory:
+proof of the general theorem. Run from the repository root.
 
     python tests/shared/test_block_phase_constants.py
 """

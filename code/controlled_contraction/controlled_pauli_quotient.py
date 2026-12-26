@@ -9,9 +9,8 @@ identically there, with the Pauli multiplication phase retained.
 
 Polynomial preprocessing computes affine Pauli support enclosures and their
 quotient dimensions.  Conservative state/transition caps precede expansion.
-Every retained coefficient is an exact Fraction.  This is a constructive
-specialization of the existing E4 reachable-code projection interface, not
-a universal bound on the resulting width.
+Every retained coefficient is an exact Fraction. The width depends on the
+reachable code and can grow with the input.
 """
 from __future__ import annotations
 

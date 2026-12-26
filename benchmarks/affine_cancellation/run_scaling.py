@@ -1,6 +1,6 @@
 """Reproducible scaling checks for the declared separated rank-three family.
 
-Run from PvBQP: python benchmarks/affine_cancellation/run_scaling.py
+Run from the repository root with python3 benchmarks/affine_cancellation/run_scaling.py
 The finder receives only the ANF phase and affine endpoints; no block
 annotations or cancellation matrices are supplied to it. Timings describe
 this implementation and machine, not an asymptotic complexity proof.

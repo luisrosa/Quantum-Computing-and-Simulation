@@ -1,6 +1,6 @@
 """Reproducible structural scaling checks; no competing-simulator claim.
 
-Run from PvBQP: python benchmarks/weighted_quadratic/run_scaling.py
+Run from the repository root with python3 benchmarks/weighted_quadratic/run_scaling.py
 """
 from pathlib import Path
 from fractions import Fraction as F

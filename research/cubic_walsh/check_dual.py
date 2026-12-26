@@ -1,4 +1,4 @@
-"""Finite consistency checks for dual.tex. Run on Python >=3.10, standard library only.
+"""Finite checks of Walsh transforms, affine slices and inversion. Run on Python >=3.10, standard library only.
 All comparisons are exact integer identities. These are finite tests, not proofs.
 """
 from itertools import combinations, product

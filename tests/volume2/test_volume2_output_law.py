@@ -1,4 +1,4 @@
-"""Independent truth-table oracles for the Volume II output-law construction.
+"""Independent truth-table oracles for the output-law construction.
 
 Run: python -m unittest discover -s tests/volume2 -p test_volume2_output_law.py -v
 Full hidden/endpoint enumeration is restricted to the small test oracles.

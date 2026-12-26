@@ -4,7 +4,7 @@
 
 **What changes if we give the algorithm the answer to one of its intermediate problems?** Give it a low-rank basis, and several conversion formulas are standard. Give it only the circuit or a list of coefficients, and it still has to discover that basis or explain why it cannot. We use that distinction throughout the comparisons.
 
-The [statement-by-statement record](../papers/LITERATURE.md) assigns credit for all 146 numbered results. The [preprint chronology](PREPRINTS.md) separates first arXiv submission dates from the versions used in the comparisons. The [proof index](../formal/STATEMENTS.md) records what Lean verifies. Each answers a different question.
+The [statement-by-statement record](../papers/LITERATURE.md) assigns credit for all 146 numbered results. The [preprint chronology](PREPRINTS.md) lists 89 public arXiv records, links the other public preprints used in M6 and separates submission dates from the versions used in the comparisons. The [proof index](../formal/STATEMENTS.md) records what Lean verifies. Each answers a different question.
 
 ## Decisions by paper
 
@@ -31,4 +31,4 @@ The [M5 and M6 comparison](M5-M6.md) derives an earlier stabilizer decision proc
 
 For each comparison we matched the field, promise, input access, output, accuracy and cost. We credit a prior result if it gives the step directly or by a short specialization, including when it uses different terminology. The individual reviews list sources, versions and search terms. We also checked original titles and authors for earlier public copies of these drafts.
 
-Our contribution claims concern the differences stated above. We do not claim worldwide first discovery or infer public disclosure from a private document date. If an earlier result supplies the same guarantee, a [precise reference and translation of its assumptions](../CONTRIBUTING.md) lets us correct the record.
+Our contribution claims concern the differences stated above. We date prior results by public evidence and limit the comparisons to the claims and sources we could check. If an earlier result supplies the same guarantee, a [precise reference and translation of its assumptions](../CONTRIBUTING.md) lets us correct the record.

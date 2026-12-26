@@ -17,7 +17,7 @@ a universal search for affine cancellation maps.
 Vectors, matrix rows and ANF monomials are nonnegative integer bit masks;
 bit i is coordinate i. A monomial mask 0 is the constant one. Arithmetic
 in the Boolean ring is exact, and parity readout uses fractions.Fraction.
-No third-party dependencies or historical note imports are required.
+The implementation uses only the standard library.
 """
 from __future__ import annotations
 

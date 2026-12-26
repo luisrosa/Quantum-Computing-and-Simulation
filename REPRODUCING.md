@@ -1,6 +1,15 @@
 # Reproducing the results
 
-Run commands from the top of the checkout unless a command explicitly changes directories. Record your Git commit, operating system, Python version and installed packages for comparisons. Use Python 3.10 or later with assertions enabled. No GPU or private inputs are needed.
+Run commands from the top of the checkout unless a command explicitly changes directories. Record your Git commit, operating system, Python version and installed packages for comparisons. Use Python 3.10 or later with assertions enabled. All examples run on a CPU with the inputs in this repository.
+
+## Start with the two machines
+
+The [motivation examples](examples/README.md) enumerate all random tapes with the standard library. Run these before installing dependencies if you want to check just the two constructions.
+
+```sh
+python3 examples/coarse_computer.py
+python3 examples/test_coarse_computer.py
+```
 
 ## First checks
 
@@ -14,7 +23,7 @@ python tools/test.py
 
 [check.py](tools/check.py) uses the standard library. It checks local Markdown file targets, license files, BibTeX entries, arXiv identifiers against the [chronology](literature/PREPRINTS.md), the [SHA-256 record](papers/manifest.json) of the eight source sets and PDFs, the statement links, and exactly one [attribution decision](papers/LITERATURE.md) for each result. It skips the Lean build. A fingerprint comparison detects changed files and cannot tell whether a PDF was built from particular sources.
 
-[test.py](tools/test.py) runs four unit-test groups, the block-phase and slice checks, an independent Gaussian recognizer on all 6,561 ternary vectors of length eight, the controlled contraction suites, the [cubic checks](research/cubic_walsh/README.md), the graph example and the [independent M4 core test](literature/check_m4.py). The graph example should report layout counts `[2, 0]`. The M4 test compares 27,192 decisions, checking the returned input coordinates and the supporting covectors on every positive answer. The four-variable inputs are exhaustive. The larger checks include 318 inputs in five variables and 324 seeded inputs in 6, 7, 8, 10, 16 and 24 variables. The cubic runner compares its output with a tracked log. Other machine-readable reports go under `build/`. A nonzero exit indicates a failed check.
+[test.py](tools/test.py) runs the two-machine checks, four manuscript unit-test groups, the block-phase and slice checks, an independent Gaussian recognizer on all 6,561 ternary vectors of length eight, the controlled contraction suites, the [cubic checks](research/cubic_walsh/README.md), the graph example and the [independent M4 core test](literature/check_m4.py). The graph example should report layout counts `[2, 0]`. The M4 test compares 27,192 decisions, checking the returned input coordinates and the supporting covectors on every positive answer. The four-variable inputs are exhaustive. The larger checks include 318 inputs in five variables and 324 seeded inputs in 6, 7, 8, 10, 16 and 24 variables. The cubic runner compares its output with a tracked log. Other machine-readable reports go under `build/`. A nonzero exit indicates a failed check.
 
 These finite inputs exercise identities and algorithms on small examples. The [manuscript guides](papers/README.md) give extended checks, input restrictions and the parts implemented for each paper. See [benchmarks](benchmarks/README.md) to repeat the measured experiments separately.
 

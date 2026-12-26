@@ -1,5 +1,5 @@
-"""Finite regression checks for the cubic isolation section. Python 3.10+, no dependencies.
-The asymptotic proof and the earlier B-series results are not certified by this script.
+"""Finite regression checks for cubic isolation over binary fields.
+Python 3.10+, standard library only.
 """
 from itertools import product, combinations
 from fractions import Fraction
@@ -51,7 +51,7 @@ def mul(a,b):
     return (a if b & 1 else 0) ^ (twice(a) if b & 2 else 0)
 
 def trace_test(rng):
-    # F4 determinant cubic from B.24, arbitrary linear/quadratic completions.
+    # F4 determinant cubic, arbitrary linear/quadratic completions.
     N = 64
     def c(x):
         return mul(mul(x & 3, (x >> 2) & 3), x >> 4) >> 1

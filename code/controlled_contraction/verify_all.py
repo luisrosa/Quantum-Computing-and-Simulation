@@ -92,7 +92,7 @@ def integration_checks() -> dict:
         "all_checks_passed": True, "fixed_family_instances": len(records),
         "historical_baseline_residuals": historical_residuals,
         "overlap_two_merges": sum(r["overlap_two_merges"] for r in records),
-        "historical_labels_source": "Frozen original 52/64 labels from controlled_layered.BASELINE_RESIDUAL_LAYERS.",
+        "historical_labels_source": "Fixed labels in controlled_layered.BASELINE_RESIDUAL_LAYERS.",
         "terminal_routes": dict(sorted(Counter(r["terminal_route"] for r in records).items())),
         "evaluation_gauss_call_histogram": dict(sorted(Counter(r["work"]["evaluation_gauss_calls"] for r in records).items())),
         "maximum_family_evaluation_gauss_calls": max(r["work"]["evaluation_gauss_calls"] for r in records),

@@ -20,6 +20,7 @@ def run(*args, capture=False):
 if __name__ == "__main__":
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         raise SystemExit("Run with assertions enabled.")
+    run("examples/test_coarse_computer.py")
     for group in ("affine_cancellation", "weighted_quadratic",
                   "clifford_reconstruction", "volume2"):
         run("-m", "unittest", "discover", "-s", f"tests/{group}")

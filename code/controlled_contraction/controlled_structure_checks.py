@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Focused exact checks for the constraint-dual research note.
+"""Focused exact checks for the dual expansion of quadratic constraints.
 
 Diagnostics, not the production constraint evaluator.  The rank-two terminal
 uses affine solves and exact Gauss sums; brute enumeration is test-only.

@@ -71,7 +71,7 @@ def check_chronology():
     lit = ROOT / "literature"
     index = lit / "PREPRINTS.md"
     ident = r"(?:[a-z-]+/\d{7}|\d{4}\.\d{4,5})"
-    refs = re.compile(r"(?:arxiv\.org/(?:abs|pdf|html)/|arxiv\s*:\s*)(" + ident + ")", re.I)
+    refs = re.compile(r"(?:arxiv\.org/(?:abs|pdf|html)/|arxiv\s*:\s*|\\arx\{)(" + ident + ")", re.I)
     cited = set()
     sources = [f for f in documents() if f.is_relative_to(PAPERS) or
                (f.parent == lit and f.name != index.name)]

@@ -12,7 +12,7 @@ linear slicing that makes every test affine on every fiber.  A polynomial
 rank-at-most-two polarization-space recognizer supplies star/top slices of
 dimension at most one/two.  Exact work is capped before enumeration; over-cap
 results are unresolved and contain no numerical answer.  All scalars are
-Fractions.  No original manuscript or baseline implementation is modified.
+Fractions.
 """
 from __future__ import annotations
 

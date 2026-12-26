@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Exact certified terminal for full-Hadamard/cubic-diagonal layers.
 
-Implements existing E3 thm:layered-transfer and cor:layered-rank, with compact
-quadratic Walsh support construction and charged reachable-state expansion.
-This is not a universal polynomial-time simulator. It accepts explicit cubic
-ANFs and either returns the exact selected parity or raises WorkCapExceeded.
-No phase-space enumeration occurs in the production evaluator.
+At each layer the phase difference f(x+h)+f(x) has degree at most two.
+Expanding its sign in Walsh characters reduces the selected parity to
+weighted queries on the previous layer. A quadratic derivative of polar
+rank r has 2**r nonzero Walsh coefficients. We construct that support
+and charge the states and edges reached, with explicit caps on both.
 
-Source: extended_notes/modules/
-03_11_circuit_chronology_and_collective_elimination.tex in the pinned PvBQP
-corpus. The associated new contribution is an executable terminal interface
-for the controlled-chart construction, not a new layered-transfer theorem.
+The evaluator accepts explicit cubic ANFs and returns the exact selected
+parity or raises WorkCapExceeded. The total support can be exponential.
 """
 from __future__ import annotations
 
@@ -28,9 +26,8 @@ from controlled_cubic import (
 )
 
 
-# Historical labels from the original 52/64 simplifier experiment. They are
-# frozen here so rerunning that experiment with stronger rewrite rules does
-# not silently redefine which original residuals this terminal closes.
+# Freeze the residual set so that changes to the simplifier can be
+# compared on the same inputs. The other 52 triples form the complement.
 BASELINE_RESIDUAL_LAYERS = {
     (first, first, third)
     for first in ("012", "013", "023", "123")
@@ -278,7 +275,7 @@ def evaluate_layered(phases: list[Poly], n: int, parity: int, input_bits: int = 
         "maximum_cumulative_active_rank": maximum_rank,
         "terminal_frontier_absolute_gain": frontier_mass,
         "expanded_rank_histogram": dict(sorted(rank_histogram.items())),
-        "source_theorems": ["E3 thm:layered-transfer", "E3 cor:layered-rank"],
+        "source_theorems": ["Walsh inversion", "quadratic Walsh support by polar rank"],
     }
 
 
@@ -388,7 +385,7 @@ def run_checks() -> dict:
         "random_layered_statevector_comparisons": random_layer_cases,
         "fixed_family_instances": len(family_records),
         "previous_residuals_closed": len(residuals),
-        "baseline_status_source": "Frozen label triples from the original 52/64 controlled-family experiment.",
+        "baseline_status_source": "Fixed triples in BASELINE_RESIDUAL_LAYERS.",
         "maximum_family_terminal_products": max(r["unfolded_terminal_products"] for r in family_records),
         "maximum_family_active_rank": max(r["maximum_cumulative_active_rank"] for r in family_records),
         "work_cap_rejection_passed": cap_test_passed,
@@ -396,7 +393,7 @@ def run_checks() -> dict:
         "invalid_spectrum_inputs_rejected": invalid_spectrum_inputs_rejected,
         "scalable_records": scalable_records,
         "family_records": family_records,
-        "interpretation": "An executable interface to the existing E3 exact layered terminal; no universal complexity or novelty claim.",
+        "interpretation": "The evaluator expands only reachable states. Its cost depends on their number and the active ranks.",
     })
 
 

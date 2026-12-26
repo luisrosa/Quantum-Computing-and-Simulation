@@ -1,0 +1,104 @@
+# What can the computer observe?
+
+[Overview](README.md) · [Run the experiments](examples/README.md) · [Eight papers](papers/README.md)
+
+Prepare a bit in state $0$. Apply a Hadamard gate $H$. If we measure in the computational basis now, either answer occurs with probability $1/2$. Insert a phase flip $Z$ and ask the same question. The odds are still even.
+
+Now choose a different ending. Skip the measurement, apply one more $H$ and then read the bit. Without the phase flip we get $0$ every time. With it we get $1$ every time.
+
+**Where did the machine keep the distinction while the detector was insensitive to it?**
+
+## The conjecture
+
+Suppose we build the computer, its clock, its controls and the apparatus that records the answer out of the same underlying classical system. A wire carries a signal that another part of the machine can receive. A memory stores a distinction that some later operation can use. These are properties of interactions at the scale of the machine. Many finer configurations can realize the same signal or record.
+
+Our conjecture is that quantum behavior can arise at this scale because the available interactions leave some physically consequential distinctions unresolved. Averaging over them can give stochastic, history-dependent evolution. When a later interaction can bring those distinctions back into the record, a description that retains their relations can carry phase. We ask when the resulting laws of preparation, transformation and measurement admit a common quantum-state description.
+
+A simple classical clock illustrates one part of the idea. Let it cycle through four positions $j=0,1,2,3$, displaying $1,0,-1,0$. A zero can precede either sign. The coordinate $i^j$ keeps exactly the distinction the display lost. Each tick multiplies it by $i$, and the display reads its real part. We have a complex phase and memory. We still have to explain why alternatives interfere, why probabilities follow the Born rule and how several systems compose.
+
+To make the conjecture testable in a model, specify the fine updates, the preparations and the allowed couplings first. Compare two preparation histories by giving them **the same future experiment**. If any allowed continuation distinguishes them statistically, a predictive state must retain that difference. Histories that agree for every continuation can share a predictive state. This criterion tells us which distinctions matter. It gives no general reason for the resulting state space to have quantum geometry.
+
+A physical account has a further burden. It must explain why the same preparation can be represented by a density operator $\rho$, why each outcome $b$ of an instrument $a$ has an update $\mathcal I_{b\mid a}$, and why the probability of a record is
+
+$
+\Pr(b_1,\ldots,b_k)=\operatorname{tr}\!\left[
+\mathcal I_{b_k\mid a_k}\circ\cdots\circ\mathcal I_{b_1\mid a_1}(\rho)
+\right].
+$
+
+Here the updates are completely positive maps whose sum over outcomes preserves trace, and each choice $a_j$ can depend on earlier reports. The same states and maps must work across experiments. Fixing them on individual gates and then testing new sequences gives a way to falsify a proposed realization. A classical emulator can take this probability law as its specification. Deriving the law from independent physical assumptions is a different problem.
+
+## Turning the question around
+
+For simulation we know the target quantum experiment. Can we design classical dynamics whose own controller sees exactly that experiment?
+
+The controller issues an instruction, receives any reported outcome and chooses its next instruction. Its program counter, input, clock and transcript are coarse records. Together with the finer device variables and a tape of random bits, they form a single classical state. The controller has no instruction to inspect the finer variables. Even the measurement apparatus has to be built into the dynamics. The builder can inspect the implementation for testing. The simulated controller only receives what its instruments report.
+
+Choose one implementation for a given gate set before choosing the controller. At each step the device can use only its retained state, the current instruction and fresh random bits. It cannot look ahead. For each input and each allowed controller we require the same probability for **every complete transcript** as in the quantum experiment. If the controller can see timing, timing belongs to that transcript too. The examples below expose one logical tick per instruction. They give the same answers even when the next instruction is chosen after the last measurement.
+
+### A machine with four preparations
+
+Use four classical bits arranged in two pairs. Let $q$ and $p$ be the parities of the two pairs. To encode parity $b$, draw a fair mask $m$ and set the pair to $(m,m\oplus b)$. Only an allowed measurement can send a parity to the controller.
+
+| Preparation | $q$ | $p$ |
+|---|---|---|
+| $\lvert 0\rangle$ or $\lvert 1\rangle$ | $0$ or $1$, respectively | fair |
+| $\lvert +\rangle$ or $\lvert -\rangle$ | fair | $0$ or $1$, respectively |
+
+The gate $X$ flips one bit of the first pair. $Z$ flips one bit of the second. $H$ exchanges the pairs. A $Z$ measurement reports $q$ and replaces $p$ with an independent fair bit. An $X$ measurement reports $p$ and refreshes $q$. All updates are deterministic given a supply of fair bits.
+
+Start with $q=a$ and $p=U$ for a fair bit $U$. The middle switch $s$ controls the phase flip.
+
+$$
+(a,U)\xrightarrow{H}(U,a)\xrightarrow{Z^s}(U,a\oplus s)
+\xrightarrow{H}(a\oplus s,U).
+$$
+
+The masks are redundant. Changing either mask while preserving parity leaves every prediction intact. The parities themselves matter. We can read either one, but the machine has no instruction to read both undisturbed.
+
+The intermediate $Z$ detector would see $U$ for either setting. The last swap makes the answer $a\oplus s$ visible. **Actually measuring in the middle changes the experiment.** The refresh erases the parity needed by the last swap. The final bit is now fair even if the controller ignores the intermediate report.
+
+Set $s=0$ and consider both inputs $a=0,1$. The two distributions for an intermediate $Z$ test are identical. Any fixed stochastic map applied to those distributions must give identical answers. Yet the uninterrupted two-gate experiment returns the input exactly. Its dynamics cannot factor through that one-bit distribution alone. The controller may remember the input, so we hold the continuation fixed for both preparations.
+
+Each gate permutes the four preparations just as its quantum counterpart does, up to global phase. Measuring the fixed parity repeats it with certainty. Measuring the fair one gives either result equally often. In both cases the updated pairs encode the measured eigenstate. Applying this argument conditional on each possible record proves agreement for every finite adaptive program in this fragment.
+
+This is a restricted example of the ideas in [Spekkens’s toy theory](https://doi.org/10.1103/PhysRevA.75.032110). [Catani, Leifer, Schmid and Spekkens](https://doi.org/10.22331/q-2023-09-25-1119) analyze related interference experiments. [Barandes](https://doi.org/10.1016/j.shpsa.2026.102213) studies the relation between quantum dynamics and stochastic processes that need not factor through intermediate configurations. The four preparations give no model of arbitrary rotations or entangled systems.
+
+### When the information survives but the readout fails
+
+Try another classical implementation. Draw a fresh fair bit $y$. Given a current bit $x$ and a sign bit $h$, perform the reversible update $(x,y,h)\mapsto(y,x,h\oplus xy)$. The first position carries the new bit. Store the old one out of reach of the controller. Define the difference of the two sign populations by $d(x)=\Pr(x,h=0)-\Pr(x,h=1)$. Splitting the incoming population equally gives
+
+$$
+d'(y)=\frac12\sum_{x=0}^1(-1)^{xy}d(x)=\frac{(Hd)(y)}{\sqrt{2}}.
+$$
+
+This is the stochastic Hadamard mechanism studied by [Braun and Müller](https://doi.org/10.1088/1367-2630/ac4b0f). After two such steps from zero the ordinary bit is still fair. The signed difference is $(1/2,0)$. We can recover the quantum answer from the ensemble, yet reading a single ordinary bit gives the wrong law.
+
+More generally, start in a basis state with positive sign and defer measurement to the end. Use $t$ Hadamards, bit flips, controlled bit flips and diagonal $Z$, $CZ$ or $CCZ$ gates. Each diagonal gate toggles the sign when all its specified bits are one. The final address $\pi(u)$ is affine in the $t$ random choices $u$ and the accumulated sign exponent $f(u)$ has degree at most three. The exact amplitude numerator and output probability are
+
+$$
+A(x)=\sum_{u:\,\pi(u)=x}(-1)^{f(u)},\qquad
+\Pr_{\mathrm{quantum}}(x)=2^{-t}A(x)^2.
+$$
+
+Opposite signs at the same address cancel **before** we square. For instance, put a $CCZ$ between two layers of three Hadamards on $000$. At $000$ seven histories contribute $+1$ and one contributes $-1$. The quantum probability is $36/64$. Counting arrivals alone gives $8/64$.
+
+### Building the detector
+
+We can make a classical address obey the squared law. Represent each address $x$ by $A(x)^2$ equally likely tickets. A run holds one address and its ticket number. For a Hadamard, two partner addresses with signed numerators $a,b$ acquire numerators $a+b,a-b$. Concatenate their ticket ranges, append one fair bit to each ticket number and split the doubled range into two blocks. This works because
+
+$$
+(a+b)^2+(a-b)^2=2(a^2+b^2).
+$$
+
+The block containing our ticket becomes its new address. A measurement reports the requested address bit and discards incompatible amplitudes. Conditional on that report, the surviving tickets are still uniform. The integers now describe an unnormalized branch. The probability of address $x$ on this branch is $A(x)^2/\sum_y A(y)^2$ over the surviving addresses. The same rule can therefore continue after a measurement. [Bravyi, Gosset and Liu](https://doi.org/10.1103/PhysRevLett.128.220503) give a general gate-by-gate sampling method. Our [worked example](examples/README.md) uses integer counts to show the redistribution explicitly.
+
+Here is the cost. The executable keeps a table of $2^n$ signed integers on $n$ wires and scans it for every gate. Each Hadamard uses one fresh fair bit. After $t$ Hadamards there are at most $2^t$ tickets on any branch, so each numerator and ticket index takes $O(t+1)$ bits. The current ticket alone cannot tell us where to split the next range. The model also allows joint updates across wires. It makes no claim of spatial locality.
+
+## What can we afford to forget?
+
+If we need a whole output record, [M1 and M4](papers/README.md) ask when we can cancel histories early or reuse work across probability queries. For one expectation, M2A, M2B and M3 track which terms and how much precision we actually need. M5 and M6 ask how far a compact state description takes us. M7 asks what it costs to find useful coordinates.
+
+The distinction matters even for a single decision. With a promise $|E|\ge 1/3$, a deterministic estimate of $E$ within $1/6$ settles its sign. Independent samples in $\{-1,1\}$ with mean $E$ give a randomized decision by averaging. To obtain a general deterministic polynomial-time result we would have to pay for finding the representation, updating it, controlling precision and reading the answer on every promised input. For emulation we must also count random bits, storage, communication and the cost of each intervention.
+
+The physical conjecture motivates the choice of questions. The [eight papers](papers/README.md) stand on their stated mathematical assumptions. They establish results for specific inputs and tasks. The origin of the quantum laws and the general complexity question remain open.

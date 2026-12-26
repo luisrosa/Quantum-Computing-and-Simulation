@@ -1,4 +1,4 @@
-"""Exact regression for E2026-12-08-01; no external dependencies."""
+"""A balanced five-bit phase with two different slice ranks."""
 import json
 
 
@@ -39,7 +39,7 @@ def run():
                 for h in (2, 4)]
         ranks.append(binary_rank(rows))
     assert ranks == [0, 2]
-    return {"erratum": "E2026-12-08-01", "balance_correlations": correlations,
+    return {"example": "balanced phase with varying slice rank", "balance_correlations": correlations,
             "relative_slice_condition": True, "slice_ranks": ranks, "passed": True}
 
 

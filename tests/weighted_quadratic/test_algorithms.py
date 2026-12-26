@@ -1,6 +1,6 @@
 """Independent exact oracles and structural tests for M2.
 
-Run from PvBQP: python -m unittest discover -s tests/weighted_quadratic -v
+Run from the repository root with python3 -m unittest discover -s tests/weighted_quadratic -v
 Whole-domain enumeration is intentionally confined to these small oracles.
 """
 from pathlib import Path
