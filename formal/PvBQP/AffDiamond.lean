@@ -152,7 +152,8 @@ theorem separated_diamond (two : ∀ x : V, x+x = 0) (f : V → Bit) (p : V → 
       (SectionRep f p v w ∧ SectionRep f p w v) := by
   have hs (x : V) : p (x+(v+w)) = p x := by rw [← add_assoc, hw, hv]
   have ns : v+w ≠ 0 := fun h => ne (add_right_cancel (h.trans (two w).symm))
-  exact diamond two f p v w hv hw av (independent f _ sep v w hv hw hs nv nw ns av)
+  exact diamond two f p v w hv hw av
+    (independent f (fun z : V => ∀ x : V, p (x + z) = p x) sep v w hv hw hs nv nw ns av)
 
 /-- A single checkable hypothesis on the presentation yields the flag for
 every valid hidden displacement, including the no-move consequence. -/
