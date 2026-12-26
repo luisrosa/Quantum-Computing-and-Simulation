@@ -15,8 +15,10 @@ The calculation folds commuting blocks relative to a chosen Clifford target, tra
 For `m` rotations, derivative order `r`, per-branch cap `K`, and `M` attempted nodes, evaluation costs
 
 $$
-M\,2^{K+1}\binom{2m+r}{r}\operatorname{poly}(N,m,r,K,\text{precision},\log(2+\max|\nu|),\log(2+D),\log(2+M)).
+M\cdot 2^{K+1}\binom{2m+r}{r}\mathrm{poly}(N,m,r,K,P,L).
 $$
+
+Here $P=\lceil\log_2(1/\eta)\rceil$ for requested absolute error $\eta$ at each node. The parameter $L$ is the sum of the bit lengths of the largest absolute frequency, the degree bound $D$ and the grid size $M$.
 
 For degree `D > 0`, put `d = 2D+1`, `kappa = 1/(sqrt(r+1)*(r+1)^r)` and let `b` count erased nodes. The sufficient conditions for stable recovery are
 

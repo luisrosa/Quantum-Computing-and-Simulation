@@ -4,7 +4,7 @@
 
 The tests $ab,ac$ become affine as soon as we fix $a$. The pair $ab,cd$ looks equally simple, yet its sum has rank four. The [opening example](main.pdf) explains why linear combinations control the cost.
 
-We find a largest subspace of the supplied polarization span whose forms all have rank at most two. If its codimension is $c$, the search costs $2^{c+O(1)}\operatorname{poly}(N)$. We turn that subspace into at most $4\cdot 2^c$ signed quadratic terms and reuse the result across output queries. See the [source](main.tex) and [results and attribution](REVIEW.md).
+We find a largest subspace of the supplied polarization span whose forms all have rank at most two. If its codimension is $c$, the search costs $2^{c+O(1)}\mathrm{poly}(N)$. We turn that subspace into at most $4\cdot 2^c$ signed quadratic terms and reuse the result across output queries. See the [source](main.tex) and [results and attribution](REVIEW.md).
 
 ## Main results and their costs
 
@@ -18,9 +18,9 @@ The scalar sum is `κ sum_x (-1)^Q(x) product_i 1[q_i(x)=0]`, with explicit quad
 | Expansion using a core | Verified core of defect c | At most `4*2**c` terms, or `4*2**(h+c)` after a supplied initial rank-h slice. All affine parts and character factors are retained. |
 | Reusable queries | An L-term Gaussian expansion | Affine-event sums and quadratic moments cost `L*poly(N)` per nonempty list. Products of independent expansions charge the pair count. |
 | Output distribution | Cubic f(k,z), quadratic on each hidden fiber | For hidden-polarization map rank $s$, construction costs $\mathrm{poly}(N)(2^s+\sum_{j\in\mathcal J}2^{c_j+O(1)})$. A query costs $\mathrm{poly}(N)(1+\sum_{j\in\mathcal J_+}4\cdot2^{c_j})$. |
-| Exact sampling | Unit total squared-fiber mass checked | A uniform integer of $B_*=b-d+r_*$ bits and at most $b$ prefix queries suffice. This bit budget is optimal in the worst case. Positive-mass affine conditioning has expected work independent of inverse event probability. |
+| Exact sampling | Unit total squared-fiber mass checked | A uniform integer of $B_{\ast}=b-d+r_{\ast}$ bits and at most $b$ prefix queries suffice. This bit budget is optimal in the worst case. Positive-mass affine conditioning has expected work independent of inverse event probability. |
 
-Here $\mathcal J$ contains every slice that reaches the search after affine restrictions, even if the resulting indicator vanishes. The defect $c_j$ controls that search. Only the positive-mass slices $\mathcal J_+$ contribute to subsequent queries and to the maximum hidden rank $r_*$. The [two examples after Theorem 7.2](sections/08_output_laws.tex) include a normalized law with one surviving term despite $2^{t+1}$ planned branches on a discarded slice. The [output-law tests](../../tests/volume2/test_volume2_output_law.py) check both families through $t=6$.
+Here $\mathcal J$ contains every slice that reaches the search after affine restrictions, even if the resulting indicator vanishes. The defect $c_j$ controls that search. Only the positive-mass slices $\mathcal J_+$ contribute to subsequent queries and to the maximum hidden rank $r_{\ast}$. The [two examples after Theorem 7.2](sections/08_output_laws.tex) include a normalized law with one surviving term despite $2^{t+1}$ planned branches on a discarded slice. The [output-law tests](../../tests/volume2/test_volume2_output_law.py) check both families through $t=6$.
 
 Direct Fourier expansion remains available. A smaller repeated-query bound does not imply smaller setup cost for every instance. By default `compile_fiber_law` finds the minimum defect on each slice. Failed attempts count toward the same per-slice work cap. Passing an integer `max_core_defect` instead runs a single feasibility test. A loose cap can allow an unnecessarily large expansion. See the [matched query and feedback experiments](../../benchmarks/continuations/README.md).
 
@@ -28,7 +28,9 @@ A signed expansion allows cancellation. The squared amplitudes ensure nonnegativ
 
 ## Recording intermediate parities
 
-[Appendix C](sections/10_records.tex) assumes translation orthogonality. A clean register accumulates selected linear parities of hidden history bits and remains coherent until it is discarded. The original phase and the compiled slices suffice to calculate the change in the output law. They also let us decide whether the state is unchanged and, on failure, exhibit a distinguishing continuation. This costs only polynomial overhead over construction. Theorem C.3 shows that choosing a largest collection from a prescribed linear space is NP-hard even with logarithmic polarization parameter and zero residual defect. In the reduction a single probe distinguishes every failing choice with probability gap at least $1/16$.
+[Appendix C](sections/10_records.tex) assumes translation orthogonality. A clean register accumulates selected linear parities of hidden history bits and remains coherent until it is discarded. The original phase and the compiled slices suffice to calculate the change in the output law. They also let us decide whether the state is unchanged and, on failure, exhibit a distinguishing continuation. This costs only polynomial overhead over construction. Theorem C.3 shows that choosing an invisible record of maximum rank from a prescribed linear space is NP-hard even with logarithmic polarization parameter and zero residual defect. In the reduction a single probe distinguishes every failing choice with probability gap at least $1/16$.
+
+The [record test](../../code/controlled_contraction/record_test.py) returns a witness on failure. The [worked example](../../research/hidden_records/README.md) shows why two individually invisible bits can have a visible parity.
 
 ## Search and certificates
 

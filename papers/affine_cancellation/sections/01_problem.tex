@@ -65,10 +65,10 @@ Theorem~\ref{thm:balanced} shows that translation orthogonality
 forces the signs to agree \emph{within} each surviving coset. We
 identify those equal copies and retain the relative signs between
 cosets. This preserves the state for any later circuit acting on
-the output wires. If a device also records which history occurred,
-that record must be included in the output. Two opposite contributions
-with record vectors $v$ and $w$ now contribute a vector proportional
-to $v-w$. They cancel only when the records agree as vectors.
+the output wires. If a register couples coherently to intermediate
+bits, we must include it when computing the joint state. Two histories
+with opposite signs and register vectors $v$ and $w$ contribute a
+vector proportional to $v-w$. They cancel only when $v=w$.
 For a register accumulating linear parities, Appendix~\ref{M1:app:records}
 computes the exact error from keeping a reduction chosen without
 the register.

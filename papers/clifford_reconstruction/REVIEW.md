@@ -13,8 +13,10 @@ The input is an explicit Clifford/Pauli-rotation word with angles `α_l+ν_l θ`
 Theorem 2.2 uses the half-shifted grid `θ_j=2π(j+1/2)/M`. At each successful node it certifies `E^(q)(θ_j)/D^q` for `0≤q≤r` and `D>0` to absolute error `η`. The target is `E(0)` and `ζ` covers reconstruction error. For `m` rotations, per-branch expansion cap `K`, and `M` attempted nodes, evaluation work is
 
 $$
-M2^{K+1}\binom{2m+r}{r}\operatorname{poly}(N,m,r,K,\text{precision},\log(2+\max|\nu_l|),\log(2+D),\log(2+M)).
+M\cdot 2^{K+1}\binom{2m+r}{r}\mathrm{poly}(N,m,r,K,P,L).
 $$
+
+Here $P=\lceil\log_2(1/\eta)\rceil$ for requested absolute error $\eta$ at each node. The parameter $L$ is the sum of the bit lengths of the largest absolute frequency, the degree bound $D$ and the grid size $M$.
 
 Every attempted branch and every erased node is charged. Let `d=2D+1`, `κ_r=1/[√(r+1)(r+1)^r]`, and let `b` be the actual number of erased nodes. If
 

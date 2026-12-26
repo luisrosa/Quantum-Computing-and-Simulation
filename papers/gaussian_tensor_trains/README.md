@@ -15,7 +15,7 @@ A rank-one matrix can hide its only nonzero entry among exponentially many zeros
 
 In Example 5.6 the exact middle rank is 256, yet one diagonal entry accounts for all but $255/65536$ of the squared mass. For arbitrary inputs, if the best squared rank-$r_t$ error at every cut is at most $e_t/2$, we guarantee total squared error at most $\sum_t e_t$. The returned bonds can exceed the target ranks. We count the values of the rank bounds, the input length and the tolerance bit lengths over a fixed real number field.
 
-A single conversion with squared error at most $\varepsilon<T=\|v\|^2$ changes the law of any common finite adaptive experiment by at most $\sqrt{\varepsilon/T}$ in total variation. After conditioning on an event of true probability $p>\varepsilon/T$, the bound becomes $\sqrt{\varepsilon/(pT)}$. These estimates concern accuracy. Section 6 gives a sampling algorithm for the specified computational-basis readout.
+A single conversion with squared error at most $T=\lVert v\rVert^2>\varepsilon$ changes the law of any common finite adaptive experiment by at most $\sqrt{\varepsilon/T}$ in total variation. After conditioning on an event of true probability $p>\varepsilon/T$, the bound becomes $\sqrt{\varepsilon/(pT)}$. These estimates concern accuracy. Section 6 gives a sampling algorithm for the specified computational-basis readout.
 
 ## Reading guide
 

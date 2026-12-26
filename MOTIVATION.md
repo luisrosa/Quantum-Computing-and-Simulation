@@ -20,15 +20,15 @@ A simple classical clock illustrates one part of the idea. Let it cycle through 
 
 To test the conjecture, specify the microscopic dynamics, preparations and allowed couplings first. Compare two preparation histories by giving them **the same future experiment**. If any allowed continuation distinguishes them statistically, a predictive state must retain that difference. Histories that agree for every continuation can share a predictive state. This criterion tells us which distinctions matter. It gives no general reason for the resulting state space to have quantum geometry.
 
-A physical account has a further burden. It must explain why the same preparation can be represented by a density operator $\rho$, why each outcome $b$ of an instrument $a$ has an update $\mathcal I_{b\mid a}$, and why the probability of a record is
+To explain a sequence of measurements, a physical model must also predict how each measurement changes the system. In the quantum instrument formalism a preparation has a density operator $\rho$. Choosing instrument $a$ and observing outcome $b$ gives the unnormalized state $\mathcal I_{b\mid a}(\rho)$. Each map is completely positive, and for a fixed instrument the sum over outcomes preserves trace.
+
+Let $\mathcal I_j=\mathcal I_{b_j\mid a_j}$, where the controller can choose $a_j$ using earlier outcomes. The probability of the complete record is
 
 $$
-\Pr(b_1,\ldots,b_k)=\operatorname{tr}\!\left[
-\mathcal I_{b_k\mid a_k}\circ\cdots\circ\mathcal I_{b_1\mid a_1}(\rho)
-\right].
+\Pr(b_1,\ldots,b_k)=\mathrm{tr}\left[(\mathcal I_k\circ\cdots\circ\mathcal I_1)(\rho)\right].
 $$
 
-Here the updates are completely positive maps whose sum over outcomes preserves trace, and each choice $a_j$ can depend on earlier reports. This is the quantum instrument formalism. The same states and maps must work across experiments. Fixing them on individual gates and then testing new sequences gives a way to falsify a proposed realization. A classical emulator can take this probability law as its specification. Deriving the law from independent physical assumptions is a different problem.
+The same states and maps must work across experiments. We can calibrate them on individual operations and test their predictions on new sequences. A classical emulator can take this law as its specification. A physical theory has to derive it from independent assumptions about the finer dynamics.
 
 ## Turning the question around
 
@@ -79,7 +79,7 @@ This is the stochastic Hadamard mechanism studied by [Braun and Müller](https:/
 More generally, start in a basis state with positive sign and defer measurement to the end. Use $t$ Hadamards, bit flips, controlled bit flips and diagonal $Z$, $CZ$ or $CCZ$ gates. Each diagonal gate toggles the sign when all its specified bits are one. The final address $\pi(u)$ is affine in the $t$ random choices $u$ and the accumulated sign exponent $f(u)$ has degree at most three. The exact amplitude numerator and output probability are
 
 $$
-A(x)=\sum_{u:\,\pi(u)=x}(-1)^{f(u)},\qquad
+A(x)=\sum_{u:\pi(u)=x}(-1)^{f(u)},\qquad
 \Pr_{\mathrm{quantum}}(x)=2^{-t}A(x)^2.
 $$
 
@@ -136,6 +136,6 @@ The [feedback experiment](benchmarks/continuations/README.md) makes the choice o
 
 If we need a whole output record, [M1 and M4](papers/README.md) ask when we can cancel histories early or reuse work across probability queries. For one expectation, M2A, M2B and M3 track which terms and how much precision we actually need. M5 and M6 ask how far a compact state description takes us. M7 asks what it costs to find useful coordinates.
 
-The distinction matters even for a single decision. With a promise $|E|\ge 1/3$, a deterministic estimate of $E$ within $1/6$ settles its sign. Independent samples in $\{-1,1\}$ with mean $E$ give a randomized decision by averaging. To obtain a general deterministic polynomial-time result we would have to pay for finding the representation, updating it, controlling precision and reading the answer on every promised input. For emulation we must also count random bits, storage, communication and the cost of each intervention.
+The distinction matters even for a single decision. With a promise $|E|\ge 1/3$, a deterministic estimate of $E$ within $1/6$ settles its sign. Independent samples taking values $-1$ and $1$ with mean $E$ give a randomized decision by averaging. To obtain a general deterministic polynomial-time result we would have to pay for finding the representation, updating it, controlling precision and reading the answer on every promised input. For emulation we must also count random bits, storage, communication and the cost of each intervention.
 
 The physical conjecture motivates the choice of questions. The [eight papers](papers/README.md) stand on their stated mathematical assumptions. They establish results for specific inputs and tasks. The origin of the quantum laws and the general complexity question remain open.

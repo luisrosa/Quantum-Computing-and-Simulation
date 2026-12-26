@@ -168,9 +168,10 @@ observable. Its guarantee concerns only the specified expectation.
 
 \begin{example}[Changing regimes and simultaneous independent costs]
 \label{m5:ex:hybrid}
-Prepare $m$ Bell pairs whose halves straddle a cut using Hadamards
-and controlled-$Z$ gates (a target Hadamard on either side of a
-controlled-$Z$ implements a controlled-$X$). This state is Gaussian
+Prepare $m$ Bell pairs across a cut. For each pair, start with
+$|00\rangle$, apply a Hadamard to the control and then apply
+controlled-$X$. We implement controlled-$X$ by applying a Hadamard to
+the target before and after controlled-$Z$. The resulting state is Gaussian
 but has rank $2^m$ at that cut. Undo the pairs and then prepare disjoint
 contiguous three-wire factors $CCZ|+\rangle^{\otimes3}$. After the
 first such factor, the sign on the free coordinates has a nonzero cubic

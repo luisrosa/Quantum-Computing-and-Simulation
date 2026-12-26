@@ -8,7 +8,7 @@ L. F. Rosario Freytes
 
 Two constraints on $(u,v)$ each allow three points of a binary plane. One excludes $11$, the other excludes $10$. Together they force $u=0$. We use this observation to simplify a path expansion for one Pauli expectation. Theorem 3.8 either certifies $|E|\le2^{-p}$ or gives the exact answer in $2^{O(e+p)}$ times polynomial bit work. The deficit $e$ is computed from the circuit representation.
 
-Section 2 makes the effect concrete on one qubit. Rotate about $X,Y,X$ chronologically on $|0\rangle$ and measure $Y$. Each of two tests removes one point of the same plane. Grouping leaves a line, drops the deficit from two to zero and gives $E=-(1+1/\sqrt2)/2$. The [test](../../tests/weighted_quadratic/test_prefix_suffix.py) checks the dimensions, attenuation and exact value.
+Section 2 makes the effect concrete on one qubit. Start in $|0\rangle$, rotate by $\pi/4$ about each of $X,Y,X$ in that order, then measure $Y$. Each of two tests removes one point of the same plane. Grouping leaves a line, drops the deficit from two to zero and gives $E=-(1+1/\sqrt2)/2$. The [test](../../tests/weighted_quadratic/test_prefix_suffix.py) checks the dimensions, attenuation and exact value.
 
 ## Reading the argument
 
@@ -23,7 +23,7 @@ Section 2 makes the effect concrete on one qubit. Rotate about $X,Y,X$ chronolog
 
 The theorem starts from an explicit Clifford+T circuit, a computational basis input and a signed Hermitian Pauli output. Rewriting the circuit can change the parameters even when the requested expectation stays fixed.
 
-Section 3 also reconstructs the joint distribution of $k$ commuting Pauli measurements. The $2^k-1$ nonempty products must retain their signs. At precision $p$ the total variation error is at most $\sqrt{2^k-1}\,2^{-p-1}$. Each product has its own deficit.
+Section 3 also reconstructs the joint distribution of $k$ commuting Pauli measurements. The $2^k-1$ nonempty products must retain their signs. At precision $p$ the total variation error is at most $\sqrt{2^k-1}\thinspace 2^{-p-1}$. Each product has its own deficit.
 
 The [code comparison](../../tests/examples/check_m2b.py) cross-checks all 682 binary matrices with one to three rows and columns. On the 13-qubit even-parity example the exact answer is $169/512$. The packing calculation uses 64 slices at $p=2$ and the dual expansion needs two terms.
 

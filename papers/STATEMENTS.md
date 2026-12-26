@@ -144,7 +144,7 @@ Use the key for a reference that survives renumbering. The index counts results 
 | `m4-certified-finite-field-transport` | 4.28 | [Theorem B.3](quadratic_compatibility/main.pdf) | [Certified finite-field transport](quadratic_compatibility/sections/06_format_boundaries.tex#L118) | [Derivation](LITERATURE.md?plain=1#L114) | [Scope](../formal/STATEMENTS.md?plain=1#L144) |
 | `m4-record-distance` | 4.29 | [Proposition C.1](quadratic_compatibility/main.pdf) | [Change in the terminal law](quadratic_compatibility/sections/10_records.tex#L54) | [Derivation](LITERATURE.md?plain=1#L115) | [Scope](../formal/STATEMENTS.md?plain=1#L145) |
 | `m4-record-continuations` | 4.30 | [Theorem C.2](quadratic_compatibility/main.pdf) | [Testing all continuations](quadratic_compatibility/sections/10_records.tex#L82) | [Contribution](LITERATURE.md?plain=1#L116) | [Scope](../formal/STATEMENTS.md?plain=1#L146) |
-| `m4-record-choice` | 4.31 | [Theorem C.3](quadratic_compatibility/main.pdf) | [Choosing a largest invisible record](quadratic_compatibility/sections/10_records.tex#L208) | [Contribution](LITERATURE.md?plain=1#L117) | [Scope](../formal/STATEMENTS.md?plain=1#L147) |
+| `m4-record-choice` | 4.31 | [Theorem C.3](quadratic_compatibility/main.pdf) | [Choosing a largest invisible record](quadratic_compatibility/sections/10_records.tex#L215) | [Contribution](LITERATURE.md?plain=1#L117) | [Scope](../formal/STATEMENTS.md?plain=1#L147) |
 
 ## M5
 

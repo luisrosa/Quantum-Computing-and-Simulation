@@ -1,5 +1,7 @@
 # Quantum Computing and Simulation
 
+[Motivation](MOTIVATION.md) · [Eight papers](papers/README.md) · [Run the examples](examples/README.md) · [Reproduce the results](REPRODUCING.md) · [Proof coverage](formal/STATEMENTS.md)
+
 **What information can a classical simulator discard without changing the outcome of the next experiment?**
 
 Consider two circuits that give the same probability for every computational-basis output. In our [nine-qubit example](benchmarks/continuations/README.md), they agree on one parity expectation and twelve conditional probabilities. Apply one more Hadamard before reading the first qubit and the expectations of its $Z$ observable are $+1/16$ and $-1/16$. Storing just the output probabilities has lost a relative phase that the next gate can reveal.
@@ -26,7 +28,7 @@ python3 benchmarks/continuations/run.py --check
 
 The first command also compares two detectors that always report the same parity distribution. One preserves a superposition within each parity, and the other resolves both bits internally. After the same final gates, the two bits agree on 16 of 16 tapes in the first experiment and 8 of 16 in the second.
 
-**What if the detector quietly saves one more bit?** In the [hidden-record experiment](research/hidden_records/README.md) each of two records is harmless on its own. Saving their XOR changes the probability of a later outcome by $1/2$. M1 and M4 give exact tests. The [companion note](research/hidden_records/records.pdf) estimates the largest change across all continuations and shows how a phase can survive entirely in a correlation.
+**What if the detector quietly saves one more bit?** In the [hidden-record experiment](research/hidden_records/README.md) each of two records is harmless on its own. Saving their XOR changes the probability of a later outcome by $1/2$. [M1, Appendix F](papers/affine_cancellation/main.pdf#page=22) tests whether the same cancellations preserve the joint state. [M4, Appendix C](papers/quadratic_compatibility/main.pdf#page=27) tests whether the accessible state changes after we discard the register. The [companion note](research/hidden_records/records.pdf) estimates the largest change across all continuations and shows how a phase can survive entirely in a correlation.
 
 ## Three ways through the [eight papers](papers/README.md)
 
@@ -36,7 +38,7 @@ The first command also compares two detectors that always report the same parity
 | What can we reuse when the next instruction changes? | [M1](papers/affine_cancellation/main.pdf), Figure 1 and Section 4, for cancellation that preserves amplitudes | [M4](papers/quadratic_compatibility/README.md) for the cost of retaining amplitudes or sampling a distribution |
 | How can we find a compact representation? | [M5](papers/gaussian_tensor_trains/README.md) for construction of tensor trains | [M7](papers/hidden_layout/README.md) for deciding whether two polynomials admit compatible coordinates |
 
-**Can a simulator sample the right records without constructing the state?** [M6, Corollary 7](papers/mixed_representation/local_measurements.tex) gives local measurements whose outcomes a classical sampler generates exactly. Yet to match them to sufficiently small constant error, a single state built from a sum of stabilizers and one physical matrix product state or binary tree tensor network requires an exponential budget. The [measurement checks](research/cubic_walsh/check_records.py) also show how another experiment recovers information absent from all these local laws.
+**Can a simulator sample the right records without constructing the state?** [M6, Corollary 7](papers/mixed_representation/local_measurements.tex) gives local measurements whose outcomes a classical sampler generates exactly. Now require one substitute state, chosen before the measurement setting, to reproduce all these distributions to sufficiently small constant error. If we represent it by a sum of stabilizer states plus one matrix product state or binary tree tensor network on the physical wires, the number of terms or the bond dimension must grow exponentially. The [measurement checks](research/cubic_walsh/check_records.py) also show how another experiment recovers information absent from all these local laws.
 
 In M6 the sign takes one polynomial evaluation given the graph and shift. Under a promise, even after an unknown dual linear change of variables, the left polynomial and the right constant term suffice. Averaging quadratic sums also estimates the overlap to any additive tolerance, even on dense graphs. On a different promised family, [M7, Section 7](papers/hidden_layout/main.pdf) computes the exact signed value from the same type of input. Both overlap algorithms use classical descriptions that fix the signs of the vectors. M6’s state approximation bound applies in the original physical coordinates and their permutations. All eight papers specify their own input assumptions. Whether classical computers can simulate general quantum circuits efficiently remains open, as does **P versus BQP**.
 

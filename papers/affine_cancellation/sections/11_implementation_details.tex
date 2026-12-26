@@ -64,25 +64,20 @@ multiplicity prove the normalized amplitude identity. To infer inherited balance
 
 \subsection{Verification and measured scaling}
 
-The original test module executes 26 test groups. It checks the
-six-variable permutation and cubic polarization, the rank-two
-strict-extension example, affine offsets, nonzero $q=\rank(M|_K)$,
-every endpoint amplitude on small supplied reductions, invalid
-certificate rejection, and failure of fixed-coset coherence without
-balance. Independent truth-table calculations check quadratic Gauss
-sums and affine substitutions. Independent integer state propagation
-checks circuit extraction and all output parities of selected circuits.
-Random circuit tests use a fixed seed and explicitly verify every
-balance correlation on their small instances.
+The original 26 test groups cover the six-variable permutation and
+cubic polarization, the rank-two example, affine offsets, nonzero
+$q=\rank(M|_K)$, all amplitudes on small reductions, invalid
+certificates and failure of coset coherence without balance. We check
+Gauss sums and substitutions against truth tables, circuit extraction
+and output parities against integer state propagation, and every
+balance correlation on small seeded random circuits.
 
-Four of these groups compare affine and prefix masses with
-independently propagated circuit amplitudes, enumerate all 64 random
-tickets for the nonuniform $H^{\otimes3}CCZ H^{\otimes3}$ law, and
-check offsets, redundant output rows, quotient transport, zero-dimensional
-inputs, normalization failures, and work caps. A 40-output example with
-zero hidden dimension uses exactly 41 Gauss calls including normalization.
-For each output we compare the exact number of tickets with its
-probability times $2^t$.
+Four groups check affine and prefix masses, offsets, redundant rows,
+quotient transport, zero-dimensional inputs, normalization failures
+and work caps. For the nonuniform $H^{\otimes3}CCZ H^{\otimes3}$ law
+we enumerate all 64 random indices and compare each output count with
+$2^tp(y)$. A 40-output example with no hidden bits uses exactly 41
+Gauss calls including normalization.
 
 Finite-field checks cover the component ranks and affine obstruction
 at $m=5,7$ and the inverse-cube cleanup degree. The scaling and
@@ -92,25 +87,12 @@ coordinates. An 80-variable quadratic with 40 independent pairs is
 evaluated as $2^{40}$ by elimination, without enumerating $2^{80}$
 histories.
 
-A separate module adds four checks of Appendix~\ref{M1:app:chronology}.
-It tests the displayed circuit before and after contraction, terminal
-graph examples, and the polynomial test against every hidden subspace
-on 200 seeded cases through four bits. On five small literal examples
-and their reachable quotients it enumerates 388,912 affine candidate
-displacements. Of these, 58, 42, and 8 satisfy reversal at ranks one,
-two, and three respectively. It compares successive and direct quotient
-maps pointwise for the higher ranks and terminal histories up to affine
-isomorphism. The six-variable contracted control has exactly one
-productive endpoint-preserving move, of rank three. These counts concern the selected inputs.
+For Table~\ref{M1:tab:scaling} we permute the coordinates of $m$
+separated blocks with seed $20261225+m$ and supply only the resulting
+phase and endpoint. Every instance starts with trivial cubic radical
+and ends with no history bits and parity expectation one.
 
-Table~\ref{M1:tab:scaling} reports deterministic counts for separated
-copies of the contracted block. The script shuffles all history
-coordinates with seed $20261225+m$ and transports the endpoint rows.
-It supplies the finder only with the resulting phase and endpoint.
-Every instance has trivial common cubic radical and ends with no
-history bits and parity one.
-
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \begin{tabular}{rrrrr}
 \toprule
@@ -127,9 +109,26 @@ Blocks $m$ & History bits $t$ & Hidden $d$ & ANF terms & Rank-three moves\\
 \label{M1:tab:scaling}
 \end{table}
 
-This experiment tests detection under coordinate permutations.
-The CSV and JSON record separate elapsed times for the radical
-calculation and for discovery, verification and reduction together.
-The JSON includes the exact permutations, platform and Python version.
-A comparison with symbolic rewriters would require common circuit
-inputs and the cost of the full calculation, including readout.
+The CSV and JSON time the radical calculation separately from
+discovery, verification and reduction. The JSON includes the
+permutations, platform and Python version. Comparing symbolic rewriters
+would require common circuit inputs and costs including readout.
+
+Four further checks cover Appendix~\ref{M1:app:chronology}.
+We test the circuit before and after contraction, check terminal
+graph examples and compare the polynomial test with enumeration
+of every hidden subspace on 200 seeded inputs through four bits.
+On five small chronological examples and their reachable quotients
+we enumerate 388,912 candidate affine displacements. Of these,
+58, 42 and 8 satisfy reversal at ranks one, two and three respectively.
+For the higher ranks we compare successive and direct quotient
+maps pointwise. We compare terminal presentations up to affine
+isomorphism. The six-variable contracted example has exactly one
+productive endpoint-preserving move, of rank three.
+
+For Appendix~\ref{M1:app:records} we sum signs separately for each
+endpoint and register label. We verified both squared norms in
+Theorem~\ref{M1:thm:record-error} for 1,537 combinations of quadratic
+phases, reduction directions and records with at most three hidden
+bits. In 384 cases the retained and discarded vectors had overlapping
+support. Their inner product still vanished.

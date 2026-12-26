@@ -101,7 +101,7 @@ The [statement directory](STATEMENTS.md) joins the printed result numbers, stabl
 | 4.6 | Derivation | The star or top classification gives a reduction to at most four Gaussian calls. |
 | 4.7 | Background | [Ghorpade, Patil and Pillai](https://arxiv.org/abs/0710.5161) classify decomposable subspaces. In degree two they lie in a star or the exterior square of a three-dimensional space. |
 | 4.8 | Derivation | Restricting to the kernel of a fixed covector computes the intersection with its star. |
-| 4.9 | Contribution | From a basis of an arbitrary span, we find a core of codimension at most $c$ in $2^{c+O(1)}\operatorname{poly}(N)$ work. A probe exposes a row plane. Two simultaneous membership equations detect whether the plane extends to a full top. |
+| 4.9 | Contribution | From a basis of an arbitrary span, we find a core of codimension at most $c$ in $2^{c+O(1)}\mathrm{poly}(N)$ work. A probe exposes a row plane. Two simultaneous membership equations detect whether the plane extends to a full top. |
 | 4.10–4.11 | Derivation | At most two selector bits produce affine cells. Standard auxiliary variables replace explicit cubic products. |
 | 4.12 | Background | [De Colnet et al., Lemma 3(iv)](https://arxiv.org/pdf/2605.29944v2#page=21), and [Geerts et al., Proposition 7.1](https://arxiv.org/pdf/2610.00547v1#page=35), cover marginalization on affine support with free variables. |
 | 4.13–4.15 | Contribution | A core and its complement give a pointwise expansion with at most $4\cdot 2^c$ terms before any optional supplied slice. We preserve the original boundary variables and charge for discovering the core. |

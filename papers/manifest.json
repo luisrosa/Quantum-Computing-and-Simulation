@@ -2,10 +2,10 @@
   "algorithm": "SHA-256",
   "papers": {
     "affine_cancellation": {
-      "main.pdf": "54abae213b19c222590d041f3d3b2211a0c8d0c630bd89910f831a053155a92f",
+      "main.pdf": "5d5f26f5e0fb141ac9763ad038cedc1b9ec1fc1cfbcc5450e7a87ed913b23c16",
       "sources": {
-        "main.tex": "44c7a06ed992ed9efbb144ab9839d7f51025fcea57fee89b29ffc2706493b4c0",
-        "sections/01_problem.tex": "899d3e135fb847f0e88e393461e4a1d0a5ef4ecff8aa6db367258792513c0bf2",
+        "main.tex": "a547dd025eb0b796f68673c4fc49fe3fe78d6d7fb9accb58970aeec04fdb8e80",
+        "sections/01_problem.tex": "5907d0064086760613538ff0e0a2daee0d16c7464139f81fef7770abd3984b3a",
         "sections/02_affine.tex": "50673936bc92d5b484b835ae69d007737636258138d7254a3fa5f9871b24cb3d",
         "sections/03_quotient.tex": "907cddba9e8b2736042a3b73fad227ffd5a996a6388596f52db6da22052069a4",
         "sections/04_radical.tex": "ab25cb9659a12e1edff329ad5683b6fa1673d9d9ff4c099d8b1159c39389061c",
@@ -15,7 +15,7 @@
         "sections/08_gauss.tex": "9b4f2c14a6e139629a200544e461854aea8d79b6734ba18bdd4f47a2de4b1220",
         "sections/09_field_proofs.tex": "b9067bffac12ae37f810ab14b696d17265a94f6781cb17d93b7beb0ac439a046",
         "sections/10_counting_boundary.tex": "898f45a50c0b43274015a8bf35c197cf53a1924ca5a32859d5179b79556ab99e",
-        "sections/11_implementation_details.tex": "2515821ebe287b0e56951809c09c5f77e30754f0e9b68b2a3af2b2d4190eb8a7",
+        "sections/11_implementation_details.tex": "36acafdafd42fa8c5b891bd2c0d8d66f2e45bc53848facf669289e1cec350fee",
         "sections/12_chronology.tex": "af53af362cb14af53cdfab553af3e3abe628eedb5916953c0927770d6367fe59",
         "sections/13_records.tex": "d9207245e3e78a827433f1311e063328034fb9f3e05a913f9a45ee805adb12ae"
       }
@@ -31,7 +31,7 @@
       }
     },
     "gaussian_tensor_trains": {
-      "main.pdf": "4e9519eb4f0859df9cfe24587477f4de46ba5263d83e0b4f13f014a63270b6b1",
+      "main.pdf": "7567f4478c49b4036761fd68f67cee6a1a302645713dcc002f8cb9d030847a8e",
       "sources": {
         "main.tex": "ba63f5c72a64f08399c48d0c3739c2849bbf1ddf9d9f79ad8560e1689ab5fc88",
         "references.tex": "25571b7b2b08747387fa748f0688701e5a38ca7994d2ded87ebde9f85971648f",
@@ -40,17 +40,17 @@
         "sections/03_exact_tensor_trains.tex": "c7ca222eeaf45e48090d3560f6d3efcdbaf281f2b3c7be49e3e168943f1aeb4a",
         "sections/04_collective_approximation.tex": "f59ee438eb25309ea9d0b4eec7aeeec1171bf5a75d0cff262aca90b9ca955403",
         "sections/05_physical_readout.tex": "1bf3d3b540153eb22365ad0daf919106f985d77340ef228d077bf16aee36a2db",
-        "sections/06_exact_hybrid.tex": "b26d8ac17fdc9625b65d6d3430287270de55a2df38d9cda1110c83ec4038ea50",
+        "sections/06_exact_hybrid.tex": "40d104f58e691470126c98430d77b2b82f7b11b72fb7992012a4c8fc26741580",
         "sections/07_implementation_scope.tex": "df3298f378f2ad4b8781d5f9a284211d61396e3ce5198d4956444b5ad85c4379",
         "sections/A_sampling.tex": "d3b79fd81757f666488fcf489a0d591076ab39d6cf4a36d13d6c7ad3a1129d22"
       }
     },
     "hidden_layout": {
-      "main.pdf": "8adde5c8db99576087c88d973bbd232fa1b2a9427235d8aa1d9018cd0703a21f",
+      "main.pdf": "9504599070f3e8e1a4065ab71345c3964f943290331dbc21770dc0686f32b206",
       "sources": {
         "main.tex": "631008676486218bc45557640e8fe290e84a85403d2f2298c9ea2df90be0e795",
         "path_example.tex": "f03955422d4ef1b4f725655ed081f5b5ef9082592d6ecb8561970e23999ef9f9",
-        "path_readout.tex": "bf68b0238152a004551d5a8e6e013f392e59c375df2ae54757578b933a1fb2bd",
+        "path_readout.tex": "4380abb03f84cfb4ef1ca676be1f00487f5cb066c9208885862d1b8db4632008",
         "recognition.tex": "d6504107714c226d62b70ff200bd50936790b89edfba4ca10ddc5bc7ce82d892",
         "switch_bib.tex": "0341367841bb7b5944882b8a71ce3e704e18d679f5fb06bb098d97af0b083321",
         "switch_hardness.tex": "10c62d21268f4365ad7266b86095102dbd5fa7e1f945cd2807be34361be9c3de",
@@ -84,7 +84,7 @@
       }
     },
     "quadratic_compatibility": {
-      "main.pdf": "daf5dd3671b3403c5f97f639da46d130bdbf2b3ce36d168aa83af90fe7c4638d",
+      "main.pdf": "ae771dd9b087f83820c2729505f6eb0d903d6a5be2a5b1092e676c8d31d1738e",
       "sources": {
         "main.tex": "a10e0b04e86206aec17cc820c92be2882031df3dfb9934402c0d27cf4a122ef5",
         "references.tex": "1da2d95c0bcbc23dd25abe2ef22aeb83baa1a8c0dd0ebe5cb9bd54dfa991211e",
@@ -99,7 +99,7 @@
         "sections/07_implementation.tex": "135961862067cc4d7d4841cbdf5d109afaebee422857d4b40a63d932853dd200",
         "sections/08_output_laws.tex": "93c3194f28fa8005f620ac2f784a588751bc0f85413f50db43c75b91c278a828",
         "sections/09_boundaries.tex": "748364b89ef2d133ef59c3cdbf1278d4bed39570944a55bc60a64e3cf701c4f8",
-        "sections/10_records.tex": "6fdefbeb835a25888d522bed7677069662074e781909bf91eb29c61c3e9a6491"
+        "sections/10_records.tex": "298d0947936bf8d1081a9627cfd72c6ea850c5caf457aa22c98c03f39bc12dd2"
       }
     },
     "weighted_quadratic": {

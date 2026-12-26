@@ -22,15 +22,15 @@ One bit $w_1+w_2$ & $1/2$ & $1/2$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Either of two records can be harmless alone, yet taking their sum
-can change a later measurement. We derive the table below. First we
-show how to test any proposed collection of parities using the
-construction of Section~\ref{m4:sec:laws}.
+Recording either bit alone preserves the probe state. Recording
+their parity or keeping both bits changes it. We first give a
+general test using Section~\ref{m4:sec:laws}, then derive the table
+in the proof of Theorem~\ref{m4:rec:graph}.
 
 \subsection{Effect on the output distribution}
-In the notation of Section~\ref{m4:sec:laws}, take a binary matrix
-$L$ with $d$ columns and record $Lk$. Before discarding the register
-the joint vector is
+For the cubic phase $f(k,z)$ of Section~\ref{m4:sec:laws}, quadratic
+in the hidden bits $k$ at each $z$, let $L$ be a binary matrix with
+$d$ columns. Recording $Lk$ gives the joint vector
 \[
  |\Psi_L\rangle
     =2^{-(d+b)/2}\sum_{k,z}(-1)^{f(k,z)}|z\rangle|Lk\rangle .
@@ -81,10 +81,11 @@ inaccessible. All comparisons start before any terminal measurement.
 
 \begin{theorem}[Testing all continuations]
 \label{m4:rec:continuation}
-Suppose $p_L=p$. Let $a_1,\ldots,a_\ell$ be a basis of
-$U=\im L^\top$. At each active $z$ solve $B(z)t_i=a_i$.
-The record is invisible if and only if every one of the following
-bits is constant across all active $z$.
+For any $L$, first test whether $p_L=p$. If the laws differ,
+the record is visible. Otherwise take a basis $a_1,\ldots,a_\ell$
+of $U=\im L^\top$ and solve $B(z)t_i=a_i$ once per positive-mass slice.
+The record is invisible exactly when each of the following bits
+is constant across active $z$.
 \begin{equation}\label{m4:rec:coeff}
  q_z(t_i),\qquad t_i^\top B(z)t_j\quad(i<j).
 \end{equation}
@@ -95,12 +96,21 @@ and decide invisibility in
  \poly(N)\left(1+\sum_{j\in\mathcal J_+}4\cdot 2^{c_j}\right)
 \]
 additional bit operations, including $L$ in the input length.
-On failure one can exhibit an event that distinguishes the states
-and return its squared probability gap exactly. The continuation
-uses at most $b-1$ CNOTs and one Hadamard when $b>0$.
+For a visible record we can exhibit a distinguishing event and
+return its squared probability gap exactly. On the $b$ address
+qubits the test uses at most $b-1$ CNOTs and one Hadamard for $b>0$.
 \end{theorem}
 \begin{proof}
-Let $\psi_a$ denote the amplitude vector for $f(k,z)+a^\top k$.
+\emph{Terminal measurement.}
+Compute the distance in Proposition~\ref{m4:rec:terminal} using
+the mass of each positive slice and the rank of $L$ on its radical.
+If the distance is positive, choose a slice with positive restricted
+rank. Successive prefix mass queries on that slice find an active
+$z$ whose probability drops by the stated factor. Measuring $z$
+already distinguishes the states.
+
+\emph{Equal terminal laws.}
+Now suppose $p_L=p$. Let $\psi_a$ be the amplitude vector for $f(k,z)+a^\top k$.
 Each vector is normalized, as adding the linear term multiplies
 $C(h)$ by $(-1)^{a^\top h}$. Writing the register in the Walsh
 basis and tracing it out leaves
@@ -125,25 +135,19 @@ The ratio must be independent of $z$ for each $u$. By uniqueness of
 the squarefree ANF this is exactly the coefficient test.
 
 \emph{Computation.}
-Use one radical basis and one set of solutions per positive-mass
-slice. The matrix $B(z)$ is constant even before affine saturation
-on that slice. The slice masses give the terminal distance by
-Proposition~\ref{m4:rec:terminal}. Compare the pair coefficients
-directly across slices. For each $i$, the bit $q_z(t_i)$ on a
-slice is quadratic at most in $z$. Adding it to the phase in
-each signed term computes the global signed mass
+Since $B(z)$ is constant on each positive-mass slice, solve for
+the $t_i$ once per slice and compare the pair coefficients directly.
+For each $i$, the bit $q_z(t_i)$ on a slice has degree at most two
+in $z$. Adding it to the phase in each signed term computes the
+global signed mass
 $\sum_z p(z)(-1)^{q_z(t_i)}$ by the same Gaussian contractions as
 Corollary~\ref{m4:open:queries}. Its absolute value is one if
 and only if the bit is constant on all active addresses.
 
 \emph{A distinguishing experiment.}
-When the terminal distance is positive, find an active $z$ in a
-slice of positive restricted rank using successive prefix mass
-queries. Its probability drops by the factor in
-Proposition~\ref{m4:rec:terminal}. Otherwise, if the state test
-fails, choose a basis vector $u$ exposing a varying linear
-coefficient. If all those coefficients are constant, take the
-sum of two basis vectors exposing a varying pair coefficient.
+If a linear coefficient varies, take $u$ to be the corresponding
+unit vector. If only pair coefficients vary, take the sum of the
+two unit vectors for one such pair.
 For this $u$, both signs of $(-1)^{Q_z(u)}$ occur. On any prefix,
 half the sum or difference of its ordinary and signed masses gives
 its mass at the chosen sign. Thus prefix queries find two active
@@ -163,7 +167,10 @@ quadratic. If linear it is fair. Otherwise fixing all variables
 except a pair with nonzero product coefficient leaves at least
 one of four assignments with value one. Thus $1-g\ge 1/2$.
 One quadratic sum gives $g$ exactly. The squared gap is dyadic,
-though it can be very small.
+though it can be very small. For an affine injection of $z$ into
+physical output wires, apply the same construction to the two
+encoded strings. The CNOT count is then their Hamming distance
+minus one.
 
 All steps use polynomially many linear systems, comparisons and
 ordinary or quadratic signed queries on the positive slices.

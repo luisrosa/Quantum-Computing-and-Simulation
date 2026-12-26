@@ -29,7 +29,7 @@ The polynomials specify signs that separately prepared copies cannot reveal when
 Before using any external exponent, Theorem 4 gives the squared-error bound
 
 $$
-d_{J(D+1)}(C_{\lceil m/2\rceil})^2\, [1-D(3/4)^p]_+ .
+d_{J(D+1)}(C_{\lceil m/2\rceil})^2\thinspace  [1-D(3/4)^p]_+ .
 $$
 
 Here $d_s$ is the distance to sums of $s$ scaled stabilizers, $C_b$ is a product of $b$ CCZ states and $p$ is the induced crossing matching size. The finite numerical bound, the asymptotic approximation theorem and the local measurement lower bound use the external estimate. The sign calculations and direct sampler are independent of it.
@@ -54,4 +54,4 @@ The third command uses the standard library. It compares the [rank and centroid 
 
 The [record checks](../../research/cubic_walsh/check_records.py) compare all five color settings on a 20-bit slice, test the single-site and color marginals on complex inputs and check interference with an unread register.
 
-The [triangle example](../../tests/examples/check_m6.py) illustrates the cost of the estimator. At register width $r=22$ and tolerance $1/2000$, the full construction would evaluate $q^2=65536^2$ quadratic sums. When dropping the correction fails the error test, we enumerate the register exactly for $r\le20$, and also for $21\le r\le24$ if $r\,2^{r-1}\le q^2$. The table uses at most 16 MiB. The triangle needs 4 MiB and 46,137,344 subset updates.
+The [triangle example](../../tests/examples/check_m6.py) illustrates the cost of the estimator. At register width $r=22$ and tolerance $1/2000$, the full construction would evaluate $q^2=65536^2$ quadratic sums. When dropping the correction fails the error test, we enumerate the register exactly for $r\le20$, and also for $21\le r\le24$ if $r\thinspace 2^{r-1}\le q^2$. The table uses at most 16 MiB. The triangle needs 4 MiB and 46,137,344 subset updates.

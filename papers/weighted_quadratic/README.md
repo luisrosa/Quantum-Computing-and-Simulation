@@ -6,7 +6,7 @@ L. F. Rosario Freytes · Research draft
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Attribution and proof guide](REVIEW.md)
 
-Table 1 compares three ways of evaluating the same sum. Two transitions reduce the sufficient precision from 267 bits to 10 because the affine equation makes the two future rows differ by a sign. For the proof, start with the row classification and exact recurrence in Section 5. Proposition 6.1 proves monotonicity after merging and Theorem 6.2 charges the work on both sides of the cut. Sections 3–4 supply the cost of one normalized suffix call.
+Table 1 compares three ways of evaluating the same sum. At $b=256$ and absolute error $2^{-10}$, two transitions reduce the sufficient precision from 267 bits to 10 because the affine equation makes the two future rows differ by a sign. For the proof, start with the row classification and exact recurrence in Section 5. Proposition 6.1 proves monotonicity after merging and Theorem 6.2 charges the work on both sides of the cut. Sections 3–4 supply the cost of one normalized suffix call.
 
 ## From an explicit sum to an error bound
 

@@ -6,7 +6,7 @@
 \definecolor{ink}{HTML}{142F49}
 \definecolor{teal}{HTML}{006D64}
 \definecolor{shade}{HTML}{EDF6F5}
-\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Distinguishing hidden records}]{hyperref}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Distinguishing hidden records},pdfauthor={L. F. Rosario Freytes}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\small\color{ink}QUANTUM CIRCUIT SIMULATION\quad / \quad RESEARCH NOTE}
 \fancyhead[R]{\sffamily\small\color{teal}26 December 2026}
@@ -34,6 +34,7 @@
 \raggedbottom
 \begin{document}
 \heading{01\quad / \quad THE QUESTION AT THE CUT}{How much can a later experiment reveal?}
+{\sffamily L. F. Rosario Freytes\hfill\small\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
 Consider a circuit and a second implementation that coherently adds selected bits of its history into a private register by XOR. Only the system is handed to the next experiment. Can the implementations be told apart? Papers M1 and M4 ask when exact cancellation survives and when one can certify equality. Here we quantify the discrepancy, then change the experiment and ask how much memory a classical predictor must retain.
 
 \sub{A specified instrument}
@@ -48,9 +49,9 @@ Let $k\in\F^d$, $z\in\F^b$, $L$ a binary matrix with $m$ rows and $f(k,z)$ a cub
 \[
  \psi_a(z)=2^{-(d+b)/2}\sum_k(-1)^{f(k,z)+a\cdot k}.
 \]
-Expanding the norm by shifts shows that every $\psi_a$ is a unit vector. Recording $Lk$ and discarding the register gives $\rho_L=\E_{a\in\row L}|\psi_a\rangle\langle\psi_a|$ by a Walsh transform on the register. Put $\psi=\psi_0$, $\rho_0=|\psi\rangle\langle\psi|$ and $A=\rho_0-\rho_L$. Let $p,p_L$ be their respective diagonals (those of $\rho_0,\rho_L$).
+Expanding the norm by shifts shows that every $\psi_a$ is a unit vector. Recording $Lk$ and discarding the register gives $\rho_L=\E_{a\in\row L}|\psi_a\rangle\langle\psi_a|$ by a Walsh transform on the register. Put $\psi=\psi_0$, $\rho_0=|\psi\rangle\langle\psi|$ and $A=\rho_0-\rho_L$. Write $p$ and $p_L$ for the diagonals of $\rho_0$ and $\rho_L$.
 
-The largest total variation attainable by a common continuation is $D=\tfrac12\|A\|_1$. Indeed any event has an effect $0\le E\le I$ and the positive spectral projector maximizes $\operatorname{tr}(EA)$. Since $A$ is nonpositive on $\psi^\perp$ and traceless, at most one eigenvalue is positive. Hence
+The trace distance $D=\tfrac12\|A\|_1$ bounds the total variation distance between the outcome laws of any common continuation. With unrestricted measurements the bound is attained. Every event has an effect $0\le E\le I$, and the positive spectral projector of $A$ maximizes $\operatorname{tr}(EA)$. Since $A$ is nonpositive on $\psi^\perp$ and traceless, at most one eigenvalue is positive. Hence
 \[
  D=\|A\|_{\rm op},\qquad \|A\|_F^2\le 2D^2.
 \]
@@ -87,7 +88,7 @@ Finally $\rho_L(z,w)$ is $2^{-(d+b)}$ times the sum of $(-1)^{f(k,z)+f(k',w)}$ o
 The lower square-root constant is attained in M4's two-data-wire example with both bits recorded. The probe is a mixture of $|+\rangle$ and $|-\rangle$ with weights $3/4,1/4$, giving $D=\delta=1/4$. Bounded samples estimate $\delta$ to additive error $\eta$ in $O(\eta^{-2})$ trials at fixed confidence.
 
 \heading{03\quad / \quad TWO OUTPUT SAMPLERS}{Estimating the best possible distinction}
-\textbf{Theorem 2.} Put $q=(p+p_L)/2$. Draw two independent batches $(Z_i)_{i=1}^n$ and $(W_j)_{j=1}^n$ of independent addresses from $q$. Set
+\textbf{Theorem 2.} Put $q=(p+p_L)/2$. Draw two independent batches $(Z_i)_{i=1}^n$ and $(W_j)_{j=1}^n$ of independent addresses from $q$. For $z,w$ in the support of $q$, set
 \[
    K(z,w)=\frac{A(z,w)}{\sqrt{q(z)q(w)}},\qquad
    S_{ij}=K(Z_i,W_j)/n,\qquad \widehat D=\|S\|_{\rm op}.
@@ -108,12 +109,14 @@ Given $R$, use $v=R(:,W)/\sqrt{q(W)}$. Its squared norm is at most four since $|
 \[
  \E(\widehat D^2-D^2)^2\le16\|A\|_F^2/n\le32D^2/n.
 \]
-Divide by $D^2$ for $D>0$. If $D=0$ all entries vanish. \hfill$\square$
+For $D>0$, use $(\widehat D+D)^2\ge D^2$ and divide by $D^2$. If $D=0$ all entries vanish. \hfill$\square$
 
 \sub{Costs and comparison}
 Use $O(\eta^{-2})$ draws per side at constant confidence by Markov's inequality, $n^2$ entries and a median for amplification. For Boolean histories round each entry of $S$ to error $\eta/(4n)$ and bisect for the norm via rational positive semidefiniteness of the symmetric block matrix with diagonal blocks $tI$ and off-diagonal blocks $S,S^\top$. This adds at most $\eta/2$ error with polynomial bit cost.
 
-If $p_L=p$, reuse the original M4 sampler. Otherwise compile $f(k,z)+\alpha^\top Lk$ with $\alpha\in\F^m$ an extra output and forget it. This samples $p_L$ by the Walsh formula. Charge \emph{both} compilations, including empty slices. These costs may be exponential. For general matrix subsampling see \href{https://arxiv.org/abs/2109.07647}{Bhattacharjee et al.} and \href{https://arxiv.org/abs/2411.03227}{Swartworth and Woodruff}. Here positivity supplies the sampling weights and purity makes one singular value sufficient.
+If $p_L=p$, reuse the original M4 sampler. Otherwise compile $f(k,z)+\alpha^\top Lk$ with $\alpha\in\F^m$ an extra output and forget it. This samples $p_L$ by the Walsh formula. Charge \emph{both} compilations, including empty slices. These costs may be exponential.
+
+For general matrix subsampling see \href{https://doi.org/10.4230/LIPIcs.ICALP.2023.21}{Bhattacharjee et al.\ (ICALP 2023)} and \href{https://doi.org/10.1137/1.9781611978322.14}{Swartworth and Woodruff (SODA 2025)}. Here positivity supplies the sampling weights and purity makes one singular value sufficient.
 
 \heading{04\quad / \quad THE EXISTING FEEDBACK BENCHMARK}{A phase can move into a correlation}
 Use the continuation benchmark with $m\ge1$, a control $c$, a tail $u\in\F^m$, hidden bits $k\in\F^m$, readout $y\in\F^m$ and a phase choice $s\in\F$. Its history sign has exponent
@@ -150,11 +153,11 @@ For any nonzero $v$, the final control alone is fair in the third ending. When $
 \textbf{Check.} For $m=1,2,3$ and up to two environment bits, the accompanying program checks all 367 triples $(m,L,v)$ and both phases. It sums integer amplitudes directly within each original private label. The calculation compares complete joint laws before and after feedback and after decoding, independently of the Walsh-basis derivation.
 
 \heading{05\quad / \quad CLASSICAL MEMORY AT THE CUT}{A tight bound at several error levels}
-Fix $L$ of rank $r$, choose coordinates on $\row L\cong\F^r$, and let $N=2^r$. As $v$ varies in $\im L$ the distinct decoded laws from the preceding calculation, omitting the common tail, are
+Fix $L$ of rank $r$ and let $N=2^r$. Use coordinates $y$ on $\row L\cong\F^r$ and dual coordinates $a$ for the linear functionals on that space. As $v$ varies in $\im L$ and $s$ varies in $\F$, the distinct decoded laws, omitting the common tail, are
 \[
  P_i(y,t)=N^{-1}\ind_{t=s+a\cdot y},\qquad i=(a,s)\in\F^r\times\F .
 \]
-The emulator passes one of $M$ classical states across the preparation boundary. The decoder has fresh randomness and the common design, with no access to the preparation, its tape or a shared seed. Thus $Q_i(z)=\sum_{j=1}^M p_{ij}q_j(z)$ for stochastic rows $p_i$ and distributions $q_j$, where $z=(y,t)$. This is a nonnegative factorization, related to \href{https://www.comp.nus.edu.sg/~rahul/allfiles/QStateGen.pdf}{Jain, Shi, Wei and Zhang on distribution generation}.
+The emulator passes one of $M$ classical states across the preparation boundary. The decoder has fresh randomness and the common design, with no access to the preparation, its tape or a shared seed. Thus $Q_i(z)=\sum_{j=1}^M p_{ij}q_j(z)$ for stochastic rows $p_i$ and distributions $q_j$, where $z=(y,t)$. For the connection between nonnegative factorization and distribution generation see \href{https://doi.org/10.1137/1.9781611973105.108}{Jain, Shi, Wei and Zhang (SODA 2013)}.
 
 \textbf{Theorem 4.} If mean total variation over the $2N$ rows is $\epsilon<1/2$, then
 \[
@@ -193,7 +196,7 @@ Then, at $z=\zeta n2^{-t/2}$, the relative error $\bigl|r(z)/|z|^2-1\bigr|$ is a
 \]
 Set $J(n)=2n^2-n$. Then $J(n)-2J(a)-2J(b)=n-2d\ge d$ and $J(n)\ge n^2+2d$. Substitution gives $E_t(n)\le t\epsilon J(n)$ by induction. The sum of absolute rate errors is at most $2h\epsilon$. Normalizing adds at most this much to the sum, proving the TV bound. \hfill$\square$
 
-\sub{The order in depth is necessary}
+\sub{Why the error can grow linearly with the Hadamard count}
 For $0<\epsilon<1$, let $\alpha=-\log_2(1-\epsilon)$ and $r(z)=|z|^{2+2\alpha}$. At total energy $S\le1$ every lossless two-port output has rate sum between $(1-\epsilon)S^{1+\alpha}$ and $S^{1+\alpha}$ by convexity. All tests pass. Prepare a fair selector in superposition and $m$ zero pairs. Apply $H\otimes H$, then $CCZ$ with the selector, then $H\otimes H$ on each pair. At selector zero all pairs return to zero. At one, each pair has four amplitudes of magnitude $1/2$. The two branches have equal ideal mass. The rate rule changes their relative weights by $(1-\epsilon)^{2m}$. The resulting TV is
 \[
  \frac{1-(1-\epsilon)^{2m}}{2[1+(1-\epsilon)^{2m}]},
@@ -201,5 +204,5 @@ For $0<\epsilon<1$, let $\alpha=-\log_2(1-\epsilon)$ and $r(z)=|z|^{2+2\alpha}$.
 \]
 This is of order $h\epsilon$ for small $h\epsilon$ and $m\ge1$. The tests assume controlled phasors and relative accuracy even at tiny rates. Covering every numerator can take exponentially many tests. This is a calibration theorem for terminal sampling, with no algorithm for computing the amplitudes.
 
-\textbf{One targeted calibration.} For one known numerator at depth $h$, recursive halving requires at most two adjacent numerators at a given earlier depth, plus the single-unit chain. Including the four phases still uses $O(h)$ probe settings. The cost of resolving the relative error in each setting is a separate experimental resource.
+\textbf{One targeted calibration.} For one known numerator after $h$ Hadamards, recursive halving requires at most two adjacent numerators for each smaller Hadamard count, plus the tests for $n=1$. Including the four phases still uses $O(h)$ probe settings. Resolving the relative error in each setting has a separate experimental cost.
 \end{document}

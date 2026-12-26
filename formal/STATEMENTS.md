@@ -144,7 +144,7 @@ The [statement directory](../papers/STATEMENTS.md) pairs stable keys with printe
 | [4.28 · Certified finite-field transport](../papers/quadratic_compatibility/sections/06_format_boundaries.tex#L118) | [cube_bijective](PvBQP/OddField.lean#L23), [transport](PvBQP/OddField.lean#L90) · Exact change of variables for any pair of bijections, including cubing in odd extension degree. Equivalence of the zero sets and equality of phases are inputs. Polynomial identity and field certification remain on paper. <!-- key m4-certified-finite-field-transport --> |
 | [4.29 · Change in the terminal law](../papers/quadratic_compatibility/sections/10_records.tex#L54) | Paper only <!-- key m4-record-distance --> |
 | [4.30 · Testing all continuations](../papers/quadratic_compatibility/sections/10_records.tex#L82) | Paper only <!-- key m4-record-continuations --> |
-| [4.31 · Choosing a largest invisible record](../papers/quadratic_compatibility/sections/10_records.tex#L208) | Paper only <!-- key m4-record-choice --> |
+| [4.31 · Choosing a largest invisible record](../papers/quadratic_compatibility/sections/10_records.tex#L215) | Paper only <!-- key m4-record-choice --> |
 
 ## M5 · [Gaussian sums to tensor trains](../papers/gaussian_tensor_trains/main.pdf)
 

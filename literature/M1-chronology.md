@@ -12,10 +12,10 @@ Write $K$ for the kernel of the linear part of the endpoint map. The Boolean pha
 
 $$
 \Delta_e\Delta_\ell f(x)=\alpha(\ell)
-\quad (x\in V,\ \ell\in L),\qquad 0\ne\alpha\in L^*.
+\quad (x\in V,\quad \ell\in L),\qquad 0\ne\alpha\in L^{\ast}.
 $$
 
-A separate choice of $e$ for each nonzero $\ell$ would prove vanishing correlations. The proof needs **one direction for a whole subspace**. Its role is to project a given displacement $h=Mx+\beta$ along $u=Me$ while preserving reversal on every input. The identity $\alpha(u)=1$ ensures that the rank drops by exactly one. A nested chain of projections, executed in reverse order on the successive quotients, gives exactly $h^{-1}(0)/\operatorname{im}M$. Agreement of the resulting amplitude vectors alone would be weaker.
+A separate choice of $e$ for each nonzero $\ell$ would prove vanishing correlations. The proof needs **one direction for a whole subspace**. Its role is to project a given displacement $h=Mx+\beta$ along $u=Me$ while preserving reversal on every input. The identity $\alpha(u)=1$ ensures that the rank drops by exactly one. A nested chain of projections, executed in reverse order on the successive quotients, gives exactly $h^{-1}(0)/\mathrm{im}(M)$. Agreement of the resulting amplitude vectors alone would be weaker.
 
 There are three further obligations.
 

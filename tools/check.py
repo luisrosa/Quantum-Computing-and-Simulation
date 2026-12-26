@@ -40,6 +40,53 @@ def check_links():
     print(f"Checked {count} local Markdown link targets.")
 
 
+def check_markdown_math():
+    """Check the dollar-delimited math used here before GitHub unescapes it."""
+    unsafe = re.compile(r"\\(?:(?:operatorname|tag|hbox|rm)\b|[!{},;|])")
+    count = 0
+    for path in documents():
+        fence = None
+        display = None
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            where = f"{path.relative_to(ROOT)}:{number}"
+            if fence:
+                if line.strip() == fence:
+                    fence = None
+                continue
+            marker = re.match(r"^ *(~{3,}|```+)", line)
+            if marker:
+                fence = marker.group(1)
+                continue
+            if line.strip() == "$$":
+                if display is None:
+                    display = (where, [])
+                    continue
+                where, lines = display
+                expressions = ["\n".join(lines)]
+                display = None
+            elif display is not None:
+                display[1].append(line)
+                continue
+            else:
+                # Ordinary inline code may contain dollar signs or literal TeX.
+                line = re.sub(r"`[^`]*`", "", line)
+                parts = line.split("$")
+                if len(parts) % 2 == 0:
+                    sys.exit(f"{where}: unmatched inline math delimiter")
+                expressions = parts[1::2]
+            for expr in expressions:
+                if not expr.strip() or expr.count("{") != expr.count("}"):
+                    sys.exit(f"{where}: empty math or unbalanced braces")
+                if match := unsafe.search(expr):
+                    sys.exit(f"{where}: GitHub math may reject or alter {match[0]}")
+                if line.lstrip().startswith("|") and "|" in expr:
+                    sys.exit(f"{where}: use a named delimiter in table math")
+                count += 1
+        if display:
+            sys.exit(f"{display[0]}: unclosed display math")
+    print(f"Checked {count} Markdown math expressions for common GitHub display errors.")
+
+
 def check_attribution():
     """Require one credit decision per manuscript row, using the index ordinals."""
     index = (ROOT / "formal" / "STATEMENTS.md").read_text(encoding="utf-8")
@@ -137,6 +184,7 @@ def main():
         sys.exit("Manuscript fingerprints changed. See REPRODUCING.md.")
     print("Checked source and PDF fingerprints for eight papers.")
     check_links()
+    check_markdown_math()
     check_chronology()
     check_attribution()
     subprocess.run([sys.executable, "tools/statement_map.py"], cwd=ROOT, check=True)
