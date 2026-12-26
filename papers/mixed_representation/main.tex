@@ -763,16 +763,18 @@ Local Hamiltonians with no low-energy stabilizer states.
 \noindent\textbf{Contributions.} L.~F.~Rosario Freytes conjectured that
 quantum behavior can emerge when a device has only coarse access to its
 underlying dynamics. He proposed applying this idea to classical
-simulation and directed the research. OpenAI's GPT-6.3 Astra developed
-the sparse elimination argument, the construction of the cubic phase
-states and the proofs comparing state approximation, overlap estimation
-and local sampling. Astra also drafted much of the manuscript.
+simulation, chose to represent circuits as words over a gate alphabet and
+directed the research. OpenAI's GPT-6.3 Astra developed the sparse
+elimination argument, the construction of the cubic phase states and the
+proofs comparing state approximation, overlap estimation and local
+sampling. Astra also drafted much of the manuscript.
 \par\smallskip
 \noindent\textbf{Verification.} Astra and other OpenAI tools searched the
 literature, wrote the test programs and produced Lean proofs. The tests
 cover finite cases. Lean checks selected steps under stated hypotheses.
 The quantitative CCZ bound comes from Labib and
 Russo~\cite[Theorem~1]{LR}. Corollary~\ref{cor:local-output} has no Lean
-formalization.
+formalization. As of 26 December 2026, the author has yet to check the
+mathematical arguments personally.
 \par\endgroup
 \end{document}

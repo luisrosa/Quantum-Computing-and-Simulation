@@ -34,6 +34,14 @@ The same states and maps must work across experiments. We can calibrate them on 
 
 For simulation we know the target quantum experiment. Can we design classical dynamics whose own controller sees exactly that experiment?
 
+### Circuits as words
+
+Luis Fernando Rosario Freytes proposed formulating the simulation problem in the language of gates. Fix a register. Each gate with its wire labels is a symbol, and a circuit is a word in this alphabet, read from left to right. Starting from $|0\rangle$, the words `H` and `H Z` give the same probabilities when we measure in the computational basis. Append the same symbol `H` to both. The word `H H` now gives zero with certainty, and `H Z H` gives one.
+
+This gives a test for discarding information. Two prefixes may share the same predictive state only if every allowed continuation gives the same distribution of records. With feedback, each branch has its own word of instructions. The full program specifies which symbol to append after each report.
+
+### The controller
+
 The controller issues an instruction, receives any reported outcome and chooses its next instruction. Its program counter, input, clock and transcript are coarse records. Together with the finer device variables and a tape of random bits, they form a single classical state. The controller has no instruction to inspect the finer variables. Even the measurement apparatus has to be built into the dynamics. The builder can inspect the implementation for testing. The simulated controller only receives what its instruments report.
 
 Choose one implementation for a given gate set before choosing the controller. At each step the device can use only its retained state, the current instruction and fresh random bits. It cannot look ahead. For each input and each allowed controller we require the same probability for **every complete transcript** as in the quantum experiment. If the controller can see timing, timing belongs to that transcript too. The examples below expose one logical tick per instruction. They give the same answers even when the next instruction is chosen after the last measurement.
