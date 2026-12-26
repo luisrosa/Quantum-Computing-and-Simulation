@@ -58,12 +58,12 @@
       }
     },
     "mixed_representation": {
-      "main.pdf": "51087b1832a3426838c71393d5d667219e4c00e4c79c512e9298564a4e0f3696",
+      "main.pdf": "2d56ea39b3fd2554b76f3351574b6768f2e950555208e65e30706037ba551b6a",
       "sources": {
         "alternatives.tex": "f0ecca21df7bb32544c81a393b376690b60297f897961a2eb27726ddae4af006",
         "estimate.tex": "fbe055f010a9bee041270a9f3c4744b5e59e499d21982166900727a6fe49e57b",
         "local_measurements.tex": "d3b13ef5fb6421e9606190ec42eb3ca1ede099a3f3ff1d3327f166b55ed22f43",
-        "main.tex": "0d9867038c47545cc07ae1f8a894841139cb33fd546bd5abd2ccfe8196dc6ec3",
+        "main.tex": "30bef7e0e2f2786a709ebe5417c26f16b8163d3f41450d44cdc7a9a346ab3fa9",
         "readout.tex": "95ab53460664073223ab3364704eb559b39b187f6e31d5ba0731bfe613f58425",
         "slice_figure.tex": "909f6f53b14410467785aabbd952ed69219872b9304e07f3b6e542018921edd9"
       }
