@@ -22,8 +22,8 @@ theorem transition (x y u v : Bool) :
     (if x = y then 1 else 0) + (if u = v then 1 else 0) +
     (if x = false ∧ v = false then 1 else 0) +
     (if y = false ∧ u = false then 1 else 0) := by
-  cases x <;> cases y <;> cases u <;> cases v <;>
-    norm_num [Fintype.sum_bool, edges]
+  simp only [Fintype.sum_bool]
+  cases x <;> cases y <;> cases u <;> cases v <;> decide
 
 variable {m : ℕ}
 

@@ -25,6 +25,22 @@ theorem omitted_bias (s : Bool) (β : ℝ) :
   rw [← sub_div, mul_add, mul_one, add_sub_cancel_left, abs_div, abs_mul, hs,
     one_mul, abs_of_nonneg (sq_nonneg β), abs_of_pos (by positivity : 0 < 2 * Real.sqrt 2)]
 
+/-- After Fourier expansion, the error on each character is at most η
+(and zero on the constant). Parseval gives the unit mass hypothesis. -/
+theorem small_bias {I : Type} [Fintype I] (w d : I → ℝ) (η : ℝ)
+    (mass : ∑ i, (w i)^2 = 1) (bound : ∀ i, |d i| ≤ η) :
+    |∑ i, (w i)^2 * d i| ≤ η := by
+  apply abs_le.mpr
+  constructor
+  · calc
+      -η = ∑ i, (w i)^2 * (-η) := by rw [← sum_mul, mass, one_mul]
+      _ ≤ _ := sum_le_sum fun i _ =>
+        mul_le_mul_of_nonneg_left (abs_le.mp (bound i)).1 (sq_nonneg _)
+  · calc
+      _ ≤ ∑ i, (w i)^2 * η := sum_le_sum fun i _ =>
+        mul_le_mul_of_nonneg_left (abs_le.mp (bound i)).2 (sq_nonneg _)
+      _ = η := by rw [← sum_mul, mass, one_mul]
+
 end
 end PvBQP.HiddenEstimate
 
