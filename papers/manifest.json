@@ -2,9 +2,9 @@
   "algorithm": "SHA-256",
   "papers": {
     "affine_cancellation": {
-      "main.pdf": "3dc999398c8e888473490b848ca12db70f64a77158aaddaaafd8404504810f92",
+      "main.pdf": "3a058607e909cb4137193721716b3249b569895331f95623334a57a198507f65",
       "sources": {
-        "main.tex": "601ee1e038ceba9cd3dfe79d4164164c74889887c935a0957e56c3256646f59d",
+        "main.tex": "5f7d834ecfc6a888afe613c1b28992ce5f2457f304e4f2b7bba730610da636ce",
         "sections/01_problem.tex": "5907d0064086760613538ff0e0a2daee0d16c7464139f81fef7770abd3984b3a",
         "sections/02_affine.tex": "50673936bc92d5b484b835ae69d007737636258138d7254a3fa5f9871b24cb3d",
         "sections/03_quotient.tex": "907cddba9e8b2736042a3b73fad227ffd5a996a6388596f52db6da22052069a4",
@@ -21,9 +21,9 @@
       }
     },
     "clifford_reconstruction": {
-      "main.pdf": "070ea160aefe62a06542f9f8296b13dcbd72c1127d3fb548f334022c635d7328",
+      "main.pdf": "f8e51f4fb2179607d12738030d3132e0ea01206403943272c3c9a597949b1fb9",
       "sources": {
-        "main.tex": "e17ec8c7e13651236660a1411f5ab125de060132498f2b923d0abd5a28dd7d99",
+        "main.tex": "e0d698c662ec5064664d1e5d7ccb4b8e36bcf1edec851461c511505b7d4c851b",
         "sections/A_clifford_primitives.tex": "32338ef5ceb9d9d811f5e9095efb34f96eec2b1c6b02cde886c51d63c9b96b4e",
         "sections/B_interval_optimization.tex": "921561219573052230d5dd187c340142859c47fcefb180c7a046f538417d47e5",
         "sections/C_implementation.tex": "d18d34ba213d1df154c4dd82fbb59718cb9edb4f3caf308667777aa1010fd19a",
@@ -31,9 +31,9 @@
       }
     },
     "gaussian_tensor_trains": {
-      "main.pdf": "e58708a8347b4e717ad929954f76ebfb363bc99d1497858b2d8dfc1b2aa615e5",
+      "main.pdf": "1fb4dad84e00bd664523d0045336d250c91721bfbeac5ec592b0b09fe5923b22",
       "sources": {
-        "main.tex": "1c462053f955cf5a396f957c3e69d3b092af2513633ccbcdb9e77fcda55021fc",
+        "main.tex": "cbda29b041e5ef501f71fda796dcc1206002d2ad319e7255d9a4b73d825f67f8",
         "references.tex": "25571b7b2b08747387fa748f0688701e5a38ca7994d2ded87ebde9f85971648f",
         "sections/01_model_and_queries.tex": "571551bd6c56d8fbc2aa44e5f1278202d4f0d2622e8df0bb91f6ec64fb931e24",
         "sections/02_recognition.tex": "2441b144dd806b4978b0e7a361cae13021c9711baf07e8567db50b11f294dbda",
@@ -46,9 +46,9 @@
       }
     },
     "hidden_layout": {
-      "main.pdf": "6615ba48e59375d08c4802d134567fcb6e5fd01e1d20ed4ef626946a645c02f9",
+      "main.pdf": "14cf147d9306565723e41e5d1d5478df32bd57c6da80cbd34cce9949db943552",
       "sources": {
-        "main.tex": "120b2fabe0961a6237d7b4709623ef16957af01a35c6d9cce0e024c43d0a8cf2",
+        "main.tex": "59dfe6afab153e6531cd680fb6363a2bde5debc827f527952a2839fd94546545",
         "path_example.tex": "f03955422d4ef1b4f725655ed081f5b5ef9082592d6ecb8561970e23999ef9f9",
         "path_readout.tex": "4380abb03f84cfb4ef1ca676be1f00487f5cb066c9208885862d1b8db4632008",
         "recognition.tex": "d6504107714c226d62b70ff200bd50936790b89edfba4ca10ddc5bc7ce82d892",
@@ -58,20 +58,20 @@
       }
     },
     "mixed_representation": {
-      "main.pdf": "b5f02fd385dce85cfdbf0dfe67ca3e942ae6250d1ff6eac595acb4b3d6cc5cad",
+      "main.pdf": "51087b1832a3426838c71393d5d667219e4c00e4c79c512e9298564a4e0f3696",
       "sources": {
         "alternatives.tex": "f0ecca21df7bb32544c81a393b376690b60297f897961a2eb27726ddae4af006",
         "estimate.tex": "fbe055f010a9bee041270a9f3c4744b5e59e499d21982166900727a6fe49e57b",
         "local_measurements.tex": "d3b13ef5fb6421e9606190ec42eb3ca1ede099a3f3ff1d3327f166b55ed22f43",
-        "main.tex": "4f1930d2b6a9be52c2e13707d1d66a999106b1790b05aa4ffdf5974976903ffc",
+        "main.tex": "0d9867038c47545cc07ae1f8a894841139cb33fd546bd5abd2ccfe8196dc6ec3",
         "readout.tex": "95ab53460664073223ab3364704eb559b39b187f6e31d5ba0731bfe613f58425",
         "slice_figure.tex": "909f6f53b14410467785aabbd952ed69219872b9304e07f3b6e542018921edd9"
       }
     },
     "pauli_contraction": {
-      "main.pdf": "7b924e082f3ac66407a9ec1f4b026906441ec5981075cd5e21b7bd08d0243542",
+      "main.pdf": "c19f632897ee4d6e9346dacbb57cfa4f32f4a03e3b140112101d8ad87272e523",
       "sources": {
-        "main.tex": "4ec84956059dcf672f37f354e28527a40e3670594ecc7d78f754c0d2ff407e83",
+        "main.tex": "a7abed2dec539a1dbac18295f3deaec78752d177e71aa8bd8e6e34a9c967b161",
         "references.tex": "c090946186126e325546d72d97343fb8de1dc20e5c1995b61d15b0d652c9dc20",
         "sections/05_pauli_interface.tex": "809cb0e31f37d0f4e2b57dfe6f40135e2976a7a5faebc93a3dbb04004694f916",
         "sections/06_grouped_pauli.tex": "f8ba7451e5dfef67fdca515ce12164bc7cd946bba07715fd92b2ac68d3829f76",
@@ -84,9 +84,9 @@
       }
     },
     "quadratic_compatibility": {
-      "main.pdf": "1ac7177dcfe11d84cd95af627569f78ab4b3552df39b1189fe3a6ea6b138ef60",
+      "main.pdf": "4d37f796e583f364d4d1815b625e04073917bfdad2ad79715280c14c6fc272e4",
       "sources": {
-        "main.tex": "06b0380903725977e91e65d6a71d22a61a5e5ac7a1d57aadb6ecde9fbb0ef3b9",
+        "main.tex": "d6224bd52a70d035b7fd3e869f3fa66ef6747dc1dbac2da8aa9b4ee7dca8f78a",
         "references.tex": "1da2d95c0bcbc23dd25abe2ef22aeb83baa1a8c0dd0ebe5cb9bd54dfa991211e",
         "sections/01_introduction.tex": "55ba20438160c213f93235a74d8577d6e7ada554b0409813332f48ab8a619460",
         "sections/02_model.tex": "0dabce2e6f4bb3addb911de4d5f552497681565d6a3f003cc6bf4f6a4c5b4b4f",
@@ -103,9 +103,9 @@
       }
     },
     "weighted_quadratic": {
-      "main.pdf": "2cbf4da5cf49bb858de727f1085d75529637a57dc9e6f32d6eb2cdd001349705",
+      "main.pdf": "931382b9344921fe450004e7ba42ebcf65d99d47e0c2e4968c22e54779e2ccd2",
       "sources": {
-        "main.tex": "eb81af07b262fd73c27d43e9073b7355b9ddf6174ff687367a9db9949145b75c",
+        "main.tex": "802b0c632d954e7cd1849196ed8b4892c48abda7a2b0468a79a35dd6056e3af5",
         "references.tex": "5024654a4711a0fd71163034aae9bf02e95588051dd926e3484ef62ec6dd2856",
         "sections/01_introduction.tex": "17fe908878a89074f15135f571df4aeb707fbcd8669e30c623cc56dd39ac6461",
         "sections/02_preliminaries.tex": "a3c54a95726a420e804f76055b052dccfd6faccb018138f0fb644067b6777cda",

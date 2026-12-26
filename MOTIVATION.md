@@ -38,7 +38,15 @@ For simulation we know the target quantum experiment. Can we design classical dy
 
 Luis Fernando Rosario Freytes proposed formulating the simulation problem in the language of gates. Fix a register. Each gate with its wire labels is a symbol, and a circuit is a word in this alphabet, read from left to right. Starting from $|0\rangle$, the words `H` and `H Z` give the same probabilities when we measure in the computational basis. Append the same symbol `H` to both. The word `H H` now gives zero with certainty, and `H Z H` gives one.
 
-This gives a test for discarding information. Two prefixes may share the same predictive state only if every allowed continuation gives the same distribution of records. With feedback, each branch has its own word of instructions. The full program specifies which symbol to append after each report.
+Fix an input state and a final observable. Let $F(w)$ be its expectation after executing the word $w$. Two prefixes $p$ and $q$ are equivalent for this task if
+
+$$
+F(ps)=F(qs)\quad\text{for every suffix }s.
+$$
+
+This is a **right congruence**. If the prefixes are equivalent, appending the same gate $g$ preserves equivalence because $gs$ is itself a suffix. In the [language of weighted automata](https://proceedings.mlr.press/v57/arrivault16.pdf#page=4), the matrix with entries $F(ps)$ is the Hankel matrix. Equivalent prefixes have identical rows. Its rank measures the dimension required by an exact linear representation. Finding and updating those coordinates efficiently is a separate problem.
+
+For a controller that uses feedback, each branch has its own word of instructions. The program specifies which symbol to append after each report. To preserve the whole experiment we compare the probabilities of all complete records under every allowed continuation.
 
 ### The controller
 
