@@ -181,8 +181,8 @@ constructed data and pay their individual displayed costs.
 
 We can choose the method separately on each slice. For a
 test-polarization space of dimension $a_j$, direct expansion gives
-$2^{a_j}$ terms and avoids the core search. The implementation
-uses a common cap $C$ when searching for cores. Its worst-case
+$2^{a_j}$ terms and avoids the core search. If the caller supplies a common cap $C$, the implementation runs
+one search per slice. Its worst-case
 search cost per attempted slice is $2^{C+O(1)}\poly(N)$ even
 if it finds a better core.
 

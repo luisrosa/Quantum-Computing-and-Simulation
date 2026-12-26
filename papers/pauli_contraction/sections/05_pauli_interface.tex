@@ -115,3 +115,23 @@ final direction space is $K_*$, write $q_*=\dim C(K_*)$.
 The grouped construction below can improve on this quantity because
 it intersects constraints sharing an observation space before taking
 their affine hull.
+
+\paragraph{Three rotations on one qubit.}
+Use the chronological axes $(X,Y,X)$ in $R_j=\exp(-i\pi P_j/8)$,
+input $|0\rangle$, $D=I$, and target $Y$. Each axis is a Clifford
+conjugate of $Z$. The endpoint requires odd parity, so write
+\[
+ b=(1+u+v,u,v),\qquad c=(1+u,v,1).
+\]
+The first branch constraint excludes $(u,v)=(1,1)$, the second
+excludes $(1,0)$ and the third excludes nothing. Each of the first
+two allowed triples of points spans the plane affinely. Single-event
+propagation therefore stops. Both tests see the same plane, and
+intersecting them first leaves the line $u=0$.
+
+The two surviving histories $(1,0,0)$ and $(0,0,1)$ both have
+$Q=2\bmod 4$, with weights $1/2$ and $1/(2\sqrt2)$ respectively.
+Hence $E=-(1+1/\sqrt2)/2$. In the notation of the next section the
+dimension, common attenuation count and deficit $(d,h_0,e)$ change
+from $(2,1,2)$ to $(1,2,0)$ because $1+u$ becomes constant one.
+This change is visible before any quadratic sum is evaluated.

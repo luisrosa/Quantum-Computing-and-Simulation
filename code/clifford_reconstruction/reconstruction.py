@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from fractions import Fraction as F
 
+from weighted_quadratic.certificate_rationals import encode_rational
 from .arithmetic import CI, RI, QC, exp_i_pi, i_power, solve_gaussian
 from .evaluator import JetResult, certify_bandwidth, evaluate_jet
 
@@ -139,11 +140,11 @@ def reconstruct(degree, node_results, order=0, zeta=F(1, 1 << 30), max_bits=4096
         if residual <= zeta and norm1**2 <= noise_factor_squared:
             certificate = {
                 "arithmetic_bits": bits,
-                "residual_bound": str(residual),
-                "data_error_multiplier": str(norm1),
-                "kappa_squared": str(kappa_squared),
+                "residual_bound": encode_rational(residual),
+                "data_error_multiplier": encode_rational(norm1),
+                "kappa_squared": encode_rational(kappa_squared),
                 "rows": [list(x) for x in row_ids],
-                "weights": [[str(w.real), str(w.imag)] for w in weights],
+                "weights": [[encode_rational(w.real), encode_rational(w.imag)] for w in weights],
                 "coefficient_bound": "abs(c_k) <= 1",
                 "method": "rational weights plus outward Fourier residual",
             }

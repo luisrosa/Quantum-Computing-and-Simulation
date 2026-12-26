@@ -6,6 +6,8 @@ Take the scalar identity in M6. In [Scalar](PvBQP/Scalar.lean) we start from two
 
 The index counts a statement once, even if several modules contribute to it. A link can cover a lemma inside a longer proof. In particular, a bound on arithmetic operations leaves open the cost of representing the numbers. The formalization covers selected steps in all eight papers.
 
+The [gate witnesses](PvBQP/AffWitness.lean), [factor step](PvBQP/AffFactor.lean) and [local commutation](PvBQP/AffDiamond.lean) support M1's chronology theorem. The [readout proof](PvBQP/MixedReadout.lean) supports M6's hidden-coordinate sign theorem. Read the hypotheses alongside the [coverage notes](STATEMENTS.md). A successful build leaves the coordinate constructions and complexity analysis to the papers.
+
 ## Where to start
 
 | Paper | Example of a checked argument | What the argument still needs from the paper |

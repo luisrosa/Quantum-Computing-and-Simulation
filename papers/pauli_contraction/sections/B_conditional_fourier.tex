@@ -50,7 +50,10 @@ For each factor let $H_j$ be the affine hull of the nonzero entries of $\widetil
 \[
 (\xi_j,b_j(y))\in H_j
 \]
-as affine equations on the augmented carrier. An empty factor or inconsistent system certifies zero. Otherwise let $h$ be the codimension of the common affine solution space, and $a'_K$ the rank of the restricted compatibility map to $R_K^*$ on its direction space. All these restrictions preserve the embedded $K$. The exact reduced representation has dimension and logarithmic prefactor
+as affine equations on the augmented carrier. An empty factor or inconsistent system certifies zero.
+On the affine solution space recompute the compatibility equations
+of Lemma~\ref{wq:lem:marginal}, including their affine offset.
+If these are inconsistent the sum is also zero. Otherwise let $h$ be the codimension of the common affine solution space, and $a'_K$ the rank of the restricted compatibility map to $R_K^*$ on its direction space. All these restrictions preserve the embedded $K$. The exact reduced representation has dimension and logarithmic prefactor
 \[
 d'_{\rm new}=d+t-h-k-a'_K,\qquad
 \Delta'_{\rm new}=\Delta+t-h-a'_K-r_K/2 .
@@ -60,6 +63,12 @@ Moreover $0\le a_K-a'_K\le h$, so this restriction cannot increase the dimension
 \begin{proof}
 Every summand outside the common affine support enclosure has a zero factor. The equations are independent of translation along $K$ because the augmented observation maps vanish there. Thus the direction space of the enclosure contains $K$, and the phase and factors restrict by an affine parametrization while the scalar stays the same (a unit constant phase may be extracted). The restricted phase on $K$ has the same polarization; only the compatibility offset and the pairing with the remaining coordinates change. Apply the quadratic marginalization lemma to the restricted affine carrier. Its dimension has dropped by $h$, and the rank of the linear compatibility map drops by at most $h$ upon restriction to a codimension-$h$ space. Substitution gives the identities and monotonicity. Restricted observation maps can be expressed in bases of their images, absorbing their affine offsets into the tables.
 \end{proof}
+
+The two consistency checks are distinct. Take $W=K=\F$,
+$F=0$, $L(y)=y$ and $g(y)=(-1)^y$. The Fourier support equation
+$\xi=1$ is consistent. But summing the phase $(-1)^{\xi y}$ over
+$K$ requires $\xi=0$. Returning zero here recovers
+$\sum_y(-1)^y=0$.
 
 In a factor's affine hull, project $H_j$ to the invariant coordinate $b$. Its nonempty fibers over $b$ have a common direction space of dimension $f_j\le\dim U_j$ in $U_j^*$. Parametrize them by $\xi_j=\xi_j^0+L'_jb+N'_j z_j$ after choosing an affine origin and a linear section on the projected affine space. This describes the same affine enclosure with only $f_j$ free new Fourier coordinates per factor, along with linear constraints on the invariant $b$ coordinates. Substitution into the phase remains quadratic. In particular, when $f_j=0$, the affine hull is the graph of an affine frequency on its projected affine $b$-domain. No new summation coordinate is then needed for that factor: substituting this frequency absorbs its character into the collective quadratic phase, and the remaining coefficient is a function only of the invariant coordinates. Zeros within that domain remain in the coefficient table.
 

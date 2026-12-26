@@ -4,6 +4,7 @@ from pathlib import Path
 from random import Random
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "code" / "controlled_contraction"))
@@ -68,7 +69,7 @@ class CollectiveTests(unittest.TestCase):
         self.assertEqual(result["column_squared_norm"], masses[address])
         self.assertEqual(result["captured_squared_norm"], captures[address])
         self.assertGreaterEqual(captures[address], purity / total)
-        self.assertEqual(result["work"]["enumerated_addresses"], 0)
+        self.assertGreater(result["work"]["four_copy_calls"], 0)
 
     def test_full_rank_hadamard_and_honest_cap(self):
         value = GSum(4, (BoundaryKernel(4, frozenset({5, 10})),))
@@ -124,12 +125,13 @@ class CollectiveTests(unittest.TestCase):
     def test_large_implicit_address_space(self):
         # A 2^40-entry matrix is processed from one atom, without a table.
         value = GSum(40, (BoundaryKernel(40, frozenset({1, 1 << 39})),))
-        result = extract_columns(value, 20, 0, max_rank=1)
+        with patch.object(GSum, "value", side_effect=AssertionError("dense lookup")):
+            result = extract_columns(value, 20, 0, max_rank=1)
         self.assertEqual(result["status"], "certified")
         self.assertEqual(result["rank"], 1)
         self.assertEqual(result["source_squared_norm"], 1 << 40)
         self.assertEqual(result["error_squared"], 0)
-        self.assertEqual(result["work"]["enumerated_addresses"], 0)
+        self.assertGreater(result["work"]["four_copy_calls"], 0)
         self.assertLess(result["work"]["gauss_calls"], 100)
 
     def test_budget_and_explicit_work_caps(self):
@@ -177,7 +179,7 @@ class CollectiveTests(unittest.TestCase):
         self.assertEqual(result["status"], "certified")
         self.assertTrue(all(cut["rank"] == 1 for cut in result["cuts"]))
         self.assertLessEqual(result["error_squared_bound"], F(1, 2))
-        self.assertEqual(result["work"]["enumerated_addresses"], 0)
+        self.assertGreater(result["work"]["four_copy_calls"], 0)
 
 
 if __name__ == "__main__":

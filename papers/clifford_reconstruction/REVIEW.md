@@ -62,6 +62,10 @@ Two observations limit the sample-count claim.
 - Integer slopes imply $E(\theta+\pi)=E(\theta)$. Rescaling to $E(\phi/2)$ permits three values for this degree-two response. The rescaled sample points can have different evaluation costs.
 - If $b\ge1$, the Hermite condition implies $M\ge2bd$. Hence the surviving values alone meet the stable value-only test. The general derivative bound saves locations on complete grids.
 
+## Fixed-cap controls
+
+Section 6 includes two cases where evaluating at zero or its period translate $\pi$ fails at $K=0$. The shifted cosine is recoverable from values, while the four-qubit GHZ pair agrees at every accessible angle. Its derivatives separate the signs. This is ordinary aliasing realized by a particular circuit and fold. The input words identify their phases explicitly, and a larger cap solves either directly. In the original family the direct controls already beat grid reconstruction in amplitude counts. The recorded timings are local measurements.
+
 ## Reproduction
 
 Run from the repository root.
@@ -69,6 +73,7 @@ Run from the repository root.
 ```bash
 python3 -m unittest discover -s tests/clifford_reconstruction -v
 python3 code/clifford_reconstruction/demo.py --pairs 8 --order 1
+python3 benchmarks/clifford_reconstruction/run_benchmark.py
 python3 papers/build.py clifford_reconstruction
 ```
 

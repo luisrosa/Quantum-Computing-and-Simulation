@@ -49,29 +49,40 @@ packing against enumeration on small inputs. A separate exact
 rational implementation constructs the rows in
 Section~\ref{trellis:sec:input} and checks its work limits before
 expanding a block (Appendix~\ref{trellis:sec:structure}).
-The combined bound in Theorem~\ref{wq:thm:prefix-suffix}
-counts calls to the two methods. The current code runs them
-separately.
+The routine \texttt{evaluate\_cut} passes the retained coefficients
+and lifted characters to the independent-block evaluator as in
+Theorem~\ref{wq:thm:prefix-suffix}. A failed state or transition cap
+returns no estimate. The tests check every cut of 50 small charts
+against independent enumeration, including translated constraints
+and signed tables.
 
-For $n=8,16,32,64,128$ the scaling script records the following
-counts. The timings are approximate and refer to this implementation at $n=128$.
+For Example~\ref{wq:ex:frontier-cancellation} we fix
+$\varepsilon=2^{-10}$ and repeat each cut with $b=8,64,256$. The
+counts below include candidate transitions whose coefficients
+eventually cancel. Each row starts from the original chart.
 \begin{center}\small
 \renewcommand{\arraystretch}{1.24}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.55\linewidth}r@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Family & Work observed & Seconds\\
+Cut & Transitions & $B_t$ & $p_t$ & Suffix calls & Convolution updates\\
 \midrule
-Dense & One pivot and rank one, four conditioned assignments,
-at most two syndrome states & $0.144$\\
-Overlapping & Five nodes, one discarded branch and two Gauss leaves & $0.813$\\
-Matching & Eight pivots certify error $1/2$ for $n\ge16$ & $0.018$\\
+Before $x$ & 0 & $2^{b+1}-1$ & $b+11$ & 1 & 8\\
+After $x$ & 2 & $1$ & $10$ & 1 & 6\\
+After $z$ & 8 & $1/2$ & --- & 0 & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
-At $n=128$ the dense example takes 2,008 syndrome updates on a
-domain of $2^{128}$ assignments. Constructing a different
-representation can change both the cost of the initial search and
-the eventual summation time.
+All nine runs return $1/2$ exactly. These operation counts omit the
+cost per rational operation, which depends on $b$.
+
+The scaling script also runs the three preceding families for
+$n=8,16,32,64,128$. At $n=128$ the dense phase requires one
+pivot, rank-one completion, four assignments and at most two
+syndrome states, with 2,008 convolution updates. For the matching,
+eight pivots certify error $1/2$ once $n\ge16$. For the overlapping
+example at $n=128$, the recursion visits five nodes, discards one
+branch and evaluates two Gauss leaves. The record includes the
+source hashes and local timings for these particular representations.
 
 \paragraph{Choosing where to stop.}
 The first-bit example saves precision, the dense phase admits a

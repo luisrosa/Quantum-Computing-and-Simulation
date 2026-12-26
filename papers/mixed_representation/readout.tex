@@ -1,0 +1,150 @@
+\section{Reading the sign without the graph or shift}\label{sec:readout}
+
+Does giving the sign algorithm the shift give away the answer? Suppose
+we keep the promise on how the two polynomials were made and hide the
+coordinate system. Even the right polynomial can then be discarded
+apart from its constant term.
+
+\begin{theorem}[One-sided sign in unknown dual bases]\label{th:readout}
+Let $f,g$ be the pair in \eqref{eq:pair} with graph polynomial
+\eqref{eq:cubic}. For unknown $L\in\mathrm{GL}(n,\F)$ and bits
+$u,w$, set
+\[
+ F(x)=f(Lx)+u,\qquad G(y)=g(L^{-\mathsf T}y)+w.
+\]
+Given $n$, the squarefree coefficient list of $F$, and $G(0)$,
+a deterministic polynomial-time algorithm returns the sign of
+$\Phi(F,G)$. It needs neither the graph, the shift, nor a proposed
+layout. The family membership is a promise.
+\end{theorem}
+\begin{proof}
+The change preserves the pairing. Because $P(0)=0$, $G(0)=w$.
+Proposition~\ref{prop:scalar} gives the desired sign
+$(-1)^{P(v_0)+u+w}$. We will find an $x$ with $F(x)=P(v_0)+u$.
+
+Write $\Delta_zF(x)=F(x+z)+F(x)$ and
+$T(x,y,z)=\Delta_x\Delta_y\Delta_zF(0)$. This alternating trilinear
+form transforms in all three slots by $L$. All tests below use the
+supplied coordinates on $X=\F^n$. For their proofs write
+$Lx=(a,b,h)$ in the hidden coordinates, with $r=(n-1)/2$.
+
+\paragraph{Read the switch from a rank.}
+Let $\omega$ be the nonsingular polar of $q$. The third difference of
+$h q(b)$ on three directions is
+$h_1\omega(b_2,b_3)+h_2\omega(b_1,b_3)+h_3\omega(b_1,b_2)$.
+If $h=1$, restricting $T(x,-,-)$ to the two $b$ slots gives
+$\omega$, hence rank at least $r$. If $h=0$, the switch part has
+rank at most two. Each of the $m$ disjoint five-bit blocks of $P$
+contributes an alternating matrix of rank at most four. The rest
+uses at most $r-5m$ coordinates. Thus
+\[
+ h=0\ \Longrightarrow\
+ \rk T(x,-,-)\le 2+4m+(r-5m)=r-m+2<r .
+\]
+Since $m\ge3$, the rank threshold recovers $h$ on a basis. Extend
+these values linearly and let $H$ be the kernel.
+
+\paragraph{Find the long register.}
+The radical $R$ of the third difference of $P$ consists exactly of
+the unused coordinates, namely padding and isolated vertices.
+Within a five-bit block, testing a radical vector against any two
+distinct coordinates forces the sum of its other three entries to
+vanish. Subtracting such equations forces all five equal and then
+zero. Testing against the endpoints of an edge forces its edge bit
+to vanish. Testing against the edge bit and one endpoint forces
+the other endpoint to vanish. In particular $P(a+z)=P(a)$ for $z\in R$.
+
+Binary elimination gives the spaces
+\[
+ S=\{s\in H:T(s,H,H)=0\},\qquad
+ A=\{x\in H:T(x,S,X)=0\}.
+\]
+In hidden coordinates $S$ consists of $(z,t,0)$ with $z\in R$
+and arbitrary $t$. In the test for $A$ the third slot can still see
+the switch. What remains is exactly the condition
+$\omega(b,t)=0$ for all $t$, hence $A=\{(a,0,0)\}$.
+
+\paragraph{Remove the unused directions.}
+Although $P$ ignores $R$, the term $a\cdot b$ couples these directions
+to $b$. Restricting $F$ to $S$ gives a quadratic whose polar is
+\[
+ B_S((z,t),(z',t'))=z\cdot t'+z'\cdot t .
+\]
+Testing first against arbitrary $t'$ and then against $z'\in R$
+gives $B_0=\operatorname{rad}B_S=\{(0,t,0):t\in R^\perp\}$.
+This second radical is essential when the graph has unused bits.
+
+\paragraph{Read the sign.}
+Find $x\in A$ satisfying $\Delta_sF(x)=0$ for each basis vector
+$s$ of $B_0$. In hidden coordinates these equations reduce to
+\[
+ (a+v_0)\cdot t=0\qquad(t\in R^\perp).
+\]
+Thus they are affine in $x$. Evaluate each difference at zero and
+on a basis of $A$ to construct them. A solution exists, and every
+solution has $a+v_0\in R$. Consequently $F(x)=P(v_0)+u$ and the
+answer is $(-1)^{F(x)+G(0)}$. All tensors have at most $n^3$
+entries. Every subspace test uses only basis tuples, and the remaining
+operations are polynomially many coefficient evaluations and binary
+linear system solves.
+\end{proof}
+
+\subsection{Using a tensor decomposition in place of the global rank gap}
+The graph rank threshold has an alternative based on the center of
+a trilinear form. This works in \eqref{eq:pair} for any cubic $P$
+with $P(0)=0$ that is constant on cosets of its third-difference
+radical $R$, for even $r\ge4$. No restriction on $\dim R$ is needed.
+
+On each side quotient the third difference by its own radical.
+Decompose the resulting trilinear form into its finest direct summands
+by a binary version of the center method. Compare the uniqueness
+theorem of Belitskii and Sergeichuk \cite[Theorem~9]{BS} and the center
+calculation of Huang et al.\ \cite[Theorem~1.2]{HLYZ}. The latter
+assumes characteristic zero or greater than the order of the form.
+We give the argument over $\F$. Solve the linear equations for maps
+$C$ such that $C$ can be moved among all three slots without
+changing a contraction. Any two such maps commute. Indeed one can
+move them successively from the first slot to the second and third,
+in either order, and use the zero radical. Hence they form a
+commutative algebra and $C\mapsto C^2+C$ is linear over $\F$.
+Its kernel consists of the idempotents. Split simultaneously into
+the zero and one eigenspaces of a basis of this kernel. Different
+pieces have zero mixed contractions. Conversely the projection to
+any direct summand belongs to this kernel and hence acts as a scalar
+on each piece. This proves fineness. See also the centroid formulation
+of Canino, Flavi and Jelisiejew \cite[Theorem~1.7]{CFJ}.
+
+On either side the switch tensor has zero radical by nonsingularity of
+$\omega$. In any direct decomposition one summand contains a vector
+with switch coordinate one. Its contraction has rank at least $r$
+and the vector itself is in its kernel. That summand must therefore
+occupy all $r+1$ switch and data coordinates within the switch tensor.
+Thus this tensor is indecomposable. It is the unique piece of dimension
+$r+1$, since all long pieces together have dimension at most $r$.
+
+Lift the sum of the other left pieces by full preimage to obtain
+$A$. On the right the preimage of the switch piece consists of
+$(c,d,i)$ with $d\in R$, since translation preserves the third
+difference. Its annihilator on the left is exactly $B_0$.
+The same final affine solve therefore works. A choice of arbitrary
+complements in place of full preimages could change the probe space.
+
+\paragraph{One left decomposition also suffices.}
+Under the same hypotheses, we can discard all of $G$ except $G(0)$
+even without the graph rank gap. Along with $A$, lift the unique
+left summand of dimension $r+1$ by full preimage to obtain
+$W=\{(z,b,h): z\in R\}$. The long third difference vanishes on
+$W$. For $x\in W$, the contraction $T(x,-,-)$ restricted to $W$
+therefore has rank at most two when $h=0$ and at least $r$ when
+$h=1$. Since $r\ge4$, testing a basis recovers the switch on $W$.
+Its kernel there is exactly $S$. Restrict the quadratic polar to $S$
+as in Theorem~\ref{th:readout} to recover $B_0$ and finish the solve.
+The advantage of the graph gap is that we avoid the center entirely.
+
+\paragraph{Which conclusions survive the change of coordinates?}
+A common permutation of the physical wires preserves the
+approximation obstruction of Theorem~\ref{th:main} for the expander
+family, since that theorem allows every order and tree. Constant flips
+are global signs. A general binary linear map can alter the cut ranks.
+Theorem~\ref{th:readout} transports the sign calculation under these
+maps. It supplies neither a membership test nor a new state lower bound.

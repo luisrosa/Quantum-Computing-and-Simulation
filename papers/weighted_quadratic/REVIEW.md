@@ -23,3 +23,5 @@ We locate the main contribution in **Theorem 6.2**. At a specified cut we use th
 3. **The two stopping rules.** In Theorem 6.2 a common pivot order gives identical rank tests on every compatible residual row. In Section 7 the restricted observations can differ across branches. The shared-bit example in Section 8 exhibits a mixture of exact and discarded contributions.
 
 Figure 1 establishes a precision saving. A comparison of runtime also includes the cost of reaching the cut, any attempted orders and the alternative of sampling with the same reduced mass.
+
+The [cut tests](../../tests/weighted_quadratic/test_prefix_suffix.py) compare all cuts of small rational charts with direct enumeration. The [benchmark](../../benchmarks/weighted_quadratic/run_scaling.py) reinitializes the chart at each cut and reports both transition counts and work inside each suffix call. In the signed example the elementary constraint substitution gives a direct answer, so the comparison isolates the sufficient error budget.

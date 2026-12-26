@@ -8,6 +8,8 @@ L. F. Rosario Freytes · Research draft
 
 Two constraints on the same pair of bits can each allow three values yet force equality together. We use this observation to simplify a path expansion for one Pauli expectation. Theorem 3.8 either certifies $|E|\le2^{-p}$ or gives the exact answer in $2^{O(e+p)}$ times polynomial bit work. The deficit $e$ is computed from the circuit representation.
 
+Section 2 makes the effect concrete on one qubit. Rotate about $X,Y,X$ chronologically on $|0\rangle$ and measure $Y$. Each of two tests removes one point of the same plane. Grouping leaves a line, drops the deficit from two to zero and gives $E=-(1+1/\sqrt2)/2$. The [test](../../tests/weighted_quadratic/test_prefix_suffix.py) checks the dimensions, attenuation and exact value.
+
 ## Reading the argument
 
 | Result | What we establish |

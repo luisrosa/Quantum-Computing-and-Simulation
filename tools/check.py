@@ -136,6 +136,7 @@ def main():
     check_links()
     check_chronology()
     check_attribution()
+    subprocess.run([sys.executable, "tools/statement_map.py"], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

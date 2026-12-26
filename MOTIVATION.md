@@ -20,11 +20,11 @@ To make the conjecture testable in a model, specify the fine updates, the prepar
 
 A physical account has a further burden. It must explain why the same preparation can be represented by a density operator $\rho$, why each outcome $b$ of an instrument $a$ has an update $\mathcal I_{b\mid a}$, and why the probability of a record is
 
-$
+$$
 \Pr(b_1,\ldots,b_k)=\operatorname{tr}\!\left[
 \mathcal I_{b_k\mid a_k}\circ\cdots\circ\mathcal I_{b_1\mid a_1}(\rho)
 \right].
-$
+$$
 
 Here the updates are completely positive maps whose sum over outcomes preserves trace, and each choice $a_j$ can depend on earlier reports. The same states and maps must work across experiments. Fixing them on individual gates and then testing new sequences gives a way to falsify a proposed realization. A classical emulator can take this probability law as its specification. Deriving the law from independent physical assumptions is a different problem.
 
@@ -96,6 +96,12 @@ The block containing our ticket becomes its new address. A measurement reports t
 Here is the cost. The executable keeps a table of $2^n$ signed integers on $n$ wires and scans it for every gate. Each Hadamard uses one fresh fair bit. After $t$ Hadamards there are at most $2^t$ tickets on any branch, so each numerator and ticket index takes $O(t+1)$ bits. The current ticket alone cannot tell us where to split the next range. The model also allows joint updates across wires. It makes no claim of spatial locality.
 
 ## What can we afford to forget?
+
+Fix the permitted future experiments. Identify two preparations if every such continuation gives the same distribution of records. This is the coarsest exact predictive description for that interface. Any sufficient description must distinguish different classes. After any observed event of positive probability, equality of joint laws implies equality of the conditional laws of the remaining records. This lets us update a class when the allowed experiments include those continuations. Neither finding the class nor updating it is automatically cheap.
+
+For linear predictions there is a useful equivalent test. Arrange the probabilities in a matrix with one row per preparation and one column per future experiment and record. A representation using $d$ real coordinates and linear readouts factors this matrix through dimension $d$, so its rank is at most $d$. A row basis attains the rank for those predictions. This does not supply efficient updates, finite precision or a positive stochastic realization.
+
+The [feedback experiment](benchmarks/continuations/README.md) makes the choice of columns concrete. A final phase flip leaves every terminal probability unchanged. After measuring a tail bit, the controller can sometimes bring the two control amplitudes together. The resulting joint laws differ by $2^{-m}$ in total variation. A description sufficient for all terminal queries fails on this single continuation.
 
 If we need a whole output record, [M1 and M4](papers/README.md) ask when we can cancel histories early or reuse work across probability queries. For one expectation, M2A, M2B and M3 track which terms and how much precision we actually need. M5 and M6 ask how far a compact state description takes us. M7 asks what it costs to find useful coordinates.
 

@@ -5,9 +5,10 @@ Use these small examples with [M6](../../papers/mixed_representation/README.md) 
 ```sh
 python3 research/cubic_walsh/run_checks.py
 python3 research/cubic_walsh/check_reversal.py --repo
+python3 research/cubic_walsh/check_readout.py
 ```
 
-The first command runs the mixed approximation, complex frame, switch, graph, dual and isolation checks. Its [reference output](checks.log) includes diagnostics on small related examples. The labels refer to the example being tested. The second command isolates the role of the quadratic constraints in the 20-vertex example. Keep Python assertions enabled.
+The first command runs the mixed approximation, complex frame, switch, graph, dual and isolation checks. Its [reference output](checks.log) includes diagnostics on small related examples. The labels refer to the example being tested. The second command isolates the role of the quadratic constraints in the 20-vertex example. The third tests the [sign calculation](one_sided_readout.py) in scrambled coordinates, including unused variables. The promised sign problem and the full layout problem have different inputs and outputs. Keep Python assertions enabled.
 
 ## Solver contract
 

@@ -19,7 +19,7 @@ A terminal law preserves diagonal output statistics. An open Gaussian conversion
 
 ## Setup versus queries
 
-The direct mixed algorithm remains a baseline and fallback. Direct dualization needs `2**rho` terms. The core method can reduce this to `4*2**c`, but finding the core costs `2**(c+O(1))`. The full-law theorem similarly separates pencil/core setup from each later affine query. Failed searches and planned branches are charged. The runtime uses a uniform supplied defect cap. Incremental minimum-defect search is proved separately.
+The direct mixed algorithm remains a baseline and fallback. Direct dualization needs `2**rho` terms. The core method can reduce this to `4*2**c`, but finding the core costs `2**(c+O(1))`. The full-law theorem similarly separates pencil/core setup from each later affine query. Failed searches and planned branches are charged. By default `compile_fiber_law` finds the minimum defect on each slice. Failed attempts count toward the same per-slice work cap. Passing an integer `max_core_defect` instead runs a single feasibility test. A loose cap can allow an unnecessarily large expansion. See the [matched query and feedback experiments](../../benchmarks/continuations/README.md).
 
 ## Primary comparisons and attribution
 
@@ -48,6 +48,6 @@ A fair cost comparison fixes the chart, output task and number of queries. Compa
 
 ## Validation evidence and limitations
 
-The current build has no unresolved or multiply defined references and no overfull boxes. Independent exact checks include all 2,825 subspaces of Alt(F₂⁴), 11,300 capped core decisions, 915 pointwise open-boundary comparisons, and all 13 focused output-law test groups. Existing closed preprocessing, finite-field and symbolic quartic-quotient suites also pass. The zero-defect affine cells are checked after affine scrambling; nonzero defect, high individual rank, nonuniform variable pencils, non-dyadic conditioning, normalization failures and work caps are tested.
+The current build has no unresolved or multiply defined references and no overfull boxes. Independent exact checks include all 2,825 subspaces of Alt(F₂⁴), 11,300 capped core decisions, 915 pointwise open-boundary comparisons, and all 14 focused output-law test groups. Existing closed preprocessing, finite-field and symbolic quartic-quotient suites also pass. The zero-defect affine cells are checked after affine scrambling; nonzero defect, high individual rank, nonuniform variable pencils, non-dyadic conditioning, normalization failures and work caps are tested.
 
 Run `python3 literature/check_m4.py --repo` to compare both the standalone decision rule and the implementation, including its coordinates and geometric witnesses. All 27,192 decisions agreed. These include every subspace in four variables, 318 cases in five variables and 324 seeded cases at six larger widths through 24 variables. At those larger widths the oracle exhausts subspaces of the input coefficient space of dimension at most six. The common-factor argument has [partial formal coverage](../../formal/STATEMENTS.md). The row-plane extension and runtime analysis are mathematical proofs in Section 5. The implementation takes the initial slice as input. It does not implement the quartic pseudorandom generator or search for unrestricted nonlinear substitutions.

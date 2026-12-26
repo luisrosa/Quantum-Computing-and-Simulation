@@ -2,7 +2,7 @@
 
 [Claim comparisons and search record](README.md) · Checked 25 December 2026
 
-This index covers the 89 distinct arXiv identifiers cited in the eight manuscripts, their guides and the three detailed comparisons. The paper column maps each record to the discussion where the identifier occurs. Follow the detailed comparison for the version, theorem or equation that matters. Journal articles, proceedings and other sources cited only by DOI or publisher URL appear in those comparisons.
+This index covers the 90 distinct arXiv identifiers cited in the eight manuscripts, their guides and the detailed comparisons. The paper column maps each record to the discussion where the identifier occurs. Follow the detailed comparison for the version, theorem or equation that matters. Journal articles, proceedings and other sources cited only by DOI or publisher URL appear in those comparisons.
 
 **How to use the dates.** Each date is the first arXiv submission date. The title can reflect a later revision. An earlier conference paper may predate the deposit, as can a journal article. For instance, the 2006 Belitskii–Sergeichuk paper appears here with a 2007 arXiv date. A lemma added later cannot automatically inherit the preprint’s original date. The dates in our own manuscripts identify revisions. We found no earlier public copies of these drafts in a targeted title and author search. That search cannot exclude circulation under different titles.
 
@@ -28,7 +28,7 @@ The links below identify public preprints. Some of these works also have journal
 | 2005-11-08 | [quant-ph/0511069](https://arxiv.org/abs/quant-ph/0511069) | Simulating quantum computation by contracting tensor networks | M7 | Record |
 | 2006-08-07 | [quant-ph/0608060](https://arxiv.org/abs/quant-ph/0608060) | Classical simulation versus universality in measurement based quantum computation | M5, M6 | Record |
 | 2007-05-10 | [0705.1384](https://arxiv.org/abs/0705.1384) | Matroid Pathwidth and Code Trellis Complexity | M2A | Record |
-| 2007-10-03 | [0710.0834](https://arxiv.org/abs/0710.0834) | Congruence of multilinear forms | M7 | Record |
+| 2007-10-03 | [0710.0834](https://arxiv.org/abs/0710.0834) | Congruence of multilinear forms | M6, M7 | Record |
 | 2007-10-26 | [0710.5161](https://arxiv.org/abs/0710.5161) | Decomposable Subspaces, Linear Sections of Grassmann Varieties, and Higher Weights of Grassmann Codes | M4 | Record |
 | 2008-11-02 | [0811.0149](https://arxiv.org/abs/0811.0149) | Recovery of Missing Samples in Oversampling Formulas for Band Limited Functions | M3 | Record |
 | 2009-12-18 | [0912.3599](https://arxiv.org/abs/0912.3599) | Robust Principal Component Analysis? | M6 | Record |
@@ -66,7 +66,7 @@ The links below identify public preprints. Some of these works also have journal
 | 2021-06-23 | [2106.12587](https://arxiv.org/abs/2106.12587) | Stabilizer Rényi entropy | M5 | Record |
 | 2021-07-26 | [2107.12390](https://arxiv.org/abs/2107.12390) | General parameter-shift rules for quantum gradients | M3 | Record |
 | 2021-09-09 | [2109.04558](https://arxiv.org/abs/2109.04558) | Gradient flows, adjoint orbits, and the topology of totally nonnegative flag varieties | M6 | Record |
-| 2021-10-15 | [2110.07915](https://arxiv.org/abs/2110.07915) | Centers of Multilinear Forms and Applications | M7 | Record |
+| 2021-10-15 | [2110.07915](https://arxiv.org/abs/2110.07915) | Centers of Multilinear Forms and Applications | M6, M7 | Record |
 | 2021-11-19 | [2111.10448](https://arxiv.org/abs/2111.10448) | Parallel algorithms for computing the tensor-train decomposition | M5 | Record |
 | 2021-12-15 | [2112.08499](https://arxiv.org/abs/2112.08499) | How to simulate quantum measurement without computing marginals | M1, M4 | Record |
 | 2022-02-24 | [2202.12114](https://arxiv.org/abs/2202.12114) | Faster Born probability estimation via gate merging and frame optimisation | M2A | Record |
@@ -88,15 +88,16 @@ The links below identify public preprints. Some of these works also have journal
 | 2024-07-01 | [2407.01698](https://arxiv.org/abs/2407.01698) | Column and row subset selection using nuclear scores: algorithms and theory for Nyström approximation, CUR decomposition, and graph Laplacian reduction | M5 | Record |
 | 2024-08-05 | [2408.02778](https://arxiv.org/abs/2408.02778) | Polynomial-Time Classical Simulation of Hidden Shift Circuits via Confluent Rewriting of Symbolic Sums | M1 | Record |
 | 2024-10-16 | [2410.12251](https://arxiv.org/abs/2410.12251) | NP-hardness of testing equivalence to sparse polynomials and to constant-support polynomials | M7 | Record |
+| 2024-10-30 | [2410.23493](https://arxiv.org/abs/2410.23493) | Linear and non-linear relational analyses for Quantum Program Optimization | M1 | Record |
 | 2024-11-19 | [2411.12482](https://arxiv.org/abs/2411.12482) | Stabilizer Tensor Networks with Magic State Injection | M6 | Record |
-| 2025-03-03 | [2503.01205](https://arxiv.org/abs/2503.01205) | Simultaneous direct sum decompositions of several multivariate polynomials | M7 | Record |
+| 2025-03-03 | [2503.01205](https://arxiv.org/abs/2503.01205) | Simultaneous direct sum decompositions of several multivariate polynomials | M6, M7 | Record |
 | 2025-05-27 | [2505.21606](https://arxiv.org/abs/2505.21606) | Pauli Propagation: A Computational Framework for Simulating Quantum Systems | M2B | Record |
 | 2025-07-08 | [2507.06344](https://arxiv.org/abs/2507.06344) | Gradient Scalability and Taylor Surrogation of Quantum Cost Landscapes | M3 | Record |
-| 2025-12-04 | [2512.05215](https://arxiv.org/abs/2512.05215) | Detecting Direct Sums of Tensors and Their Limits | M7 | Record |
+| 2025-12-04 | [2512.05215](https://arxiv.org/abs/2512.05215) | Detecting Direct Sums of Tensors and Their Limits | M6, M7 | Record |
 | 2026-02-03 | [2602.04080](https://arxiv.org/abs/2602.04080) | q-Polymatroids associated with restricted rank-metric codes | M4 | Record |
 | 2026-02-07 | [2602.07653](https://arxiv.org/abs/2602.07653) | An Efficient Projection Enhanced Interpolation Based Tensor Train Decomposition | M5 | Record |
 | 2026-03-06 | [2603.06764](https://arxiv.org/abs/2603.06764) | Efficient Classical Simulation of Low-Rank-Width Quantum Circuits Using ZX-Calculus | M2A | Record |
-| 2026-04-16 | [2604.15248](https://arxiv.org/abs/2604.15248) | IQP circuits for 2-Forrelation | M7 | Record |
+| 2026-04-16 | [2604.15248](https://arxiv.org/abs/2604.15248) | IQP circuits for 2-Forrelation | M6, M7 | Record |
 | 2026-04-27 | [2604.24504](https://arxiv.org/abs/2604.24504) | Equivalence Checking of Quantum Circuits via Path-Sum and Weighted Model Counting | M1 | PDF |
 | 2026-05-28 | [2605.29944](https://arxiv.org/abs/2605.29944) | Quadratic Sums-of-Powers for Fixed-Parameter Tractable Quantum-Circuit Simulation | M2A, M4 | Record |
 | 2026-06-26 | [2606.28473](https://arxiv.org/abs/2606.28473) | Classification of Boolean Cubic Forms in Ten Variables | M7 | Index |

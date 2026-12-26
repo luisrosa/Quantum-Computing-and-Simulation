@@ -1,0 +1,52 @@
+\paragraph{A positive example with both signs.}
+For $m\ge1$ take $r=s=2m+1$, $k=2m$, $L=M=I$. Index data from
+zero and switches from one. With $v\in\mathbb F_2^r$, put
+\[
+\begin{aligned}
+ P(a)&=a_0\sum_{j=1}^m a_{2j-1}a_{2j},&
+ P_1(a)&=P(a), & P_2(d)&=P(d+v)+P(v),\\
+ F(b)&=v\cdot b,& G(c)&=v\cdot c,&
+ H(h)&=J(h)=\sum_{j=1}^m h_{2j-1}h_{2j},\\
+ (Q_0)_{2j-1}(b)&=b_{2j-1}b_{2j-2},&
+ (Q_0)_{2j}(b)&=(1+b_{2j-1})b_{2j}.
+\end{aligned}
+\]
+Let $R_0$ swap the outputs of $Q_0$ within each pair.
+
+Each tensor has two primitive blocks. On the long block the tail polar
+is nonsingular, so the radical vanishes. Contraction by any vector with
+first bit one has rank $2m$. In a direct splitting some summand contains
+such a vector. Alternation forces that summand to have dimension at least
+$2m+1$. On the other block the cubic part is the path
+$\sum_{j=1}^{2m}h_j b_{j-1}b_j$, up to swapping switches on the right.
+Testing against each switch and an endpoint kills all data components
+of a radical vector. Distinct edges then kill all its switch components.
+A switch direction belongs to one summand because its contraction has rank
+two and each nonzero component would contribute at least two. Both endpoint
+covectors vanish on every other summand. Shared endpoints force all switches
+into one summand, leaving no room for any other.
+
+Number the long block first on each side. Equations (S1) are
+$2p_1+3q_2=2$ and $2p_2+2q_1+q_2=2$ together with their exchanges
+$p\leftrightarrow q$. Eliminating $p_1,q_1$ leaves $p_2=q_2$.
+Thus $\nu=1$, and the unique Boolean choice is $(1,0,1,0)$.
+The displayed layout witnesses the lower-degree constraints.
+Even in unknown dual bases we recover these three registers.
+
+To see their use, translate $d$ by $v$. The linear terms cancel, leaving
+the constant $P(v)$. For each pair of switches, write $\lambda,\mu$ for
+the two source pairs. Summing first over the left pair and then the
+right, with normalization $1/8$, gives
+$(-1)^{\lambda_1\lambda_2}\mathbf1_{\mu=(\lambda_2,\lambda_1)}$.
+Here $\lambda_1\lambda_2=0$. Both long sums now have frequency $b+c$.
+Writing $w(z)=\mathbb E_a(-1)^{P(a)+z\cdot a}$ gives
+\[
+ (-1)^{P(v)}\Phi=\Pr[Q_0(b)=Q_0(b+Z)],\qquad
+ b\ \text{uniform and independent of } Z,\qquad \Pr[Z=z]=w(z)^2 .
+\]
+Parseval gives unit mass. Averaging the $m$ quadratic pairs gives
+$w(e,0,\ldots,0)=(1+(-1)^e2^{-m})/2$ for $e=0,1$.
+Their collision rates are $1$ and $1/2$ because only the first edge
+sees bit zero. Hence $3/8\le|\Phi|<1$, with either sign possible.
+This calculation uses the specified shift and pair structure. Recovering
+the registers alone does not supply a distinguished basis within them.

@@ -18,6 +18,17 @@ It leaves room for the construction to select more than one
 column. The rank in the hypothesis and the bond dimension returned
 by the algorithm play different roles.
 
+In a rational run with $\varepsilon=1/8$, all fifteen output
+bonds were one. The certified squared error was $3331/65536$.
+Computing the inner product on the original diagonal support and the
+full squared norm of the train gives actual squared error $255/65536$.
+The construction made 3014 Gaussian calls, 2160 of them for the
+four-copy statistic. At the same bond cap of one and a relative
+squared tolerance of $1/8$, the example still passes. Removing the
+spike at the origin gives the flat diagonal. The first cut then
+leaves squared residual $1/512$, already above the full budget
+$1/2048$. A stop records the error of the selected space.
+
 \subsection{Why the approximation theorem is static}
 In Theorem~\ref{m5:thm:approx-tt} we choose every column space from
 the same Gaussian sum. After another gate the approximate state may
@@ -89,3 +100,24 @@ our chosen spaces miss on a common input. The rotating line shows why
 this last qualification matters. A circuit that repeatedly compresses
 its state must account for error relative to the intended evolution
 as well as the cost of representing each new state.
+
+\paragraph{If only one pairing is required.}
+There is a second way to account for trajectory error when both
+directions are accessible. For a target
+$z=\langle b_L,U_L\cdots U_1a_0\rangle$, take approximate trajectories
+with unitary gates and exact $a_0,b_L$. Set $r_i=a_i-U_i a_{i-1}$,
+$s_i=b_{i-1}-U_i^\dagger b_i$. Put
+$c=\langle b_L,a_L\rangle-\sum_i\langle b_i,r_i\rangle$.
+Then
+\[
+ z-c=\sum_{i<j}\langle s_j,U_{j-1}\cdots U_{i+1}r_i\rangle,
+ \qquad |z-c|\le\sum_{i<j}\|s_j\|\,\|r_i\|.
+\]
+Indeed, forward telescoping gives the formula for $c$ with the exact
+backward vectors in place of $b_i$. Their differences from $b_i$
+are $-\sum_{j>i}U_{i+1}^\dagger\cdots U_{j-1}^\dagger s_j$.
+Substitution gives the identity, including the strict time ordering.
+This is a discrete dual-weighted residual calculation
+\cite{m5:residual}. It requires access to the norms and cross-pairings
+in the chosen formats. A small corrected scalar error gives no bound
+on the error of an arbitrary later experiment.

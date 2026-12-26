@@ -191,9 +191,15 @@ one at the zero displacement. Each update uses affine forms and
 degree-at-most-three ANF arithmetic, so the extraction cost is polynomial.
 \end{proof}
 
-Once we contract a pair of Hadamards, the remaining coordinates need
-no longer record the gates in chronological order. The choice of
-coordinates matters in Section~\ref{sec:cv_gold_obstruction}.
+Call this literal construction a \emph{chronological history}.
+Its hidden directions have a stronger property. Within any nonzero
+hidden subspace, one Hadamard bit witnesses vanishing correlations
+for half the directions simultaneously. Theorem~\ref{M1:thm:chronology}
+uses this property to factor every affine cancellation into rank-one
+steps. All maximal sequences have the same terminal class up to
+affine changes of history coordinates. Contracting a reversible
+block by nonlinear substitution can lose this property, as the
+comparison in Section~\ref{sec:examples} shows.
 
 \subsection{Relation to symbolic simulation}
 
@@ -204,8 +210,16 @@ Hadamard-pair rule~\cite[Section~3.2]{amy-hh}. We choose affine
 coordinates that reduce its substitution to setting a bit to zero,
 which also fits the restricted rule of Amy and
 Stinchcombe~\cite[Definition~10]{amy}. They prove confluence
-for a symbolic rewrite system and apply it to hidden-shift
-circuits. Vilmart proves equational completeness for the
+modulo simple equivalence for a symbolic rewrite system and
+apply it to hidden-shift circuits. Their Example~6 illustrates
+why arbitrary affine changes can obscure syntactically available
+substitutions. We test all hidden directions intrinsically and
+compare the resulting quotients up to affine relabeling. Our
+rank-one joining argument has a close precedent in their
+common-kernel argument~\cite[Lemma~17 and Theorem~19]{amy}.
+The additional issue here is when \emph{higher-rank} involutions
+factor through this restricted kind of elimination.
+Vilmart proves equational completeness for the
 Toffoli--Hadamard fragment~\cite[Theorem~5.3]{vilmart}.
 
 Our result concerns the structure of the resulting history.

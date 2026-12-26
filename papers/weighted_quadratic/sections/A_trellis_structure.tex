@@ -49,11 +49,19 @@ scalings. They preserve rank. Zero entries may delete rows or columns and
 lower it.
 \end{proof}
 
-The orthogonality argument concerns the unweighted character matrix.
-Nonconstant table magnitudes do not preserve its orthogonality or a flat
-singular-value spectrum. No approximation guarantee follows merely from
-the exact rank.
-
+\paragraph{Equal magnitudes.}
+Suppose the support is consistent, $\kappa\ne0$ and each table has
+constant positive magnitude across its entries. All syndrome blocks
+have the same dimensions, and each is a Walsh matrix with the same
+row and column repetition counts, up to unit phases and a common
+scale. Since Walsh rows are orthogonal with equal length, all
+$R=2^w$ nonzero singular values are equal. A rank-$k$ approximation,
+$0\le k\le R$, therefore has minimum relative Frobenius error
+$\sqrt{1-k/R}$: projecting onto $k$ left singular directions retains
+$k/R$ of the squared norm, and no $k$-dimensional column space
+captures more. Variable table magnitudes can change the spectrum.
+Even the flat spectrum only constrains approximation of the complete
+tensor at this cut. It gives no such lower bound for the scalar.
 
 \begin{corollary}[Minimum continuation dimensions]
 \label{trellis:cor:minimal}

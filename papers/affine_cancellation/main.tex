@@ -67,8 +67,14 @@ translation orthogonality without increasing the phase degree.
 
 The rank is bounded by the degree. For cubics we characterize
 rank one by a linear system and exhibit rank-two and rank-three
-moves with no possible rank-one first step. In the opposite
-direction, the phase $\Tr(ab^3)$ over a binary field of odd
+moves with no possible rank-one first step on balanced inputs.
+For literal $H,Z,CZ,CCZ$ histories a stronger mixed-difference
+condition holds. Every affine move then factors into rank-one
+moves, and all maximal sequences give affinely isomorphic
+terminal histories. We give a polynomial test for this condition.
+Contracting a reversible block can destroy it.
+
+The phase $\Tr(ab^3)$ over a binary field of odd
 dimension $m\ge5$ has a point mass at $b=0$ and admits no productive
 affine move. Complete polynomial cancellation fixing exactly that
 fiber requires and attains degree $m-2$.
@@ -95,6 +101,7 @@ take $2^d$ times polynomial work.
 \input{papers/affine_cancellation/sections/09_field_proofs.tex}
 \input{papers/affine_cancellation/sections/10_counting_boundary.tex}
 \input{papers/affine_cancellation/sections/11_implementation_details.tex}
+\input{papers/affine_cancellation/sections/12_chronology.tex}
 
 \begin{thebibliography}{99}
 \raggedright
@@ -149,4 +156,13 @@ S. Bravyi, D. Gosset and Y. Liu,
 Physical Review Letters \textbf{128}, 220503 (2022).
 \href{https://doi.org/10.1103/PhysRevLett.128.220503}{doi:10.1103/PhysRevLett.128.220503}.
 \end{thebibliography}
+\par\medskip
+\begingroup\small
+\noindent\textbf{Research and verification.}
+L.~F.~Rosario Freytes proposed the research direction.
+OpenAI tools assisted with mathematical development, writing,
+literature searches, programming and Lean proofs.
+The accompanying tests check finite cases. The Lean development
+verifies selected steps of the arguments.
+\par\endgroup
 \end{document}

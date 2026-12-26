@@ -110,7 +110,10 @@ spent and call the missing point an \emph{erasure}. We can also
 compute derivatives at a successful point. For a general response
 of degree two, five values suffice. Three points with slopes
 also suffice (Figure~\ref{m3:fig:cosine}). The cost of those
-slopes determines whether fewer points save work.
+slopes determines whether fewer points save work. Section~6
+also gives two four-qubit words with opposite target signs and
+identical values at every angle admitted by the zero-defect cap.
+Their slopes distinguish them.
 
 Sections~\ref{m3:sec:fold} and~\ref{m3:sec:jets} derive the
 degree and evaluation bounds. Section~\ref{m3:sec:reconstruction}
@@ -718,7 +721,7 @@ if the check still fails. The residual check certifies the interval
 even when the candidate weights are poor approximations to the
 ideal weights.
 
-\section{A degree-two example and a limit on counting rotations}
+\section{Examples with capped evaluation and a limit on counting rotations}
 
 \begin{example}[Many non-Clifford rotations, degree two]\label{m3:ex:cosine}
 Use qubits $a,u_1,v_1,\ldots,u_s,v_s$, and define
@@ -816,7 +819,47 @@ these basis inputs. We get
 This formula also gives a direct symbolic evaluation. Even without
 it, the period-$\pi$ reduction in Section~\ref{m3:sec:model}
 allows three values on a rescaled grid. The figure illustrates
-sufficient sample counts for general degree two.
+sufficient sample counts for general degree two. In fact, both odd
+half-shifted grids ($M=3,5$) include $\pi$, where periodicity already
+gives the target. A direct evaluation is the natural control.
+
+\paragraph{An erased target with an accessible grid.}
+Set $\varphi=\pi/16$ in the unperturbed example and fix $K=0$.
+At $0$ and $\pi$ the remaining relative angle $-2(\varphi+\theta)$
+is non-Clifford. At each $\theta_j=(2j+1)\pi/16$ it is a multiple
+of $\pi/4$. Thus the same evaluator can obtain all 16 samples,
+with no defects, and recover the target from values alone. A direct
+call with $K=1$ also succeeds. The cap describes the permitted
+branch expansion for this word.
+
+\paragraph{When even all accessible values miss the sign.}
+Prepare $(|0000\rangle+|1111\rangle)/\sqrt2$ with a Hadamard
+and three controlled $X$ gates. Apply the commuting block
+$\prod_{\ell=1}^4R_{Z_\ell}(\theta+k_\ell\pi/16)$ and measure
+$X^{\otimes4}$. Use $k_+=(-1,1,1,1)$ or $k_-=(3,1,1,1)$.
+The two basis components acquire opposite phases, so
+\[
+ E_+(\theta)=\cos(8\theta+\pi/4),\qquad
+ E_-(\theta)=\cos(8\theta+3\pi/4).
+\]
+The targets are $\pm1/\sqrt2$. Each relative angle equals
+$-2(\theta+k_\ell\pi/16)$. Since every $k_\ell$ is odd, these
+angles are Clifford exactly when $\theta$ is an odd multiple
+of $\pi/16$. Thus, modulo $2\pi$, the preceding 16 nodes exhaust
+the angles admitted by this fold at $K=0$. At every such node,
+\[
+ E_\pm(\theta_j)=\frac{(-1)^{j+1}}{\sqrt2},
+ \qquad \frac{E'_\pm(\theta_j)}{8}
+             =\pm\frac{(-1)^{j+1}}{\sqrt2}.
+\]
+Consequently no rule using only those exact values can recover both
+signs. First derivatives separate the pair. With $D=8$, $M=16$,
+$r=1$ and no erasures, $M(r+1)=32\ge17$ also suffices for the
+general reconstruction theorem. The ambiguity persists after
+identifying points modulo $\pi$, since that only removes repeated
+values. This is a restriction on information from the stated samples.
+The circuit descriptions themselves reveal the two phases, and
+raising the cap to four allows direct evaluation of either word.
 
 A different strategy seeks points at which most of the original
 rotations become Clifford. We can bound how often this occurs
@@ -886,6 +929,11 @@ polynomial on a bounded interval, with Taylor's real remainder bound.  Every
 arithmetic operation rounds outward to a declared dyadic precision.  Square
 roots of two use integer square-root bounds.  Thus a certificate does not
 depend on the platform's floating-point rounding mode.
+Interval constructors convert integer endpoints to exact fractions
+and reject binary floating-point endpoints. The shared rational
+serializer uses hexadecimal numerator and denominator strings for
+large entries, so a decimal conversion limit cannot interrupt
+certificate replay.
 
 The exact Clifford amplitude is either zero or an eighth root times an integral
 power of $\sqrt2$, as proved in Lemma~\ref{m3:lem:amplitude}.  Non-Clifford
@@ -916,8 +964,32 @@ python3 code/clifford_reconstruction/demo.py --pairs 8 --order 1
 python3 benchmarks/clifford_reconstruction/run_benchmark.py
 \end{verbatim}
 Only the independent dense tests require \texttt{mpmath}. The
-benchmark records the circuit parameters and the work done by this
-implementation.
+benchmark records the circuit parameters, source hashes and
+work done by this implementation.
+
+\paragraph{Matched direct controls.}
+For each of 22 runs the benchmark also requests the value at zero
+and at $\pi$ using the same word and defect cap. On successful
+reconstruction it asks the direct evaluator for the achieved
+interval radius. Otherwise it uses the input tolerance $2^{-24}$.
+All amplitude counts include precision retries. Timing the grid
+includes reconstruction, while the amplitude counts describe sample
+production alone.
+
+For the original degree-two family with $3,9,33,65$ qubits, zero
+or one perturbed pair and orders zero or one, all 16 direct calls
+at zero succeed with fewer amplitudes. At 65 qubits the first-order
+grid uses 406 created terms and 14 amplitudes without perturbation,
+or 472 terms and 56 amplitudes with one perturbation. The corresponding
+direct calls use one and four amplitudes.
+
+At $K=0$ the six remaining runs erase both direct controls. The
+shifted cosine succeeds at both orders. For the two four-qubit
+words every node succeeds, but values alone leave the reconstruction
+underdetermined. Both grids with derivatives certify the correct
+signs using 80 amplitudes each. Raising the direct cap to four
+requires just 16 amplitudes per word. These runs distinguish a
+fixed-cap recovery guarantee from a claim of reduced total work.
 
 \section{What the reconstruction certifies}
 
@@ -1010,4 +1082,13 @@ W.~Gautschi,
 \href{https://www.cs.purdue.edu/homes/wxg/selected_works/section_01/016.pdf}{\emph{On inverses of Vandermonde and confluent Vandermonde matrices}},
 Numerische Mathematik \textbf{4}, 117--123 (1962).
 \end{thebibliography}
+\par\medskip
+\begingroup\small
+\noindent\textbf{Research and verification.}
+L.~F.~Rosario Freytes proposed the research direction.
+OpenAI tools assisted with mathematical development, writing,
+literature searches, programming and Lean proofs.
+The accompanying tests check finite cases. The Lean development
+verifies selected steps of the arguments.
+\par\endgroup
 \end{document}

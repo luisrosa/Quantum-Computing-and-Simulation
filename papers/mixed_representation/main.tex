@@ -61,7 +61,9 @@ network by sparse kernel vectors and apply the stabilizer bound of
 Labib and Russo on the same slices that have large cut rank.
 For the same pairs, the signed Walsh overlap has magnitude at least
 $1/(2\sqrt2)$. Given the graph and shift, we compute its sign in
-$O(n)$ word operations.
+$O(n)$ word operations. Even in unknown dual bases, the left polynomial
+and the right constant suffice for polynomial-time sign decision on
+the promised family.
 \end{abstract}
 
 \section{The approximation question}
@@ -202,6 +204,8 @@ polynomials to compute the sign deterministically. Deger et al.\
 \cite{Deger} give examples of efficient simulation despite large
 physical resource measures by changing the encoding. Here we evaluate
 one specified overlap from the graph and shift.
+Theorem~\ref{th:readout} then removes both inputs by identifying a
+switch from the ranks of third-difference contractions.
 
 \subsection{The linear algebra behind the comparison}
 Squared minors appear in volume sampling for column selection
@@ -428,7 +432,13 @@ Edges internal to a part play no role in this definition.
 For either state in \eqref{eq:pair}, let $G$ be a combination of $J$
 stabilizer states. Suppose $T$ has matrix rank at most $D$ across a
 physical cut with an induced matching of size $p$ as above, using the
-vertex coordinates in $a$ for $f$ and in $d$ for $g$. Then
+vertex coordinates in $a$ for $f$ and in $d$ for $g$. The bound
+in terms of stabilizer distance alone is
+\begin{equation}\label{eq:generic}
+ \norm{\psi-G-T}_2^2\ \ge\
+ d_{J(D+1)}(C_{b_*})^2\,\Pplus{1-D(3/4)^p}.
+\end{equation}
+In particular, using \eqref{eq:LR} gives
 \begin{equation}\label{eq:product}
  \boxed{\displaystyle
  \norm{\psi-G-T}_2^2\ \ge\
@@ -460,7 +470,7 @@ $Z$ and multiply all other anticommuting generators by the old one.
 The measured qubit then factors out. Deterministic outcomes either
 annihilate the state or leave it unchanged, with the qubit already
 factored out. Thus all fibers meet the hypothesis of Lemma~\ref{lem:sparse}
-with the same $J$. Equation~\eqref{eq:LR} supplies the first factor.
+with the same $J$. Clifford invariance gives the first factor of \eqref{eq:generic}.
 
 Up to row and column signs,
 $W_{l,r'}=2^{-m/2}(-1)^{l^\top B_t r'}$, where $B_t$ is the crossing
@@ -477,7 +487,9 @@ bits on its diagonal under the uniform average over slices. The number
 $Z$ of ones satisfies $Z\le k_t$, hence
 $\E_t 2^{-k_t}\le \E_t 2^{-Z}=(3/4)^p$.
 The function $u\mapsto [1-Du]_+$ is convex and nonincreasing.
-Averaging the slice estimates proves \eqref{eq:product}.
+Averaging the slice estimates proves \eqref{eq:generic}.
+Only the numerical specialization \eqref{eq:product} requires
+the external distance estimate.
 For $g$, translation of $d$ by $v_0$ is a tensor product of single-bit
 permutations, hence preserves stabilizer count and cut rank. After
 translation the fixed terms $i(q(c)+1)+P(v_0)$ contribute only a sign
@@ -532,6 +544,8 @@ this contradicts the error requirement once $m$ is large enough.
 Conversion from $m$ to $n$ proves the theorem.
 \end{proof}
 
+\input{papers/mixed_representation/readout}
+
 \section{Scope and reproducibility}
 \paragraph{Extensions.}
 A real Gaussian atom has the form
@@ -563,13 +577,19 @@ The script \texttt{check\_complex.py} checks \eqref{eq:frame} and
 Lemma~\ref{lem:sparse} for 352 complex examples with coordinate
 dictionaries, including zero and full row rank. It tests the bias
 identity on all 75 labelled simple graphs of orders one through four.
-The numerical tests cover the linear algebra and the graph bias.
+For the hidden-coordinate calculation, all three implementations
+agree with Proposition~\ref{prop:scalar} on 24 transformed graph
+pairs, including padding, isolated vertices and both signs.
+On smaller variants with disjoint triples, full Walsh sums check
+both centroid calculations on 28 inputs. Four of these also meet the
+global rank threshold and check the direct calculation.
 The all-length stabilizer inequality in \eqref{eq:LR} is an external
 input from \cite[Theorem~1]{LR}.
 
 \paragraph{Conclusion.}
 For the constructed pairs we can read off the sign by evaluating
-$P$ at the supplied shift. Approximating either phase state requires
+$P$ at the supplied shift. With hidden coordinates, one phase and
+a constant bit suffice. Approximating either original phase state requires
 a different calculation. On the same restricted slices, eliminating
 a rank-$d$ network costs a factor of at most $d+1$ in the number of
 stabilizer terms. This is why even arbitrary cancellation cannot make
@@ -667,5 +687,21 @@ of Washington, manuscript.
 The Clifford group, stabilizer states, and linear and quadratic operations
 over $\mathrm{GF}(2)$. \emph{Phys. Rev. A} \textbf{68}, 042318 (2003).
 \arx{quant-ph/0304125}.
+\bibitem{BS} G. R. Belitskii and V. V. Sergeichuk.
+Congruence of multilinear forms. \arx{0710.0834}, Theorem~9.
+\bibitem{HLYZ} H.-L. Huang, H. Lu, Y. Ye and C. Zhang.
+\href{https://doi.org/10.1016/j.laa.2023.05.012}{Centers of multilinear forms and applications}.
+\emph{Linear Algebra and its Applications} (2023), 160--176. \arx{2110.07915}.
+\bibitem{CFJ} S. Canino, C. Flavi and J. Jelisiejew.
+Detecting Direct Sums of Tensors and Their Limits. Preprint (2025). \arx{2512.05215v1}.
 \end{thebibliography}
+\par\medskip
+\begingroup\small
+\noindent\textbf{Research and verification.}
+L.~F.~Rosario Freytes proposed the research direction.
+OpenAI tools assisted with mathematical development, writing,
+literature searches, programming and Lean proofs.
+The accompanying tests check finite cases. The Lean development
+verifies selected steps of the arguments.
+\par\endgroup
 \end{document}

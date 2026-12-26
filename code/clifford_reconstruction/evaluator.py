@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction as F
 from math import comb, factorial
 
+from weighted_quadratic.certificate_rationals import encode_rational
 from .arithmetic import CI, RI, i_power, sincos_pi
 from .clifford import Pauli, Word, pauli_rotation_clifford
 
@@ -136,7 +137,7 @@ class JetResult:
         return self.status == "ok"
 
     def as_dict(self):
-        return {"status": self.status, "anchor_pi": str(self.anchor_pi),
+        return {"status": self.status, "anchor_pi": encode_rational(self.anchor_pi),
                 "order": self.order, "normalization_degree": self.normalization_degree,
                 "intervals": [x.as_dict() for x in self.intervals],
                 "reason": self.reason, "precision_bits": self.precision_bits,
@@ -258,7 +259,7 @@ def evaluate_jet(circuit, anchor_pi=F(0), order=0, cap=0, degree=1,
     if bits > max_bits:
         return JetResult("erasure", anchor, order, degree,
                          reason="requested precision exceeds explicit precision cap")
-    attempts, total_terms = 0, 0
+    attempts, total_terms, total_amplitudes = 0, 0, 0
     while True:
         remaining = None if max_terms is None else max_terms - total_terms
         if remaining is not None and remaining < 1:
@@ -266,10 +267,13 @@ def evaluate_jet(circuit, anchor_pi=F(0), order=0, cap=0, degree=1,
                              reason="explicit term-work cap exceeded",
                              precision_bits=bits,
                              stats={"precision_attempts": attempts,
-                                    "total_created_terms": total_terms})
+                                    "total_created_terms": total_terms,
+                                    "total_amplitude_evaluations": total_amplitudes})
         result = _evaluate_once(circuit, anchor, order, cap, degree, bits, remaining)
         attempts += 1
         total_terms += result.stats.get("created_terms", 0)
+        total_amplitudes += result.stats.get("amplitude_evaluations", 0)
+        result.stats["total_amplitude_evaluations"] = total_amplitudes
         result.stats["precision_attempts"] = attempts
         result.stats["total_created_terms"] = total_terms
         if not result.ok or all(x.radius <= eta for x in result.intervals):
@@ -316,3 +320,18 @@ def perturbed_family(pairs, offsets, basis=0):
         paired[2 * j + 1] = Rotation(g.pauli, g.alpha_pi + F(offset), g.frequency)
     return Circuit(circuit.n, (circuit.blocks[0], tuple(paired), circuit.blocks[2]),
                    circuit.observable, circuit.basis, circuit.preparation, circuit.final)
+
+
+def aliased_ghz(sign):
+    """A degree-eight response with target sign hidden from one values-only grid.
+
+    Both signs agree at all 16 half-shifted nodes, and their slopes there
+    are opposite. At those anchors the relative rotations cost no defects.
+    """
+    if sign not in (-1, 1):
+        raise ValueError("sign must be -1 or 1")
+    offsets = (-1 if sign == 1 else 3, 1, 1, 1)
+    block = tuple(Rotation(Pauli(4, 0, 1 << j), F(k, 16), 1)
+                  for j, k in enumerate(offsets))
+    prep = Word(4, (("H", 0), ("CX", 0, 1), ("CX", 0, 2), ("CX", 0, 3)))
+    return Circuit(4, (block,), Pauli(4, 15), preparation=prep)

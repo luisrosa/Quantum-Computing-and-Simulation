@@ -59,7 +59,7 @@ multiplicity prove the normalized amplitude identity. To infer inherited balance
 
 \subsection{Verification and measured scaling}
 
-The standalone test suite executes 26 test groups. It checks the
+The original test module executes 26 test groups. It checks the
 six-variable permutation and cubic polarization, the rank-two
 strict-extension example, affine offsets, nonzero $q=\rank(M|_K)$,
 every endpoint amplitude on small supplied reductions, invalid
@@ -70,7 +70,7 @@ checks circuit extraction and all output parities of selected circuits.
 Random circuit tests use a fixed seed and explicitly verify every
 balance correlation on their small instances.
 
-Four additional sampling groups compare affine and prefix masses with
+Four of these groups compare affine and prefix masses with
 independently propagated circuit amplitudes, enumerate all 64 random
 tickets for the nonuniform $H^{\otimes3}CCZ H^{\otimes3}$ law, and
 check offsets, redundant output rows, quotient transport, zero-dimensional
@@ -87,33 +87,43 @@ coordinates. An 80-variable quadratic with 40 independent pairs is
 evaluated as $2^{40}$ by elimination, without enumerating $2^{80}$
 histories.
 
-Table~\ref{M1:tab:scaling} gives one run on permuted copies of
-one core. The input is an unannotated ANF. Every instance has
-trivial common cubic radical and ends with no history bits and
-parity one. The timings include discovery, verification and quotient
-construction. They exclude the separate radical calculation. The raw
-JSON and CSV files record the machine and Python version.
+A separate module adds four checks of Appendix~\ref{M1:app:chronology}.
+It tests the displayed circuit before and after contraction, terminal
+graph examples, and the polynomial test against every hidden subspace
+on 200 seeded cases through four bits. On five small literal examples
+and their reachable quotients it enumerates 388,912 affine candidate
+displacements. Of these, 58, 42, and 8 satisfy reversal at ranks one,
+two, and three respectively. It compares successive and direct quotient
+maps pointwise for the higher ranks and terminal histories up to affine
+isomorphism. The six-variable contracted control has exactly one
+productive move, of rank three. These counts concern the selected inputs.
+
+Table~\ref{M1:tab:scaling} reports deterministic counts for separated
+copies of the contracted block. The script shuffles all history
+coordinates with seed $20261225+m$ and transports the endpoint rows.
+It supplies the finder only with the resulting phase and endpoint.
+Every instance has trivial common cubic radical and ends with no
+history bits and parity one.
 
 \begin{table}[ht]
 \centering
 \begin{tabular}{rrrrr}
 \toprule
-Blocks $m$ & Histories $t$ & Hidden $d$ & ANF terms & Reduction time (s)\\
+Blocks $m$ & History bits $t$ & Hidden $d$ & ANF terms & Rank-three moves\\
 \midrule
-1 & 6 & 3 & 9 & 0.00026\\
-2 & 12 & 6 & 18 & 0.00218\\
-4 & 24 & 12 & 36 & 0.00637\\
-8 & 48 & 24 & 72 & 0.02524\\
-16 & 96 & 48 & 144 & 0.16558\\
+1 & 6 & 3 & 9 & 1\\
+2 & 12 & 6 & 18 & 2\\
+4 & 24 & 12 & 36 & 4\\
+8 & 48 & 24 & 72 & 8\\
+16 & 96 & 48 & 144 & 16\\
 \bottomrule
 \end{tabular}
-\caption{One recorded run of unannotated separated-core discovery and
-verified quotient construction. The number of found rank-three moves
-equals $m$ in each row.}
+\caption{Discovery and verified reduction on permuted, unannotated blocks.}
 \label{M1:tab:scaling}
 \end{table}
 
-The timings in Table~\ref{M1:tab:scaling} measure discovery and
-reduction on a specified family. A comparison with symbolic
-rewriters requires common circuit inputs and the cost of the full
-calculation, including readout.
+The CSV and JSON record separate elapsed times for the radical
+calculation and for discovery, verification and reduction together.
+The JSON includes the exact permutations, platform and Python version.
+A comparison with symbolic rewriters would require common circuit
+inputs and the cost of the full calculation, including readout.

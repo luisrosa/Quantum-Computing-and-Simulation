@@ -142,6 +142,22 @@ class FiberLawTests(unittest.TestCase):
         self.assertIsNone(law.affine_cells)
         self.assertTrue(any(s.core.actual_defect == 1 for s in law.slices))
 
+    def test_incremental_default_accounts_for_failed_probes(self):
+        # Independent rank-two tests have a rank-four sum. A single fixed cap
+        # of one accepts immediately. The default also pays for c=0.
+        args = graph_phase(4, (frozenset({3}), frozenset({12})))
+        best = compile_fiber_law(*args)
+        fixed = compile_fiber_law(*args, max_core_defect=1)
+        a, b = (law.slices[0].core for law in (best, fixed))
+        self.assertEqual((a.actual_defect, a.allowed_defect), (1, 1))
+        self.assertEqual(a.searched_forms, b.searched_forms + 1)
+        self.assertEqual(a.tested_candidates, b.tested_candidates + 3)
+        with self.assertRaises(WorkCapExceeded):
+            compile_fiber_law(*args, max_core_search_work=15)
+        self.assertTrue(compile_fiber_law(*args, max_core_search_work=16).normalized)
+        for z in range(1 << args[1]):
+            self.assertEqual(best.mass(point_event(z, args[1])), fixed.mass(point_event(z, args[1])))
+
     def test_high_rank_single_exception_is_cheap(self):
         d, b, phase = graph_phase(6, (frozenset({3, 12, 48}),))
         law = self.assert_law(d, b, phase, defect=1)
@@ -155,6 +171,10 @@ class FiberLawTests(unittest.TestCase):
         self.assertEqual(law.total_tickets, 1 << b)
         self.assertEqual(law.gauss_calls_per_query, 2)
         self.assertEqual(len(law.affine_cells), 2)
+        default = compile_fiber_law(d, b, phase, max_branches=4)
+        self.assertEqual(default.gauss_calls_per_query, 2)
+        with self.assertRaises(WorkCapExceeded):
+            compile_fiber_law(d, b, phase, max_core_defect=8, max_branches=4)
         self.assertEqual(law.minimum_random_bits, 9)
         for index in range(20):
             z = law.sample_ticket((index * 6151) % (1 << b))

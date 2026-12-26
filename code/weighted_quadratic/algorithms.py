@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from fractions import Fraction as F
 from itertools import product
 
+from certificate_rationals import encode_rational
 from algebra import (C8, ONE, ZERO, IPOW, Phase, AffineSpace, affine_hull, bits,
                      ceil_fraction, ceil_log2_positive, gauss_sum, image_rows,
                      inverse, kernel, matvec, parity, rank, row_basis, solve,
@@ -292,7 +293,7 @@ def approximate_product(model: ProductSum, p: int, *, regime="parity", eta=None,
     H0 = e + p + 1
     mult = 1 if regime == "full" else k
     arank = len(model.constraints)
-    certificate = {"p": p, "e": e, "eta": str(eta), "mass_upper": str(mass), "regime": regime,
+    certificate = {"p": p, "e": e, "eta": encode_rational(eta), "mass_upper": encode_rational(mass), "regime": regime,
                    "block_dimension": k, "constraint_rank": arank}
     if arank >= F(mult * H0, 1) / eta:
         certificate["method"] = "linear compatibility smallness"
@@ -423,7 +424,7 @@ def recursive_packing(model: WeightedSum, p: int, eta, *, e=None, max_nodes=None
     mean = recurse(model.phase, tuple(factors))
     return Evaluation(scalar * (1 << model.phase.n) * mean, stats["pruned"] == 0,
                       F(0) if stats["pruned"] == 0 else F(1, 1 << p),
-                      {"method": "recursive factor packing", "e": e, "p": p, "attenuation_gap": str(eta)}, stats)
+                      {"method": "recursive factor packing", "e": e, "p": p, "attenuation_gap": encode_rational(eta)}, stats)
 
 
 def full_fourier(model: WeightedSum) -> ProductSum:

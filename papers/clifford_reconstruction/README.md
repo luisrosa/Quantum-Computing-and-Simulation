@@ -119,8 +119,27 @@ The implementation retains the current branch list. This gives the same work reg
 
 ## Verification and benchmark record
 
-The twelve test groups compare Gauss sums with enumeration, Clifford amplitudes with dense matrices and derivatives with high-precision calculations. They also check global phases, defect and precision caps, missing nodes, degree zero, interval handling and serialized certificates.
+The 15 tests compare Gauss sums with enumeration, Clifford amplitudes with dense matrices and derivatives with high-precision calculations. They cover defect and precision caps, missing nodes, degree zero, integer endpoints, a physical response with exact target zero and serialized certificates with large rational weights. `RI` converts integer endpoints to fractions and rejects Python floats. Use `decode_rational` from `clifford_reconstruction` for certificate entries. It accepts ordinary fractions and `qhex1:NUM/DEN` for signed base-16 numerator and positive base-16 denominator when either exceeds 2048 bits.
 
-`benchmarks/clifford_reconstruction/results.json` and `.csv` record 16 executions with 3, 9, 33, and 65 qubits, with and without one perturbed pair, at derivative orders zero and one. All 16 returned certified positive intervals. Effective degree remained two while raw degree increased from 6 to 130. At 65 qubits the unperturbed first-order case used three nodes, 406 created terms and ten exact amplitude evaluations. The perturbed case used 472 created terms and forty amplitude evaluations. These counts measure work on the displayed family. A direct symbolic calculation also evaluates it.
+The benchmark writes JSON and CSV under `build/benchmarks/clifford_reconstruction/`. Use `--output PATH.json` for a custom destination or `--refresh` to replace the tracked [JSON](../../benchmarks/clifford_reconstruction/results.json) and [CSV](../../benchmarks/clifford_reconstruction/results.csv). JSON includes the input tolerance, source hashes and platform information. The two direct controls evaluate the same folded word at zero and $\pi$ with the same defect cap. Each requests the grid's achieved radius, or the original tolerance for a failed reconstruction. Counts include precision retries. Grid timings include reconstruction. Amplitude counts cover sample production.
 
-The tests establish agreement on the recorded cases. A performance comparison must include direct evaluation of the same simplified circuit at the same certified accuracy.
+| Word | Grid records | Direct control |
+|---|---|---|
+| Original, 3 to 65 qubits, zero or one perturbed pair | 16 certified positive intervals. At 65 qubits, first derivatives use 406 terms and 14 amplitudes without perturbation, 472 terms and 56 amplitudes with one perturbation. | All 16 succeed with fewer amplitudes. The odd grids already include $\pi$. |
+| Shifted phase $\varphi=\pi/16$, 65 qubits | Both orders recover a positive sign at $K=0$. | Erased at $K=0$. Two amplitudes suffice at $K=1$. |
+| Four-qubit GHZ pair | All 16 nodes succeed in each of four runs. Values alone are ambiguous. First derivatives recover both target signs at $K=0$. | Both words erase at $K=0$. At $K=4$ each takes 16 amplitudes, versus 80 for its grid with derivatives. |
+
+Try the two signs on the same accessible grid.
+
+```python
+from clifford_reconstruction import aliased_ghz, reconstruct_circuit
+
+for sign in (1, -1):
+    circuit = aliased_ghz(sign)
+    values, _ = reconstruct_circuit(circuit, nodes=16, cap=0, order=0)
+    jets, _ = reconstruct_circuit(circuit, nodes=16, cap=0, order=1)
+    assert values.status == "erasure" and values.erasures == 0
+    assert jets.sign == sign
+```
+
+Section 6 proves that the two GHZ words agree at every angle accessible to this fold at cap zero, yet have opposite slopes and opposite target signs. The ambiguity concerns the value data. The circuit descriptions admit elementary symbolic evaluation. This example establishes no runtime separation.

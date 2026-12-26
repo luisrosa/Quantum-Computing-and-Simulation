@@ -6,11 +6,12 @@
 
 ## Contribution and attribution
 
-We prove a product lower bound for the distance to a **coherent sum** of arbitrary stabilizers and one physical network across a specified cut. We then construct explicit cubic phase pairs for which every train order or binary tree yields a useful cut. The sign of the same pair's Forrelation is easy to compute given the graph and shift.
+We prove a product lower bound for the distance to a **coherent sum** of arbitrary stabilizers and one physical network across a specified cut. We then construct explicit cubic phase pairs for which every train order or binary tree yields a useful cut. The sign of the same pair's Forrelation is easy to compute given the graph and shift. Theorem 5 also recovers the sign under a promise without either of these inputs.
 
 - **Lemma 2** applies an established complex projection identity, [Bloch and Karp, Lemma 4.11](https://arxiv.org/pdf/2109.04558v3#page=27), to a separate dictionary budget on every fiber. [Rambhatla, Li and Haupt](https://arxiv.org/pdf/1902.08171) study recovery with a global sparsity budget. We use a uniform distance bound that allows unrestricted cancellation.
 - **Proposition 3** evaluates [Forrelation](https://arxiv.org/abs/1411.5729) for the translated pair. [Bravyi et al., Theorem 5](https://arxiv.org/pdf/2102.06963v2#page=6) give randomized estimates for two-local graph factors. Here a direct identity for cubic phases gives the exact sign.
 - **Theorems 4 and 1** combine [the all-length CCZ inequality](https://arxiv.org/pdf/2612.22763v1#page=2) with graph-state cut ranks on the same slices. The bound addresses coherent addition. A mixture of projectors would lose the cross terms.
+- **Theorem 5** gives a [one-sided procedure](readout.tex) under unknown dual changes of coordinates. The [comparison with prior work](../../literature/M6-readout.md) distinguishes this output from finding a tensor decomposition or recognizing a layout. The alternative centroid calculation can use either the two cubic tensors or the left tensor alone.
 
 ## Proof details
 
@@ -18,7 +19,8 @@ We prove a product lower bound for the distance to a **coherent sum** of arbitra
 2. **Proposition 3.** Check the four contributions for the two switch bits, including the signs of the off-diagonal terms and the final normalization. The first equality holds for any Boolean polynomial in the displayed pair. The graph-specific bias follows by averaging the edge controls. Exact evaluation of the independent-set count is unnecessary for the sign. No claim is made about recognizing the family after an unknown change of coordinates.
 3. **Theorem 4.** Choose the majority groups for the given physical cut before slicing. Exactly three bits from each selected group survive. The surviving vertex register is disjoint from the chosen triples. All remaining bits are fixed and the state is flat, giving a uniform mean of rescaled squared errors. Projection of one stabilizer onto computational coordinates yields a scaled stabilizer or zero. The edge controls are independent under this mean. The induced matching is in the crossing graph, so internal edges contribute only row or column signs.
 4. **Theorem 1.** Count vertex leaves when selecting the balanced edge. Network bonds upper-bound flattening rank. A maximal induced matching is large by bounded degree and edge expansion. At fixed error, use a strict exponent smaller than both thresholds in Section 6. The statement applies to the constructed infinite sequence of dimensions.
-5. **Outside the claim.** An unrestricted Clifford applied to a network, multiple trains with no shared low-rank cut, and direct scalar algorithms fall outside this argument.
+5. **Theorem 5.** The rank threshold uses one lost rank in *every* five-bit block. The kernel of the recovered switch is only a first restriction. In the second test the third slot must still range over the entire ambient space. The test identifies the long register. Although the long cubic ignores unused bits, the quadratic coupling still sees them. Omitting the second radical can change the sign equations. A right-hand constant flip reverses the answer and explains the single bit of right-hand information.
+6. **Outside the claim.** An unrestricted Clifford applied to a network, multiple trains with no shared low-rank cut, and direct scalar algorithms fall outside this argument.
 
 ## External inputs
 
@@ -33,3 +35,7 @@ We prove a product lower bound for the distance to a **coherent sum** of arbitra
 ## Reproducible checks
 
 The [local check](check_complex.py) covers 352 numerical frame and dictionary cases, 240 with a positive lower bound, and tests the graph bias over all 75 labelled simple graphs of orders 1–4. It uses a coordinate dictionary and checks the graph and triple factors separately. It does not optimize over arbitrary stabilizer sums or certify the external CCZ bound.
+
+The [independent sign checks](../../research/cubic_walsh/check_readout.py) validate both recovered spaces in hidden coordinates, including their dimensions, and compare with the one- and two-sided centroid calculations. The 24 graph cases have widths 37–61. The smaller cases replace the graph by disjoint triples, so complete Walsh sums are feasible at widths 9, 13 and 17. Only the four width-17 variants meet the sufficient global rank condition used by the direct routine.
+
+In [Lean](../../formal/PvBQP/MixedReadout.lean), the graph rank inequalities, the tensor description of the hidden register and the validity of the supplied coordinate change enter as hypotheses. The proofs verify the threshold consequence, long-register test, second polar, restricted probes, one-sided margin and reindexing. The construction of the spaces from coefficients and the bit bound remain on paper.

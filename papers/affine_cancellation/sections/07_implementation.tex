@@ -5,7 +5,12 @@ proposed displacement, the code checks the sign identities and forms
 the quotient without a truth table. It records the endpoint offset
 and the data needed to reconstruct a fixed history. The two searches
 implement Propositions~\ref{prop:rankone} and
-\ref{M1:prop:block-finder}.
+\ref{M1:prop:block-finder}. The function
+\texttt{mixed\_difference\_test} returns a list of separating
+directions or a subspace witnessing failure of \eqref{M1:eq:mixed}.
+On success, \texttt{reduce\_chronological} iterates the rank-one
+finder and returns replayable certificates and a terminal
+representative as in Theorem~\ref{M1:thm:chronology}.
 
 The parity routine returns an exact rational number. Before drawing
 a ticket, the sampler checks normalization. This suffices for

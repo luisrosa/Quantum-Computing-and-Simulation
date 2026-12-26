@@ -68,10 +68,13 @@ specifies the hidden and endpoint coordinates.
 
 The sampler first checks the total mass. On unnormalized data it
 allows only mass diagnostics. This check suffices for sampling
-and leaves the stronger history-balance question open. The code
-uses one defect cap $C$ on every slice, at a cost of
-$2^{C+O(1)}\poly(N)$ per attempt. The proof also allows a search
-with increasing caps, starting at zero.
+and leaves the stronger history-balance question open. By default the code tries
+defects $0,1,\ldots$ on each slice until the first success. It charges
+every failed probe and candidate test to that slice's work budget.
+An explicit integer cap $C$ requests one feasibility test, which may
+accept a smaller core. On the eight equations $y_i=x_0x_i$, the
+default needs two branches. Setting $C=8$ permits the zero core
+and produces 256 planned branches.
 
 The branch cap charges planned Fourier branches over all slices, including
 branches that subsequently vanish. Pencil enumeration and core candidate
@@ -117,3 +120,21 @@ construct the representation within the stated bound starting
 from the test coefficients alone. The linear slice, if used, is
 still an input. Our bounds give a criterion for tractability,
 without a claim about elapsed time relative to other solvers.
+
+\paragraph{Changing the experiment after compilation.}
+Prepare uniform bits $x_0,\ldots,x_m$ coherently, with $m$ further
+bits $y_i$ initially zero. Apply a Hadamard on each $y_i$, then
+$CCZ(x_0,x_i,y_i)$ and a second Hadamard on $y_i$. The result is
+the uniform superposition on $y_i=x_0x_i$. A final $Z$ on $x_0$
+changes none of the event masses. In both preparations the expectation
+of $(-1)^{y_1}$ given $x_1=a$ is $1-a$.
+
+Measure $x_1$. Apply $H$ to $x_0$ on outcome zero and $Z$ on
+outcome one, then read all wires. The two branches of $x_0$ can
+interfere only when all $x_1,\ldots,x_m$ vanish, since otherwise
+the $y$ registers distinguish them. On this event the extra phase
+flips the result with certainty. Thus the two transcript laws have
+total variation distance $2^{-m}$, although their complete terminal
+laws before feedback agreed. The open amplitude representation
+preserves the distinction. We checked every transcript for
+$m=1,2,3$ by both signed propagation and fair-ticket enumeration.

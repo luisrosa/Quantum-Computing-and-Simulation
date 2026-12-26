@@ -11,6 +11,11 @@ from fractions import Fraction as F
 from math import isqrt
 from typing import Iterable
 
+if __package__:
+    from .certificate_rationals import encode_rational
+else:
+    from certificate_rationals import encode_rational
+
 
 def bits(x: int):
     while x:
@@ -115,7 +120,7 @@ class C8:
         return hash(self.a)
 
     def __repr__(self):
-        return "C8(" + ",".join(str(x) for x in self.a) + ")"
+        return "C8(" + ",".join(encode_rational(x) for x in self.a) + ")"
 
     def to_complex(self) -> complex:
         """Display/benchmark only; never used in certified calculations."""

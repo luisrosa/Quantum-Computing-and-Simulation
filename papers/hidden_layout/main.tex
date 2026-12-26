@@ -102,6 +102,10 @@ destroys every layout while leaving the cubic parts unchanged.
 We use these couplings to encode efficient edge domination
 (Theorem~\ref{thm:swhard}).
 
+Section~7 also gives a positive example. A pair of paths admits a
+unique register split under unknown dual changes of basis. The split
+exposes a collision probability, with a sign determined by a shift.
+
 To see why the reduction covers arbitrary changes of basis, we
 first prove Theorem~\ref{thm:swcsp}. When both radicals vanish,
 the possible long registers reduce to selections of whole blocks.
@@ -130,7 +134,18 @@ $|\Phi|\ge1/3$. The complexity of layout recognition under that
 promise remains open, as does the effect of the promise on the
 nullity and treewidth of the constraints.
 
+\input{path_example}
+
 \begin{thebibliography}{99}\small\raggedright
 \input{switch_bib}
 \end{thebibliography}
+\par\medskip
+\begingroup\small
+\noindent\textbf{Research and verification.}
+L.~F.~Rosario Freytes proposed the research direction.
+OpenAI tools assisted with mathematical development, writing,
+literature searches, programming and Lean proofs.
+The accompanying tests check finite cases. The Lean development
+verifies selected steps of the arguments.
+\par\endgroup
 \end{document}

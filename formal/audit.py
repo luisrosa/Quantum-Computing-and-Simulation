@@ -99,7 +99,7 @@ def check_index():
         if have_papers and ordered.get(number) != (paper, int(pos)):
             sys.exit(f"Stale manuscript anchor at {number}: {paper} line {pos}, "
                      f"expected {ordered.get(number)} in reading order")
-        if row.endswith("| Paper only |"):
+        if re.sub(r" <!-- key [\w-]+ -->", "", row).endswith("| Paper only |"):
             paper_only += 1
             continue
         refs = re.findall(r"\[([\w']+)\]\(PvBQP/(\w+)\.lean#L(\d+)\)", row)
@@ -109,7 +109,7 @@ def check_index():
             if locations.get((module, name)) != int(pos):
                 sys.exit(f"Stale proof link in {number}: {module}.{name} line {pos}")
             anchors.add((module, name))
-    counts = {"1": 18, "2A": 20, "2B": 31, "3": 14, "4": 28, "5": 26, "6": 4, "7": 5}
+    counts = {"1": 19, "2A": 20, "2B": 31, "3": 14, "4": 28, "5": 26, "6": 5, "7": 5}
     required = {f"{i}.{j}" for i, count in counts.items() for j in range(1, count + 1)}
     if ordered and set(ordered) != identifiers:
         sys.exit(f"Check TeX statement coverage: {sorted(set(ordered) ^ identifiers)}")

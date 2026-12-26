@@ -157,14 +157,20 @@ adding the costs of all attempts.
 
 \begin{example}[Cancellation reduces the precision needed for the suffix]
 \label{wq:ex:frontier-cancellation}
-Let a first one-bit table have values $1$ and $-1+2^{-b}$, let
-$\kappa=2^b$, and let the remaining normalized chart have scalar
-$T$, local absolute masses one, and no interaction or constraint
-involving the first bit.  The initial bound is $B_0=2^{b+1}-1$.
-There is one exact row class after that bit, with coefficient
-$2^{-b}$, so $B_1=1$ and $Z=T$.  The coefficient input length is
-$O(b)$, and the prefix costs two transitions.  Here exact cancellation removes at least $b$ bits from the logarithmic mass
-bound at a cost of two transitions.
+For the opening example, the cross character $y+z$ vanishes on
+the direction space $\{(u,u)\}$ but takes value one at the
+representative $(1,0)$. At the cut after $x$, the two transitions
+therefore contribute $1$ and $-(1-2^{-b})$ to the same row.
+The retained coefficient is $2^{-b}$, and the two fair tables
+each have absolute mass one. Thus
+\[
+ B_0=2^{b+1}-1,\qquad B_1=1,\qquad Z=T=\tfrac12 .
+\]
+For $\varepsilon=2^{-p}$ with integer $p\ge1$, the prescribed
+precisions are $p_0=p+b+1$ and $p_1=p$. The input has length $O(b)$.
+This is a reduction in the sufficient precision budget. On this
+small instance either suffix calculation actually returns the exact
+answer, and one can also substitute the equation directly.
 \end{example}
 
 \begin{figure}[htbp]
@@ -204,5 +210,5 @@ deterministic guarantee for a probability of error.
 
 In Figure~\ref{wq:fig:single-call} the first bit is specified.
 Searching for a useful cut also costs the work of unsuccessful
-attempts. The implementation
-provides the two evaluators separately.
+attempts. Section~\ref{wq:sec:examples} reports the work at
+three prescribed cuts of this example.

@@ -14,6 +14,17 @@ We classify when a pair of binary cubics can share a prescribed register structu
 | NP-completeness of exact recognition | [Section 6](switch_hardness.tex) reduces efficient edge domination. Figure 1 and its integer certificate show what deleting quadratic terms changes. |
 | Limits of the reduction | Corollary 6.2 shows that every nonempty yes-instance produced by the reduction has overlap magnitude below one third. |
 
+## A positive test
+
+The [path calculation](path_example.tex) has a unique register split with either sign and overlap magnitude at least $3/8$. Compare [the one-sided calculation](../mixed_representation/readout.tex) on a different family where only a quotient of the shift is needed.
+
+From the repository root, test the path and the reversal example independently.
+
+~~~sh
+python3 research/cubic_walsh/check_switch.py
+python3 research/cubic_walsh/check_reversal.py --repo
+~~~
+
 ## Rebuild the PDF
 
 With TeX Live installed, run the following in this directory. The bibliography and figure are in the source files.

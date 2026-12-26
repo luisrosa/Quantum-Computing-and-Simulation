@@ -1,20 +1,19 @@
 \section{Introduction}
-Consider a sum whose first bit leaves two contributions,
+How much precision do we need after summing a few variables exactly?
+Take bits $x,y,z$, impose $y+z=1$ over $\F$ and use the phase
+$(-1)^{x(y+z)}$. Give $y,z$ fair weights, set $w_x=(1,1-2^{-b})$
+and multiply the sum by $2^b$, with $b\ge 1$. All weights are positive.
+The two choices of $x$ leave the same sum up to a sign. On the
+allowed line the second phase is always $-1$, so the contributions are
 \[
-             2^b T + (1-2^b)T,\qquad b\ge 1 .
+             2^b T + (1-2^b)T,\qquad
+             T=\tfrac14\sum_{y+z=1}1=\tfrac12.
 \]
-If we bound the errors separately, a uniform error $\delta$ in
-the two copies of $T$ gives an error bound $(2^{b+1}-1)\delta$.
-Adding the coefficients first reduces the multiplier to one.
-Two transitions into a single row can save $b$ bits of precision.
-
-The two copies often look different. Suppose the remaining bits
-satisfy $x_1+x_2=1$ over $\F$. The phases $(-1)^{x_1}$ and
-$(-1)^{x_2}$ differ everywhere on that line, yet a single minus
-sign turns either row into the other. We need to recognize this
-relation before we can add the coefficients with the right signs.
-Example~\ref{wq:ex:frontier-cancellation} quantifies the saving
-when the two rows coincide.
+Estimating the copies independently to accuracy $\delta$ gives
+the bound $(2^{b+1}-1)\delta$. Merging them first gives $\delta$.
+The sign comes from the constraint, and ignoring that sign would
+give the wrong answer. Example~\ref{wq:ex:frontier-cancellation}
+computes the precision change at this cut.
 
 \paragraph{Precision after cancellation.}
 Take rational tables on disjoint blocks and a Boolean quadratic sign.
@@ -28,7 +27,12 @@ scalar multiplying the sum. Then
 \]
 If $B_t\le\varepsilon$, we can return zero. Otherwise, if the
 remaining tables satisfy the spread condition, we divide each by
-its mass and ask for local error $\varepsilon/B_t$. The syndrome
+its mass. It suffices to ask each remaining sum for $p_t$ bits,
+\[
+ p_t=\left\lceil\log_2(B_t/\varepsilon)\right\rceil,\qquad
+ B_t 2^{-p_t}\le\varepsilon.
+\]
+The syndrome
 stays in the sum as a constraint. Conditioning the tables on it
 could destroy their independence.
 

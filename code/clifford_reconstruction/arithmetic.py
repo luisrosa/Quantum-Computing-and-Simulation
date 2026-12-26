@@ -11,6 +11,8 @@ from fractions import Fraction as F
 from functools import lru_cache
 from math import factorial, isqrt
 
+from weighted_quadratic.certificate_rationals import encode_rational
+
 
 def _floor(x: F) -> int:
     return x.numerator // x.denominator
@@ -27,11 +29,18 @@ class RI:
     bits: int = 80
 
     def __post_init__(self):
+        # Never let integer division produce an uncharged float midpoint.
+        if isinstance(self.lo, float) or isinstance(self.hi, float):
+            raise TypeError("use rational endpoints or explicit rational bounds")
+        object.__setattr__(self, "lo", F(self.lo))
+        object.__setattr__(self, "hi", F(self.hi))
         if self.bits < 8 or self.lo > self.hi:
             raise ValueError("invalid interval or precision")
 
     @classmethod
     def enclose(cls, lo, hi=None, bits=80):
+        if isinstance(lo, float) or isinstance(hi, float):
+            raise TypeError("use rational endpoints or explicit rational bounds")
         lo, hi = F(lo), F(lo if hi is None else hi)
         if lo > hi:
             raise ValueError("reversed interval")
@@ -106,7 +115,7 @@ class RI:
         return RI(a, b, self.bits)
 
     def as_dict(self):
-        return {"lo": str(self.lo), "hi": str(self.hi), "bits": self.bits}
+        return {"lo": encode_rational(self.lo), "hi": encode_rational(self.hi), "bits": self.bits}
 
 
 @dataclass(frozen=True)

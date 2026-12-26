@@ -21,6 +21,18 @@ In Example 5.6 the exact middle rank is 256, yet one diagonal entry accounts for
 - [Section 6](sections/05_physical_readout.tex) distinguishes a selected expectation from a normalized output law and accounts for random bits.
 - [Section 7](sections/06_exact_hybrid.tex) switches encodings during an exact simulation. [Section 8](sections/07_implementation_scope.tex) shows why small norm losses on a sequence of changing states can still produce large error.
 
+## Reproduce the certificates
+
+From the repository root, run the [collective tests](../../tests/volume2/test_volume2_collective.py), [adaptive tests](../../tests/volume2/test_volume2_adaptive.py) and [observable error tests](../../tests/volume2/test_volume2_goal_residual.py).
+
+~~~sh
+python3 -m unittest discover -s tests/volume2 -p 'test_volume2_collective.py'
+python3 -m unittest discover -s tests/volume2 -p 'test_volume2_adaptive.py'
+python3 -m unittest discover -s tests/volume2 -p 'test_volume2_goal_residual.py'
+~~~
+
+The [matched comparison](../../benchmarks/continuations/README.md) records measured costs and a failed rank-one attempt. Section 8 relates the [residual calculation](../../code/controlled_contraction/controlled_goal_residual.py) to one chosen output.
+
 ## Rebuild the paper
 
 From the repository root with Python and TeX Live installed, run

@@ -4,7 +4,7 @@
 
 We separate the mathematical result from the particular proof we use to obtain it. For example, earlier work already implies a polynomial decision test for a stabilizer state given tensor cores. The input in M5 can instead be a signed list with cancellations. Computing a train from that list, producing a rank witness when a cap fails, and reconstructing a Gaussian under restricted queries each require their own arguments.
 
-The ranges below use the **statement index**, where each number counts occurrences in reading order. They differ from the theorem numbers printed in the PDFs. Each numbered statement appears once. The linked comparisons give the relevant prior statements, fields, input models and costs.
+The [statement directory](STATEMENTS.md) joins the printed result numbers, stable keys, source and formal scope. The ranges below use the **statement index**, where each number counts occurrences in reading order. They differ from the theorem numbers printed in the PDFs. Each numbered statement appears once. The linked comparisons give the relevant prior statements, fields, input models and costs.
 
 | Decision | Credit |
 |---|---|
@@ -31,6 +31,7 @@ The ranges below use the **statement index**, where each number counts occurrenc
 | 1.15–1.16 | Background | Quadratic character sums and bounds on isotropic or zero subspaces. |
 | 1.17 | Derivation | The component-rank criterion supplies the obstruction used for the permutation family. |
 | 1.18 | Example | A reversible Boolean computation retains exact counting in the accepting mass despite positive survivors. |
+| 1.19 | Contribution | A simultaneous mixed-difference condition is inherited by the quotients. It gives rank-one factorization of every productive affine move and confluence up to phase- and endpoint-preserving affine isomorphism on literal histories. See the [comparison with path rewrites](../literature/M1-chronology.md). |
 
 ## M2A · Where does the additive saving come from?
 
@@ -140,6 +141,7 @@ The ranges below use the **statement index**, where each number counts occurrenc
 | 6.2 | Contribution | The projection formula is already in [Bloch and Karp, Lemma 4.11](https://arxiv.org/pdf/2109.04558v3#page=27). Combining its sparse supports with a per-fiber dictionary budget gives the distance inequality even when the summands have unbounded norms. |
 | 6.3 | Derivation | The observable is [Forrelation](https://arxiv.org/abs/1411.5729). The four control cases give a formula whose sign is the phase at the supplied point. |
 | 6.4 | Contribution | The same restrictions preserve CCZ copies and a matching across the physical cut. The resulting product bound uses the quantitative all-length CCZ estimate of [Labib and Russo, Theorem 1](https://arxiv.org/pdf/2612.22763v1#page=2). That estimate is an external mathematical dependency. |
+| 6.5 | Contribution | Under the graph-pair promise with unknown dual bases, the left coefficients and the right constant determine the sign in polynomial time. The [comparison](../literature/M6-readout.md) separates this input restriction from general tensor decomposition and full layout recovery. |
 
 ## M7 · Why do the quadratic terms matter?
 

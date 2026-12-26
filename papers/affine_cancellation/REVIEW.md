@@ -1,6 +1,6 @@
 # Affine cancellation and normalized quotients of quantum histories
 
-[All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Formal scope](../../formal/STATEMENTS.md)
+[All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Chronology review](../../literature/M1-chronology.md) · [Formal scope](../../formal/STATEMENTS.md)
 
 [Manuscript](main.pdf) · [Source](main.tex) · [Reproduction](README.md)
 
@@ -17,6 +17,14 @@ t'=t-2r,\qquad d'=d-r-q,\qquad b'=b-r+q.
 $$
 
 Verification and construction are polynomial for fixed degree. Complete rank-one discovery is proved for balanced cubics. The rank-three finder is complete for the stated separated six-variable cores only. General higher-rank discovery has a separate cost and is not supplied by the verifier.
+
+## Theorem E.1 and the choice of presentation
+
+For each nonzero hidden subspace $L$, require a single direction $e$ such that $\Delta_e\Delta_\ell f$ is constant on the history space for all $\ell\in L$, with at least one of these constants equal to one. The condition implies balance by considering lines. Every literal history with one variable per Hadamard in the stated real gate set has it. A cubic test by repeated binary linear algebra returns either witnesses or a failing subspace.
+
+The new step is to factor a **specified** rank-$r$ affine involution into $r$ rank-one steps giving its own fixed-set quotient. The condition survives each step. Two rank-one reductions either commute or identify the same surviving intersection. Thus every maximal affine reduction from the given input gives one terminal class up to affine relabeling. See [the detailed attribution and limitations](../../literature/M1-chronology.md), especially the comparison to Amy and Stinchcombe's local joining proof.
+
+The contracted example has a rank-three move and no rank-one move. Expanding the reversible gates gives a sixteen-bit literal history reducible by eight rank-one steps. This is a distinction between presentations of the same physical circuit. The condition imposes no bound on terminal hidden dimension, as witnessed by independent copies of $a(x+yz)$ with output $(x,y,z)$.
 
 ## Exact sampling under the cubic hypothesis
 
@@ -55,11 +63,11 @@ Positive-survivor exact counting retains its specific reduction and circuit prov
 Run from the repository root.
 
 ```bash
-python3 tests/affine_cancellation/test_cancellation.py --json papers/affine_cancellation/verification.json
+python3 -B -m unittest discover -s tests/affine_cancellation
 python3 papers/build.py affine_cancellation
 ```
 
-The [current test record](verification.json) reports 26 groups. New exact checks compare prefix masses with independent circuit propagation, enumerate every random ticket for a nonuniform eight-outcome law, preserve affine offsets and redundant outputs after quotienting, and exercise normalization and work caps. The 40-output zero-hidden-dimension test completes with 41 Gauss calls.
+The [verification record for the original module](verification.json) reports 26 groups. Discovery adds [four checks of Appendix E](../../tests/affine_cancellation/test_chronology.py), bringing the total to 30. New exact checks compare prefix masses with independent circuit propagation, enumerate every random ticket for a nonuniform eight-outcome law, preserve affine offsets and redundant outputs after quotienting, and exercise normalization and work caps. The 40-output zero-hidden-dimension test completes with 41 Gauss calls.
 
 ## Scope of the obstruction
 

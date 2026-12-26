@@ -6,6 +6,8 @@ L. F. Rosario Freytes · Research drafts · 25 December 2026
 
 The same circuit can pose very different problems. A detector might have to produce a sample, a controller might need the probability of its next observation, or we might only want the sign of one expectation. The cost depends on which distinctions the next operation can use.
 
+Use the [statement directory](STATEMENTS.md) to find the printed number, TeX source, attribution and scope of a Lean proof in one row. Two places to start are the [factorization of chronological cancellations](affine_cancellation/sections/12_chronology.tex) and [one-sided sign recovery](mixed_representation/readout.tex). The first concerns a specific history presentation. The second requires a promise on how the input was generated.
+
 ## Three ways through the papers
 
 - **Follow an output from histories to measurements.** In [M1](affine_cancellation/main.pdf) we preserve each endpoint amplitude as we remove cancelling histories. In [M4](quadratic_compatibility/main.pdf) we ask when one calculation can serve many probability queries as we sample successive bits. Each paper specifies the structure its algorithm needs.
@@ -48,4 +50,4 @@ python3 papers/build.py
 python3 papers/build.py pauli_contraction
 ```
 
-Each build takes only the TeX files in the chosen paper's directory, compiles them in a fresh temporary directory and writes a PDF under `build/standalone/`. To share a single paper with its build script, copy `papers/build.py` and that paper's folder under `papers/`. All figures and references are in the TeX sources. The optional implementation tests in the guides run from this repository.
+Each build takes only the TeX files in the chosen paper's directory, compiles them in a fresh temporary directory and writes a PDF under `build/standalone/`. To share a single paper with its build script, copy `papers/build.py` and that paper's folder under `papers/` and invoke the builder with its folder name. All figures and references are in the TeX sources. The optional implementation tests in the guides run from this repository.

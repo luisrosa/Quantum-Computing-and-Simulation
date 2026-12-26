@@ -140,8 +140,26 @@ In execution order the reversible block $R_Q$ is
 Retaining the reversible block gives the phase $b^\top Q(a)$.
 Compilation into $H\,CZ\,H$ and $H\,CCZ\,H$ adds temporary histories;
 local multiplier identities contract them back to this representation.
-The six-variable phase describes the contracted circuit. The raw
-chronological polynomial also includes the temporary histories.
+The resulting six-variable phase and the literal history have
+identical amplitudes but different available cancellations.
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Presentation & $t$ & $d$ & $\dim R_{\mathcal T}$ & Steps to $t=d=0$\\
+\midrule
+Literal gates & 16 & 13 & 9 & Eight of rank one\\
+Contracted block & 6 & 3 & 0 & One of rank three\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row follows by applying Lemma~\ref{M1:lem:extraction}
+to the five compiled gates between the two Hadamard layers,
+then iterating Proposition~\ref{prop:rankone}. The accompanying
+test reconstructs both rows and independently compares all eight
+amplitudes. A Toffoli multiplier enforces a nonlinear update, so
+these contractions need not preserve the mixed differences of
+Appendix~\ref{M1:app:chronology}. In fact the second presentation
+cannot be obtained from the first using only our affine moves.
 
 \begin{corollary}[Arbitrarily large examples beyond radical deletion]
 \label{cor:blocks}

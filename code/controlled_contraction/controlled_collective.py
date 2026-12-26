@@ -33,7 +33,7 @@ class WorkLedger:
     gauss_calls: int = 0
     maximum_terms: int = 0
     point_queries: int = 0
-    enumerated_addresses: int = 0
+    four_copy_calls: int = 0
 
     def __post_init__(self):
         if any(not isinstance(x, int) or x < 0
@@ -53,7 +53,7 @@ class WorkLedger:
     def snapshot(self):
         return {name: getattr(self, name) for name in
                 ("gauss_calls", "maximum_terms", "point_queries",
-                 "enumerated_addresses", "max_gauss_calls", "max_terms")}
+                 "four_copy_calls", "max_gauss_calls", "max_terms")}
 
 
 def _sum(n, terms, work):
@@ -106,6 +106,7 @@ def _four_mass(value, split, prefix, work):
     maps = (rows + cols, rows + cols_other,
             rows_other + cols_other, rows_other + cols)
     work.charge(len(value.terms) ** 4)
+    work.four_copy_calls += len(value.terms) ** 4
     fixed = tuple(Affine(1 << (2 * a + i), bit)
                   for i, bit in enumerate(prefix))
     total = F(0)
