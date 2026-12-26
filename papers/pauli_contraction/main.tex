@@ -9,7 +9,7 @@
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
 \hypersetup{pdftitle={Structured contraction of Clifford+T circuit expectations},pdfauthor={L. F. Rosario Freytes},
-  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+  pdfsubject={Research draft, 26 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
@@ -22,7 +22,7 @@
 \renewcommand{\headrulewidth}{0.3pt}
 \title{Structured contraction of\\Clifford+$T$ circuit expectations}
 \author{L. F. Rosario Freytes}
-\date{Research draft, 25 December 2026}
+\date{Research draft, 26 December 2026}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{plain}
@@ -55,59 +55,67 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a deterministic algorithm for one Pauli expectation $E$
-of a Clifford+$T$ circuit on a basis input. Each rotation imposes
-a constraint on at most two linear observations of the path.
-We intersect constraints that share a row space before taking
-their affine hull. We then pair complementary anticommutation
-bits to extract a common weight $2^{-h_0/2}$. If $d$ free bits
-remain, put $e=\max(0,d-\lfloor h_0/2\rfloor)$.
-
-In $2^{O(e+p)}\poly(N,p)$ bit operations for input length $N$,
-we either certify $|E|\le 2^{-p}$ or evaluate $E$ exactly.
-The same family of independent observations supplies the
-magnitude bound and the coordinates to fix for exact summation.
-In Fourier coordinates we quantify how moving local phases
-changes the bound. A code family has a connected interaction
-graph in every affine basis and just two surviving Fourier
-terms. An identity circuit has an exponential Fourier mass
-bound even after local phase changes.
+Given a Clifford+$T$ circuit on a basis state and a signed Pauli
+observable, we either compute its expectation $E$ exactly or
+certify $|E|\le 2^{-p}$. The algorithm intersects constraints on
+the same linear observations of a Pauli path before taking their
+affine hull. Pairing complementary split indicators then extracts
+a common factor $2^{-h_0/2}$. For $d$ remaining bits, let
+$e=\max(0,d-\lfloor h_0/2\rfloor)$. A single choice of independent
+observations either proves the magnitude bound or reduces the
+calculation to $2^{O(e+p)}$ quadratic Gauss sums. The deterministic
+bit cost is $2^{O(e+p)}$ times a polynomial in the circuit size
+and $p$. We also bound the cost of a Fourier expansion of the same
+sum. A connected family has only two compatible Fourier terms,
+whereas an $n$-qubit identity circuit has an absolute Fourier
+mass bound of at least $2^n$ under local phase changes.
 \end{abstract}
 
 \section{Introduction}
-Two constraints on a pair of bits each allow three values.
-One excludes $01$, the other excludes $10$. Taken separately,
-each spans the whole binary plane. Together they force equality.
-In a circuit expansion these two constraints may look quite
-different until we solve the equations imposed by the input and
-the measured Pauli. Our first step is to find the common pair
-of observations on which to compare them
-(Figure~\ref{wq:fig:plane}).
+Prepare $|0\rangle$, rotate through $\pi/4$ about $X$, then $Y$,
+then $X$, and measure $Y$. Four paths in the backward Pauli
+expansion satisfy the input condition. Index them by two bits
+$(u,v)$. The first rotation rules out $11$ and the second rules
+out $10$. Either test alone leaves three points spanning the
+whole binary plane. Together they force $u=0$
+(Figure~\ref{wq:fig:plane}). The two surviving terms give
+$E=-(1+1/\sqrt2)/2$.
 
-There is a similar saving in the weights. A rotation about a
-Pauli axis leaves a commuting Pauli unchanged and splits an
-anticommuting Pauli into two terms of magnitude $1/\sqrt2$.
-The magnitude of a path therefore records how many rotations
-split. If two split indicators are complementary, they contribute
-one to that count whichever path we take. We can extract their
-common factor without fixing either bit.
+\paragraph{From the circuit to an exact answer or a bound.}
+The main algorithm has three steps. They require only the path
+expansion and binary linear algebra, followed when necessary
+by quadratic summation.
 
-\paragraph{One set of observations, two outcomes.}
-Theorem~\ref{wq:thm:circuit-input} gives the signed path sum.
-After grouping, each nonconstant factor either attenuates one
-value of a bit or rules out one point of a binary plane.
-We select factors whose row spaces form a direct sum.
-If enough independent directions accumulate, their product
-bounds the entire expectation by the requested tolerance.
-If the selection becomes maximal first, fixing those directions
-makes every weight constant on each slice and cuts each remaining
-plane down to at most a line. We can then sum the quadratic phase
-exactly by Theorem~\ref{wq:thm:resolving}.
+\begin{enumerate}
+\item \textbf{Keep the split indicators.}
+Section~\ref{wq:sec:purified} assigns a bit to each rotation.
+A commuting Pauli passes through unchanged. An anticommuting
+Pauli splits into two terms of magnitude $1/\sqrt2$.
+Whether a split occurs is an affine function of later choices.
+A linear system selects the paths that can contribute on the input.
+\item \textbf{Intersect before taking affine hulls.}
+Section~\ref{wq:sec:multi-profile} puts constraints with a common
+row space in the same coordinates, including their offsets.
+It then extracts a common weight $2^{-h_0/2}$ by counting
+constant splits and pairing complementary indicators.
+With $d$ bits left, the smallest nonnegative integer $e$ satisfying
+$2^{d-h_0/2}\le2^e$ bounds the loss from summing absolute values.
+For the three rotations above, grouping lowers $e$ from two to zero.
+\item \textbf{Choose independent observations.}
+Each remaining factor attenuates one value of a bit or excludes
+one point of a plane. Select factors whose row spaces form a direct
+sum. A large selection certifies small magnitude. Otherwise,
+conditioning on a maximal selection fixes every weight and cuts
+each plane to a line or a point. Each surviving slice is affine,
+so one quadratic Gauss sum evaluates it.
+\end{enumerate}
 
-This gives the two outcomes of Theorem~\ref{wq:thm:packing-approx}.
-When $|E|\ge1/3$, taking $p=2$ forces the exact outcome.
-The work still depends exponentially on the deficit $e$, which
-compares the remaining dimension with the extracted attenuation.
+Theorem~\ref{wq:thm:packing-approx} proves the bit bound.
+Appendix~\ref{wq:sec:pauli-cocycle} verifies the ordered signs and
+Appendix~\ref{pc:app:gauss} evaluates the Gauss sums.
+On the promise $|E|\ge1/3$, choosing $p=2$ forces the exact answer.
+The work still depends exponentially on $e$, which can change
+when the same circuit is rewritten.
 
 \paragraph{The cost of a representation.}
 Rotate a qubit through $\pi/4$ about each of $X,Z,-Z,-X$ in
@@ -154,15 +162,12 @@ example uses code duality \cite{forneydual}. We also apply
 Vyalyi's counting result \cite{vyalyi} to exact answers at
 several points.
 
-\paragraph{Reading the proofs.}
-For the grouped bound, Sections~\ref{wq:sec:purified}
-and~\ref{wq:sec:multi-profile} give the calculation.
-Appendix~\ref{wq:sec:pauli-cocycle} checks the operator order and
-signs. For the Fourier bound, Appendix~\ref{pc:app:estimates}
-collects the quadratic summation and independent-block arguments.
-Appendices~\ref{wq:sec:partial-fourier-full} and
-\ref{sec:conditional-fourier} treat changes of coordinates that
-transform only part of a table.
+The companion manuscript \emph{Exact and additive contraction
+of weighted quadratic sums} treats the general direct-sum argument
+and bounds for independent tables. Appendix~\ref{pc:app:estimates}
+proves the full-support estimate used here. Appendices~\ref{wq:sec:partial-fourier-full}
+and~\ref{sec:conditional-fourier} track the scalar, dimensions and
+consistency equations for partial transforms.
 
 \input{papers/pauli_contraction/sections/05_pauli_interface.tex}
 \input{papers/pauli_contraction/sections/06_grouped_pauli.tex}
@@ -177,4 +182,13 @@ transform only part of a table.
 \raggedright
 \input{papers/pauli_contraction/references.tex}
 \endgroup
+\par\medskip
+\begingroup\small
+\noindent\textbf{Research and verification.}
+L.~F.~Rosario Freytes proposed the research direction.
+OpenAI tools assisted with mathematical development, writing,
+literature searches, programming and Lean proofs.
+The accompanying tests check finite cases. The Lean development
+verifies selected steps of the arguments.
+\par\endgroup
 \end{document}

@@ -1,0 +1,305 @@
+\section{Recording parities of intermediate bits}
+\label{m4:sec:records}
+
+Two data wires start at $00$, and a probe starts at $|+\rangle$.
+Apply two Hadamards to each data wire, a $CCZ$ on the three wires,
+then two more Hadamards to each data wire. Let $p$ and $q$ denote
+the two-bit data strings halfway through the first and second
+Hadamard pairs. To record $L(p+q)$, XOR $Lp$ and later $Lq$ into
+the same initially zero register. Keep this register coherent
+between the two additions, then discard it.
+
+All data wires finish at zero. Two choices of final measurement
+on the probe give the following probabilities.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Record, with $w=p+q$ & Read $1$ immediately & Read $1$ after $H$\\
+\midrule
+None, $w_1$ alone, or $w_2$ alone & $1/2$ & $0$\\
+Both bits $(w_1,w_2)$ & $1/2$ & $1/4$\\
+One bit $w_1+w_2$ & $1/2$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Recording either bit alone preserves the probe state. Recording
+their parity or keeping both bits changes it. We first give a
+general test using Section~\ref{m4:sec:laws}, then derive the table
+in the proof of Theorem~\ref{m4:rec:graph}.
+
+\subsection{Effect on the output distribution}
+For the cubic phase $f(k,z)$ of Section~\ref{m4:sec:laws}, quadratic
+in the hidden bits $k$ at each $z$, let $L$ be a binary matrix with
+$d$ columns. Recording $Lk$ gives the joint vector
+\[
+ |\Psi_L\rangle
+    =2^{-(d+b)/2}\sum_{k,z}(-1)^{f(k,z)}|z\rangle|Lk\rangle .
+\]
+Assume here and throughout this appendix that the input is
+\emph{balanced}, meaning
+\[
+ C(h)=2^{-(d+b)}\sum_{k,z}(-1)^{f(k+h,z)+f(k,z)}
+      =\1_{h=0}.
+\]
+In fact $\|\Psi_L\|^2=\sum_{h\in\ker L}C(h)$, by pairing histories
+at the same output with the same record. Thus balance is equivalent
+to normalization for every $L$, since choosing $\ker L=\{0,h\}$
+tests $1+C(h)$ for each $h\ne0$. The original scalar normalization
+alone is insufficient. For $d=b=2$, $f=k_2(1+z_1z_2)$ gives a
+unit point mass at $11$, but appending $k_1$ gives total mass $1/2$.
+
+Write $p_L$ for the law of the full address $z$ and $p=p_0$.
+Call $z$ active if $p(z)>0$. Write $R_z=\ker B(z)$.
+
+\begin{proposition}[Change in the terminal law]
+\label{m4:rec:terminal}
+For $D_z=R_z\cap\ker L$ we have
+\[
+ p_L(z)=2^{\dim D_z-b}\1_{\{q_z|_{D_z}=0\}},\qquad
+ \frac12\|p_L-p\|_1
+       =1-\E_{z\sim p}\,2^{-\rank(L|_{R_z})}.
+\]
+In particular $p_L=p$ if and only if every row of $L$ belongs to
+$\mathcal A=\bigcap_{z:\,p(z)>0}\im B(z)$, identifying rows with
+column vectors by transpose.
+\end{proposition}
+\begin{proof}
+In Lemma~\ref{m4:law:fiber} only shifts $h\in\ker L$ now contribute.
+The remaining character sum is $2^{-b}\sum_{h\in D_z}(-1)^{q_z(h)}$,
+giving the point formula. At an active $z$, $q_z$ vanishes on $R_z$,
+so $p_L(z)=p(z)2^{-\rank(L|_{R_z})}\le p(z)$.
+Sum $\min(p_L,p)$ and subtract from one. The image condition follows
+since $R_z^\perp=\im B(z)$ by symmetry.
+\end{proof}
+
+\subsection{Testing the state before readout}
+
+We call a record \emph{invisible} if discarding the register leaves
+the same accessible state as the original circuit. This entails
+agreement under every common continuation, with the register kept
+inaccessible. All comparisons start before any terminal measurement.
+
+\begin{theorem}[Testing all continuations]
+\label{m4:rec:continuation}
+For any $L$, first test whether $p_L=p$. If the laws differ,
+the record is visible. Otherwise take a basis $a_1,\ldots,a_\ell$
+of $U=\im L^\top$ and solve $B(z)t_i=a_i$ once per positive-mass slice.
+The record is invisible exactly when each of the following bits
+is constant across active $z$.
+\begin{equation}\label{m4:rec:coeff}
+ q_z(t_i),\qquad t_i^\top B(z)t_j\quad(i<j).
+\end{equation}
+Starting from the original phase and the construction of
+Theorem~\ref{m4:law:full-law}, one can compute the terminal distance
+and decide invisibility in
+\[
+ \poly(N)\left(1+\sum_{j\in\mathcal J_+}4\cdot 2^{c_j}\right)
+\]
+additional bit operations, including $L$ in the input length.
+For a visible record we can exhibit a distinguishing event and
+return its squared probability gap exactly. On the $b$ address
+qubits the test uses at most $b-1$ CNOTs and one Hadamard for $b>0$.
+\end{theorem}
+\begin{proof}
+\emph{Terminal measurement.}
+Compute the distance in Proposition~\ref{m4:rec:terminal} using
+the mass of each positive slice and the rank of $L$ on its radical.
+If the distance is positive, choose a slice with positive restricted
+rank. Successive prefix mass queries on that slice find an active
+$z$ whose probability drops by the stated factor. Measuring $z$
+already distinguishes the states.
+
+\emph{Equal terminal laws.}
+Now suppose $p_L=p$. Let $\psi_a$ be the amplitude vector for $f(k,z)+a^\top k$.
+Each vector is normalized, as adding the linear term multiplies
+$C(h)$ by $(-1)^{a^\top h}$. Writing the register in the Walsh
+basis and tracing it out leaves
+\[
+ \rho_L=\frac1{|U|}\sum_{a\in U}|\psi_a\rangle\langle\psi_a|.
+\]
+Indeed a Walsh label $\alpha$ gives $a=L^\top\alpha$, with equal
+multiplicity for every $a\in U$. This mixture equals the original
+pure state precisely when all the components lie on the same ray.
+Every inactive address has zero amplitude in each component because
+the diagonal of the mixture is $p$.
+
+At active $z$, solutions $t_i$ exist by
+Proposition~\ref{m4:rec:terminal}. Changing a solution adds a radical
+vector and leaves \eqref{m4:rec:coeff} unchanged. For $a=\sum_i u_i a_i$,
+translate the hidden sum by $\sum_i u_i t_i$. The result is
+\[
+ \psi_a(z)=(-1)^{Q_z(u)}\psi_0(z),\qquad
+ Q_z(u)=\sum_i u_i q_z(t_i)+\sum_{i<j}u_i u_j\,t_i^\top B(z)t_j .
+\]
+The ratio must be independent of $z$ for each $u$. By uniqueness of
+the squarefree ANF this is exactly the coefficient test.
+
+\emph{Computation.}
+Since $B(z)$ is constant on each positive-mass slice, solve for
+the $t_i$ once per slice and compare the pair coefficients directly.
+For each $i$, the bit $q_z(t_i)$ on a slice has degree at most two
+in $z$. Adding it to the phase in each signed term computes the
+global signed mass
+$\sum_z p(z)(-1)^{q_z(t_i)}$ by the same Gaussian contractions as
+Corollary~\ref{m4:open:queries}. Its absolute value is one if
+and only if the bit is constant on all active addresses.
+
+\emph{A distinguishing experiment.}
+If a linear coefficient varies, take $u$ to be the corresponding
+unit vector. If only pair coefficients vary, take the sum of the
+two unit vectors for one such pair.
+For this $u$, both signs of $(-1)^{Q_z(u)}$ occur. On any prefix,
+half the sum or difference of its ordinary and signed masses gives
+its mass at the chosen sign. Thus prefix queries find two active
+addresses $z,z'$ with opposite signs.
+
+Choose a bit where the addresses differ. Using it as control, apply
+a CNOT to every other differing bit. The permuted addresses differ
+only at the control. A Hadamard there interferes the pair in
+isolation. Since the diagonal entries agree, the probability gap
+at either resulting address has magnitude
+\[
+ \sqrt{p(z)p(z')}\,(1-g),\qquad
+ g=\E_{u\in\F^\ell}(-1)^{Q_z(u)+Q_{z'}(u)}.
+\]
+The exponent is nonzero, has zero constant term and is at most
+quadratic. If linear it is fair. Otherwise fixing all variables
+except a pair with nonzero product coefficient leaves at least
+one of four assignments with value one. Thus $1-g\ge 1/2$.
+One quadratic sum gives $g$ exactly. The squared gap is dyadic,
+though it can be very small. For an affine injection of $z$ into
+physical output wires, apply the same construction to the two
+encoded strings. The CNOT count is then their Hamming distance
+minus one.
+
+All steps use polynomially many linear systems, comparisons and
+ordinary or quadratic signed queries on the positive slices.
+This gives the asserted bound without listing $U$ or the outputs.
+The original construction still pays for discarded slices.
+\end{proof}
+
+\paragraph{A tractable special case.}
+If $B(z)$ is constant on active addresses, all pair coefficients
+are automatically constant. For $a\in\mathcal A$ choose a fixed
+linear right inverse $t(a)$ there. The differences
+$q_z(t(a))+q_{z'}(t(a))$ are linear in $a$ because their
+polarizations cancel. Thus the individually invisible rows form
+a subspace, and recording any basis of it is invisible. One can
+compute a basis within the preceding bound. Start with $\mathcal A$,
+test its basis rows and, whenever one fails, use the two addresses
+in the proof to impose the corresponding homogeneous linear equation. Every
+failure drops the dimension while keeping every invisible row.
+For a prescribed space of allowed rows start with its intersection
+with $\mathcal A$.
+
+\subsection{The cost of choosing the record}
+
+For a circuit starting in a basis state and using $H,Z,CZ,CCZ$,
+take one history bit for each Hadamard in order of execution.
+The fresh bit $u$ replaces the previous wire value $v$ and contributes
+$uv$ to the phase. Each diagonal gate contributes the product of its
+current wire bits. Final wire values give the endpoint, dropping
+fixed output bits. The other history bits are hidden. These rules
+follow from the Hadamard entries
+$2^{-1/2}(-1)^{uv}$ and the diagonal signs, as in
+\cite{montanaro}. Any hidden parity can be accumulated by controlled
+XORs immediately after the relevant Hadamards. As the resulting joint
+circuit is unitary for every record, these histories satisfy balance.
+
+Fix a list of independent hidden linear forms $w=Wk$.
+The allowed records are $Lw$ for arbitrary binary matrices $L$.
+The rank counts independent linear forms coupled to the register.
+A register can end in its initial state, so the rank does not count
+how many classical bits were learned.
+
+\begin{theorem}[Choosing a largest invisible record]
+\label{m4:rec:graph}
+Given a circuit, the list $w$ and an integer $h$, it is NP-hard
+to decide whether an invisible record of rank at least $h$ exists.
+This holds even when the original circuit has $s=O(\log N)$ and
+all residual defects $c_j$ zero in Theorem~\ref{m4:law:full-law}.
+Every allowed record in the reduction preserves the terminal law.
+In a no instance every record of rank at least $h$ changes the
+probability of the same one-bit test by at least $1/16$.
+\end{theorem}
+\begin{proof}
+Let $G$ be a graph with $n$ vertices and $m\ge1$ edges.
+Take $n$ data wires initially zero, a probe in $|+\rangle$ and
+a selector in uniform superposition on $r$ bits. For each selector
+value $t$ specify a subset $E_t$ of edges. Between two blocks of
+double Hadamards on the data wires apply the phase
+\[
+ (-1)^{\beta g_t(x)},\qquad g_t(x)=\sum_{\{i,j\}\in E_t}x_ix_j
+ \quad\text{in }\F ,
+\]
+where $\beta$ is the probe bit and $x$ the intermediate data.
+As in the opening example, designate $w=p+q$ for the strings
+between the Hadamards within each block. These are $n$ independent
+linear forms on the history coordinates.
+
+In the Walsh basis of the register a uniform $a\in\im L^\top$
+adds the sign $(-1)^{a^\top(p+q)}$. On each data wire, each block
+therefore acts as $HZ^{a_i}H=X^{a_i}$. The data equal $a$ during
+the controlled phase and return to zero. The terminal law is
+unchanged. Applying $H$ to the probe before readout gives
+\[
+ \Pr(1)=\Pr_{a,t}\{g_t(a)=1\},
+\]
+where $a,t$ are independent and uniform on their respective spaces.
+For a single edge with no selector this is $\Pr(a_1=a_2=1)$,
+proving the opening table.
+
+Let $I$ be the union of the supports of vectors in $\im L^\top$.
+If $I$ is independent, every phase vanishes and all components
+give the original state. If $I$ contains an edge, the two coordinate
+functionals of that edge on $\im L^\top$ are nonzero. They are
+either equal or independent. Thus with probability at least $1/4$
+the vector $d(a)$ of all edge products $a_i a_j$ is nonzero.
+
+\emph{A common probe with constant gap.}
+Use Construction~3 of Alon, Goldreich, H{\aa}stad and
+Peralta~\cite{m4:aghp}. Take $Q=2^j$ the least power of two at least
+$2m$ and $r=2j$. Interpret $t=(u,v)$ as two elements of
+$\mathbb F_Q$ in a fixed binary basis. Select edge number
+$i=0,\ldots,m-1$ exactly when the binary inner product of
+$v$ and $u^i$ is one, taking $u^0=1$.
+For any nonzero binary edge vector $d$, the polynomial
+$\sum_i d_i u^i$ has at most $m-1$ roots. At every other $u$,
+its binary inner product with a uniform $v$ is fair.
+Thus a nonzero $d(a)$ gives $g_t(a)=1$ with conditional
+probability at least $1/4$. This yields the claimed $1/16$.
+Consequently the largest invisible rank equals the independence
+number of $G$. Rank is at most $|I|$, and coordinate rows on a
+maximum independent set attain equality. Independent Set is
+NP-hard by taking the complement graph in
+Karp's CLIQUE problem~\cite{m4:karp}. Requiring an edge is harmless,
+since adjoining a disjoint edge increases the optimum by one.
+
+\emph{Circuit size and polarization.}
+The selector table has $Q^2$ entries and can be computed in
+polynomial time, even by trying all monic degree-$j$ binary
+polynomials and testing for factors by trial division to find
+an irreducible modulus. For every selected address and edge
+$\{i,l\}$, compute the product of $x_i$ with the $r$ address
+literals successively into clean work bits. Each step uses a
+Toffoli, realized by a $CCZ$ between Hadamards on the target.
+For a negative literal also insert a $CZ$ from the previous value
+to the target between the Hadamards. Apply $CCZ$ to the last
+product, $x_l$ and $\beta$, then reverse the chain. This uses
+$O(mQ^2(r+1))$ gates in addition to preparation and the data blocks.
+
+In this unrecorded circuit every cubic path monomial contains
+one selector or probe bit and two hidden bits. Indeed the product
+targets are overwritten during uncomputation and the data enter
+a final double Hadamard. All selector bits and the probe remain
+outputs. Hence $B(z)$ depends only on these $r+1$ bits, giving
+$s\le r+1$. No cubic monomial contains two output bits, so the
+radical tests are affine and the residual defects vanish.
+These claims concern the circuit before the optional probe Hadamard.
+\end{proof}
+
+The independent-set constraints of Proposition~\ref{prop:graph}
+therefore occur even when the output law is explicitly uniform
+on an affine space. Here the hard task is choosing a subspace
+of the designated parities that leaves every continuation unchanged.
+The reduction gives no lower bound on sampling that output law.

@@ -1,0 +1,208 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.94in,right=0.94in,top=0.93in,bottom=0.92in,headheight=15pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,amsmath,amsthm,mathtools,amssymb,booktabs,xcolor,fancyhdr,microtype,titlesec}
+\usepackage[scaled=0.91]{helvet}
+\definecolor{ink}{HTML}{142F49}
+\definecolor{teal}{HTML}{006D64}
+\definecolor{shade}{HTML}{EDF6F5}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Distinguishing hidden records},pdfauthor={L. F. Rosario Freytes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}QUANTUM CIRCUIT SIMULATION\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{teal}26 December 2026}
+\fancyfoot[L]{\sffamily\small\color{ink}Distinguishing hidden records}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\heading}[2]{\clearpage{\sffamily\small\bfseries\color{teal}#1\par}\vspace{3pt}{\sffamily\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\raggedbottom
+\begin{document}
+\heading{01\quad / \quad THE QUESTION AT THE CUT}{How much can a later experiment reveal?}
+{\sffamily L. F. Rosario Freytes\hfill\small\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+Consider a circuit and a second implementation that coherently adds selected bits of its history into a private register by XOR. Only the system is handed to the next experiment. Can the implementations be told apart? Papers M1 and M4 ask when exact cancellation survives and when one can certify equality. Here we quantify the discrepancy, then change the experiment and ask how much memory a classical predictor must retain.
+
+\sub{A specified instrument}
+A detector that reports a bin $B$ leaves a state behind. For orthogonal projectors $P_\lambda$ resolving the identity and real, square-normalized Gaussian envelopes $g_\lambda$, let $K_y=\sum_\lambda g_\lambda(y)P_\lambda$ and $E_B=\int_B K_y^\dagger K_y\,dy$. Two possible unnormalized updates on input $R$ are
+\[
+  \int_B K_yR K_y^\dagger\,dy,\qquad \sqrt{E_B}\,R\sqrt{E_B}.
+\]
+Both have trace $\operatorname{tr}(RE_B)$. On a coherence between two lines the multipliers are $\int_B g_1 g_2$ and $\sqrt{\int_B g_1^2\int_B g_2^2}$. For distinct centers of equal width and a positive-width interval the first is strictly smaller by Cauchy--Schwarz. Prepare an equal superposition of those lines and measure in the sum and difference basis after recording the bin. The joint laws differ. This is why the update, including the fate of every private copy, must be specified.
+
+\sub{Boolean histories}
+Let $k\in\F^d$, $z\in\F^b$, $L$ a binary matrix with $m$ rows and $f(k,z)$ a cubic with degree at most two in $k$. Write $q_z(k)=f(k,z)+f(0,z)$ with polar matrix $B_z$. Assume translation balance $\E_{k,z}(-1)^{f(k+h,z)+f(k,z)}=\ind_{h=0}$. For each $a\in\F^d$ define
+\[
+ \psi_a(z)=2^{-(d+b)/2}\sum_k(-1)^{f(k,z)+a\cdot k}.
+\]
+Expanding the norm by shifts shows that every $\psi_a$ is a unit vector. Recording $Lk$ and discarding the register gives $\rho_L=\E_{a\in\row L}|\psi_a\rangle\langle\psi_a|$ by a Walsh transform on the register. Put $\psi=\psi_0$, $\rho_0=|\psi\rangle\langle\psi|$ and $A=\rho_0-\rho_L$. Write $p$ and $p_L$ for the diagonals of $\rho_0$ and $\rho_L$.
+
+The trace distance $D=\tfrac12\|A\|_1$ bounds the total variation distance between the outcome laws of any common continuation. With unrestricted measurements the bound is attained. Every event has an effect $0\le E\le I$, and the positive spectral projector of $A$ maximizes $\operatorname{tr}(EA)$. Since $A$ is nonpositive on $\psi^\perp$ and traceless, at most one eigenvalue is positive. Hence
+\[
+ D=\|A\|_{\rm op},\qquad \|A\|_F^2\le 2D^2.
+\]
+This includes adaptive experiments with their full records. Attaining the maximum may require an expensive measurement.
+
+\heading{02\quad / \quad ONE OUTPUT SAMPLER}{Estimating the effect of undoing the circuit}
+Let $\delta=1-\langle\psi|\rho_L|\psi\rangle$. If the original state came from a known unitary on a fixed input, this is the failure probability on applying its inverse to the recorded output and testing for that input. It can underestimate $D$.
+
+\sub{Theorem 1. A bound from two independent addresses}
+Draw $z,w$ independently from $p$ and form
+\[
+ g(z,w)=\frac{\rho_L(z,w)}{\rho_0(z,w)},\qquad X=1-g(z,w).
+\]
+Then $X$ belongs to $\{0\}\cup[1/2,3/2]$, $\E X=\delta$, and
+\[
+            \max\{\delta,\sqrt{\delta}/2\}\le D\le\sqrt\delta.
+\]
+The addresses need only be sampled from the original circuit. Each sample value can be computed exactly in polynomial time from the phase and the record rows.
+
+\textbf{Proof.} At an active address $z$ the sum defining $\psi_0(z)$ is nonzero, so $q_z$ vanishes on $\ker B_z$ by translation there. For $a\notin\im B_z$ translation by a radical vector pairing to one with $a$ makes $\psi_a(z)=0$. Otherwise choose a linear solution map $B_z t_z(a)=a$. Translating by this solution gives
+\[
+               \psi_a(z)/\psi(z)=(-1)^{q_z(t_z(a))}.
+\]
+Consequently $g$ averages the product of these ratios over $\row L$. If the twists surviving at both addresses form a proper subspace, $|g|\le1/2$. Otherwise the product is a quadratic sign with zero constant term. Its average is one for the zero polynomial, zero for a nonconstant affine sign, and has magnitude at most $1/2$ for positive polar rank. Indeed squaring the average leaves only radical translations and a nonzero alternating matrix has rank at least two.
+
+Since $p(z)p(w)=\rho_0(z,w)^2$, summing gives $\E X=\delta$ and
+\[
+   \delta/2\le\E X^2=\sum_{z,w:\,p(z)p(w)>0}|A(z,w)|^2\le2D^2.
+\]
+The event projecting onto $\psi$ yields $D\ge\delta$. For each pure component the distance is $\sqrt{1-|\langle\psi|\psi_a\rangle|^2}$ by diagonalizing on the span of the vectors. Convexity and Cauchy--Schwarz give the upper bound.
+
+Finally $\rho_L(z,w)$ is $2^{-(d+b)}$ times the sum of $(-1)^{f(k,z)+f(k',w)}$ over $L(k+k')=0$. Eliminate the linear equations and sum each polar pair over its four values and each radical bit over its two values after a binary change of basis. This computes the signed integer exactly, also for $L=0$. \hfill$\square$
+
+The lower square-root constant is attained in M4's two-data-wire example with both bits recorded. The probe is a mixture of $|+\rangle$ and $|-\rangle$ with weights $3/4,1/4$, giving $D=\delta=1/4$. Bounded samples estimate $\delta$ to additive error $\eta$ in $O(\eta^{-2})$ trials at fixed confidence.
+
+\heading{03\quad / \quad TWO OUTPUT SAMPLERS}{Estimating the best possible distinction}
+\textbf{Theorem 2.} Put $q=(p+p_L)/2$. Draw two independent batches $(Z_i)_{i=1}^n$ and $(W_j)_{j=1}^n$ of independent addresses from $q$. For $z,w$ in the support of $q$, set
+\[
+   K(z,w)=\frac{A(z,w)}{\sqrt{q(z)q(w)}},\qquad
+   S_{ij}=K(Z_i,W_j)/n,\qquad \widehat D=\|S\|_{\rm op}.
+\]
+Then $\E(\widehat D-D)^2\le32/n$. This estimate holds for any pure reference and mixed alternative given the indicated sampling and entry access.
+
+\textbf{Proof.} Remove zero-mass rows and columns, which vanish by positivity of the two states. Cauchy--Schwarz first for each state and then on the two diagonal weights gives $|A(z,w)|\le2\sqrt{q(z)q(w)}$. Let $R$ consist of rows $A(Z_i,:)/\sqrt{nq(Z_i)}$. For a random vector $v$ with squared norm at most four and independent copies $v_i$,
+\[
+ \E\left\|n^{-1}\sum_i v_iv_i^*-\E vv^*\right\|_F^2
+ \le n^{-1}\E\|v\|^4 \le (4/n)\E\|v\|^2
+\]
+by independence. Use the conjugate transpose of an unscaled sampled row ($\sqrt n$ times a row of $R$). Its squared norm is at most four. Thus
+\[
+ \E R^*R=A^*A,\qquad
+ \E\|R^*R-A^*A\|_F^2\le 4\|A\|_F^2/n .
+\]
+Given $R$, use $v=R(:,W)/\sqrt{q(W)}$. Its squared norm is at most four since $|K|\le2$. The conditional mean of $SS^*$ is $RR^*$, with squared Frobenius error at most $4\|R\|_F^2/n$ in conditional expectation. Now $\E\|R\|_F^2=\|A\|_F^2$. Bound each change of largest eigenvalue by the Frobenius error and square their sum. This gives
+\[
+ \E(\widehat D^2-D^2)^2\le16\|A\|_F^2/n\le32D^2/n.
+\]
+For $D>0$, use $(\widehat D+D)^2\ge D^2$ and divide by $D^2$. If $D=0$ all entries vanish. \hfill$\square$
+
+\sub{Costs and comparison}
+Use $O(\eta^{-2})$ draws per side at constant confidence by Markov's inequality, $n^2$ entries and a median for amplification. For Boolean histories round each entry of $S$ to error $\eta/(4n)$ and bisect for the norm via rational positive semidefiniteness of the symmetric block matrix with diagonal blocks $tI$ and off-diagonal blocks $S,S^\top$. This adds at most $\eta/2$ error with polynomial bit cost.
+
+If $p_L=p$, reuse the original M4 sampler. Otherwise compile $f(k,z)+\alpha^\top Lk$ with $\alpha\in\F^m$ an extra output and forget it. This samples $p_L$ by the Walsh formula. Charge \emph{both} compilations, including empty slices. These costs may be exponential.
+
+For general matrix subsampling see \href{https://doi.org/10.4230/LIPIcs.ICALP.2023.21}{Bhattacharjee et al.\ (ICALP 2023)} and \href{https://doi.org/10.1137/1.9781611978322.14}{Swartworth and Woodruff (SODA 2025)}. Here positivity supplies the sampling weights and purity makes one singular value sufficient.
+
+\heading{04\quad / \quad THE EXISTING FEEDBACK BENCHMARK}{A phase can move into a correlation}
+Use the continuation benchmark with $m\ge1$, a control $c$, a tail $u\in\F^m$, hidden bits $k\in\F^m$, readout $y\in\F^m$ and a phase choice $s\in\F$. Its history sign has exponent
+\[
+                 k\cdot(y+cu)+sc.
+\]
+Prepare all three registers in uniform superposition, apply $CCZ(c,u_i,k_i)$ for each $i$ and $Z^s$ on the control, then Hadamards on $k$ to give $y$. Just before those last Hadamards, accumulate the private label $Lk+vc$ into a clean register of $d$ bits. Here $L$ is a $d$ by $m$ binary matrix and $v\in\F^d$. Discard this register.
+
+\sub{Theorem 3. Three experiments on one prefix}
+Compare $s=0$ with $s=1$ using total variation of the complete visible records. At fixed $L$ the first experiment also has the same law for every $v$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Ending & $v\in\im L$ & $v\notin\im L$\\
+\midrule
+Read $u,y,c$ immediately & $0$ & $0$\\
+Read $u_1$, apply $H$ if zero and $Z$ otherwise to $c$, read all & $2^{-m}$ & $0$\\
+Undo $y\mapsto y+cu$, apply $H$ to $c$, read all & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Proof.} In the Walsh basis the hidden register gives a uniform $\beta\in\F^d$. Put $Y=L^\top\beta$, $T=v\cdot\beta$. Summing over $k$ leaves the normalized branch
+\[
+        2^{-(m+1)/2}\sum_{c,u}(-1)^{(s+T)c}\ket{u,cu+Y,c}.
+\]
+The immediate law forgets the sign. Under feedback, the control branches at fixed $\beta$ can interfere only at $u=0$, since otherwise their $y$ values differ. At $u=0$ the final pair is $(Y,s+T)$. The third ending gives this pair on every tail, and leaves the tail in $\ket{+}^{\otimes m}$. The map adding $cu$ uses $m$ Toffolis.
+
+If $v=La$, then $T=a\cdot Y$. The two values of $s$ give disjoint graphs. Otherwise some $\delta\in\ker L^\top$ has $v\cdot\delta=1$. Pairing $\beta$ with $\beta+\delta$ shows that $T$ is a fair bit conditional on $Y$. The two decoded density operators then coincide, and the decoding is unitary. Hence no accessible continuation can recover $s$ in this case. \hfill$\square$
+
+\sub{Which record is needed?}
+For any nonzero $v$, the final control alone is fair in the third ending. When $v=La$, the parity of that bit with $a\cdot Y$ recovers $s$ with certainty. Erasure and perfect recovery thus have identical one-bit statistics. The zero matrix with $v=0$ recovers the original benchmark. Its reported distance $2^{-m}$ belongs to the specified feedback experiment. The inverse computation exposes the full distinction in this case.
+
+\textbf{Check.} For $m=1,2,3$ and up to two environment bits, the accompanying program checks all 367 triples $(m,L,v)$ and both phases. It sums integer amplitudes directly within each original private label. The calculation compares complete joint laws before and after feedback and after decoding, independently of the Walsh-basis derivation.
+
+\heading{05\quad / \quad CLASSICAL MEMORY AT THE CUT}{A tight bound at several error levels}
+Fix $L$ of rank $r$ and let $N=2^r$. Use coordinates $y$ on $\row L\cong\F^r$ and dual coordinates $a$ for the linear functionals on that space. As $v$ varies in $\im L$ and $s$ varies in $\F$, the distinct decoded laws, omitting the common tail, are
+\[
+ P_i(y,t)=N^{-1}\ind_{t=s+a\cdot y},\qquad i=(a,s)\in\F^r\times\F .
+\]
+The emulator passes one of $M$ classical states across the preparation boundary. The decoder has fresh randomness and the common design, with no access to the preparation, its tape or a shared seed. Thus $Q_i(z)=\sum_{j=1}^M p_{ij}q_j(z)$ for stochastic rows $p_i$ and distributions $q_j$, where $z=(y,t)$. For the connection between nonnegative factorization and distribution generation see \href{https://doi.org/10.1137/1.9781611973105.108}{Jain, Shi, Wei and Zhang (SODA 2013)}.
+
+\textbf{Theorem 4.} If mean total variation over the $2N$ rows is $\epsilon<1/2$, then
+\[
+                       M\ge 2N(1-2\epsilon)^2 .
+\]
+Exact prediction requires and admits $r+1$ bits. Equality holds at $\epsilon=(1-2^{-k/2})/2$ for every even $0\le k\le r$, with this error on every row.
+
+\sub{Proof of the lower bound}
+Write $\chi_i(y,t)=(-1)^{s+a\cdot y+t}$ and $B_i(f)=\sum_z\chi_i(z)f(z)$. Total common mass is $2N(1-\epsilon)$. By subadditivity of $\min(c,\cdot)$ it is at most the sum of the common masses from the individual states. Fix one state $j$, write $p_i=p_{ij}$, $q=q_j$, $P=\sum_i p_i$, $b_i=1/(Np_i)$ and omit zero weights. Its contribution is at most
+\[
+ \sum_i p_i\!\sum_{\chi_i(z)=1}\!\min(q(z),b_i)
+ \ \le\ \tfrac12\Big(P+\sum_i p_i[B_i(\min(q,b_i))]_+\Big).
+\]
+Let $f_u=\ind_{\{q\ge u\}}$. Integrating $f_u$ from zero to $b_i$ gives the clipped function. By Cauchy--Schwarz and $p_i b_i=1/N$,
+\[
+ \sum_i p_i[B_i(\min(q,b_i))]_+^2
+ \le \frac1N\int_0^\infty\!\sum_i[B_i(f_u)]_+^2\,du \le 1.
+\]
+Indeed the two values of $s$ give opposite signs. Summing over all rows and applying Walsh orthogonality gives $N\sum_y(f_u(y,0)-f_u(y,1))^2\le N\sum_z f_u(z)$. Integrate and use $\sum_z q(z)=1$. The contribution is at most $(P+\sqrt P)/2$. Summing over $j$ gives $2N(1-\epsilon)\le N+\sqrt{2NM}/2$, as claimed.
+
+\sub{Matching construction}
+Split $a=(a_0,a_1)$ and $y=(y_0,y_1)$ after $k$ coordinates. Let $h(x)=\sum_{j=1}^{k/2}x_{2j-1}x_{2j}$. Send $(a_1,s+h(a_0))$, draw $y$ uniformly and report $t=s+h(a_0)+h(y_0)+a_1\cdot y_1$. The agreement bias is $2^{-k/2}$ since each pair contributes $1/2$ to the signed average. This uses $2^{r-k+1}$ states. To simulate any other continuation, prepare the sampled decoded basis state with the common tail, undo decoding and simulate the requested experiment. Stochastic processing cannot increase the error. This last argument bounds preparation memory only. \hfill$\square$
+
+\heading{06\quad / \quad A FINITE CALIBRATION RESULT}{Testing the amplitudes circuits actually use}
+After $h$ Hadamards in a unitary circuit starting at a basis state, with remaining gates $Z,CZ,CCZ$ or basis permutations, every amplitude is $\pm n2^{-h/2}$ for an integer $0\le n\le2^{h/2}$. Assume a common nonnegative event rate $r$ with $r(0)=0$ and $r(\zeta)=1$ for $\zeta\in\{1,i,-1,-i\}$. Use a mixer sending $x,y$ to $(x',y')=i(x+y,x-y)/\sqrt2$.
+
+\textbf{Theorem 5.} For every $1\le t\le h$, $1\le n\le 2^{t/2}$ integral and each such $\zeta$, write $a=\lceil n/2\rceil$, $b=\lfloor n/2\rfloor$, $d=n\bmod 2$. Test $(x,y)=\zeta\,2^{-(t-1)/2}(a,b)$. Assume
+\[
+ |r(x)+r(y)-r(x')-r(y')|\le\epsilon(|x|^2+|y|^2).
+\]
+Then, at $z=\zeta n2^{-t/2}$, the relative error $\bigl|r(z)/|z|^2-1\bigr|$ is at most $(2-1/n)t\epsilon$. Sampling the final addresses proportionally to these rates gives total variation at most $2h\epsilon$ if $2h\epsilon<1$.
+
+\textbf{Proof.} Test energy is $(n^2+d)2^{-t}\le1$ by integrality and parity. Let $E_t(n)$ be the maximum of $|2^t r(z)-n^2|$ over the four phases. The two identical outputs for $n=1$ give $E_t(1)\le E_{t-1}(1)+\epsilon\le t\epsilon$. For $n\ge2$, the outputs have numerators $n,d$ and the phase rotation permutes our four phases. Thus
+\[
+ E_t(n)\le 2(E_{t-1}(a)+E_{t-1}(b))+d E_t(1)+(n^2+d)\epsilon .
+\]
+Set $J(n)=2n^2-n$. Then $J(n)-2J(a)-2J(b)=n-2d\ge d$ and $J(n)\ge n^2+2d$. Substitution gives $E_t(n)\le t\epsilon J(n)$ by induction. The sum of absolute rate errors is at most $2h\epsilon$. Normalizing adds at most this much to the sum, proving the TV bound. \hfill$\square$
+
+\sub{Why the error can grow linearly with the Hadamard count}
+For $0<\epsilon<1$, let $\alpha=-\log_2(1-\epsilon)$ and $r(z)=|z|^{2+2\alpha}$. At total energy $S\le1$ every lossless two-port output has rate sum between $(1-\epsilon)S^{1+\alpha}$ and $S^{1+\alpha}$ by convexity. All tests pass. Prepare a fair selector in superposition and $m$ zero pairs. Apply $H\otimes H$, then $CCZ$ with the selector, then $H\otimes H$ on each pair. At selector zero all pairs return to zero. At one, each pair has four amplitudes of magnitude $1/2$. The two branches have equal ideal mass. The rate rule changes their relative weights by $(1-\epsilon)^{2m}$. The resulting TV is
+\[
+ \frac{1-(1-\epsilon)^{2m}}{2[1+(1-\epsilon)^{2m}]},
+ \qquad h=1+4m.
+\]
+This is of order $h\epsilon$ for small $h\epsilon$ and $m\ge1$. The tests assume controlled phasors and relative accuracy even at tiny rates. Covering every numerator can take exponentially many tests. This is a calibration theorem for terminal sampling, with no algorithm for computing the amplitudes.
+
+\textbf{One targeted calibration.} For one known numerator after $h$ Hadamards, recursive halving requires at most two adjacent numerators for each smaller Hadamard count, plus the tests for $n=1$. Including the four phases still uses $O(h)$ probe settings. Resolving the relative error in each setting has a separate experimental cost.
+\end{document}

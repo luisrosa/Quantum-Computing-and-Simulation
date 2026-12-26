@@ -1,0 +1,182 @@
+{
+  "python": "3.12.16",
+  "system": "Darwin",
+  "machine": "arm64",
+  "feedback": [
+    {
+      "m": 1,
+      "same_terminal_law": true,
+      "feedback_tv": "1/2",
+      "records": [
+        3,
+        3
+      ],
+      "tapes_per_prefix": 32
+    },
+    {
+      "m": 2,
+      "same_terminal_law": true,
+      "feedback_tv": "1/4",
+      "records": [
+        9,
+        9
+      ],
+      "tapes_per_prefix": 256
+    },
+    {
+      "m": 3,
+      "same_terminal_law": true,
+      "feedback_tv": "1/8",
+      "records": [
+        21,
+        21
+      ],
+      "tapes_per_prefix": 2048
+    }
+  ],
+  "repeats": 3,
+  "queries": [
+    {
+      "m": 4,
+      "queries": 48,
+      "setup_ns": 376292,
+      "setup_peak_bytes": 16216,
+      "fair_bits": 5,
+      "calls": 2,
+      "loose_cap_exhausted": true,
+      "total_mass_across_queries": "349/32",
+      "methods": {
+        "substitute": {
+          "ns_per_query": 11056,
+          "peak_batch_bytes": 4304,
+          "crossover_queries": null
+        },
+        "known_split": {
+          "ns_per_query": 6094,
+          "peak_batch_bytes": 10280,
+          "crossover_queries": null
+        },
+        "compiled": {
+          "ns_per_query": 36138,
+          "peak_batch_bytes": 17072
+        }
+      }
+    },
+    {
+      "m": 8,
+      "queries": 48,
+      "setup_ns": 1085792,
+      "setup_peak_bytes": 26860,
+      "fair_bits": 9,
+      "calls": 2,
+      "loose_cap_exhausted": true,
+      "total_mass_across_queries": "45/4",
+      "methods": {
+        "substitute": {
+          "ns_per_query": 169762,
+          "peak_batch_bytes": 4336,
+          "crossover_queries": 10
+        },
+        "known_split": {
+          "ns_per_query": 8737,
+          "peak_batch_bytes": 10376,
+          "crossover_queries": null
+        },
+        "compiled": {
+          "ns_per_query": 53503,
+          "peak_batch_bytes": 22512
+        }
+      }
+    },
+    {
+      "m": 12,
+      "queries": 48,
+      "setup_ns": 2533792,
+      "setup_peak_bytes": 38024,
+      "fair_bits": 13,
+      "calls": 2,
+      "loose_cap_exhausted": true,
+      "total_mass_across_queries": "45/4",
+      "methods": {
+        "substitute": {
+          "ns_per_query": 2794795,
+          "peak_batch_bytes": 4336,
+          "crossover_queries": 1
+        },
+        "known_split": {
+          "ns_per_query": 10728,
+          "peak_batch_bytes": 10664,
+          "crossover_queries": null
+        },
+        "compiled": {
+          "ns_per_query": 69384,
+          "peak_batch_bytes": 25264
+        }
+      }
+    }
+  ],
+  "trains": [
+    {
+      "m": 8,
+      "spike": true,
+      "input_norm_squared": "259/256",
+      "tolerance": "1/8",
+      "status": "certified",
+      "elapsed_ns": 169219375,
+      "peak_python_bytes": 312784,
+      "work": {
+        "gauss_calls": 3014,
+        "maximum_terms": 6,
+        "point_queries": 4,
+        "four_copy_calls": 2160,
+        "max_gauss_calls": 2000000,
+        "max_terms": 4096
+      },
+      "actual": "255/65536",
+      "bound": "3331/65536",
+      "bonds": 15,
+      "cap": 29
+    },
+    {
+      "m": 8,
+      "spike": true,
+      "input_norm_squared": "259/256",
+      "tolerance": "259/2048",
+      "status": "certified",
+      "elapsed_ns": 171770042,
+      "peak_python_bytes": 280288,
+      "work": {
+        "gauss_calls": 3014,
+        "maximum_terms": 6,
+        "point_queries": 4,
+        "four_copy_calls": 2160,
+        "max_gauss_calls": 2000000,
+        "max_terms": 4096
+      },
+      "actual": "255/65536",
+      "bound": "3331/65536",
+      "bonds": 15,
+      "cap": 1
+    },
+    {
+      "m": 8,
+      "spike": false,
+      "input_norm_squared": "1/256",
+      "tolerance": "1/2048",
+      "status": "rank_cap_exhausted",
+      "elapsed_ns": 2051792,
+      "peak_python_bytes": 30928,
+      "work": {
+        "gauss_calls": 40,
+        "maximum_terms": 2,
+        "point_queries": 0,
+        "four_copy_calls": 16,
+        "max_gauss_calls": 2000000,
+        "max_terms": 4096
+      },
+      "failed_cut": 1,
+      "cap": 1,
+      "residual": "1/512"
+    }
+  ]
+}

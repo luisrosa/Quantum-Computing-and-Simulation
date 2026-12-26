@@ -1,32 +1,29 @@
-\section{Implementation}
+\section{What remains after affine cancellation}
 \label{M1:sec:implementation}
-Given a cubic Boolean phase in ANF, an affine endpoint map, and a
-proposed displacement, the code checks the sign identities and forms
-the quotient without a truth table. It records the endpoint offset
-and the data needed to reconstruct a fixed history. The two searches
-implement Propositions~\ref{prop:rankone} and
-\ref{M1:prop:block-finder}.
 
-The parity routine returns an exact rational number. Before drawing
-a ticket, the sampler checks normalization. This suffices for
-Theorem~\ref{M1:thm:prefix-sampling} but leaves the stronger balance
-hypothesis of the reduction theorem to the caller. If a work cap
-would be exceeded, the code stops before enumeration and returns no
-estimate.
+The implementation checks a proposed move by comparing coefficients,
+then constructs the quotient and records how to lift a representative.
+For chronological histories it tests \eqref{M1:eq:mixed} and returns
+a sequence of rank-one reductions. On five small circuits and their
+reachable quotients, we found 108 productive endpoint-preserving moves by exhaustive search.
+The tests compared the original and factored quotients for every
+higher-rank move. A separate experiment tested discovery of disjoint
+rank-three blocks after permuting the variables. Appendix~\ref{M1:app:implementation}
+gives the algorithms, checks, and scope of these experiments.
 
-Independent checks compare circuit propagation with extracted histories,
-compare quotient amplitudes at every endpoint on small instances, and
-exhaust every ticket of small nonuniform laws. Larger checks exercise
-symbolic elimination and the separated-core finder without enumerating
-all histories. Appendix~\ref{M1:app:implementation} gives data structures,
-function specifications, adversarial checks, and measured scaling. The
-accompanying source provides the commands and recorded results.
+\paragraph{A unique terminal class can still be large.}
+Start with three zero wires, apply a Hadamard to each, then $CCZ$
+and a final Hadamard on the first wire. With first history bit $a$
+and endpoint $(x,y,z)$, the phase is $a(x+yz)$. The only nonzero
+hidden direction has derivative $x+yz$. It is nonlinear, so
+Proposition~\ref{prop:rankone} excludes a rank-one move.
+By Theorem~\ref{M1:thm:chronology} no productive endpoint-preserving affine move exists.
 
-\paragraph{Conclusion.}
-The gain from an affine cancellation has two equal parts.
-Sign reversal removes the nonfixed histories, and translation
-orthogonality forces the surviving copies to agree. This second
-step restores the normalization and permits iteration. The
-remaining hidden dimension controls our exact readout cost.
-The point-mass example shows why that cost can still overstate
-the intrinsic difficulty of evaluating a particular output.
+With $m$ independent copies, any nonzero hidden derivative still
+contains at least one of the distinct monomials $y_i z_i$.
+Thus the terminal hidden dimension is $m$. Our general readout bound
+is $2^m\poly(N)$. Yet summing each $a_i$ directly gives the uniform
+law on the graph $x_i=y_i z_i$. We can simply sample $y_i,z_i$
+and compute $x_i$. The affine normal form is unique for a given
+presentation, while the cost of answering an output query can
+depend on other structure.

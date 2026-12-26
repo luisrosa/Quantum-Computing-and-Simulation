@@ -1,4 +1,4 @@
-\section{Closed quadratic preprocessing}\label{m4:sec:closed}
+\section{Optional preprocessing for scalar sums}\label{m4:sec:closed}
 Linear algebra can remove variables before we expand any
 constraint. Replacing the tests by any basis of their span
 preserves the common zero set. We first compute a basis of the
@@ -30,7 +30,7 @@ Otherwise choose $\eta\in\F^m$ such that $\ell=\eta^\top L$, and let the rows of
  \sum_{y\in Y}(-1)^{Q(y)+\eta^\top\mathbf q(y)}
        \1_{H\mathbf q(y)=0}.
 \end{equation}
-The output phase and tests are quadratic, its variable dimension is $n-d$, and its counting envelope is exactly $2^{-b}\Gamma$.
+The output phase and tests are quadratic, its variable dimension is $n-d$, and its absolute bound becomes $\Gamma_{\rm new}=2^{-b}\Gamma$.
 \end{theorem}
 \begin{proof}
 Because $v\in R$, the quadratic polarization identities give
@@ -47,13 +47,15 @@ $|\kappa|2^{d-b}2^{n-d}=2^{-b}\Gamma$.
 All maps, tests, and the character equation for $\eta$ are obtained by binary linear algebra.
 \end{proof}
 
-\begin{corollary}[A polynomial, closed constraint preprocessor]\label{cor:constraint-preprocess}
-Alternating affine saturation and Theorem~\ref{thm:constraint-joint} gives exact polynomial preprocessing which never increases $\Gamma$. It returns zero or a quadratic constraint chart with independent nonzero quadratic test tops and trivial common radical of the phase and tests. Every substantive nonzero step lowers $n$, so there are at most the initial $n$ such steps.
+\begin{corollary}[Polynomial preprocessing of a scalar sum]\label{cor:constraint-preprocess}
+Alternating affine saturation and Theorem~\ref{thm:constraint-joint} gives exact polynomial preprocessing which never increases $\Gamma$. It returns zero or a system whose constraint polarizations are linearly independent and whose phase and tests have trivial common radical. Every substantive nonzero step lowers $n$, so there are at most the initial $n$ such steps.
 \end{corollary}
 \begin{proof}
-An affine restriction of codimension $c$ leaves $\kappa$ unchanged and multiplies $\Gamma$ by $2^{-c}$. A nontrivial joint-radical quotient lowers dimension by $d>0$ and multiplies $\Gamma$ by $2^{-b}$. Delete redundant tests by coefficient elimination at each pass. All operations have polynomial description and bit cost; the scalar accumulates only powers of two with polynomial bit length. At a stable output, a dependence among quadratic tops would give an affine combination, while a nontrivial common radical would give another quotient.
+An affine restriction of codimension $c$ leaves $\kappa$ unchanged and multiplies $\Gamma$ by $2^{-c}$. A nontrivial joint-radical quotient lowers dimension by $d>0$ and multiplies $\Gamma$ by $2^{-b}$. Delete redundant tests by coefficient elimination at each pass. All operations have polynomial description and bit cost. The scalar accumulates only powers of two with polynomial bit length. At termination the remaining tests are linearly independent as polynomials.
+A dependence among their polarizations would give a nonzero affine test
+to impose. A nontrivial common radical would allow another quotient.
 \end{proof}
 A stable result can still be inconsistent. For example,
-$xy+1=yz+1=xz=0$ is inconsistent, but its three quadratic tops are independent and have trivial common radical. The first two equations force $x=y=z=1$, contradicting the last.
+$xy+1=yz+1=xz=0$ is inconsistent, but its three polarizations are independent and have trivial common radical. The first two equations force $x=y=z=1$, contradicting the last.
 
-For $q_i=z_i+u_iv_i$ and $Q=0$, affine saturation alone finds no nonzero affine combination. The joint radical contains all $z_i$, and $L$ maps these directions onto every test coordinate. One quotient removes all tests and all $z_i$. With $\kappa=2^{-2m}$, it changes the counting envelope from $2^m$ to one and returns the exact scalar one. The gain comes from counting exactly one allowed $z$ for each $(u,v)$.
+For $q_i=z_i+u_iv_i$ and $Q=0$, affine saturation alone finds no nonzero affine combination. The joint radical contains all $z_i$, and $L$ maps these directions onto every test coordinate. One quotient removes all tests and all $z_i$. With $\kappa=2^{-2m}$, it changes $\Gamma$ from $2^m$ to one and returns the exact scalar one. The gain comes from counting exactly one allowed $z$ for each $(u,v)$.

@@ -1,0 +1,130 @@
+\section{What can local measurements reveal?}\label{sec:local-output}
+
+Could a small $G+T$ reproduce the outcome statistics we need, even if
+it approximates the state poorly? For $\ket{\psi_f}$ in~\eqref{eq:pair}
+we give a family of local measurements for which the answer is no.
+Yet a classical sampler draws the entire record of any one of these
+measurements exactly. We work in the original physical coordinates.
+
+\paragraph{A local check.}
+Choose an index $j$ in the $a$ register. Measure $X$ on $a_j$, and
+measure $Z$ on $b_j$ and on every other bit sharing a monomial of $P$
+with $a_j$. Write $(-1)^{\ell_j}$ for the $X$ outcome and use the measured
+bits for the $Z$ outcomes. Accept when
+\begin{equation}\label{eq:local-check}
+ \ell_j=b_j+\Delta_{e_j}P(a),\qquad
+ \Delta_{e_j}P(a)=P(a+e_j)+P(a).
+\end{equation}
+For example, if $a_j=t_{\{u,v\}}$, the check reads
+$\ell_j=b_j+x_ux_v$. The derivative uses only the measured neighbors.
+Each test involves at most $2+\max\{4,2\Delta\}$ qubits when the graph
+has maximum degree $\Delta$. These are the hypergraph-state checks of
+Zhu and Hayashi~\cite{local:ZH} restricted to the $a$ register, with
+$b_j$ contributing the phase from $a_j b_j$.
+
+\paragraph{An exact sampler.}
+Draw uniform independent $a,b$. Return the requested $Z$ bits and
+compute the $X$ outcome by~\eqref{eq:local-check}. To see why this works,
+first measure all wires except $a_j$ in the computational basis. Their
+outcomes are uniform, and the resulting phase is affine in $a_j$ with
+the displayed slope. Thus $a_j$ is an $X$ eigenstate with the predicted
+sign. Marginalizing over the unrequested bits gives the desired law.
+The same proof works for simultaneous checks on any set of indices
+with no two in a common monomial of $P$, since the phase is then
+affine in the whole set.
+
+\begin{corollary}[Local measurement error]\label{cor:local-output}
+For the bounded-degree expander family of Theorem~\ref{th:main} there are
+constants $\alpha,\eta>0$ with the following property for all sufficiently
+large $m$. Choose a state before drawing $j$ uniformly from
+$\{1,\dots,r\}$. If the state is a probability mixture of normalized
+vectors $G+T$ with $J,D\le 2^{\alpha m}$, its rejection probability is
+at least $\eta$. Each component may use its own physical order or tree.
+The total variation distance from the target outcome law, averaged over
+$j$, is therefore at least $\eta$.
+\end{corollary}
+
+\begin{proof}
+Write $D_P\ket a=(-1)^{P(a)}\ket a$. The check measures the sign of
+$K_j=(D_P X_j D_P)_a Z_{b_j}$, since the flip of $a_j$ picks up the
+sign $(-1)^{\Delta_{e_j}P(a)}$. These observables commute. To read their
+joint eigenvalues, measure $b$ and measure $a$ after applying
+$H_2^{\otimes r}D_P$, both in the computational basis. Calling the
+latter result $Y$, set $S=Y+b$. Then $(-1)^{S_j}$ is the outcome
+of $K_j$, so test $j$ rejects with probability $\Pr(S_j=1)$.
+
+For one normalized $G+T$, choose the cut from Section~\ref{sec:trees}
+with $p\ge\rho m$. Write $B$ for the right side of~\eqref{eq:product}.
+We claim that $\Pr(S=s)\le 1-B$ for every $s$. Fix $b,h$ and write
+$u_{bh}$ for the unnormalized slice on $a$. All vertex bits remain.
+Projection and multiplication by the Pauli string $Z^{b+s}$ preserve
+the bounds $J,D$. Put $w=Z^{b+s}u_{bh}$.
+
+For $\ket{\psi_P}=D_P\ket{+}^{\otimes r}$, the proof of
+Theorem~\ref{th:cut} gives
+$\inf_{\lambda\in\mathbb C}\norm{\psi_P-\lambda w}_2^2\ge B$.
+Indeed, dropping the fixed $b,h$ terms removes only an affine phase
+on $a$. The same triples survive, and the edge controls are still
+averaged uniformly in the target. Scalar multiplication costs no
+additional terms or rank. Distance to the line through $w$ now gives
+\[
+ \Pr(b,h,S=s)=|\langle\psi_P\mid w\rangle|^2
+ \le (1-B)\norm{u_{bh}}_2^2 ,
+\]
+where we may also read $h$ in the auxiliary experiment. This includes
+zero slices. Summing over $b,h$ proves the claim.
+
+Choose $\alpha$ as in Section~\ref{sec:trees} and put
+$c=\min\{\gamma/2-2\alpha,\rho\log_2(4/3)-\alpha\}>0$.
+Then $1-B\le 3\cdot 2^{-cm}$ uniformly over the allowed cuts.
+A distribution with such small point masses must have many erroneous
+bits on average. Indeed, for the mean rejection probability
+$e=r^{-1}\sum_j\Pr(S_j=1)$ and binary entropy $h_2$, subadditivity
+of Shannon entropy and concavity give
+\[
+ cm-\log_2 3 \le -\log_2\max_s\Pr(S=s)\le H(S)
+ \le \sum_j H(S_j) \le r h_2(e).
+\]
+Since $r\le (6+\Delta/2)m+1$, any $\eta\in(0,1/2)$ with
+$(6+\Delta/2)h_2(\eta)<c$ gives $e\ge\eta$ for sufficiently large $m$.
+Rejection is linear under mixing, and the target never rejects.
+\end{proof}
+
+\paragraph{A constant number of settings.}
+Color the vertex bits greedily and give each edge bit a color absent
+at both endpoints. Use five distinct colors inside each five-bit group
+and assign padding arbitrarily. This takes at most
+$L=\max\{5,\Delta+1\}$ colors. Choose a color uniformly and check all
+its indices as in the coloring protocol of Zhu and Hayashi
+\cite{local:ZH}. Each nonzero $S$ fails at least one color. Thus a
+normalized $G+T$ fails with probability at least $B/L$. Taking
+$p\ge\rho m$ gives a uniform bound for mixtures. One setting here
+can measure a linear number of qubits.
+
+The average of the rejection projectors $(I-K_j)/2$ is a commuting
+local Hamiltonian. Coble et al.~\cite{local:CCNN} study Hamiltonians
+excluding stabilizer states at low energy.
+Corollary~\ref{cor:local-output} excludes low energy in our additive
+representation class. Circuit depth can still be small. For example,
+$\ket{\psi_P}\ket{0}^{\otimes(r+1)}$ passes every check. Each variable
+in $P$ occurs in a bounded number of triples, so we can schedule the
+$\CCZ$ gates in a constant number of disjoint layers.
+
+\paragraph{What the checks miss.}
+Keep $P$ fixed and vary $v_0$. The local laws are independent of the
+shift. Now multiply by the phase of~\eqref{eq:pair} for $f$ at zero
+shift and apply Hadamards on every wire. Only $(-1)^{v_0\cdot b}$
+remains before the Hadamards, so the readout gives $(0^r,v_0,0)$
+with certainty.
+
+Suppose instead that the preparation attaches a unit vector $\ket{t_b}$
+in an unread register to each basis term $\ket{a,b,h}$. The local
+sampler still works because at fixed $b$ the extra vector is common to
+all alternatives on $a$. In the final experiment, the probability of
+decoding $y$ in the middle register becomes
+\[
+ \left\|2^{-r}\sum_{b\in\F^r}(-1)^{(v_0+y)\cdot b}\ket{t_b}\right\|^2.
+\]
+Equal vectors recover the shift with certainty. Orthogonal vectors
+make the answer uniform. Even exact agreement on all the local records
+leaves these two possibilities open.

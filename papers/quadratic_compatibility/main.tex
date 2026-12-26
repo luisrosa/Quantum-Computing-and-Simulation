@@ -8,27 +8,26 @@
 \definecolor{ink}{HTML}{132E45}
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Quadratic compatibility constraints and certified contraction},pdfauthor={L. F. Rosario Freytes},
-  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+\hypersetup{pdftitle={Quadratic constraints and exact sampling from quantum circuit path sums},pdfauthor={L. F. Rosario Freytes},
+  pdfsubject={Research draft, 26 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
 \setcounter{tocdepth}{1}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Quadratic compatibility}
+\fancyhead[L]{\small\sffamily\color{ink}Quadratic constraints and sampling}
 \fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
-\title{Quadratic compatibility constraints\\and certified contraction}
+\title{Quadratic constraints and exact sampling\\from quantum circuit path sums}
 \author{L. F. Rosario Freytes}
-\date{Research draft, 25 December 2026}
+\date{Research draft, 26 December 2026}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{plain}
   \begingroup\raggedright
   {\sffamily\bfseries\fontsize{19}{23}\selectfont\color{ink}\@title\par}
-  {\large\itshape Constructive Gaussian representations and exact output laws\par}
   \vspace{.7em}
   {\sffamily\@author\hfill\small\color{sea}\@date\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
   \endgroup\vspace{.4em}}
@@ -53,23 +52,22 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Every edge constraint $x_ix_j=0$ has rank two, yet counting their
-common zeros counts independent sets. We show how the rank of
-\emph{linear combinations} controls an exact alternative.
-In the binary span of the constraint polarizations, let $c$ be
-the least codimension of a subspace of upper rank two. We find
-such a subspace in $2^{c+O(1)}\poly(N)$ work. A single nonzero
-form in it reveals either a common factor or the starting plane
-for a linear extension test.
-
-We turn this subspace into at most $4\cdot2^c$ quadratic signs
-on affine supports, with exact coefficients and equality at every
-retained boundary value. At $c=0$ the feasible set splits into at
-most four disjoint affine cells. For a cubic phase quadratic on each
-hidden fiber, we use the same construction on constant-polarization
-slices to compute the output law, query affine events and sample
-conditionally. We also compute and attain the minimum worst-case
-number of fair bits for sampling the unconditioned endpoint law.
+Each edge constraint $x_ix_j=0$ has rank two, yet counting their
+common zeros counts independent sets. We study the binary span of
+the constraint polarizations. Given a basis of this span, we find
+a largest subspace whose forms all have rank at most two in
+$2^{c+O(1)}\poly(N)$ bit operations, where $c$ is its codimension.
+We use this subspace to express a constrained quadratic sum as at
+most $4\cdot2^c$ quadratic signs on affine supports, with equality
+at every value of the free variables. For a cubic circuit phase
+quadratic in $d$ hidden bits at each of $2^b$ outputs, we construct
+the output law by grouping outputs with equal hidden polarization.
+Construction pays for the search on each group, including groups
+later found to have zero mass. If $r_*$ is the largest hidden
+polarization rank on a positive-mass group, the normalized law
+requires exactly $b-d+r_*$ fair bits in the worst case. We also
+give an exact conditional sampler for affine events whose expected
+cost has no inverse event-probability factor.
 \end{abstract}
 
 \input{papers/quadratic_compatibility/sections/01_introduction.tex}
@@ -84,5 +82,15 @@ number of fair bits for sampling the unconditioned endpoint law.
 \appendix
 \input{papers/quadratic_compatibility/sections/05_gaussian_quotient.tex}
 \input{papers/quadratic_compatibility/sections/06_format_boundaries.tex}
+\input{papers/quadratic_compatibility/sections/10_records.tex}
 \input{papers/quadratic_compatibility/references.tex}
+\par\medskip
+\begingroup\small
+\noindent\textbf{Research and verification.}
+L.~F.~Rosario Freytes proposed the research direction.
+OpenAI tools assisted with mathematical development, writing,
+literature searches, programming and Lean proofs.
+The accompanying tests check finite cases. The Lean development
+verifies selected steps of the arguments.
+\par\endgroup
 \end{document}

@@ -12,6 +12,7 @@ import argparse
 import csv
 import json
 import platform
+import random
 import sys
 from pathlib import Path
 from time import perf_counter
@@ -20,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "code" / "affine_cancellation"))
 
 from cancellation import (  # noqa: E402
+    History,
     common_cubic_radical,
     evaluate_terminal_parity,
     rank_three_block_family,
@@ -27,14 +29,38 @@ from cancellation import (  # noqa: E402
 )
 
 
+def permuted_core(blocks: int, seed: int) -> tuple[History, list[int]]:
+    """Shuffle all coordinates together, transporting the endpoint rows too."""
+    original = rank_three_block_family(blocks)
+    order = list(range(original.phase.n))
+    random.Random(seed).shuffle(order)
+    columns = [1 << i for i in order]
+    rows = tuple(sum(int(bool(row & col)) << j for j, col in enumerate(columns))
+                 for row in original.endpoint_rows)
+    return History(original.phase.substitute_affine(0, columns), rows,
+                   original.endpoint_offset), order
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--blocks", type=int, nargs="+", default=[1, 2, 4, 8, 16])
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parent)
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--output", type=Path, default=ROOT / "build/benchmarks/affine_cancellation")
+    target.add_argument("--refresh", action="store_true", help="replace the tracked reference run")
     args = parser.parse_args()
+    if min(args.blocks) < 1:
+        parser.error("block counts must be positive")
+    reference = Path(__file__).resolve().parent
+    if args.refresh:
+        args.output = reference
+    elif args.output.resolve() == reference:
+        parser.error("use --refresh to overwrite the tracked reference run")
     rows = []
+    orders = {}
     for blocks in args.blocks:
-        history = rank_three_block_family(blocks)
+        seed = 20261225 + blocks
+        history, order = permuted_core(blocks, seed)
+        orders[str(blocks)] = order
         started = perf_counter()
         radical_dimension = common_cubic_radical(history.phase).dimension
         radical_seconds = perf_counter() - started
@@ -51,6 +77,7 @@ def main() -> None:
         assert exact == 1
         rows.append({
             "blocks": blocks,
+            "permutation_seed": seed,
             "history_dimension": history.phase.n,
             "hidden_dimension": history.kernel.dimension,
             "anf_monomials": len(history.phase.monomials),
@@ -63,17 +90,21 @@ def main() -> None:
             "find_verify_reduce_seconds": reduction_seconds,
         })
         print(json.dumps(rows[-1]), flush=True)
+    print(f"Writing results to {args.output}")
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "scaling.csv").open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     (args.output / "scaling.json").write_text(json.dumps({
-        "schema_version": 1,
-        "experiment": "separated rank-three cores; unannotated ANF component recognition",
+        "schema_version": 2,
+        "experiment": "permuted separated rank-three cores with unannotated ANF component recognition",
+        "permutation_convention": "By block count, list original bit indices in new coordinate order.",
+        "permutations": orders,
         "python": platform.python_version(),
         "platform": platform.platform(),
-        "command": "python benchmarks/affine_cancellation/run_scaling.py",
+        "command": " ".join(["python3", "benchmarks/affine_cancellation/run_scaling.py",
+                             "--blocks", *map(str, args.blocks)] + (["--refresh"] if args.refresh else [])),
         "claims": [
             "Each displayed instance has zero common cubic radical.",
             "The restricted syntactic finder discovers and verifies all block cancellations.",

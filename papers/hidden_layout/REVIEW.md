@@ -1,4 +1,4 @@
-# Results and attribution for hidden rectangular layouts
+# Recognizing compatible block decompositions of Boolean cubics in dual bases
 
 [All eight papers](../README.md) · [Priority review](../../literature/M1-M4-M7.md) · [Formal scope](../../formal/STATEMENTS.md)
 
@@ -16,7 +16,7 @@ Theorem 3.1 characterizes the layouts when both radicals vanish. Theorem 6.1 pro
 
 1. We compute primitive centroid idempotents over the binary field and the nullity of the integer constraints over the rationals. The first step uses binary-linear squaring, the second keeps actual slot counts.
 2. A derivation identity makes each selected projection preserve every primitive block on the opposite side. Individual primitive projections on opposite sides need not commute.
-3. Once the cubic constraints hold, the mixed second difference between the long and switch spaces is bilinear. Evaluating it on spanning lists excludes precisely the forbidden quadratic couplings.
+3. Once the cubic constraints hold, the mixed second difference between registers $a,h$ and likewise $d,i$ is bilinear. Evaluating it on spanning lists excludes precisely the forbidden quadratic couplings.
 4. The three projection images yield bases whose dual bases give the opposite registers. Widths are free and may be zero, so the connected components of the original constraint graph can be solved independently.
 
 ## Why the reversal terms matter
@@ -30,3 +30,11 @@ Figure 1 separates the two inputs with identical third differences. Without reve
 ## Keep the promise separate
 
 The normalized Fourier norm of a triple sign is 5/2. The product estimate bounds the overlap magnitude by $(5/(4\sqrt 2))^N$ for a graph on $N$ vertices. A nonempty positive instance has at least ten vertices, so its overlap is below one third. The construction gives no hardness result for large-overlap recognition or for computing a signed observable.
+
+## Exact evaluation on the path family
+
+[Theorem 7.1](path_readout.tex) uses two separate facts. The mixed second difference between the left summands picks out the control subspace as its right kernel. Summing the phase over a translate of that subspace evaluates a nonzero quadratic sum. The two outputs at each odd vertex are mutually exclusive, so their correction to its sign vanishes. The remaining character determines the shift by a full-rank linear system.
+
+The magnitude requires only the width. The squared Walsh spectrum is half a uniform distribution plus corrections at two frequencies. Computing the uniform part amounts to counting collisions of two paths. The last pair of even bits gives four states, and a transition counts legal pairs of intervening odd bits. [The tests](../../research/cubic_walsh/check_path_readout.py) compare the answer to complete Walsh transforms on 40 inputs and enumerate transitions independently for larger cases. The full output histograms of the path map give the same collision counts for every size from one through nine edge pairs.
+
+[PathReadout](../../formal/PvBQP/PathReadout.lean) checks local identities, a quadratic probe, conditional recovery and a weighted sum. The promised input structure, spectral formula and polynomial-time construction are proved in the manuscript. The [eight-bit example](../../tests/examples/check_m7.py) checks all $256^2$ terms for each pair. The right constant fixes the global sign convention for the right polynomial. Copies of the two phase states alone cannot reveal an independent constant flip.

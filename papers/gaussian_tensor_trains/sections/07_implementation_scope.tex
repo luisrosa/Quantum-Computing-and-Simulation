@@ -2,21 +2,79 @@
 \label{m5:sec:scope}
 
 \subsection{Checking a proposed train}
-The certificate for Theorem~\ref{m5:thm:approx-tt} consists of the
-selected suffix addresses at each cut, alongside the proposed cores.
-From the original sum we recompute the Gram matrices, projection
-residuals and adjacent overlaps. Checking the core formulas then ties
-the error bound to the supplied train. This verification uses the
-construction history and avoids a general contraction between a train
-and a Gaussian sum.
+The implementation in \texttt{controlled\_collective.py} uses rational
+coefficients. It allocates a squared tolerance $\varepsilon$ uniformly
+over the $n-1$ cuts and uses a common target rank. It stops if an
+explicit resource limit on list lengths or Gauss calls is reached,
+even when the rank hypothesis holds. The separate routine
+\texttt{verify\_train} takes the original sum, proposed cores and
+selected suffix addresses. It checks the equations in the proof of
+Theorem~\ref{m5:thm:approx-tt} and recomputes the squared error bound.
+A change of basis on a bond can leave the tensor unchanged while
+invalidating this particular certificate.
 
-For example, at $m=8$ in Example~\ref{m5:ex:rank-separation}, the
-rank-one candidate has squared error below $1/256$ at each cut.
-There are fifteen cuts, and $15/256<1/16$. This checks the
-hypothesis of Corollary~\ref{m5:cor:uniform} at $\varepsilon=1/8$.
-It leaves room for the construction to select more than one
-column. The rank in the hypothesis and the bond dimension returned
-by the algorithm play different roles.
+As a check of the two score calculations, take $v(a,b)=(-1)^{a\cdot b}$
+with two bits each in $a,b$, in that order. The middle unfolding is
+a Walsh matrix with Gram matrix $4I$. At target rank four and squared
+tolerance $1/100$, both calculations produced identical cores and all
+sixteen entries agreed exactly with the input. Direct residual scoring
+used 1424 Gauss calls, including 1164 four-copy calls. The trace
+calculation used 270, including 24 four-copy calls. These counts cover
+construction alone. The separate verifier returned zero loss. This
+small example tests equivalence and illustrates how the contraction
+order affects the count.
+
+\subsection{An exact rank of 256 and a bond-one approximation}
+
+For the spiked diagonal in Example~\ref{m5:ex:rank-separation}
+at $m=8$, the rank-one candidate has squared error below $1/256$
+at every cut. Summing over fifteen cuts gives less than $1/16$,
+as required by Corollary~\ref{m5:cor:uniform} for absolute squared
+tolerance $1/8$. The theorem allows more than one column.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Input & Squared tolerance & Bond cap & Largest bond & Outcome \\
+\midrule
+Spiked & $1/8$      & 29 & 1 & Certified\\
+Spiked & $259/2048$ &  1 & 1 & Certified\\
+Flat   & $1/2048$   &  1 & --- & Stopped at cut 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first run used the algorithm's default cap. The other two
+imposed cap one and relative squared tolerance $1/8$, so the
+absolute budgets differ by the ratio of the squared input norms.
+Both spiked runs certified squared error at most $3331/65536$.
+An independent calculation using the original diagonal support
+and the train's full norm gave $255/65536$. Each spiked run used 3014
+Gauss calls, including 2160 for the four-copy statistic. All three
+runs used direct residual scoring. Since each spiked cut took just
+one pivot, the trace method would use the same four-copy statistic
+at every cut. The gain seen for the Walsh matrix requires later
+pivots.
+
+The flat input $2^{-8}\1_{a=b}$ used 40 calls, including 16
+four-copy calls. Its residual was $1/512$ on the first cut,
+greater than the entire budget of $1/2048$.
+
+\paragraph{A feasible train missed by the search.}
+To see what a stop means, consider the two-bit unfolding $V$ and
+a rank-one competitor $U$,
+\[
+ V=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ U=\frac1{34}\begin{pmatrix}5\\3\end{pmatrix}
+                 \begin{pmatrix}5&8\end{pmatrix}.
+\]
+With a bond cap of one and squared tolerance $2/5$, both scoring
+methods select the second column of $V$ and stop. Projection onto
+that line loses $1/2$, yet $\|V-U\|_F^2=13/34<2/5$.
+The stop certifies the residual of the selected space only.
+Theorem~\ref{m5:thm:approx-tt} requires the best squared rank-one
+error to be at most $1/5$ for this target rank and tolerance.
+Here the smaller eigenvalue of $VV^\top$ is $(3-\sqrt5)/2>1/5$.
 
 \subsection{Why the approximation theorem is static}
 In Theorem~\ref{m5:thm:approx-tt} we choose every column space from
@@ -26,15 +84,15 @@ available, each projection now acts on a state that already carries
 error.
 
 For comparison, if a unit input is evolved by unitaries and exact projection
-recodings without renormalization,
+steps without renormalization,
 $\widetilde v_t=P_tU_t\widetilde v_{t-1}$, put
-$e_t=\|(I-P_t)U_t\widetilde v_{t-1}\|$ and
+$\delta_t=\|(I-P_t)U_t\widetilde v_{t-1}\|$ and
 $\eta=1-\|\widetilde v_L\|^2$. Pythagoras and telescoping give
 \[
- \eta=\sum_te_t^2,\qquad
- \|v_L-\widetilde v_L\|\le\sum_te_t\le\sqrt{L\eta}.
+ \eta=\sum_t\delta_t^2,\qquad
+ \|v_L-\widetilde v_L\|\le\sum_t\delta_t\le\sqrt{L\eta}.
 \]
-For a norm-one observable the unrenormalized quadratic readout error is at
+For an observable of operator norm one the unrenormalized quadratic readout error is at
 most $2\sqrt{L\eta}$. These are physical quantities after all numerator
 scales have been applied. With additional rounding, actual local residuals
 and their arithmetic errors must be charged separately.
@@ -82,9 +140,30 @@ at $(1,0)$.}
 \label{m5:fig:turn}
 \end{figure}
 
+\paragraph{A dual-weighted residual for one amplitude.}
+There is a second way to account for trajectory error when both
+directions are accessible. For a target
+$z=\langle b_L,U_L\cdots U_1a_0\rangle$, take approximate trajectories
+with unitary gates and exact $a_0,b_L$. Set $r_i=a_i-U_i a_{i-1}$,
+$s_i=b_{i-1}-U_i^\dagger b_i$. Put
+$c=\langle b_L,a_L\rangle-\sum_i\langle b_i,r_i\rangle$.
+Then
+\[
+ z-c=\sum_{i<j}\langle s_j,U_{j-1}\cdots U_{i+1}r_i\rangle,
+ \qquad |z-c|\le\sum_{i<j}\|s_j\|\,\|r_i\|.
+\]
+Indeed, forward telescoping gives the formula for $c$ with the exact
+backward vectors in place of $b_i$. Their differences from $b_i$
+are $-\sum_{j>i}U_{i+1}^\dagger\cdots U_{j-1}^\dagger s_j$.
+Substitution gives the identity, including the strict time ordering.
+This is a discrete dual-weighted residual calculation
+\cite{m5:residual}. It requires access to the norms and cross-pairings
+in the chosen formats. A small corrected scalar error gives no bound
+on the error of an arbitrary later experiment.
+
 \paragraph{What the certificates establish.}
-For exact conversion, we can exhibit the first cut at which a proposed
-bond cap fails. For approximate conversion, we certify how much mass
+For exact conversion, a nonsingular minor at one cut rules out
+all trains within the cap in the prescribed order. For approximate conversion, we certify how much mass
 our chosen spaces miss on a common input. The rotating line shows why
 this last qualification matters. A circuit that repeatedly compresses
 its state must account for error relative to the intended evolution

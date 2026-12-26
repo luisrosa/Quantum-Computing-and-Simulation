@@ -1,13 +1,26 @@
 {
   "python": "3.14.3",
+  "machine": "arm64",
+  "source_sha256": {
+    "benchmarks/weighted_quadratic/run_scaling.py": "314d7164877176249cb136442f459eb5fd1582022140ad800ed4f61c4e1756e6",
+    "code/weighted_quadratic/algebra.py": "04246d5d60f987c5761c2b76527bda1f7646c3d6804f07a351571bd605d327c9",
+    "code/weighted_quadratic/algorithms.py": "38ca168bd5459c8b95eaf7c90d41c64d5bf28facfccaaa9cd5ee4d2ca2300eac",
+    "code/weighted_quadratic/certificate_rationals.py": "9ac91a7c9185796fdad29e9191a985da1f66d575aa6f659ef4797c8db3c733d3",
+    "code/weighted_quadratic/demo.py": "60b267614e95598b87f2db35e5f73ba9e07cab160b071fcdd88760d0732f3a63",
+    "code/weighted_quadratic/pauli.py": "d41f1bcae4521eef5504a30e5c2e145c265e118b85d86c60bff39993ab26b0e6",
+    "code/weighted_quadratic/prefix_suffix.py": "67f7aaf3a2f2243407aa03f90a62e56106b2eefb673b79e41cae4b6e4d4bdce7",
+    "code/controlled_contraction/controlled_trellis.py": "3a9564d289f1b21d567c40bd66b7e956b86c0a13c4f3b29c4e64e8ca8edb379d",
+    "code/controlled_contraction/controlled_cubic.py": "01965fdded49596e282d20b4c06d94910dbd9bcfef45718addf9172410572c90",
+    "code/controlled_contraction/controlled_layered.py": "c58b05a0e65fbc4e6a641eb6e601934ba57636d315859548b945901815d02f4b"
+  },
   "field": "Q(zeta_8), exact rational coordinates",
-  "purpose": "structural state counts and correctness on analytically evaluated families; timings are local observations, not simulator comparisons",
+  "purpose": "Analytic checks and structural work. Timings include the evaluator, exclude data generation and validation, and depend on the host.",
   "rows": [
     {
       "family": "dense_rank_one",
       "variables": 8,
       "domain_size": "2^8",
-      "seconds": 0.003478,
+      "seconds": 0.003358,
       "value": [
         "1/2",
         "0",
@@ -34,7 +47,7 @@
       "family": "matching_cancellation",
       "variables": 8,
       "domain_size": "2^8",
-      "seconds": 0.049804,
+      "seconds": 0.048842,
       "value": [
         "1/16",
         "0",
@@ -68,7 +81,7 @@
       "family": "overlapping_star",
       "variables": 8,
       "domain_size": "2^8",
-      "seconds": 0.003046,
+      "seconds": 0.00278,
       "value": [
         "1/2",
         "0",
@@ -95,7 +108,7 @@
       "family": "dense_rank_one",
       "variables": 16,
       "domain_size": "2^16",
-      "seconds": 0.007418,
+      "seconds": 0.007315,
       "value": [
         "1/2",
         "0",
@@ -122,7 +135,7 @@
       "family": "matching_cancellation",
       "variables": 16,
       "domain_size": "2^16",
-      "seconds": 0.001012,
+      "seconds": 0.000947,
       "value": [
         "0",
         "0",
@@ -149,7 +162,7 @@
       "family": "overlapping_star",
       "variables": 16,
       "domain_size": "2^16",
-      "seconds": 0.006874,
+      "seconds": 0.006616,
       "value": [
         "1/2",
         "0",
@@ -176,7 +189,7 @@
       "family": "dense_rank_one",
       "variables": 32,
       "domain_size": "2^32",
-      "seconds": 0.016478,
+      "seconds": 0.015694,
       "value": [
         "1/2",
         "0",
@@ -203,7 +216,7 @@
       "family": "matching_cancellation",
       "variables": 32,
       "domain_size": "2^32",
-      "seconds": 0.001973,
+      "seconds": 0.001898,
       "value": [
         "0",
         "0",
@@ -230,7 +243,7 @@
       "family": "overlapping_star",
       "variables": 32,
       "domain_size": "2^32",
-      "seconds": 0.019749,
+      "seconds": 0.01898,
       "value": [
         "1/2",
         "0",
@@ -257,7 +270,7 @@
       "family": "dense_rank_one",
       "variables": 64,
       "domain_size": "2^64",
-      "seconds": 0.035993,
+      "seconds": 0.034732,
       "value": [
         "1/2",
         "0",
@@ -284,7 +297,7 @@
       "family": "matching_cancellation",
       "variables": 64,
       "domain_size": "2^64",
-      "seconds": 0.0043,
+      "seconds": 0.004085,
       "value": [
         "0",
         "0",
@@ -311,7 +324,7 @@
       "family": "overlapping_star",
       "variables": 64,
       "domain_size": "2^64",
-      "seconds": 0.084591,
+      "seconds": 0.099091,
       "value": [
         "1/2",
         "0",
@@ -338,7 +351,7 @@
       "family": "dense_rank_one",
       "variables": 128,
       "domain_size": "2^128",
-      "seconds": 0.083435,
+      "seconds": 0.092676,
       "value": [
         "1/2",
         "0",
@@ -365,7 +378,7 @@
       "family": "matching_cancellation",
       "variables": 128,
       "domain_size": "2^128",
-      "seconds": 0.010888,
+      "seconds": 0.010749,
       "value": [
         "0",
         "0",
@@ -392,7 +405,7 @@
       "family": "overlapping_star",
       "variables": 128,
       "domain_size": "2^128",
-      "seconds": 0.50421,
+      "seconds": 0.48416,
       "value": [
         "1/2",
         "0",
@@ -414,6 +427,440 @@
         "max_conditioning_dimension": 2,
         "initial_observation_rank": 2
       }
+    }
+  ],
+  "switch_rows": [
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 0.001161,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 0,
+        "suffix_precision": 19,
+        "suffix_certificates": [
+          {
+            "method": "symmetric completion and syndrome convolution",
+            "p": 19,
+            "e": 0,
+            "eta": "255/511",
+            "mass_upper": "1",
+            "regime": "full",
+            "block_dimension": 1,
+            "constraint_rank": 1
+          }
+        ],
+        "mass_bound": "511",
+        "method": "exact prefix and independent suffix"
+      },
+      "stats": {
+        "prefix_transitions": 0,
+        "retained_rows": [
+          1
+        ],
+        "suffix_calls": 1,
+        "suffix_work": [
+          {
+            "minor_rank": 1,
+            "completion_rank": 0,
+            "conditioned_bits": 2,
+            "joint_syndrome_rank": 1,
+            "max_states": 2,
+            "convolution_updates": 8,
+            "conditioned_assignments": 4,
+            "input_dimension": 3
+          }
+        ]
+      },
+      "b": 8,
+      "cut": 0,
+      "epsilon": "1/1024"
+    },
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 0.000573,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 1,
+        "suffix_precision": 10,
+        "suffix_certificates": [
+          {
+            "method": "symmetric completion and syndrome convolution",
+            "p": 10,
+            "e": 0,
+            "eta": "1/2",
+            "mass_upper": "1",
+            "regime": "full",
+            "block_dimension": 1,
+            "constraint_rank": 1
+          }
+        ],
+        "mass_bound": "1",
+        "method": "exact prefix and independent suffix"
+      },
+      "stats": {
+        "prefix_transitions": 2,
+        "retained_rows": [
+          1,
+          1
+        ],
+        "suffix_calls": 1,
+        "suffix_work": [
+          {
+            "minor_rank": 0,
+            "completion_rank": 0,
+            "conditioned_bits": 0,
+            "joint_syndrome_rank": 1,
+            "max_states": 2,
+            "convolution_updates": 6,
+            "conditioned_assignments": 1,
+            "input_dimension": 2
+          }
+        ]
+      },
+      "b": 8,
+      "cut": 1,
+      "epsilon": "1/1024"
+    },
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 7.8e-05,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 3,
+        "suffix_precision": null,
+        "suffix_certificates": [],
+        "mass_bound": "1/2",
+        "method": "exact frontier"
+      },
+      "stats": {
+        "prefix_transitions": 8,
+        "retained_rows": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "suffix_calls": 0,
+        "suffix_work": []
+      },
+      "b": 8,
+      "cut": 3,
+      "epsilon": "1/1024"
+    },
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 0.001011,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 0,
+        "suffix_precision": 75,
+        "suffix_certificates": [
+          {
+            "method": "symmetric completion and syndrome convolution",
+            "p": 75,
+            "e": 0,
+            "eta": "18446744073709551615/36893488147419103231",
+            "mass_upper": "1",
+            "regime": "full",
+            "block_dimension": 1,
+            "constraint_rank": 1
+          }
+        ],
+        "mass_bound": "36893488147419103231",
+        "method": "exact prefix and independent suffix"
+      },
+      "stats": {
+        "prefix_transitions": 0,
+        "retained_rows": [
+          1
+        ],
+        "suffix_calls": 1,
+        "suffix_work": [
+          {
+            "minor_rank": 1,
+            "completion_rank": 0,
+            "conditioned_bits": 2,
+            "joint_syndrome_rank": 1,
+            "max_states": 2,
+            "convolution_updates": 8,
+            "conditioned_assignments": 4,
+            "input_dimension": 3
+          }
+        ]
+      },
+      "b": 64,
+      "cut": 0,
+      "epsilon": "1/1024"
+    },
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 0.000529,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 1,
+        "suffix_precision": 10,
+        "suffix_certificates": [
+          {
+            "method": "symmetric completion and syndrome convolution",
+            "p": 10,
+            "e": 0,
+            "eta": "1/2",
+            "mass_upper": "1",
+            "regime": "full",
+            "block_dimension": 1,
+            "constraint_rank": 1
+          }
+        ],
+        "mass_bound": "1",
+        "method": "exact prefix and independent suffix"
+      },
+      "stats": {
+        "prefix_transitions": 2,
+        "retained_rows": [
+          1,
+          1
+        ],
+        "suffix_calls": 1,
+        "suffix_work": [
+          {
+            "minor_rank": 0,
+            "completion_rank": 0,
+            "conditioned_bits": 0,
+            "joint_syndrome_rank": 1,
+            "max_states": 2,
+            "convolution_updates": 6,
+            "conditioned_assignments": 1,
+            "input_dimension": 2
+          }
+        ]
+      },
+      "b": 64,
+      "cut": 1,
+      "epsilon": "1/1024"
+    },
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 7.4e-05,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 3,
+        "suffix_precision": null,
+        "suffix_certificates": [],
+        "mass_bound": "1/2",
+        "method": "exact frontier"
+      },
+      "stats": {
+        "prefix_transitions": 8,
+        "retained_rows": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "suffix_calls": 0,
+        "suffix_work": []
+      },
+      "b": 64,
+      "cut": 3,
+      "epsilon": "1/1024"
+    },
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 0.001073,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 0,
+        "suffix_precision": 267,
+        "suffix_certificates": [
+          {
+            "method": "symmetric completion and syndrome convolution",
+            "p": 267,
+            "e": 0,
+            "eta": "115792089237316195423570985008687907853269984665640564039457584007913129639935/231584178474632390847141970017375815706539969331281128078915168015826259279871",
+            "mass_upper": "1",
+            "regime": "full",
+            "block_dimension": 1,
+            "constraint_rank": 1
+          }
+        ],
+        "mass_bound": "231584178474632390847141970017375815706539969331281128078915168015826259279871",
+        "method": "exact prefix and independent suffix"
+      },
+      "stats": {
+        "prefix_transitions": 0,
+        "retained_rows": [
+          1
+        ],
+        "suffix_calls": 1,
+        "suffix_work": [
+          {
+            "minor_rank": 1,
+            "completion_rank": 0,
+            "conditioned_bits": 2,
+            "joint_syndrome_rank": 1,
+            "max_states": 2,
+            "convolution_updates": 8,
+            "conditioned_assignments": 4,
+            "input_dimension": 3
+          }
+        ]
+      },
+      "b": 256,
+      "cut": 0,
+      "epsilon": "1/1024"
+    },
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 0.000546,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 1,
+        "suffix_precision": 10,
+        "suffix_certificates": [
+          {
+            "method": "symmetric completion and syndrome convolution",
+            "p": 10,
+            "e": 0,
+            "eta": "1/2",
+            "mass_upper": "1",
+            "regime": "full",
+            "block_dimension": 1,
+            "constraint_rank": 1
+          }
+        ],
+        "mass_bound": "1",
+        "method": "exact prefix and independent suffix"
+      },
+      "stats": {
+        "prefix_transitions": 2,
+        "retained_rows": [
+          1,
+          1
+        ],
+        "suffix_calls": 1,
+        "suffix_work": [
+          {
+            "minor_rank": 0,
+            "completion_rank": 0,
+            "conditioned_bits": 0,
+            "joint_syndrome_rank": 1,
+            "max_states": 2,
+            "convolution_updates": 6,
+            "conditioned_assignments": 1,
+            "input_dimension": 2
+          }
+        ]
+      },
+      "b": 256,
+      "cut": 1,
+      "epsilon": "1/1024"
+    },
+    {
+      "family": "signed_merge",
+      "variables": 3,
+      "domain_size": "2^3",
+      "seconds": 7.4e-05,
+      "value": [
+        "1/2",
+        "0",
+        "0",
+        "0"
+      ],
+      "exact": true,
+      "error_bound": "0",
+      "certificate": {
+        "cut": 3,
+        "suffix_precision": null,
+        "suffix_certificates": [],
+        "mass_bound": "1/2",
+        "method": "exact frontier"
+      },
+      "stats": {
+        "prefix_transitions": 8,
+        "retained_rows": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "suffix_calls": 0,
+        "suffix_work": []
+      },
+      "b": 256,
+      "cut": 3,
+      "epsilon": "1/1024"
     }
   ]
 }

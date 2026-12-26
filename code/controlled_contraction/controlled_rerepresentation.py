@@ -11,7 +11,7 @@ universal representation finder. See M4, Theorem 5.4.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from itertools import combinations
 
@@ -286,7 +286,25 @@ def convert_open(chart: OpenConstraintChart, *, slice_rows=(),
     return OpenConversion(chart.boundary_bits, tuple(output), rows, rho, planned, planned)
 
 
-def convert_near_rank_two(chart: OpenConstraintChart, c: int, *, slice_rows=(),
+def minimum_rank_two_core(polars: tuple[Poly, ...], n: int, *,
+                          max_search_work: int = 1_000_000) -> CoreResult:
+    """Find a maximum-dimensional core. Charge failed searches to the same cap.
+
+    At cap c the finder reserves a worst-case budget before enumeration and
+    reports actual counts. At the span dimension the zero core is feasible.
+    """
+    probes = candidates = 0
+    for c in range(len(polars) + 1):
+        trial = find_rank_two_core(polars, n, c,
+                                   max_search_work=max_search_work - probes - candidates)
+        probes += trial.searched_forms
+        candidates += trial.tested_candidates
+        if trial.found:
+            return replace(trial, searched_forms=probes, tested_candidates=candidates)
+    raise ArithmeticError("zero core missing at full defect")
+
+
+def convert_near_rank_two(chart: OpenConstraintChart, c: int | None = None, *, slice_rows=(),
                           max_search_work=1_000_000, max_branches=4096):
     """Find a rank-two core after a supplied slice, then convert the open chart.
 
@@ -302,7 +320,10 @@ def convert_near_rank_two(chart: OpenConstraintChart, c: int, *, slice_rows=(),
     restricted = tuple(frozenset(m >> h for m in substitute(q, list(images))
                                 if m.bit_count() == 2 and not m & selected)
                        for q in chart.constraints)
-    core = find_rank_two_core(restricted, n - h, c, max_search_work=max_search_work)
+    if c is None:
+        core = minimum_rank_two_core(restricted, n - h, max_search_work=max_search_work)
+    else:
+        core = find_rank_two_core(restricted, n - h, c, max_search_work=max_search_work)
     if not core.found:
         return core, None
     local = find_rank_two_slice(QuadraticConstraintChart(n - h, frozenset(), core.core_basis))
@@ -385,7 +406,8 @@ def recode_gaussian_sum(source: tuple[BoundaryKernel, ...],
 
 def gaussian_sum_mass(terms: tuple[BoundaryKernel, ...], *, equations=()) -> Fraction:
     """Exact affine-event probability mass of the unnormalized amplitude sum."""
-    return sum((gaussian_overlap(a, b, tuple(equations)) for a in terms for b in terms), Fraction(0))
+    event = tuple(equations)
+    return sum((gaussian_overlap(a, b, event) for a in terms for b in terms), Fraction(0))
 
 
 def _affine_hull_equations(point, columns, n):

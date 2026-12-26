@@ -153,6 +153,27 @@ def signed_path(tape):
     return tuple(reversed(x)), (-1) ** h
 
 
+def parity_records(*, read_both):
+    """Return counts of (reported parity, final first bit, final second bit)."""
+    counts = Counter()
+    for tape in tapes(4):
+        device = Tickets(3, tape)
+        device.step("H", 0)
+        device.step("H", 1)
+        if read_both:
+            # Erase the two individual labels from the record only.
+            parity = device.step("MZ", 0) ^ device.step("MZ", 1)
+        else:
+            # The initially zero third wire receives just the parity.
+            device.step("CX", 0, 2)
+            device.step("CX", 1, 2)
+            parity = device.step("MZ", 2)
+        device.step("H", 0)
+        device.step("H", 1)
+        counts[parity, device.step("MZ", 0), device.step("MZ", 1)] += 1
+    return counts
+
+
 def compare():
     arrivals, signed, measured = Counter(), Counter(), Counter()
     for tape in tapes(6):
@@ -177,3 +198,11 @@ if __name__ == "__main__":
     for x in tapes(3):
         print(f"{''.join(map(str, x)):>7}   {raw[x]:8}   "
               f"{sums[x]:10}   {measurements[x]:16}")
+
+    print("\nSame parity report, different continuations")
+    for read_both in (False, True):
+        records = parity_records(read_both=read_both)
+        odd = sum(n for (p, _, _), n in records.items() if p)
+        equal = sum(n for (_, a, b), n in records.items() if a == b)
+        name = "measure both" if read_both else "parity ancilla"
+        print(f"{name:16} odd={odd}/16  final agreement={equal}/16")

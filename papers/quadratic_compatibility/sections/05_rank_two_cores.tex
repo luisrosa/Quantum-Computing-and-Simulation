@@ -1,4 +1,4 @@
-\section{Complete discovery of a large rank-two core}\label{m4:sec:cores}
+\section{Finding a largest subspace of upper rank two}\label{m4:sec:cores}
 A form of rank at least four rules out the full polarization
 span. A large part of that span can still have upper rank two.
 We search for such a subspace of minimum codimension. We first
@@ -6,27 +6,20 @@ record how much we can infer from one of its nonzero forms.
 
 \begin{lemma}[Core structure and its polynomial witness]
 \label{m4:core:structure}
-A rank-two space $\mathcal A\le\operatorname{Alt}(V)$ is zero, contained
+A subspace $\mathcal A\le\operatorname{Alt}(V)$ of upper rank at most two is zero, contained
 in $\alpha\wedge V^*$ for a nonzero $\alpha$, or contained in
 $\bigwedge^2T$ for a three-dimensional $T\le V^*$.
 Given a basis we can check the rank condition and find the description
-in polynomial time. A rank-two space of dimension at least four must have
+in polynomial time. A core of dimension at least four must have
 a common factor. A nonzero form in a common-factor space has a row plane
-containing that factor; over $\F$ the plane has three nonzero covectors.
+containing that factor. Over $\F$ the plane has three nonzero covectors.
 \end{lemma}
 \begin{proof}
-Apply the complete classification and finder of
-Theorem~\ref{thm:constraint-rank-two}, the degree-two decomposable-space
-classification~\cite{ghorpade}. Its elementary test checks every basis
-form and every pairwise sum. Two distinct rank-two forms have a
-rank-at-most-two sum precisely when their row planes meet in a line.
-The pairwise-intersecting row planes either share one line or all lie
-in one three-dimensional dual space, giving the stated descriptions.
-The three-dimensional-support alternative has dimension at most three. For a nonzero
-$\alpha\wedge\beta$, its row plane is
-$\langle\alpha,\beta\rangle$, whose three nonzero members are explicitly
-available. These statements also cover a one-dimensional core; the zero
-core is returned separately.
+Theorem~\ref{thm:constraint-rank-two} gives the classification and
+algorithm. The dimension of $\bigwedge^2T$ is three. A nonzero
+$\alpha\wedge\beta$ has row space
+$\langle\alpha,\beta\rangle$, whose nonzero elements are
+$\alpha,\beta,\alpha+\beta$.
 \end{proof}
 
 \begin{lemma}[Intersection with a supplied common-factor space]
@@ -59,7 +52,7 @@ For $r=\dim\mathcal S$, put
 The zero subspace is allowed, so $0\le c_*(\mathcal S)\le r$.
 \end{definition}
 
-\begin{theorem}[Complete fixed-parameter discovery of a rank-two core]
+\begin{theorem}[Finding a core of prescribed codimension or smaller]
 \label{m4:core:finder}
 Given an explicit basis of $\mathcal S\le\operatorname{Alt}(V)$ and an
 integer $c\ge0$, a deterministic algorithm decides whether
@@ -75,7 +68,9 @@ actual minimum in $2^{c_*(\mathcal S)+O(1)}\poly(N)$ work.
 \end{theorem}
 \begin{proof}
 Write $r=\dim\mathcal S$, $d=r-c$ and $U=V^*$. For $d\le0$,
-return the zero core. Otherwise choose any $(c+1)$-dimensional
+return the zero core. Otherwise it suffices to find a core of
+dimension exactly $d$, since every larger core contains one.
+Choose any $(c+1)$-dimensional
 subspace $\mathcal C\le\mathcal S$, for instance the span of the
 first $c+1$ basis forms. Every qualifying core $\mathcal A$ satisfies
 \[
@@ -93,7 +88,7 @@ $\mathcal S\cap(\ell\wedge U)$ by
 Lemma~\ref{m4:core:intersection}. Return that intersection if its
 dimension is at least $d$. This finds every feasible common-factor
 case, since the factor of a core containing $B$ must lie in $R$.
-A rank-two space of dimension one or two has a common factor.
+Every core of dimension one or two has a common factor.
 In dimension two the two basis row planes meet in a line, which
 supplies the factor. Dimensions at least four force a common factor
 by Lemma~\ref{m4:core:structure}.
@@ -125,8 +120,10 @@ $d=3$, at most one extension test. Each test takes polynomial
 binary linear algebra. Elimination expresses the returned core
 basis in the supplied coordinates. A verifier checks membership,
 independence, dimension and containment in the indicated space.
-The bound for minimum defect follows by trying $c=0,1,\ldots$
-until success and summing the geometric series.
+The witness certifies the returned dimension. To establish maximality
+we also need the failed searches at smaller caps. Trying $c=0,1,\ldots$
+until success and summing the geometric series gives the minimum-defect
+bound.
 \end{proof}
 
 \paragraph{Comparison with exhaustive search.}
@@ -150,13 +147,13 @@ signed moments then take polynomial work. A nonempty feasible set can
 be sampled uniformly in expected polynomial work.
 \end{corollary}
 \begin{proof}
-Use the zero, common-factor or three-dimensional-support selectors of
-Theorem~\ref{thm:constraint-rank-two}. There are at most four selector
+Call the linear coordinates fixed in Theorem~\ref{thm:constraint-rank-two}
+\emph{selectors}. There are at most four selector
 values, on each of which every original test is affine, including its
 constant and linear terms. Solve them. Each nonempty solution is an
 affine cell, and distinct selector values make the cells disjoint.
 A cell of dimension $e$ has $2^e$ points. Additional affine equations
-are imposed by linear elimination; a quadratic signed moment takes
+are imposed by linear elimination. A quadratic signed moment takes
 one Gauss sum per remaining cell. For sampling, draw a uniform integer
 below the total count, assign intervals of lengths $2^e$ to the cells,
 and use the chosen cell's affine parametrization. Rejection from the

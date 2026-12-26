@@ -298,18 +298,22 @@ class QuadraticFiberLaw:
 
 
 def compile_fiber_law(hidden_bits: int, endpoint_bits: int, phase: Poly, *,
-                      max_core_defect: int = 0, max_pencil_slices: int = 4096,
+                      max_core_defect: int | None = None, max_pencil_slices: int = 4096,
                       max_core_search_work: int = 1_000_000,
                       max_branches: int = 16384,
                       require_normalized: bool = True) -> QuadraticFiberLaw:
     """Construct the law or explicitly reject a cap/structural/normalization test.
 
     The branch cap is GLOBAL over all pencil slices and includes planned zero
-    branches.  Core search has the supplied cap per slice.  The full law is
+    branches. By default, search each slice in order of increasing defect with
+    a shared work budget for that slice. An integer max_core_defect requests
+    one feasibility test at that defect and may return a smaller core.  The full law is
     stored as signed Gaussian indicators; a positive <=4-cell decomposition is
     exposed only on slices with zero core defect.
     """
-    for value in (hidden_bits, endpoint_bits, max_core_defect, max_pencil_slices,
+    if max_core_defect is not None and (not isinstance(max_core_defect, int) or max_core_defect < 0):
+        raise ValueError("expected None or a nonnegative integer defect")
+    for value in (hidden_bits, endpoint_bits, max_pencil_slices,
                   max_core_search_work, max_branches):
         if not isinstance(value, int) or value < 0:
             raise ValueError("dimensions and caps must be nonnegative integers")

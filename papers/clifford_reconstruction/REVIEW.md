@@ -1,4 +1,4 @@
-# Relative Clifford contractions and certified reconstruction of circuit expectations
+# Reconstructing quantum circuit expectations from values and derivatives
 
 [All eight papers](../README.md) · [Priority review](../../literature/M2A-M2B-M3.md) · [Formal scope](../../formal/STATEMENTS.md)
 
@@ -10,11 +10,13 @@
 
 The input is an explicit Clifford/Pauli-rotation word with angles `α_l+ν_l θ`, rational `α_l/π`, integer `ν_l`, a computational-basis input with supplied Clifford preparation, and a selected Hermitian Pauli observable. Pauli-axis signs are absorbed into both angle parameters. The target is `E(θ)=⟨x|U(θ)†ZU(θ)|x⟩`, with a certified Fourier degree `D`.
 
-Theorem 2.2 uses the half-shifted grid `θ_j=2π(j+1/2)/M`. At each successful node it certifies `E^(q)(θ_j)/D^q` for `0≤q≤r` and `D>0` to absolute error `η`. The target is `E(0)` and `ζ` covers reconstruction error. For `m` rotations, per-branch defect cap `K`, and `M` attempted nodes, evaluation work is
+Theorem 2.2 uses the half-shifted grid `θ_j=2π(j+1/2)/M`. At each successful node it certifies `E^(q)(θ_j)/D^q` for `0≤q≤r` and `D>0` to absolute error `η`. The target is `E(0)` and `ζ` covers reconstruction error. For `m` rotations, per-branch expansion cap `K`, and `M` attempted nodes, evaluation work is
 
 $$
-M2^{K+1}\binom{2m+r}{r}\operatorname{poly}(N,m,r,K,\text{precision},\log(2+\max|\nu_l|),\log(2+D),\log(2+M)).
+M\cdot 2^{K+1}\binom{2m+r}{r}\mathrm{poly}(N,m,r,K,P,L).
 $$
+
+Here $P=\lceil\log_2(1/\eta)\rceil$ for requested absolute error $\eta$ at each node. The parameter $L$ is the sum of the bit lengths of the largest absolute frequency, the degree bound $D$ and the grid size $M$.
 
 Every attempted branch and every erased node is charged. Let `d=2D+1`, `κ_r=1/[√(r+1)(r+1)^r]`, and let `b` be the actual number of erased nodes. If
 
@@ -22,7 +24,7 @@ $$
 M(r+1)\ge d,\qquad b(r+1)d/M\le\kappa_r^2/2,
 $$
 
-the error is at most `√(2d(r+1))*η/κ_r + ζ`. Reconstruction has polynomial bit cost for fixed `r` in the explicit dimensions, data bit lengths, and requested precision. Degree magnitude, anchor bit length, derivative order, conditioning, and all failed searches remain separate charged resources.
+the error is at most `√(2d(r+1))*η/κ_r + ζ`. Reconstruction has polynomial bit cost for fixed `r` in the explicit dimensions, data bit lengths, and requested precision. Degree magnitude, sample point bit length, derivative order, conditioning, and all failed searches remain separate charged resources.
 
 For `D>0` and `r=0`, Theorem 5.5 uses any `d` distinct structurally successful grid nodes. Its weights have modulus at most `M^(d-1)` and its error bound is `d*M^(d-1)*eta + zeta`. The required accuracy uses `O(D log M + log(D/epsilon))` bits. A node may still fail if its numerical or term cap is too low. The bit bound helps only when the evaluator can supply the increased precision at acceptable cost. For `D=0` one certified value suffices.
 
@@ -30,10 +32,11 @@ For `D>0` and `r=0`, Theorem 5.5 uses any `d` distinct structurally successful g
 
 | Component | Where to check it |
 |---|---|
-| Relative commuting-block fold | Theorem 3.1 tracks signed axes and phases. Implemented. |
+| Combining commuting rotations after Clifford conjugation | Theorem 3.1 tracks signed axes and phases. Implemented. |
 | Capped normalized derivatives | Theorem 4.1 counts branches, failed work and precision. Implemented. |
 | Hermite conditioning and bit work | Theorem 5.3 treats aliasing and erasures. Corollary 5.4 specializes to values. Both are implemented. |
 | Common residual certificate | Propositions 5.1–5.2 give the Parseval L2 bound. The runtime uses the valid L1 bound. |
+| Single solve after failed coverage | Section 5 applies Proposition 5.2 to the retained rows at a specified precision. Implemented and tested, with no uniform multiplier guarantee. |
 | Arbitrary successful grid nodes | Theorem 5.5 and Corollary 5.6 give precision bounds. This construction is unimplemented. |
 | Interval optimization | Appendix B proves optimality within a rational relaxation. The optimizer is unimplemented. |
 
@@ -53,14 +56,22 @@ For `D>0` and `r=0`, Theorem 5.5 uses any `d` distinct structurally successful g
 
 ## Scope of the example
 
-Example 6.1 has an unbounded displayed non-Clifford gate count but effective degree two and relative defect at most one. Perturbing `t` paired angles gives defect at most `2t+1` while retaining degree two. The existing benchmark includes 65 qubits and certified rational intervals without a dense state representation.
+Example 6.1 has an unbounded displayed non-Clifford gate count but effective degree two and at most one non-Clifford expansion per branch. Perturbing `t` paired angles requires at most `2t+1` expansions while retaining degree two. The existing benchmark includes 65 qubits and certified rational intervals without a dense state representation.
 
-These examples also have elementary symbolic solutions. They test the cost accounting for relative folding. The raw-angle incidence bound concerns individual rotations in the displayed circuit.
+These examples also have elementary symbolic solutions. They test the cost accounting for combining rotations after conjugation. The raw-angle incidence bound concerns individual rotations in the displayed circuit.
 
 Two observations limit the sample-count claim.
 
 - Integer slopes imply $E(\theta+\pi)=E(\theta)$. Rescaling to $E(\phi/2)$ permits three values for this degree-two response. The rescaled sample points can have different evaluation costs.
 - If $b\ge1$, the Hermite condition implies $M\ge2bd$. Hence the surviving values alone meet the stable value-only test. The general derivative bound saves locations on complete grids.
+
+## Fixed-cap controls
+
+Section 6 includes two cases where evaluating at zero or its period translate $\pi$ fails at $K=0$. The shifted cosine is recoverable from values, while the four-qubit GHZ pair agrees at every accessible angle. Its derivatives separate the signs. This is ordinary aliasing realized by a particular circuit and fold. The input words identify their phases explicitly, and a larger cap solves either directly. In the original family the direct controls already beat grid reconstruction in amplitude counts. The [fixed-cap comparison](../../tests/examples/check_m3.py) evaluates eight pairs in one period and then five preselected pairs on that grid. The five-pair result relies on the residual calculation, since the uniform erasure condition fails. The recorded timings are local measurements.
+
+## Controlled omissions
+
+Section 7 also compares the default rule and one 192-bit solve after withholding successful samples. For the GHZ pair, retaining nine values with their slopes yields an interval of radius below $2.00\cdot 10^{-26}$ per sign. For the shifted three-qubit cosine, five consecutive values give a radius below $9.85\cdot 10^{-23}$ despite a multiplier exceeding 239. These are instance-specific interval checks. Both reconstruction rules see identical data. The benchmark charges all generated nodes and records attempts separately in `simulated_erasures` in the JSON file.
 
 ## Reproduction
 
@@ -69,6 +80,7 @@ Run from the repository root.
 ```bash
 python3 -m unittest discover -s tests/clifford_reconstruction -v
 python3 code/clifford_reconstruction/demo.py --pairs 8 --order 1
+python3 benchmarks/clifford_reconstruction/run_benchmark.py
 python3 papers/build.py clifford_reconstruction
 ```
 

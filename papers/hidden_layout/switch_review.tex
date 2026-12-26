@@ -1,86 +1,57 @@
 \section{Prior work and the recognition question}
 \label{sec:swprior}
 
-\subsection{Forrelation with explicit inputs}
+\paragraph{What is being computed?}
+Aaronson and Ambainis \cite{swAA} study the query complexity of
+Forrelation. Their explicit $\mathsf{PromiseBQP}$-hard problem
+distinguishes high correlation from small absolute correlation using
+polynomially many phases, each allowed to be a monomial on at most
+three bits. Buzet and Chailloux \cite{swBC} study signed two-function
+Forrelation in the oracle model. For recognition we receive two
+coefficient lists and ask for a simultaneous decomposition in dual bases.
+Section~\ref{sec:meaning} changes both the input and the task.
+A promise fixes the relationship between the two phases, so we can
+evaluate the signed sum even when all nonconstant coefficients
+of the second phase are withheld.
 
-The overlap $\Phi$ is two-function Forrelation for the signs
-$(-1)^f$ and $(-1)^g$. Aaronson and Ambainis \cite{swAA} study its
-query complexity. Their $\mathsf{PromiseBQP}$-hardness construction
-for explicit inputs uses polynomially many phases, each of which can
-be a product of at most three bits in the exponent. It distinguishes
-high correlation from small absolute correlation. Here there are
-only two lists, and we ask whether a change of dual bases puts them
-in the displayed form. In the oracle model, Buzet and
-Chailloux \cite{swBC} implement signed two-function Forrelation by
-randomly choosing between two commuting-gate quantum circuits.
+\paragraph{Direct sums in characteristic two.}
+For multilinear forms of order at least three with no zero direct
+summand, Belitskii and Sergeichuk \cite[Theorem~9(b)]{swBS} give
+uniqueness of the indecomposable summands up to permutation over any
+field. Huang et al.\ \cite[Theorem~1.2]{swHLYZ} construct the
+decomposition through the center under a characteristic assumption
+excluding our case. Canino et al.\ \cite[Theorem~1.7 and Section~2.1]{swCFJ}
+use the centroid of a concise tensor over an algebraically closed
+field, allowing characteristic two for ordinary tensors.
+We need projections over $\mathbb F_2$ itself. In Section~4 we compute
+them by linear algebra because squaring is linear in the commutative
+centroid over this field.
 
-The graph underlying the cost depends on the task. Bravyi, Gosset, Grier and Schaeffer
-\cite[Theorem~5]{swBGGS} give a randomized additive approximation
-for complex two-local factors when their interaction graph splits
-into two induced subgraphs of low treewidth. Markov and Shi
-\cite{swMS} bound tensor contraction using a circuit graph. In
-Theorem~\ref{thm:swcsp} a vertex instead represents a choice of
-a whole tensor summand. Two choices are adjacent if a constraint
-involves both. The width here controls the search for coordinates.
+Fang et al.\ \cite[Theorem~1.2 of the preprint]{swFHL} study
+simultaneous direct sums of polynomials in common variables using
+Hessians and a Jordan product that requires division by two.
+We use third additive differences of Boolean polynomials. These
+preserve the cubic information under binary basis changes, but
+discard the quadratic terms that distinguish the two instances
+in Figure~\ref{fig:reversal}.
 
-\subsection{Direct sums, isotropy and compatibility}
+\paragraph{Compatibility.}
+Bei et al.\ \cite[Theorem~3 and Corollary~4]{swBei} prove
+$\mathsf{NP}$-hardness of isotropic three-decomposition for spaces of
+alternating matrices. In our setting $T(U,U,-)=0$ means that $U$ is
+simultaneously isotropic for all contractions in the last argument.
+Here we also prescribe the mixed terms and the dual pairing.
+Our reduction from efficient edge domination \cite{swcardoso}
+already supplies both decompositions into triples. The difficulty
+is choosing compatible sums of these blocks.
 
-For forms of order at least three with no zero direct summand,
-Belitskii and Sergeichuk \cite[Theorem~9(b)]{swBS} prove uniqueness
-of the indecomposable summands up to permutation over any field.
-Huang, Lu, Ye and Zhang \cite[Theorem~1.2]{swHLYZ} describe the
-decomposition through the center under a standing assumption on the
-characteristic that excludes our binary case. Canino, Flavi and
-Jelisiejew \cite[Theorem~1.7 and Section~2.1]{swCFJ} obtain the
-finest direct sum of a concise tensor through its centroid over an
-algebraically closed field. Their ordinary tensor case allows
-characteristic two. Our projections must be defined over the
-binary base field itself. We give the elementary specialization
-in Section~4, where squaring is linear on the commutative centroid.
-We use this established decomposition principle on each side.
-The remaining problem is to select compatible projections across
-the pairing and retain the lower-degree constraints.
-
-Fang, Huang and Liao \cite[Theorem~1.2 of the preprint]{swFHL}
-study simultaneous direct sums
-of several polynomials in common variables by using Hessians and
-a Jordan algebra. Their symmetrized multiplication uses division
-by two. Here Boolean functions have squarefree representatives,
-and their third additive differences retain the cubic information
-under a change of binary basis. The sought decomposition permits a
-specified mixed cubic term and some mixed quadratic terms. A test on
-the two third differences alone discards the couplings that enforce
-the reduction in Theorem~\ref{thm:swhard}.
-
-A related distinction arises in isotropic decompositions.
-Bei, Chen, Guan, Qiao and Sun \cite[Theorem~3 and Corollary~4]{swBei}
-encode independent sets and graph colorings in spaces of alternating
-matrices. In particular, their isotropic three-decomposition problem
-is $\mathsf{NP}$-hard. The condition $T(U,U,-)=0$ in a fixed split
-means that $U$ is simultaneously isotropic for the alternating
-matrices obtained by contracting the last slot. A rectangular
-presentation further prescribes the types of the surviving mixed
-terms and the pairing between the two spaces. The reduction uses
-efficient edge domination on a 3-regular graph \cite{swcardoso}.
-Each of its two trilinear forms already comes split into disjoint
-triples. The hard choices concern how these triples can share a
-single pair of dual coordinate systems.
-
-Figure~\ref{fig:reversal} isolates the distinction. The two inputs
-obtained by including or deleting the reversal terms have identical
-third differences, hence identical centers and primitive blocks.
-Only one admits a layout. The point of Theorem~\ref{thm:swcsp}
-is that the second differences, together with the block conditions,
-give an exact test under the zero-radical hypothesis.
-
-\subsection{Solving the Boolean system}
-
-The tests in Sections~4 and~5 determine which triples can be nonzero
-and which quadratic terms are forbidden. Once these constraints are
-known, standard algorithms apply. Samer and Szeider \cite{swSS}
-distinguish primal, dual and incidence graphs and analyze the role
-of domain size and arity. We use the primal graph before elimination
-because row operations can put more variables in one equation.
-Corollary~\ref{cor:swadvice} uses the treewidth approximation of
-Bodlaender et al.~\cite{swbod} to choose between a graph algorithm
-and rational elimination on each component.
+\paragraph{Which graph controls the cost?}
+Bravyi et al.\ \cite[Theorem~5]{swBGGS} approximate Forrelation for
+two-local factors when their interaction graph splits into two induced
+subgraphs of low treewidth. Markov and Shi \cite{swMS} use a circuit
+graph for tensor contraction. Our vertices are Boolean choices of
+summands. We use the primal graph of the resulting constraint
+satisfaction problem \cite{swSS} before elimination, since a row
+operation can enlarge a constraint. Corollary~\ref{cor:swadvice}
+combines the treewidth approximation of Bodlaender et al.\
+\cite{swbod} with rational elimination on each component.

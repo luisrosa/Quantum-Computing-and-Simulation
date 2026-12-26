@@ -1,4 +1,4 @@
-\section{Recovering one Gaussian from collective access}
+\section{Recognizing a single Gaussian atom}
 \label{m5:sec:recognition}
 
 Both terms in $(|+\rangle+|-\rangle)/\sqrt2$ have full support.
@@ -37,9 +37,15 @@ queries, recover the exact support hull.
 Write the hull as $S=a+B\F^r$, with $B$ injective, and set
 $\kappa=v(a)\ne0$. If the function is Gaussian, its support is all of
 $S$ and its values are $\kappa(-1)^{q(t)}$ with $q(0)=0$ and
-$\deg q\le2$. Query $v(a+Be_i)$ and $v(a+B(e_i+e_j))$. Reject unless
-each is $\kappa$ or $-\kappa$. If their signs are respectively
-$(-1)^{f_i}$ and $(-1)^{f_{ij}}$, the only possible phase is
+$\deg q\le2$. Use the signs \emph{relative to $\kappa$}, even if
+$\kappa<0$. Query
+\[
+ \frac{v(a+Be_i)}{\kappa}=(-1)^{f_i},\qquad
+ \frac{v(a+B(e_i+e_j))}{\kappa}=(-1)^{f_{ij}}\quad(i<j).
+\]
+Reject if any ratio lies outside $\{1,-1\}$. These values
+determine the only possible quadratic phase by Boolean
+M\"obius inversion,
 \[
  q(t)=\sum_i f_it_i+\sum_{i<j}(f_{ij}+f_i+f_j)t_it_j.
 \]
@@ -53,7 +59,7 @@ excludes every Gaussian. Proposition~\ref{m5:prop:queries} gives the
 query counts.
 \end{proof}
 
-Treating the indices of an open kernel as one register gives the
+Treating all free indices of a tensor as one register gives the
 same equality test. An arbitrarily small perturbation can change
 the support hull, so finding the nearest Gaussian would require
 another argument.
@@ -61,7 +67,7 @@ another argument.
 We use this recognition step to reset a growing list during a circuit.
 Only one gate in the following set can force an expansion.
 
-\begin{lemma}[Literal gate updates]
+\begin{lemma}[Gate action on Gaussian atoms]
 \label{m5:lem:gates}
 An affine reversible gate, $Z$, $CZ$, or $H$ sends one real Gaussian to
 one Gaussian or zero. A $CCZ$ on distinct bits sends one atom to a sum of
@@ -81,21 +87,26 @@ an open Gaussian sum covered by Lemma~\ref{m5:lem:gauss}. Finally,
  CCZ_{ijk}=I-2\Pi_{x_i=x_j=x_k=1}.
 \]
 The second term intersects the atom support with three affine equations.
-This proves the two-term update, including the scalar $-2$.
+On the intersection the two terms add with coefficients $1$ and
+$-2$, giving the required sign reversal. All other amplitudes are
+unchanged.
 \end{proof}
 
-For literal circuits, a useful exact arithmetic convention avoids a square
-root in each update. Replace every Hadamard by its integer kernel and count
+For a basis-input circuit over these gates, let $N$ count the wires,
+the input and the explicitly indexed gate sequence. To avoid a square
+root in each update, we use the following convention. Replace every Hadamard by its integer kernel and count
 the processed Hadamards $h$. The represented numerator is
 $w=2^{h/2}\psi$, and all its actual amplitudes are integers, with
 $\|w\|^2=2^h$ for a normalized basis-input circuit. A physical probability
-or expectation numerator is divided by $2^h$. This global rescaling preserves support, Gaussianity and exact matrix rank.
+or expectation numerator is divided by $2^h$. This rescaling preserves support, the single-atom property and rank.
 
-\begin{corollary}[Gaussian return discovery]
+\begin{corollary}[Detecting returns to a single atom]
 \label{m5:cor:returns}
-For a basis-input circuit over these gates, let $k$ be the largest number
-of $CCZ$ gates between consecutive actual one-Gaussian prefixes, including
-the initial and final tails. An exact Gaussian-list algorithm discovers the
+For a basis-input circuit over these gates, mark every prefix whose
+state is a single Gaussian, including the initial state. Append the
+final prefix if unmarked. Let $k$ be the maximum number of $CCZ$ gates
+in an interval between successive marks, counting the gate at its
+right endpoint and taking $k=0$ if there are no intervals. An exact Gaussian-list algorithm discovers the
 returns, evaluates a selected parity in $4^k\poly(N)$ work, and retains at
 most $2^k$ atoms. A supplied cap $K$ gives a complete test of $k\le K$.
 \end{corollary}

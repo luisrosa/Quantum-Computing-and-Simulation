@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Run the experiments](examples/README.md) · [Eight papers](papers/README.md)
 
-Prepare a bit in state $0$. Apply a Hadamard gate $H$. If we measure in the computational basis now, either answer occurs with probability $1/2$. Insert a phase flip $Z$ and ask the same question. The odds are still even.
+Prepare a qubit in state $|0\rangle$. Apply a Hadamard gate $H$. If we measure in the computational basis now, either answer occurs with probability $1/2$. Insert a phase flip $Z$ and ask the same question. The odds are still even.
 
 Now choose a different ending. Skip the measurement, apply one more $H$ and then read the bit. Without the phase flip we get $0$ every time. With it we get $1$ every time.
 
@@ -14,19 +14,21 @@ Suppose we build the computer, its clock, its controls and the apparatus that re
 
 Our conjecture is that quantum behavior can arise at this scale because the available interactions leave some physically consequential distinctions unresolved. Averaging over them can give stochastic, history-dependent evolution. When a later interaction can bring those distinctions back into the record, a description that retains their relations can carry phase. We ask when the resulting laws of preparation, transformation and measurement admit a common quantum-state description.
 
+An unread record can also suppress interference. If two alternatives leave the same signal in the rest of the device, their signed contributions can cancel. If they leave distinguishable records there, ignoring the distinction at the display need not restore the cancellation. The physical question is which of these interactions the machine implements.
+
 A simple classical clock illustrates one part of the idea. Let it cycle through four positions $j=0,1,2,3$, displaying $1,0,-1,0$. A zero can precede either sign. The coordinate $i^j$ keeps exactly the distinction the display lost. Each tick multiplies it by $i$, and the display reads its real part. We have a complex phase and memory. We still have to explain why alternatives interfere, why probabilities follow the Born rule and how several systems compose.
 
-To make the conjecture testable in a model, specify the fine updates, the preparations and the allowed couplings first. Compare two preparation histories by giving them **the same future experiment**. If any allowed continuation distinguishes them statistically, a predictive state must retain that difference. Histories that agree for every continuation can share a predictive state. This criterion tells us which distinctions matter. It gives no general reason for the resulting state space to have quantum geometry.
+To test the conjecture, specify the microscopic dynamics, preparations and allowed couplings first. Compare two preparation histories by giving them **the same future experiment**. If any allowed continuation distinguishes them statistically, a predictive state must retain that difference. Histories that agree for every continuation can share a predictive state. This criterion tells us which distinctions matter. It gives no general reason for the resulting state space to have quantum geometry.
 
-A physical account has a further burden. It must explain why the same preparation can be represented by a density operator $\rho$, why each outcome $b$ of an instrument $a$ has an update $\mathcal I_{b\mid a}$, and why the probability of a record is
+To explain a sequence of measurements, a physical model must also predict how each measurement changes the system. In the quantum instrument formalism a preparation has a density operator $\rho$. Choosing instrument $a$ and observing outcome $b$ gives the unnormalized state $\mathcal I_{b\mid a}(\rho)$. Each map is completely positive, and for a fixed instrument the sum over outcomes preserves trace.
 
-$
-\Pr(b_1,\ldots,b_k)=\operatorname{tr}\!\left[
-\mathcal I_{b_k\mid a_k}\circ\cdots\circ\mathcal I_{b_1\mid a_1}(\rho)
-\right].
-$
+Let $\mathcal I_j=\mathcal I_{b_j\mid a_j}$, where the controller can choose $a_j$ using earlier outcomes. The probability of the complete record is
 
-Here the updates are completely positive maps whose sum over outcomes preserves trace, and each choice $a_j$ can depend on earlier reports. The same states and maps must work across experiments. Fixing them on individual gates and then testing new sequences gives a way to falsify a proposed realization. A classical emulator can take this probability law as its specification. Deriving the law from independent physical assumptions is a different problem.
+$$
+\Pr(b_1,\ldots,b_k)=\mathrm{tr}\left[(\mathcal I_k\circ\cdots\circ\mathcal I_1)(\rho)\right].
+$$
+
+The same states and maps must work across experiments. We can calibrate them on individual operations and test their predictions on new sequences. A classical emulator can take this law as its specification. A physical theory has to derive it from independent assumptions about the finer dynamics.
 
 ## Turning the question around
 
@@ -47,7 +49,7 @@ Use four classical bits arranged in two pairs. Let $q$ and $p$ be the parities o
 
 The gate $X$ flips one bit of the first pair. $Z$ flips one bit of the second. $H$ exchanges the pairs. A $Z$ measurement reports $q$ and replaces $p$ with an independent fair bit. An $X$ measurement reports $p$ and refreshes $q$. All updates are deterministic given a supply of fair bits.
 
-Start with $q=a$ and $p=U$ for a fair bit $U$. The middle switch $s$ controls the phase flip.
+Start with $q=a$ and $p=U$ for a fair bit $U$. The control bit $s$ determines whether we apply the phase flip.
 
 $$
 (a,U)\xrightarrow{H}(U,a)\xrightarrow{Z^s}(U,a\oplus s)
@@ -77,7 +79,7 @@ This is the stochastic Hadamard mechanism studied by [Braun and Müller](https:/
 More generally, start in a basis state with positive sign and defer measurement to the end. Use $t$ Hadamards, bit flips, controlled bit flips and diagonal $Z$, $CZ$ or $CCZ$ gates. Each diagonal gate toggles the sign when all its specified bits are one. The final address $\pi(u)$ is affine in the $t$ random choices $u$ and the accumulated sign exponent $f(u)$ has degree at most three. The exact amplitude numerator and output probability are
 
 $$
-A(x)=\sum_{u:\,\pi(u)=x}(-1)^{f(u)},\qquad
+A(x)=\sum_{u:\pi(u)=x}(-1)^{f(u)},\qquad
 \Pr_{\mathrm{quantum}}(x)=2^{-t}A(x)^2.
 $$
 
@@ -95,10 +97,45 @@ The block containing our ticket becomes its new address. A measurement reports t
 
 Here is the cost. The executable keeps a table of $2^n$ signed integers on $n$ wires and scans it for every gate. Each Hadamard uses one fresh fair bit. After $t$ Hadamards there are at most $2^t$ tickets on any branch, so each numerator and ticket index takes $O(t+1)$ bits. The current ticket alone cannot tell us where to split the next range. The model also allows joint updates across wires. It makes no claim of spatial locality.
 
+### Why the square?
+
+We can derive the weight from the ticket update. Give an address with signed integer count $a$ a weight $w(a)$, with $w(0)=0$ and $w(1)=1$. Use the same rule at every address and every stage. If appending a fair bit doubles the tickets and a Hadamard redistributes them within each pair, we need
+
+$$
+w(a+b)+w(a-b)=2w(a)+2w(b).
+$$
+
+Test the rule on arbitrary integer inputs. Setting $a=0$ gives evenness. Setting $b=1$ gives a constant second difference of two. Starting at zero and one, induction yields $w(a)=a^2$. This explains the detector weight under the accounting rule. We still assumed signed addition before detection and conservation of the doubled count for every input pair.
+
+### The same parity can leave two different states
+
+Prepare two qubits in $|++\rangle$. Use one of two devices.
+
+- **Measure the parity.** Start an extra qubit at zero and flip it once for each input bit equal to one. Measure the extra qubit.
+- **Measure both bits.** Read each input separately and report only their parity.
+
+Both devices give identical parity probabilities for every input. Apply a Hadamard to each original wire and read them. After the first device the two answers always agree. The even branch retained $(|00\rangle+|11\rangle)/\sqrt 2$ and the odd branch retained $(|01\rangle+|10\rangle)/\sqrt 2$. After the second device each branch is a mixture of its two strings. The final bits agree half the time.
+
+The [ticket experiment](examples/README.md) gives total variation distance $1/2$ between the complete records. Even knowing the probability of each parity on every input leaves the next observation undetermined. The simulator must specify how the measurement changes the state.
+
+### How long does a private copy last?
+
+A detector can add a bit into a register, then add a second bit into that same register. Two histories with identical final parity can interfere again if nothing else retained the first value. Copy the first value out to a second device, even one that nobody reads, and the two histories can now have orthogonal labels. A model of the next experiment has to specify this difference.
+
+The [worked example and code](research/hidden_records/README.md) test that choice on a circuit. The [supplement](research/hidden_records/records.pdf) starts with finite detector resolution, then assumes the usual quantum update rule. Its final calculation bounds how a relative error in a two-port intensity test accumulates on circuit amplitudes. It assumes access to the calibrated inputs, including ones with very small intensity. Deriving that access and the update rule from more microscopic dynamics remains open.
+
 ## What can we afford to forget?
+
+Fix the permitted future experiments. Identify two preparations if every such continuation gives the same distribution of records. This is the coarsest exact predictive description for that interface. Any sufficient description must distinguish different classes. After any observed event of positive probability, equality of joint laws implies equality of the conditional laws of the remaining records. This lets us update a class when the allowed experiments include those continuations. Neither finding the class nor updating it is automatically cheap.
+
+For linear predictions there is a useful equivalent test. Arrange the probabilities in a matrix with one row per preparation and one column per future experiment and record. A representation using $d$ real coordinates and linear readouts factors this matrix through dimension $d$, so its rank is at most $d$. A row basis attains the rank for those predictions. This does not supply efficient updates, finite precision or a positive stochastic realization.
+
+The [feedback experiment](benchmarks/continuations/README.md) makes the choice of columns concrete. A final phase flip leaves every terminal probability unchanged. After measuring a tail bit, the controller can sometimes bring the two control amplitudes together. The resulting joint laws differ by $2^{-m}$ in total variation. A description sufficient for all terminal queries fails on this single continuation. Yet with the width and two preparations fixed, one retained bit specifying the phase suffices. The direct sampler in the example separates that memory cost from the fresh random bits used to produce each record.
+
+[M6, Section 8](papers/mixed_representation/local_measurements.tex) gives another example. A classical sampler can answer any one of a family of local measurement requests exactly. A single replacement state built from a stabilizer sum and one matrix product state or binary tree tensor network needs an exponential budget to match them all to sufficiently small constant error. Even the exact local answers omit a shift that a different experiment can read in full.
 
 If we need a whole output record, [M1 and M4](papers/README.md) ask when we can cancel histories early or reuse work across probability queries. For one expectation, M2A, M2B and M3 track which terms and how much precision we actually need. M5 and M6 ask how far a compact state description takes us. M7 asks what it costs to find useful coordinates.
 
-The distinction matters even for a single decision. With a promise $|E|\ge 1/3$, a deterministic estimate of $E$ within $1/6$ settles its sign. Independent samples in $\{-1,1\}$ with mean $E$ give a randomized decision by averaging. To obtain a general deterministic polynomial-time result we would have to pay for finding the representation, updating it, controlling precision and reading the answer on every promised input. For emulation we must also count random bits, storage, communication and the cost of each intervention.
+The distinction matters even for a single decision. With a promise $|E|\ge 1/3$, a deterministic estimate of $E$ within $1/6$ settles its sign. Independent samples taking values $-1$ and $1$ with mean $E$ give a randomized decision by averaging. To obtain a general deterministic polynomial-time result we would have to pay for finding the representation, updating it, controlling precision and reading the answer on every promised input. For emulation we must also count random bits, storage, communication and the cost of each intervention.
 
 The physical conjecture motivates the choice of questions. The [eight papers](papers/README.md) stand on their stated mathematical assumptions. They establish results for specific inputs and tasks. The origin of the quantum laws and the general complexity question remain open.

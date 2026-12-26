@@ -1,0 +1,19 @@
+1537 quotient and record combinations through three hidden bits.
+384 had overlapping joint support and zero inner product.
+2048 phases, 364 normalized, 280 balanced.
+1400 TV and state checks, 1304 unchanged laws, 380 unchanged states.
+Normalized-only example verified. Recording k1 changes total mass from 1 to 1/2.
+11 labelled graphs, 140 graph/subspace pairs checked at gate level.
+Single edge, tap 1, tap 2, both, XOR, respectively: 0 0 1/4 1/2
+M4 compiled 13 prefixes at defect cap zero. Maximum (hidden bits, pencil rank) = (81, 4).
+All 502 nonzero edge words through eight edges crossed the 1/4 parity bound.
+Record test agreed with direct matrices on 1400 cases (1304 laws, 380 states preserved).
+Largest joint row spaces verified on 280 inputs with constant active polarization.
+Verified 1020 separating experiments, 22400 matrix entries and 1400 loss means.
+Variable polarization, pair-only change, quadratic endpoint sign and input checks passed.
+96 hidden bits and 48 outputs. Both rank-48 registers preserve the law, only the first preserves the state.
+Circuits: 367 choices of (m, L, v), both phases, three joint laws.
+Memory: 9 equality cases and 60 seeded stochastic models.
+55908 phase-labelled lattice tests through depth 24.
+Maximum propagated bound divided by t times energy: 37/30
+4000 lossless split comparisons and 80 selector examples passed.

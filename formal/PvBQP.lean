@@ -125,3 +125,9 @@ import PvBQP.Reversal
 import PvBQP.Promise
 import PvBQP.TripleGap
 import PvBQP.BooleanSearch
+import PvBQP.AffFactor
+import PvBQP.MixedReadout
+import PvBQP.AffWitness
+import PvBQP.AffDiamond
+import PvBQP.PathReadout
+import PvBQP.HiddenEstimate

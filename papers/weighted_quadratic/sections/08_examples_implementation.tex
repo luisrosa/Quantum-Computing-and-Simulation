@@ -1,10 +1,76 @@
 \section{Examples and executable algorithms}\label{wq:sec:examples}
 
-We compare two sums we can evaluate by inspection. The dense
-phase uses only one syndrome bit. The sparse matching has many
-independent pivots and a small value. A third example shows why
-the recursion for overlapping observations can evaluate one branch
-exactly and discard another.
+\subsection{The same sum in two orders}
+We evaluate Example~\ref{wq:ex:frontier-cancellation} at
+$\varepsilon=2^{-10}$ for $b=8,64,256$. In order $x,y,z$, the three
+cuts in Table~\ref{wq:tab:cuts} require respectively $8,6,0$ updates
+inside the suffix convolutions. Reaching the cuts costs $0,2,8$
+transitions, respectively. These counts omit the cost per rational operation,
+which depends on $b$. All nine runs return $1/2$ exactly.
+
+Hold the sum fixed and order the blocks $y,z,x$. After the same
+two transitions, the two choices of $y$ enforce different values
+of $z$. Their rows have disjoint supports, so both survive.
+The mass stays at $2^{b+1}-1$. The algorithm makes two calls at
+the original sufficient precision. After $y,z$ the two compatible assignments
+induce the same sign $(-1)^x$ and each contributes weight $1/4$.
+The resulting row has coefficient $1/2$, so
+$B_2=2^b(1/2)(2-2^{-b})=2^b-1/2$.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Prefix & Transitions & Peak rows & $B_t$ & $p_t$ & Calls\\
+\midrule
+$x$   & 2 & 1 & $1$ & 10 & 1\\
+$y$   & 2 & 2 & $2^{b+1}-1$ & 267 & 2\\
+$x,y$ & 4 & 2 & $1$ & 10 & 2\\
+$y,z$ & 6 & 2 & $2^b-1/2$ & 266 & 1\\
+\bottomrule
+\end{tabular}
+\caption{Order comparison at $b=256$. Peak rows count the largest
+retained dictionary through the given prefix, including the initial
+state. Calls count normalized suffix sums. Both orders finish exactly
+in eight transitions if continued through all three bits.}
+\label{wq:tab:orders}
+\end{table}
+
+Table~\ref{wq:tab:orders} also shows why one should distinguish the
+row count from the precision. After two blocks both orders have
+reached a peak of two rows. The order leaving the fewest current
+rows requires the higher precision. This small test supplies no
+general rule for choosing an optimal order.
+
+\paragraph{Stopping after two transitions.}
+Set $b=64$. Append bits $L_1,\ldots,L_m,R_1,\ldots,R_m$ in that
+order, with $m=99$ and weights $(1/3,2/3)$ on each. Add
+\[
+ yL_1+\sum_{i=1}^m L_i(R_i+R_{i+1}),\qquad R_{m+1}=0,
+\]
+to the binary sign exponent. Keep the tolerance $2^{-10}$.
+Allow $65{,}536$ states in the prefix and in each suffix search,
+and $10^6$ prefix transitions. In this order the uncut suffix
+calculation hits its conditioning limit. The exact trellis reaches
+width $99$ and exceeds the state limit. Neither attempt returns a value.
+
+Summing $x$ first again reduces the mass to one. The remaining
+$L$--$R$ matrix is triangular with unit diagonal. Its rank $99$
+meets the implementation's cancellation threshold at $p=10$ and
+minimum atom mass $1/3$. Thus two prefix transitions and one suffix
+call certify $|Z|\le 2^{-10}$.
+
+Keeping $x,y,z$ first but interleaving $R_1,L_1,\ldots,R_m,L_m$
+gives an exact result in 798 transitions at width one.
+An independent check sums $y,z$ to force $L_1=0$ with weight $1/2$.
+Averaging $R_i$ gives one for equal successive $L$ bits and $-1/3$
+otherwise, with $L_0=0$. Starting from $(u,v)=(1/6,0)$, update
+the two masses for $L_i=0,1$ by
+\[
+ (u,v)\longmapsto \big((u-v/3)/3,\;2(v-u/3)/3\big)
+ \quad (2\le i\le m).
+\]
+Both exact calculations give $Z=u+v\approx-2.06729\cdot10^{-15}$.
 
 \subsection{Dense interactions with a small syndrome}
 For $n\ge1$, take independent fair bits and the phase
@@ -21,14 +87,16 @@ Now replace the complete graph by a matching. Take
 \[
 F(x)=2\sum_{j=1}^{n/2}x_{2j-1}x_{2j},\qquad n\text{ even}.
 \]
-Each pair contributes normalized bias $1/2$, so the full scalar is $2^{-n/2}$. The block-distinct search can find $n/2$ independent pivots. At fixed requested error it stops once the proved cancellation threshold is reached, without evaluating the complete sum.
+Each pair contributes normalized bias $1/2$, so the full scalar is $2^{-n/2}$. The greedy search can find $n/2$ independent pivots. At fixed requested error it stops once the proved cancellation threshold is reached, without evaluating the complete sum.
 
 \subsection{Recursive packing can mix exact and discarded branches}
 Let $c,y_1,\ldots,y_m$ be independent fair bits and let $g_j(c,y_j)$ be one except at $(c,y_j)=(1,1)$, where it is zero. The normalized sum is
 \[
 2^{-(m+1)}\sum_{c,y}\prod_jg_j(c,y_j)=\frac12+2^{-(m+1)}.
 \]
-The observation planes all contain the $c$ direction. A maximal initial packing therefore has one plane. After conditioning on that plane, the $c=0$ branches have constant factors and are summed exactly. In the $c=1$ branch the remaining one-dimensional constraints are independent; a sufficiently large collection is discarded with its declared error bound. The returned value can be $1/2$, which is nonzero and differs from the exact answer. This illustrates precisely the mixed-pruning conclusion of Theorem~\ref{wq:thm:general-packing}.
+The observation planes all contain the $c$ direction. A maximal initial packing therefore has one plane. After conditioning on that plane, the $c=0$ branches have constant factors and are summed exactly. Of the two $c=1$ branches, one vanishes immediately.
+In the other the remaining one-dimensional constraints are independent.
+A sufficiently large collection is discarded with its declared error bound. The returned value can be $1/2$, which is nonzero and differs from the exact answer. Thus different branches of Theorem~\ref{wq:thm:general-packing} can stop for different reasons.
 
 \subsection{Exact implementation and measured state counts}
 The accompanying Python implementation uses the fixed field
@@ -49,29 +117,21 @@ packing against enumeration on small inputs. A separate exact
 rational implementation constructs the rows in
 Section~\ref{trellis:sec:input} and checks its work limits before
 expanding a block (Appendix~\ref{trellis:sec:structure}).
-The combined bound in Theorem~\ref{wq:thm:prefix-suffix}
-counts calls to the two methods. The current code runs them
-separately.
+The routine \texttt{evaluate\_cut} passes the retained coefficients
+and lifted characters to the independent-block evaluator as in
+Theorem~\ref{wq:thm:prefix-suffix}. A failed state or transition cap
+returns no estimate. The tests check every cut of 50 small sums
+against independent enumeration, including translated constraints
+and signed tables.
 
-For $n=8,16,32,64,128$ the scaling script records the following
-counts. The timings are approximate and refer to this implementation at $n=128$.
-\begin{center}\small
-\renewcommand{\arraystretch}{1.24}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.55\linewidth}r@{}}
-\toprule
-Family & Work observed & Seconds\\
-\midrule
-Dense & One pivot and rank one, four conditioned assignments,
-at most two syndrome states & $0.144$\\
-Overlapping & Five nodes, one discarded branch and two Gauss leaves & $0.813$\\
-Matching & Eight pivots certify error $1/2$ for $n\ge16$ & $0.018$\\
-\bottomrule
-\end{tabular}
-\end{center}
-At $n=128$ the dense example takes 2,008 syndrome updates on a
-domain of $2^{128}$ assignments. Constructing a different
-representation can change both the cost of the initial search and
-the eventual summation time.
+The scaling script also runs the dense, matching and shared-bit families for
+$n=8,16,32,64,128$. At $n=128$ the dense phase requires one
+pivot, rank-one completion, four assignments and at most two
+syndrome states, with 2,008 convolution updates. For the matching,
+eight pivots certify error $1/2$ once $n\ge16$. For the overlapping
+example at $n=128$, the recursion visits five nodes, discards one
+branch and evaluates two Gauss leaves. The record includes the
+source hashes and local timings for these particular representations.
 
 \paragraph{Choosing where to stop.}
 The first-bit example saves precision, the dense phase admits a
@@ -80,4 +140,6 @@ the whole sum. These are three different reasons to stop. At a
 specified cut we can read off the exact work already done, the
 number of rows left and the precision each requires. A smaller
 $B_t$ helps only to the extent that the reduction in future work
-pays for the extra transitions.
+pays for the extra transitions. Appendix~\ref{trellis:sec:structure} shows why even the minimum
+rank needed to represent the full tensor can overstate the cost of
+computing one scalar.

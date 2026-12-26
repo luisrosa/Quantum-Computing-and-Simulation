@@ -21,6 +21,11 @@ if __name__ == "__main__":
     if not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
         raise SystemExit("Run with assertions enabled.")
     run("examples/test_coarse_computer.py")
+    for script in sorted((ROOT / "tests/examples").glob("check_*.py")):
+        run(str(script.relative_to(ROOT)))
+    run("research/cubic_walsh/check_records.py")
+    run("research/hidden_records/run_checks.py")
+    run("research/hidden_records/check_distance.py")
     for group in ("affine_cancellation", "weighted_quadratic",
                   "clifford_reconstruction", "volume2"):
         run("-m", "unittest", "discover", "-s", f"tests/{group}")
@@ -34,5 +39,10 @@ if __name__ == "__main__":
     if logs != (ROOT / "research/cubic_walsh/checks.log").read_text(encoding="utf-8"):
         raise SystemExit("Unexpected output from the cubic Walsh checks.")
     run("research/cubic_walsh/check_reversal.py", "--repo")
+    run("research/cubic_walsh/check_bias_square.py")
+    run("research/cubic_walsh/check_readout.py")
+    run("research/cubic_walsh/check_path_readout.py")
+    run("benchmarks/continuations/run.py", "--check")
+    run("benchmarks/continuations/interfaces.py", "--check")
     run("literature/check_m4.py", "--repo")
     print("All finite checks passed.")

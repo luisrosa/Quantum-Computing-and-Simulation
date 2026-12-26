@@ -1,0 +1,95 @@
+\section{Which reductions survive a linear record?}
+\label{M1:app:records}
+
+Suppose that a register initially at zero accumulates $Tu$, where
+$T:V\to\F^m$ is linear. In a chronological history, immediately
+after the $j$th Hadamard, use its output as the control for an XOR
+into each register bit selected by column $j$ of $T$. The register
+is neither read nor reset between additions. For a real function
+$G$ on histories, define the vector
+\[
+ \mathcal R_T(G)=2^{-t/2}\sum_{u\in V}G(u)\,|\pi(u)\rangle|Tu\rangle .
+\]
+The joint output is $\mathcal R_T(F)$. Setting $T=0$ recovers the
+original output with a fixed ancillary label. Distinct labels keep
+histories orthogonal even if nobody reads the register.
+
+\begin{proposition}[Normalization under linear records]
+\label{M1:prop:records}
+The pair $(f,K)$ is balanced if and only if $\|\mathcal R_T(F)\|=1$
+for every binary linear record, allowing any number of rows.
+Under balance, discarding the register gives the uniform mixture of
+the output states for the phases $f(u)+a^\top u$, $a\in\im T^\top$.
+\end{proposition}
+\begin{proof}
+Write $C(h)=\langle F,T_hF\rangle$ for the translation correlation
+of Section~\ref{M1:sec:quotient}, with the uniform inner product.
+Expansion gives
+\[
+ \|\mathcal R_T(F)\|^2=\sum_{h\in K\cap\ker T}C(h).
+\]
+Balance suffices. Conversely, for each nonzero $h\in K$ choose
+$\ker T=\langle h\rangle$. The sum is $1+C(h)$, proving necessity.
+
+In the Walsh basis of the register, the coefficient at
+$\alpha\in\F^m$ is $2^{-m/2}$ times the original output vector
+with the extra sign $(-1)^{\alpha^\top Tu}$. Each modified phase
+is balanced because its correlation at $h$ is merely multiplied by
+$(-1)^{\alpha^\top Th}$. All labels $\alpha$ therefore have the same
+probability, and $T^\top\alpha$ is uniform on its image.
+\end{proof}
+
+A record changes the endpoint kernel to $K\cap\ker T$. One can
+start the reduction again with this smaller kernel. Alternatively,
+given a sequence chosen \emph{before} adding the register, one
+can ask exactly how much of the joint vector the sequence retains.
+
+\begin{theorem}[Error from reducing a recorded history]
+\label{M1:thm:record-error}
+Fix a balanced presentation and a sequence of reductions from
+Theorem~\ref{thm:balanced} for the original endpoint. Lift the final
+surviving set $S$ and the directions $L$ identified by the reductions
+to the original coordinates, so the final classes are the $L$-cosets
+in $S$. For $e=\rank(T|_L)$,
+\[
+ \|\mathcal R_T(\mathbf1_S F)\|^2=2^{-e},\qquad
+ \|\mathcal R_T(F)-\mathcal R_T(\mathbf1_S F)\|^2=1-2^{-e}.
+\]
+Consequently the same cancellations and identifications preserve
+the joint output with the inherited register label exactly when
+$T$ vanishes on $L$.
+\end{theorem}
+\begin{proof}
+Initially take $S=V$, $L=0$. Inductively $L\le K$, $S$ is invariant
+under $L$, and $P_LF=\mathbf1_SF$. For a further reduction on $S/L$,
+let $S'$ be the inverse image in $S$ of its fixed set. In the direction
+space of $S$ take $L'$ to be the inverse image of its displacement
+space under the linear quotient map. Thus $L\le L'\le K$.
+Averaging $P_LF$ over $L'$ gives zero off $S$. On $S$ this is precisely
+the quotient average over $L'/L$. By the proof of
+Theorem~\ref{thm:balanced}, the result is $\mathbf1_{S'}F$.
+This proves the induction and constructs the lifts by binary elimination.
+
+For every $h\in K$, idempotence, self-adjointness and commutation
+with translations give
+\[
+ \langle P_LF,T_hP_LF\rangle
+ =\langle P_LF,T_h F\rangle
+ =\frac{1}{|L|}\sum_{\ell\in L} C(h+\ell)
+ =\frac{\mathbf1_{\{h\in L\}}}{|L|}.
+\]
+Summing over $h\in K\cap\ker T$ gives both the squared norm of
+the retained vector and its inner product with the full vector.
+Each equals $|L\cap\ker T|/|L|=2^{-e}$. Subtraction proves the
+error formula. At $e=0$ every displacement at every stage also
+preserves the label, so the register descends through all quotients.
+At $e>0$ the discarded part has positive squared norm.
+\end{proof}
+
+For example, with hidden $k\in\F^d$, output $z\in\F^d$ and phase
+$k^\top z$, successive Hadamard-pair reductions keep just $z=0$
+and identify all $k$ there. Recording $e$ independent parities of
+$k$ leaves mass $2^{-e}$ at zero. In general the theorem measures
+error for the \emph{joint} vector with its original normalization.
+Once the register is discarded, equality of the remaining states
+is a different test.

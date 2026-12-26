@@ -1,0 +1,94 @@
+\section{Reading the sign without the graph or shift}\label{sec:readout}
+
+The shift in Proposition~\ref{prop:scalar} already specifies where
+to evaluate $P$. How much of this information must we supply?
+We can hide both the shift and the graph. Of the right polynomial
+we need just its constant term, since flipping that bit reverses the sign.
+
+\begin{theorem}[One-sided sign in unknown dual bases]\label{th:readout}
+Let $f,g$ be the pair in \eqref{eq:pair} with graph polynomial
+\eqref{eq:cubic}. For unknown $L\in\mathrm{GL}(n,\F)$ and bits
+$u,w$, set
+\[
+ F(x)=f(Lx)+u,\qquad G(y)=g(L^{-\mathsf T}y)+w.
+\]
+Given $n$, the squarefree coefficient list of $F$, and $G(0)$,
+a deterministic polynomial-time algorithm returns the sign of
+$\Phi(F,G)$. It needs neither the graph, the shift, nor a proposed
+layout. The family membership is a promise.
+\end{theorem}
+\begin{proof}
+The change preserves the pairing. Because $P(0)=0$, $G(0)=w$.
+Proposition~\ref{prop:scalar} gives the desired sign
+$(-1)^{P(v_0)+u+w}$. We will find an $x$ with $F(x)=P(v_0)+u$.
+
+Write $\Delta_zF(x)=F(x+z)+F(x)$ and
+$T(x,y,z)=\Delta_x\Delta_y\Delta_zF(0)$. This alternating trilinear
+form transforms in all three slots by $L$. All tests below use the
+supplied coordinates on $X=\F^n$. For their proofs write
+$Lx=(a,b,h)$ in the hidden coordinates, with $r=(n-1)/2$.
+
+\paragraph{Recover the control bit by a rank test.}
+Let $\omega$ be the nondegenerate polar form of $q$. The third difference of
+$h q(b)$ on three directions is
+$h_1\omega(b_2,b_3)+h_2\omega(b_1,b_3)+h_3\omega(b_1,b_2)$.
+If $h=1$, restricting $T(x,-,-)$ to the two $b$ slots gives
+$\omega$, hence rank at least $r$. If $h=0$, the contribution from $h q(b)$ has
+rank at most two. Each of the $m$ disjoint five-bit blocks of $P$
+contributes an alternating matrix of rank at most four. The rest
+uses at most $r-5m$ coordinates. Thus
+\[
+ h=0\ \Longrightarrow\
+ \rk T(x,-,-)\le 2+4m+(r-5m)=r-m+2<r .
+\]
+Since $m\ge3$, the rank threshold recovers the linear functional $h$ on a basis. Extend
+these values linearly and let $H$ be the kernel.
+
+\paragraph{Recover the subspace of the $a$ register.}
+The radical $R$ of the third difference of $P$ consists exactly of
+the unused coordinates, namely padding and isolated vertices.
+Within a five-bit block, testing a radical vector against any two
+distinct coordinates forces the sum of its other three entries to
+vanish. Subtracting such equations forces all five equal and then
+zero. Testing against the endpoints of an edge forces its edge bit
+to vanish. Testing against the edge bit and one endpoint forces
+the other endpoint to vanish. In particular $P(a+z)=P(a)$ for $z\in R$.
+
+Binary elimination gives the spaces
+\[
+ S=\{s\in H:T(s,H,H)=0\},\qquad
+ A=\{x\in H:T(x,S,X)=0\}.
+\]
+In hidden coordinates $S$ consists of $(z,t,0)$ with $z\in R$
+and arbitrary $t$. In the test for $A$ the third slot can still see
+the control bit. What remains is exactly the condition
+$\omega(b,t)=0$ for all $t$, hence $A=\{(a,0,0)\}$.
+
+\paragraph{Remove the unused directions.}
+Although $P$ ignores $R$, the term $a\cdot b$ couples these directions
+to $b$. Restricting $F$ to $S$ gives a quadratic whose polar is
+\[
+ B_S((z,t),(z',t'))=z\cdot t'+z'\cdot t .
+\]
+Testing first against arbitrary $t'$ and then against $z'\in R$
+gives $B_0=\operatorname{rad}B_S=\{(0,t,0):t\in R^\perp\}$.
+This second radical is essential when the graph has unused bits.
+
+\paragraph{Read the sign.}
+Find $x\in A$ satisfying $\Delta_sF(x)=0$ for each basis vector
+$s$ of $B_0$. In hidden coordinates these equations reduce to
+\[
+ (a+v_0)\cdot t=0\qquad(t\in R^\perp).
+\]
+Thus they are affine in $x$. Evaluate each difference at zero and
+on a basis of $A$ to construct them. A solution exists, and every
+solution has $a+v_0\in R$. Consequently $F(x)=P(v_0)+u$ and the
+answer is $(-1)^{F(x)+G(0)}$. All tensors have at most $n^3$
+entries. Every subspace test uses only basis tuples, and the remaining
+operations are polynomially many coefficient evaluations and binary
+linear system solves.
+\end{proof}
+
+The algorithm never tests membership in the family. For the graph
+construction it avoids a tensor decomposition entirely. Appendix~\ref{app:centroid}
+removes the rank gap assumption for a wider class of cubics.

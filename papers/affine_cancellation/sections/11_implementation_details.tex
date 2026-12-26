@@ -15,7 +15,7 @@ and complements. None of the quotient operations stores a truth table.
 The public history object stores the phase, one matrix row per endpoint
 bit, and the endpoint offset. It accepts degree at most three, matching
 the circuit model and all supplied experiments. The mathematical
-verification and quotient theorems apply to any fixed degree; extending
+verification and quotient theorems apply to any fixed degree. Extending
 the public implementation beyond cubics would require changing that
 interface and its tests. The representation itself permits arbitrary
 degree ANF polynomials for auxiliary finite checks.
@@ -29,11 +29,16 @@ in \eqref{eq:dimensions}. The operation \texttt{apply\_sequence} rejects
 rank-zero steps and preserves the affine endpoint map at every stage.
 Its input certificates use the coordinates returned by the previous step.
 
+The function \texttt{mixed\_difference\_test} returns separating
+directions or a subspace violating \eqref{M1:eq:mixed}.
+On success, \texttt{reduce\_chronological} iterates the rank-one
+search and returns certificates for a terminal representative.
+
 The rank-one finder solves the common-radical and endpoint-kernel
 equations, as in Proposition~\ref{prop:rankone}. The terminal evaluator
 enumerates kernel displacements and calls exact quadratic elimination.
 It returns a rational number including the target offset sign.
-A work cap is checked before displacement enumeration; exceeding the
+A work cap is checked before displacement enumeration. Exceeding the
 cap raises an explicit exception and supplies no numerical estimate.
 The code assumes balance only when justified by circuit extraction
 or a proof for the input family.
@@ -45,7 +50,7 @@ checks the total squared-amplitude mass, selects independent endpoint
 rows, and implements Theorem~\ref{M1:thm:prefix-sampling}. It checks
 the full $(b+1)2^d$ Gauss-call budget before requesting randomness or
 enumerating displacements. Its random-source argument receives $t$
-once and must return a uniform integer in $\{0,\ldots,2^t-1\}$; the
+once and must return a uniform integer in $\{0,\ldots,2^t-1\}$. The
 default is Python's \texttt{secrets.randbits}. Testing every possible
 ticket on small examples verifies the exact output multiplicities.
 The normalization test suffices for this sampling construction but
@@ -59,25 +64,20 @@ multiplicity prove the normalized amplitude identity. To infer inherited balance
 
 \subsection{Verification and measured scaling}
 
-The standalone test suite executes 26 test groups. It checks the
-six-variable permutation and cubic polarization, the rank-two
-strict-extension example, affine offsets, nonzero $q=\rank(M|_K)$,
-every endpoint amplitude on small supplied reductions, invalid
-certificate rejection, and failure of fixed-coset coherence without
-balance. Independent truth-table calculations check quadratic Gauss
-sums and affine substitutions; independent integer state propagation
-checks circuit extraction and all output parities of selected circuits.
-Random circuit tests use a fixed seed and explicitly verify every
-balance correlation on their small instances.
+The original 26 test groups cover the six-variable permutation and
+cubic polarization, the rank-two example, affine offsets, nonzero
+$q=\rank(M|_K)$, all amplitudes on small reductions, invalid
+certificates and failure of coset coherence without balance. We check
+Gauss sums and substitutions against truth tables, circuit extraction
+and output parities against integer state propagation, and every
+balance correlation on small seeded random circuits.
 
-Four additional sampling groups compare affine and prefix masses with
-independently propagated circuit amplitudes, enumerate all 64 random
-tickets for the nonuniform $H^{\otimes3}CCZ H^{\otimes3}$ law, and
-check offsets, redundant output rows, quotient transport, zero-dimensional
-inputs, normalization failures, and work caps. A 40-output example with
-zero hidden dimension uses exactly 41 Gauss calls including normalization.
-For each output we compare the exact number of tickets with its
-probability times $2^t$.
+Four groups check affine and prefix masses, offsets, redundant rows,
+quotient transport, zero-dimensional inputs, normalization failures
+and work caps. For the nonuniform $H^{\otimes3}CCZ H^{\otimes3}$ law
+we enumerate all 64 random indices and compare each output count with
+$2^tp(y)$. A 40-output example with no hidden bits uses exactly 41
+Gauss calls including normalization.
 
 Finite-field checks cover the component ranks and affine obstruction
 at $m=5,7$ and the inverse-cube cleanup degree. The scaling and
@@ -87,33 +87,48 @@ coordinates. An 80-variable quadratic with 40 independent pairs is
 evaluated as $2^{40}$ by elimination, without enumerating $2^{80}$
 histories.
 
-Table~\ref{M1:tab:scaling} gives one run on permuted copies of
-one core. The input is an unannotated ANF. Every instance has
-trivial common cubic radical and ends with no history bits and
-parity one. The timings include discovery, verification and quotient
-construction. They exclude the separate radical calculation. The raw
-JSON and CSV files record the machine and Python version.
+For Table~\ref{M1:tab:scaling} we permute the coordinates of $m$
+separated blocks with seed $20261225+m$ and supply only the resulting
+phase and endpoint. Every instance starts with trivial cubic radical
+and ends with no history bits and parity expectation one.
 
-\begin{table}[ht]
+\begin{table}[!ht]
 \centering
 \begin{tabular}{rrrrr}
 \toprule
-Blocks $m$ & Histories $t$ & Hidden $d$ & ANF terms & Reduction time (s)\\
+Blocks $m$ & History bits $t$ & Hidden $d$ & ANF terms & Rank-three moves\\
 \midrule
-1 & 6 & 3 & 9 & 0.00026\\
-2 & 12 & 6 & 18 & 0.00218\\
-4 & 24 & 12 & 36 & 0.00637\\
-8 & 48 & 24 & 72 & 0.02524\\
-16 & 96 & 48 & 144 & 0.16558\\
+1 & 6 & 3 & 9 & 1\\
+2 & 12 & 6 & 18 & 2\\
+4 & 24 & 12 & 36 & 4\\
+8 & 48 & 24 & 72 & 8\\
+16 & 96 & 48 & 144 & 16\\
 \bottomrule
 \end{tabular}
-\caption{One recorded run of unannotated separated-core discovery and
-verified quotient construction. The number of found rank-three moves
-equals $m$ in each row.}
+\caption{Discovery and verified reduction on permuted, unannotated blocks.}
 \label{M1:tab:scaling}
 \end{table}
 
-The timings in Table~\ref{M1:tab:scaling} measure discovery and
-reduction on a specified family. A comparison with symbolic
-rewriters requires common circuit inputs and the cost of the full
-calculation, including readout.
+The CSV and JSON time the radical calculation separately from
+discovery, verification and reduction. The JSON includes the
+permutations, platform and Python version. Comparing symbolic rewriters
+would require common circuit inputs and costs including readout.
+
+Four further checks cover Appendix~\ref{M1:app:chronology}.
+We test the circuit before and after contraction, check terminal
+graph examples and compare the polynomial test with enumeration
+of every hidden subspace on 200 seeded inputs through four bits.
+On five small chronological examples and their reachable quotients
+we enumerate 388,912 candidate affine displacements. Of these,
+58, 42 and 8 satisfy reversal at ranks one, two and three respectively.
+For the higher ranks we compare successive and direct quotient
+maps pointwise. We compare terminal presentations up to affine
+isomorphism. The six-variable contracted example has exactly one
+productive endpoint-preserving move, of rank three.
+
+For Appendix~\ref{M1:app:records} we sum signs separately for each
+endpoint and register label. We verified both squared norms in
+Theorem~\ref{M1:thm:record-error} for 1,537 combinations of quadratic
+phases, reduction directions and records with at most three hidden
+bits. In 384 cases the retained and discarded vectors had overlapping
+support. Their inner product still vanished.

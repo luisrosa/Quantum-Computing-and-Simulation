@@ -1,172 +1,172 @@
 \section{Quadratic sums and the independent Fourier tables}
 \label{pc:app:estimates}
-The grouped calculation needs only the first subsection. For the
-Fourier estimate we also need an additive bound on a product of
-small tables coupled by affine equations and a quadratic phase.
-We include the full-support case used here. None of the estimates
-in this appendix requires a circuit realization.
+Only Appendix~\ref{pc:app:gauss} is needed for
+Theorem~\ref{wq:thm:packing-approx}. The remaining subsections
+prove the estimate for independent tables used in
+Section~\ref{wq:sec:pauli-dual}.
 
 \subsection{Affine substitution and Gauss sums}\label{pc:app:gauss}
-A binary quadratic phase on $W=\F^d$ is
+A quadratic phase exponent on binary variables has the form
 \[
-F(y)=\alpha_0+\sum_i\alpha_i y_i+2\sum_{i<j}\beta_{ij}y_i y_j\pmod4,
-\quad \alpha_i\in\mathbb Z/4,\quad\beta_{ij}\in\F.
+ F(y)=a_0+\sum_i a_i y_i+2\sum_{i<j}b_{ij}y_i y_j\pmod4,
+ \qquad a_i\in\mathbb Z/4,\quad b_{ij}\in\F.
 \]
-The polarization $B_F$ is the symmetric binary matrix with diagonal $\alpha_i\bmod2$ and off-diagonal entries $\beta_{ij}$. If $f=F-F(0)$, then
-\[
-f(x+y)=f(x)+f(y)+2x^\top B_Fy\pmod4.
-\]
-Its radical is $\ker B_F$. On that radical, $f$ is additive and takes values zero or two modulo four.
+Its polarization has diagonal $a_i\bmod2$ and off-diagonal
+entries $b_{ij}$. Affine substitution preserves this class.
+Indeed, modulo four a parity is the integer sum of its bits minus
+twice the sum of their pairwise products. Complementing replaces
+that expression by one minus itself. In a term with coefficient
+two it suffices to substitute over $\F$ and use $y_i^2=y_i$.
+Evaluating at Hamming weights zero, one and two recovers the
+coefficients by finite differences.
 
-To check the polarization identity, expand binary addition as XOR.
-Setting $y=x$ then gives $2f(x)=0$ on the radical.
-
-\paragraph{Affine substitution.}
-For bits, the XOR of variables equals the integer sum of those variables minus twice the sum of pairwise products, modulo four; higher terms are divisible by four. A constant complement of that XOR has the same quadratic form. Substitution into a linear term therefore has the required degree and even mixed coefficients. For a mixed term already multiplied by two, it is enough to compute the substituted product modulo two, where the product of affine linear functions is quadratic; $y_i^2=y_i$. This proves closure. One can compute the new coefficients by evaluating the composed phase at zero, at each unit vector and at each sum of two distinct unit vectors, then taking first and mixed finite differences modulo four.
-
-\paragraph{Summation.}
-Given a binary quadratic phase $F$ on $d$ variables and an affine binary system $My=w$, the sum
+To sum $i^{F(y)}$ over affine equations, solve them first. An
+inconsistent system gives zero. Otherwise substitute the free
+variables and isolate one bit $z$ in the resulting exponent
+$az+2z\ell(y)+f(y)$, with $\ell$ linear. Summing over $z$ gives
+$i^{f(y)}$ times
 \[
-\sum_{y:My=w}i^{F(y)}
+ 1+i^a(-1)^{\ell(y)}=
+ \begin{cases}
+  2\1_{\ell(y)=a/2\bmod2},&a\text{ even},\\
+  (1+i^a)i^{-a\ell(y)},&a\text{ odd}.
+ \end{cases}
 \]
-is computable in deterministic polynomial bit time in the explicit input size. Its value is a Gaussian integer with real and imaginary parts of $O(d+1)$ bits.
-
-Solve the affine equations by binary elimination. If inconsistent,
-the sum vanishes. Otherwise substitute an affine parametrization
-as above. Separate one bit $z$ and write
-\[
-F(z,y)=az+2z\ell(y)+f(y),
-\]
-where $a$ is a residue modulo four and $\ell$ is a binary linear function of the remaining variables. The sum over $z$ is
-\[
-i^{f(y)}\big(1+i^a(-1)^{\ell(y)}\big).
-\]
-If $a$ is even, the bracket is $2$ exactly when $\ell(y)=a/2\pmod2$ and zero otherwise. Impose this affine equation and multiply the surviving sum by $2$. A constant equation is either tautological or inconsistent; a nonconstant one removes another free variable by affine substitution. If $a$ is odd, use the exact identity
-\[
-1+i^a(-1)^{\ell(y)}=(1+i^a)i^{-a\ell(y)}.
-\]
-The remaining phase $f(y)-a\ell(y)$ is quadratic modulo four by affine substitution. Multiply the residual sum by the Gaussian integer $1+i^a$. In either case at least one variable disappears, and no case creates two recursive calls. Repeat to dimension zero. The arithmetic and coefficient transformations at each of at most $d$ steps take polynomial time. The exact sum has magnitude at most $2^d$ by the triangle inequality; the accumulated Gaussian-integer multipliers also have polynomial bit length.
+In the first case solve the new linear equation. In the second
+absorb $-a\ell(y)$ into $f$. Each step removes at least one bit
+without branching. On $d$ variables the products of the Gaussian
+integer multipliers have magnitude at most $2^d$. This gives exact
+summation in polynomial bit time.
 
 \subsection{The independent-block estimate}\label{pc:app:product}
-Let $V=\bigoplus_{j=1}^{s}V_j$, with $V_j=\F^{k_j}$ and $1\le k_j\le k$. Zero-dimensional blocks are extracted as scalar factors. Each $w_j:V_j\to\mathbb C$ is a finite coefficient table. The scalar target is
-\begin{equation}
-\mathcal Z=a\sum_{z\in V:\,Dz=\rho}i^{F(z)}
-\prod_jw_j(z_j),
-\label{pc:eq:product}
+Let $V$ be a direct sum of binary blocks of at most $k$ bits,
+each with an explicit table $w_j$.
+In the number field of Section~\ref{wq:sec:purified} consider
+\begin{equation}\label{pc:eq:product}
+ \mathcal Z=a\sum_{z:\,Dz=\rho} i^{F(z)}\prod_j w_j(z_j).
 \end{equation}
-where $F$ is a binary quadratic phase on $V$, $D$ is a specified binary matrix and $\rho$ a right-hand side. The coordinate partition into blocks is part of the representation. Write $d=\dim V$, $a_j=\sum_{z_j}|w_j(z_j)|$. A zero $a_j$ makes the answer zero. Otherwise define
-\[
-\mu_j(z_j)=|w_j(z_j)|/a_j,\qquad
-\theta_j(z_j)=w_j(z_j)/|w_j(z_j)|
-\]
-on the nonzero support (choose any unit value elsewhere). Then $\mu=\bigotimes_j\mu_j$ is a probability law, and
-\[
-\mathcal Z=a\prod_ja_j\,T,\quad
-T=\E_\mu\left[{\bf1}_{Dz=\rho}i^{F(z)}\prod_j\theta_j(z_j)\right].
-\]
-We bound the mass \emph{before} imposing $Dz=\rho$ by a supplied
-integer exponent $e\ge0$ with $\mathcal M=|a|\prod_j a_j\le2^e$.
-We use $\mu_j$ for the probability estimates and the original
-tables for exact arithmetic.
-
-Assume every value in every block has probability at least
-a common rational $\eta>0$. For $p\ge1$, the following argument
-returns the exact sum or certifies $|\mathcal Z|\le 2^{-p}$ in
+A zero table or inconsistent equations give zero immediately.
+Absorb zero-bit tables into the scalar. If no blocks remain, the
+sum is a single term. Otherwise the lower bound $\eta$ on all
+block probabilities below necessarily satisfies $\eta\le1/2$.
+Write $m_j=\|w_j\|_1$, $\mu_j=|w_j|/m_j$ and
+$\theta_j=w_j/|w_j|$ on its support. Assume
+$\mu_j(u)\ge\eta>0$ at every block value and
+$|a|\prod_jm_j\le2^e$, with $\eta$ rational and $e$ a
+nonnegative integer. For integer $p\ge1$ we either compute
+$\mathcal Z$ exactly or certify $|\mathcal Z|\le 2^{-p}$ using
 \[
  2^{O(k(e+p+1)/\eta^2)}\poly(N,e,p)
 \]
-bit operations. Here $N$ counts the explicit input in the fixed
-field of Section~\ref{wq:sec:purified}, including every table
-entry. In Section~\ref{wq:sec:pauli-dual}, $k=2$ and $\eta=1/8$
-suffice. The next three subsections give the proof. We check the
-affine restrictions first, then cancellation across a cut. The last
-step covers the case in which neither test suffices.
+bit operations for explicit input length $N$. In
+Section~\ref{wq:sec:pauli-dual}, $k=2$ and $\eta=1/8$ suffice.
+
+To prove this, take independent $z_j\sim\mu_j$. Then
+$\mathcal Z=a(\prod_jm_j)T$, where
+\[
+ T=\E\left[\1_{Dz=\rho}\,i^{F(z)}\prod_j\theta_j(z_j)\right].
+\]
+We use the probabilities only for bounds. All exact calculations
+use the original tables.
 
 \subsection{Probability of a compatible assignment}
 \label{pc:app:compatibility}
-For a linear map $L$ of rank $r_L$, every affine fiber under
-$\mu$ has probability at most $(1-\eta)^{r_L}$.
-Choose $r_L$ pivot coordinates of $L$. Given all nonpivot coordinates, the equation fixes every pivot bit uniquely if it is consistent. A block containing $t$ pivot bits has at least $2^t-1$ alternative assignments with conditional mass at least $\eta$ each: each numerator is an unconditional atom of mass at least $\eta$, and the denominator is at most one. Thus its required conditional probability is at most $1-(2^t-1)\eta\le(1-\eta)^t$. Independence across the conditioned blocks gives the bound.
+An affine system of rank $h$ has probability at most $(1-\eta)^h$.
+Condition on all nonpivot bits. In a block containing $t$ pivot
+bits, at most one of the $2^t$ completions can work. Each alternative
+has conditional probability at least $\eta$, since the conditioning
+denominator is at most one. The required completion thus has
+probability at most $1-(2^t-1)\eta\le(1-\eta)^t$. Multiply over
+blocks, which remain independent under this conditioning.
 
 \subsection{Cancellation across a block cut}
-Partition the blocks into two disjoint collections with coordinates $X,Y$. The phase is $F_X(X)+F_Y(Y)+2X^\top B_{XY}Y$, where $B_{XY}$ is the cross-block polarization matrix. After absorbing local coefficient phases, a constant phase and linear twists into unit-modulus functions $u,v$, the unconstrained normalized expectation has the form
+Suppose the polarization $B=B_F$ has an invertible minor $B_{I,J}$
+of order $r$ using one coordinate in each of $2r$ distinct blocks.
+Separate the row and column blocks across a cut $(X,Y)$ and distribute
+all other blocks arbitrarily. Expand $\1_{Dz=\rho}$ as the average
+of $(-1)^{\alpha^\top(Dz-\rho)}$ over binary $\alpha$. Each term of
+$T$ then has the form
 \[
-T_0=\E_{X,Y}u(X)v(Y)(-1)^{X^\top B_{XY}Y}.
+ T_\alpha=\E\,u(X)v(Y)(-1)^{X^\top B_{XY}Y},\qquad |u|=|v|=1 .
 \]
-The blocks remain independent on each side.
-
-A pivot minor of size $r$ consists of row coordinates $I$ and column coordinates $J$ with $|I|=|J|=r$, one coordinate in each of $2r$ distinct blocks, such that $(B_F)_{I,J}$ is invertible. Its row blocks and column blocks lie on opposite sides of a block cut.
-Given a block-distinct pivot minor of size $r$, the unconstrained normalized expectation satisfies
+By Cauchy--Schwarz in $Y$, with $X'$ an independent copy of $X$,
 \[
-|T_0|^2\le(1-2\eta^2)^r.
+ |T_\alpha|^2\le\E_{X,X'}\left|\E_Y(-1)^{q^\top Y}\right|,
+ \qquad q=B_{XY}^\top(X+X').
 \]
-The same upper bound holds for $|T|^2$ in
-\eqref{pc:eq:product}.
-Choose a cut separating the pivot row and column blocks; assign all other blocks to either side. Cauchy--Schwarz over $Y$ and expansion of the squared inner expectation give
+Each nontrivial block character has bias at most $1-2\eta$
+because both signs occur with probability at least $\eta$.
+The coordinates in $J$ lie in distinct blocks, so the inner
+absolute value is bounded by
+$\prod_{j\in J}(1-2\eta+2\eta\1_{q_j=0})$.
+Given $X'$, any $h$ conditions $q_j=0$ with $j\in J$ have rank $h$
+by invertibility of the minor. By Appendix~\ref{pc:app:compatibility}
+their joint probability is at most $(1-\eta)^h$. Expanding the
+product gives
 \[
-|T_0|^2\le \E_{X,X'}\left|
-\E_Y(-1)^{(X+X')^\top B_{XY}Y}\right|,
+ |T_\alpha|^2\le (1-2\eta+2\eta(1-\eta))^r=(1-2\eta^2)^r .
 \]
-where $X'$ is an independent copy of $X$. The inner expectation factors by column blocks. Every nonzero character of one such block has bias at most $1-2\eta$, because each parity value occurs on at least one atom. If the selected coordinate $j\in J$ of $B_{XY}^\top(X+X')$ is nonzero, its block character is nontrivial. Because the $r$ selected coordinates belong to distinct blocks, the inner absolute value is at most
-\[
-\prod_{j\in J}\big(1-2\eta+2\eta\,{\bf1}_{\{(B_{XY}^\top(X+X'))_j=0\}}\big).
-\]
-For any subset $J'\subseteq J$, the corresponding linear forms on $X+X'$ have rank $|J'|$, since the minor is invertible. Condition on $X'$ and apply Appendix~\ref{pc:app:compatibility} to $X$; the joint zero probability is at most $(1-\eta)^{|J'|}$. Expanding the product and using these bounds gives $(1-2\eta+2\eta(1-\eta))^r$.
-
-For the constrained target, remove redundant equations after consistency testing. If $a_D=\rank D$, the indicator is an average of $2^{a_D}$ binary characters multiplied by signs depending on $\rho$. Each term is an unconstrained expectation with an additional linear twist. The uniform magnitude bound is preserved by averaging. This identity is used to prove the bound; the exact algorithm below does not need to enumerate these twists.
+The same bound holds for $|T|^2$ by averaging. We never enumerate
+the characters in the algorithm.
 
 \subsection{If the search runs out of pivots}
-For scalar blocks, the interpolation step below appears in Keil
-\cite[Lemma~4.2]{keil} and in the proof of Karam's comparison of
-disjoint and essential rank \cite[Proposition~4.1]{karam}.
-Here a pivot uses a whole block. The interpolant can fail to be
-symmetric inside each unused block. We correct those blocks over
-the binary field before using the matrix as a polarization.
+Starting with the empty minor, extend $M=B_{I,J}$ by a row $u$
+and column $v$ from distinct unused blocks whenever the Schur
+complement $B_{uv}-B_{u,J}M^{-1}B_{I,v}$ is nonzero. For the empty
+minor take the second term to be zero. We test both orders of each
+pair because $I$ and $J$ need not agree.
 
-Write $B=B_F$ for the symmetric binary polarization of the input phase. Starting from empty sets $I,J$, maintain an invertible square minor $M=B_{I,J}$, with all its row and column coordinates in distinct blocks. Mark those $2|I|$ blocks as used. For coordinates $u,v$ in distinct unused blocks, an extension is possible precisely when
-\[
-B_{uv}-B_{u,J}M^{-1}B_{I,v}=1.
-\]
-For an empty minor the second term is zero. This is the scalar Schur-complement test for invertibility of the extended matrix. It is a polynomial-time search over pairs of coordinates, using binary elimination. The process ends after finitely many rank increases or can be stopped at a prescribed rank threshold.
-
-The Schur residual in this search need not be symmetric, even though the original polarization is symmetric. The search therefore examines both ordered orientations of a pair of unused blocks. If no extension is possible, every such off-block residual entry is zero.
-
-Suppose the search exhausts the available pivots at size $r$. Write $\mathcal B_0$ for
-the $2r$ used blocks and $V_R$ for the sum of the remaining blocks.
-Let $R$ index all remaining coordinates. By termination the matrix
-\[
-L_0=B_{R,J}M^{-1}B_{I,R}
-\]
-agrees with $B$ on each pair of coordinates in distinct remaining blocks. It has rank at most $r$. If $r=0$ take $L_0=0$. The skew defect $S=L_0+L_0^\top$ is therefore block diagonal; each diagonal block is an alternating binary matrix, and $\rank S\le2r$.
-
-For any alternating matrix $S_j$ of rank $2h_j$, a symplectic basis on its nondegenerate quotient, extended by a radical basis, puts it by congruence into $h_j$ copies of $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and a zero block. In these coordinates let $T_j$ consist of $h_j$ copies of $\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ and zero elsewhere. Transform it back by the same congruence. This constructs a matrix of rank $h_j$ satisfying $T_j+T_j^\top=S_j$. Let $T$ be their block-diagonal sum. Then $\rank T=\rank S/2\le r$. The matrix $L=L_0+T$ is symmetric, agrees with $B$ between distinct blocks, and has rank at most $2r$. Each step is binary linear algebra.
+\paragraph{Symmetric completion.}
+Suppose no such extension exists at order $r$. On the remaining
+coordinates $R$, the rank-$\le r$ matrix
+$L_0=B_{R,J}M^{-1}B_{I,R}$ agrees with $B$ between distinct blocks.
+For $r=0$ take $L_0=0$. This is the interpolation step of
+Keil~\cite[Lemma~4.2]{keil} and Karam~\cite[Proposition~4.1]{karam}
+applied between blocks. To obtain a symmetric polarization in
+characteristic two, observe that $S=L_0+L_0^\top$ is block diagonal
+and alternating, with rank at most $2r$. Put each block into
+symplectic normal form by congruence. Keep the strictly upper
+triangular part of each standard two-dimensional block and then
+undo the congruence. The resulting block-diagonal matrix $P$ satisfies
+$P+P^\top=S$ and $\rank P=\rank S/2\le r$. Thus $L=L_0+P$ is
+symmetric of rank at most $2r$ and preserves all cross-block entries.
 
 \paragraph{Exact summation.}
-We now return to the affine equations on the low-rank branch. Let $a_D=\rank D$ and remove redundant equations, after checking consistency. Write the coordinates in used blocks as $x$ and remaining coordinates as $z$. Condition on every value of $x$; there are at most $2^{2kr}$ such values. The remaining quadratic phase $F_x(z)$ has polarization equal to the principal submatrix of $B$ on $V_R$, independent of $x$. Its compatibility equation is $D_Rz=\rho-D_0x$.
+Fix the bits $x$ in the $2r$ used blocks, leaving variables $z_R$.
+Choose a phase exponent $F_L$ with polarization $L$ and zero constant
+by using its diagonal as linear coefficients and twice its upper
+entries as mixed coefficients. On $\ker L$, $F_L/2$ is a binary
+linear form. Extend it to a linear form $\ell$ on the full remaining
+space. Adding $2\ell$ to $F_L$ makes the exponent vanish on
+$\ker L$ without changing its polarization. Consequently
+$F_L(z_R)=\overline F_L(Hz_R)$ for a row basis $H$ of $L$.
+The difference between the restricted exponent and $F_L$ has
+no cross-block terms. Absorb the constant into $a$ and the local
+phases into the remaining tables.
 
-Let $L$ be the symmetric completion just constructed, and let $l=\rank L$. Choose a quadratic phase $F_L$ of constant zero with polarization $L$ by taking its linear coefficients to be the diagonal bits of $L$ and its mixed coefficients to be twice the upper entries. On $\ker L$, the restriction of $F_L$ is additive with values zero or two modulo four. Extend the binary character $F_L/2$ on $\ker L$ to a linear form $\ell$ on $V_R$, and replace $F_L$ by $F_L+2\ell$. This kills the radical character and preserves its polarization. The resulting phase factors exactly through the quotient $V_R/\ker L$.
+Put $a_D=\rank D$. For each fixed $x$, solve
+$D_Rz_R=\rho-D_0x$. Skip inconsistent choices of $x$ and remove
+redundant rows in consistent systems. Convolve the remaining tables on the
+joint syndrome $(Hz_R,D_Rz_R)$, starting with unit mass at zero.
+Each assignment to a block adds its syndrome and multiplies the
+coefficient by its table entry. Thus the final table sums exactly
+the weights of assignments with each syndrome. Keep the required
+second component and multiply by $i^{\overline F_L}$ evaluated on
+the first. Sum these entries and restore the fixed factors and scalar.
 
-Choose a rank-$l$ map $H:V_R\to\F^l$ whose kernel is $\ker L$, for example a row basis of $L$. Write $F_L(z)=\overline F_L(Hz)$, where the table of $\overline F_L$ can be computed on the $2^l$ quotient values by solving linear equations. Since $F_x-F_L$ has no mixed terms between distinct remaining blocks, it has the form
-\[
-F_x(z)=F_x(0)+F_L(z)+\sum_{j\notin\mathcal B_0} f_{x,j}(z_j),
-\]
-with each $f_{x,j}(0)=0$. The phase $i^{f_{x,j}}$ is incorporated into the corresponding local coefficient table $w_j$.
-
-For fixed $x$, associate each remaining block assignment $z_j$ with its syndrome $(H_jz_j,D_jz_j)$ in the product of the phase quotient and the constraint space. Here $H_j,D_j$ are the restrictions of $H,D_R$ to that block. Form its weighted table on syndromes, adding coefficients of assignments with the same syndrome. The weights are $w_j(z_j)i^{f_{x,j}(z_j)}$.
-
-Successively convolve these tables over the binary syndrome group, starting at the delta table at zero. By induction, the table at a partial collection of blocks gives the sum of their weights conditional on their summed syndrome. At the last block retain only entries whose constraint syndrome equals $\rho-D_0x$, and multiply each by the phase $i^{\overline F_L}$ of its phase syndrome. Sum those entries and multiply by the fixed weights and phase of $x$ and the original scalar. This is exactly the sum over the conditioned subspace. The table size is at most $2^{l+a_D}$, or $2^{\rank(H,D_R)}$ if represented on the image of the joint map. Each table update uses at most the explicit block table size times that number of states. Summing over the at most $2^{2kr}$ conditioned choices proves the operation count, since $l\le2r$.
-
-The arithmetic is in the common fixed field, with polynomial bit lengths. For each block a common denominator may be taken to be a product of all its explicit entry denominators; their product across blocks is a common denominator for every full assignment. Fixed-field multiplication and addition of at most $2^d$ terms yield numerator bit lengths polynomial in the explicit input size. The same bound holds for partial convolution tables and their sums. Thus the operation count gives the stated bit-work bound.
+There are at most $2^{2kr}$ choices of $x$ and $2^{2r+a_D}$ syndromes.
+Each update uses one pass over the next block table per syndrome.
+A product of input denominators clears all assignment weights, up
+to fixed field multiplication constants. Summing at most $2^{\dim V}$
+assignments adds at most $\dim V$ numerator bits, where $V$ is the
+domain of the original phase. The cost is $2^{2kr+2r+a_D}\poly(N)$ bit
+operations.
 
 \paragraph{Total work.}
-Write $H_0=e+p+1$. Inconsistent equations give zero. For
-$a_D\ge H_0/\eta$ the compatibility estimate gives
-\[
-|\mathcal Z|\le2^e(1-\eta)^{a_D}\le 2^e\exp(-H_0)<2^{-p}.
-\]
-If the minor reaches size $H_0/\eta^2$ or larger, the cut estimate
-gives the same accuracy. Otherwise both $a_D$ and $r$ are below
-their thresholds. Substitution into the exact cost
-$2^{2kr+2r+a_D}\poly(N)$ gives the stated bound. The rank and
-threshold tests take polynomial time using binary elimination and
-rational comparisons. This counts the work of finding the minor.
+Put $H_0=e+p+1$. If $a_D\ge H_0/\eta$, the compatibility estimate
+gives $|\mathcal Z|\le2^e(1-\eta)^{a_D}\le2^e\exp(-H_0)<2^{-p}$.
+If the minor reaches $r\ge H_0/\eta^2$, the cut bound gives
+$|\mathcal Z|\le2^e(1-2\eta^2)^{r/2}\le2^e\exp(-H_0)$.
+Otherwise the search exhausts all extensions below both thresholds.
+Substitution into the exact cost gives the claimed bound.
+Rank tests and rational comparisons take polynomial time.

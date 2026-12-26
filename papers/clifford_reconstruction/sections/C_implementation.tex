@@ -1,0 +1,116 @@
+\section{Precision bounds and implementation}
+\label{m3:app:implementation}
+
+\subsection{Rounding the Lagrange weights}
+\label{m3:app:rounding}
+
+For Theorem~\ref{m3:thm:arbitrary-erasures}, take the $d=2D+1$
+selected nodes $z_j=\e^{\ii\theta_j}$ and the weights in
+\eqref{m3:eq:lagrange-weights}. We show that their dependence on
+the nodes costs only polynomially many extra bits.
+
+Approximate every $z_j$ by a Gaussian rational $\widehat z_j$ with complex
+error at most $\delta\le1/(4M)$, using outward trigonometric
+enclosures.  For one ratio
+$A=(1-z_\ell)/(z_j-z_\ell)$ and its rational approximation
+$\widehat A$, the denominator has modulus at least $2/M$,
+the approximate denominator at least $3/(2M)$ (hence at least $1/M$),
+and direct subtraction
+of the fractions gives
+\[
+ |A-\widehat A|\le4\delta M^2,\qquad
+ |A|\le M,\quad |\widehat A|\le2M.
+\]
+For products of $p=d-1$ such factors, the telescoping product
+identity bounds their difference by
+$4p\delta M^2(2M)^{p-1}$.  Also
+$|\widehat z_j^D-z_j^D|\le D2^{D-1}\delta$ and
+$|\widehat z_j^D|\le2^D$.  Combining the two bounds gives
+\[
+ |\widehat w_j-w_j|
+ \le\delta\left[
+ D2^{D-1}M^{d-1}
+ +2^D4(d-1)M^2(2M)^{d-2}\right]
+ \le\delta(8M)^{2d}.
+\]
+The last, deliberately loose bound holds for $D\ge1$ and $M\ge d$.
+Choose
+\[
+ \delta\le
+ \min\left\{\frac1{4M},
+ \frac{\zeta}{16d^2(8M)^{2d}}\right\},
+\]
+rounding downward to a dyadic rational.  Exact rational products
+and divisions then give weights with error at most
+$\alpha=\zeta/(16d^2)$.  The necessary trigonometric precision
+has $O(d\log M+\log(d/\zeta))$ bits.  There are polynomially many
+arithmetic operations, and exact rational numerator/denominator
+lengths grow by at most the sum of the factor lengths, so this is
+polynomial bit work.
+
+\subsection{Implemented arithmetic and checks}
+
+The Python implementation in \texttt{code/clifford\_reconstruction/}
+takes the gates, frequencies, and commuting blocks as supplied.
+It uses exact Clifford amplitudes and outward-rounded intervals
+for non-Clifford coefficients. No search over circuit presentations
+is included.
+
+\paragraph{Certified transcendental arithmetic.}
+The code encloses $\pi$ using Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating rational series with an
+explicit next-term remainder. Exact quadrant reduction leaves an
+argument of magnitude at most $\pi/4$. On this interval, powers
+of the argument in Horner's rule cannot amplify high-order coefficient
+errors. The code uses rational Taylor polynomials with a real remainder
+bound, integer square-root bounds for $\sqrt2$, and outward dyadic
+rounding for interval operations. The final weighted sum and the
+Gaussian-rational solve use exact rational arithmetic.
+
+\paragraph{Interval endpoints and export.}
+The implementation converts integer endpoints to fractions before
+computing midpoints and rejects binary floating-point endpoints.
+For example, the samples of $\sin^2\theta$ on a six-point grid are
+$(1/4,1,1/4)$ twice. The target is zero. With singleton rational
+data the returned interval contains zero and supplies no sign.
+The JSON encoder preserves rational entries and integer metadata
+separately. Above 2048 bits it uses tagged hexadecimal strings.
+A rotation about $Z$ at frequency $2^{15000}$ with observable $Z$
+on $|0\rangle$ illustrates the distinction. The answer is $[1,1]$
+at effective degree zero but the recorded raw degree is $2^{15001}$.
+The export test recovers that integer, the interval, and a separately
+supplied large jet normalization after a JSON round trip.
+
+\paragraph{Work limits.}
+When an interval is too wide the evaluator doubles its precision
+within a declared budget. An exhausted precision, expansion or
+term budget erases the node. The term budget is per node across
+all precision attempts. It includes the initial term and is checked
+before each new term. The peak counts pending terms, including
+unprocessed siblings and partial output lists when evaluation
+stops. This logical count excludes the memory overhead of list storage.
+The implementation stores the current branch list, so its space
+is proportional to the list size times a polynomial in the word
+length and arithmetic precision.
+
+\paragraph{Independent checks.}
+The tests compare quadratic sums and affine solution spaces with
+exhaustive enumeration. Independent matrix calculations check basis
+amplitudes, conjugation signs, global phases, and the values and
+derivatives of small circuits.  Additional tests cover non-Hermitian
+Clifford branch words, erasures due to expansion, term or precision limits, the constant
+degree case, incomplete grids, unresolved intervals, and independent
+reverification of serialized rational-weight certificates.  The example family
+is also evaluated at 65 qubits with no dense state representation.  These checks concern finite instances.
+
+To reproduce the checks with the implementation, run these commands
+from the directory containing \texttt{code/} and \texttt{tests/}.
+\begin{verbatim}
+python3 -m unittest discover -s tests/clifford_reconstruction -v
+python3 code/clifford_reconstruction/demo.py --pairs 8 --order 1
+python3 benchmarks/clifford_reconstruction/run_benchmark.py
+\end{verbatim}
+Only the independent dense tests require \texttt{mpmath}. The
+benchmark records the circuit parameters, source hashes and
+work done by this implementation. The JSON report separates the 22
+matched direct controls from the three controlled erasures.

@@ -1,10 +1,10 @@
-\section{Physical readout and output sampling}
+\section{Expectations and sampling}
 \label{m5:sec:readout}
 
-We use the train in two ways. To estimate one expectation we can divide
-the approximate quadratic form by the original mass $T$. To sample an
-output we must divide by the mass of the train itself. These two
-normalizations give different error bounds.
+Projection can reduce the norm of the train. For a selected expectation
+we retain the known denominator $T=\|v\|^2$. To sample a probability law
+from a nonzero train we instead normalize its squared amplitudes by
+$\|\widetilde v\|^2$. We give bounds for both uses.
 
 \begin{corollary}[Selected-observable error]
 \label{m5:cor:observable}
@@ -17,7 +17,7 @@ most $\varepsilon$. For $\|O\|_{\rm op}\le1$,
 \]
 For a supplied product observable with exact field entries, including a
 diagonal parity, the train expression is polynomial-work evaluable. In a
-sign promise $|E|\ge\gamma$ for $E=\langle v,Ov\rangle/T$, the conditions
+real sign promise $|E|\ge\gamma>0$ for $E=\langle v,Ov\rangle/T$, the conditions
 $\varepsilon\le T\gamma^2/64$ and an additional readout error at most
 $\gamma/4$ suffice to determine the sign.
 \end{corollary}
@@ -67,10 +67,33 @@ The sampling algorithms only use ratios of squared masses, which
 belong to the original field.
 \end{proof}
 
-The preceding estimate compares two probability laws. We next account for
-the random bits required to draw a sample from the second law. Exact
-access to probabilities does not guarantee a bounded number of fair
-bits per draw.
+\paragraph{What if the measurement changes?}
+The same bound $\sqrt{\varepsilon/T}$ holds for the entire record
+of any common finite adaptive quantum experiment after the conversion.
+For each record $y$ let $K_{y,j}$ be its branch operators, including
+all gates and measurement updates along that path. The index $j$
+labels unreported alternatives. Completeness at every branch gives
+$\sum_{y,j}K_{y,j}^\dagger K_{y,j}=I$, even when later settings depend
+on earlier outcomes. Hence any set $A$ of records has an effect
+\[
+  E_A=\sum_{y\in A,j}K_{y,j}^\dagger K_{y,j},
+  \qquad 0\le E_A\le I.
+\]
+In Lemma~\ref{m5:lem:physical-tv} the eigenvector argument uses only
+$0\le P\le I$. Replacing $P$ by $E_A$ gives the asserted bound.
+
+Conditioning on a rare record can amplify error. In the notation of
+the lemma, suppose $A$ has true probability $p>\delta^2$. Stack its
+branch operators into a map $C$ with $C^\dagger C=E_A$. Then
+$\|Cu\|=\sqrt p$ and $\|Cu-Cw\|\le\delta$, so $Cw\ne0$.
+Apply the lemma to $Cu/\sqrt p$ and $Cw/\sqrt p$, retaining only
+the record index. The conditional laws differ by at most
+$\delta/\sqrt p$ in total variation.
+
+These estimates cover one initial approximation. They give no
+work bound for implementing an arbitrary later experiment.
+We now count the random bits needed for computational-basis sampling
+from the given representation.
 
 \begin{theorem}[Exact prefix sampling with fair bits]
 \label{m5:thm:sampling}
@@ -82,38 +105,14 @@ and at most $2b$ fair bits in expectation.
 
 Suppose a verified polynomially bounded integer $B\ge0$ satisfies
 $2^Bp(y)\in\Z_{\ge0}$ for every measured outcome. Then one uniform $B$-bit
-ticket gives a worst-case polynomial sampler with at most $b+1$ mass queries.
+integer gives a worst-case polynomial sampler with at most $b+1$ mass queries.
 \end{theorem}
-\begin{proof}
-For a prefix $s$, let $m(s)$ be its unnormalized mass. Gaussian sums use
-Proposition~\ref{m5:prop:queries}. Trains use product restrictions in
-Lemma~\ref{m5:lem:train-access}. Compute $m(\varnothing)$ once.
-At a positive prefix, one new query gives
-$q_s=m(s0)/m(s)$. Subtraction gives the other probability. These
-probabilities are exactly comparable field elements of polynomial bit
-length. Recompute masses from the original representation, without
-successive amplitude renormalizations.
-
-To sample a Bernoulli probability $q$, generate the binary expansion of
-uniform $U\in[0,1)$ lazily. After $k$ bits its interval is a known
-$[L_k,R_k)$ of length $2^{-k}$. Choose zero if $R_k\le q$, one if
-$q\le L_k$, and otherwise request another bit. Handle $q=0,1$ without
-randomness. At depth $k$ at most one interval has $q$ in its interior,
-so the required bit count $K$ obeys $\Pr(K>k)\le2^{-k}$ and
-$\mathbb EK\le2$. Field comparison with a $k$-bit rational has
-polynomial cost in $k$ and the field description, so its expectation
-is polynomial too. The event chosen is $U<q$ except on a null set.
-Repeat at each prefix. Only positive-mass children can be chosen.
-
-For the dyadic case, let
-$N_s=2^Bm(s)/m(\varnothing)$, an integer at every prefix. Draw
-$R$ uniformly from $\{0,\ldots,2^B-1\}$. Maintain $0\le R<N_s$.
-If $R<N_{s0}$ choose zero. Otherwise choose one and subtract $N_{s0}$
-from $R$. Every outcome receives exactly its $N_y$ original tickets.
-There are $b$ decisions, no retries, and all integers have at most
-$B+1$ bits. The bound includes the mass queries and assumes the denominator
-condition has been verified. For $b=0$ the output is empty.
-\end{proof}
+At each prefix, we query the mass of its zero child. Subtraction
+gives the mass of the other child. Comparing a uniform binary
+fraction with the conditional probability costs at most two fair
+bits on average. With a common dyadic denominator we use a single
+uniform integer and inverse transform sampling. Appendix~\ref{m5:app:sampling}
+proves the bounds.
 
 The dyadic condition is necessary for bounded exact sampling.
 Pad every early exit of a $B$-bit sampler to exactly $B$ bits. Each output then has probability equal to an
@@ -122,7 +121,7 @@ $v=|0\rangle+2|1\rangle$ has normalized probability $1/5$ at zero.
 Its exact sampler cannot have any finite worst-case fair-bit bound.
 The expected-work distinction is therefore necessary even for rational data.
 
-\begin{corollary}[Literal real-circuit tickets]
+\begin{corollary}[Dyadic output probabilities for real circuits]
 \label{m5:cor:circuit-tickets}
 For an exact basis-input circuit over $H,Z,CZ,CCZ$ with $h$ Hadamards,
 every output marginal has denominator dividing $2^h$. Any exact Gaussian

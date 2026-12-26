@@ -1,16 +1,25 @@
-\section{An exact adaptive circuit application}
+\section{Switching representations during exact circuit simulation}
 \label{m5:sec:hybrid}
 
 A circuit can reach its largest unfolding rank long before its longest
-excursion away from a single Gaussian. We exploit this separation by
-testing both descriptions at every step. Every change of representation
-in this section is exact, so we can discover the switch times from the
-states themselves.
+run of prefixes requiring several Gaussian atoms. We exploit this
+separation by testing both representations at every step.
+
+The choice of basis matters. Masot-Llima and Garcia-Saez
+\cite{m5:stn} store the coefficients in an evolving stabilizer basis
+as a matrix product state. Mello, Santini and Collura
+\cite{m5:mpo} separate a Clifford factor and represent conjugated
+rotations by matrix product operators. Here we measure the ranks of
+the physical state itself in a fixed wire order. We test separately
+for a return to a single stabilizer state, which resets the cost of
+expanding subsequent gates.
 
 Fix a basis-input circuit of length $L$ over the indexed alphabet
 $H,Z,CZ,CCZ$, on $n\ge1$ ordered wires. Let $v_t$ be its normalized
-physical state after $t$ gates, and let $\chi_t$ be the maximum rank of
-its contiguous unfoldings, taking $\chi_t=1$ for $n=1$. Let $g_t$ be
+physical state after $t$ gates. The input size $N$ counts the wires,
+the basis input and the indexed gate sequence. Let $\chi_t$ be the
+largest rank of $v_t$ across cuts between successive wires, with
+$\chi_t=1$ for $n=1$. Let $g_t$ be
 the number of $CCZ$ gates since its most recent single-Gaussian prefix,
 with $g_t=0$ if the current prefix is Gaussian. This counter differs
 from the gap in Corollary~\ref{m5:cor:returns}. A $CCZ$ that restores
@@ -23,12 +32,12 @@ For integer caps $k\ge0$, $R\ge1$, consider the condition
 \end{equation}
 The condition is monotone in both caps and refers to the supplied order.
 
-\begin{theorem}[Complete recognition of the exact two-format cover]
+\begin{theorem}[Testing the two bounds at every circuit prefix]
 \label{m5:thm:hybrid}
 There is a deterministic algorithm deciding \eqref{m5:eq:cover} in
 $\poly(N,2^k,R)$ bit work. On success it constructs an exact final
 Gaussian sum or tensor train, evaluates a selected diagonal parity, and
-samples exactly from the output distribution in bounded time. On failure it identifies
+provides an exact sampler using a bounded number of fair bits. On failure it identifies
 the first prefix with $g_t>k$ and $\chi_t>R$, including a nonsingular
 $(R+1)$-minor of an unfolding of its actual numerator state. A capped
 replay verifies the return history, first-failure location, and minor
@@ -56,7 +65,7 @@ By induction the recorded count is the actual $g_t$. A temporary exact
 description exists before any first rejection, and recognition detects
 every return, including a return from train-only mode. Between returns
 the count only increases at $CCZ$. A list is available throughout each
-excursion of length at most $k$, and every return restarts it. Complete
+run with $g_t\le k$, and every return restarts it. Complete
 rank construction detects every prefix with $\chi_t\le R$ from an
 available previous mode. We therefore lose both representations precisely at
 the first violation of \eqref{m5:eq:cover}. The rank algorithm supplies
@@ -72,8 +81,8 @@ For bit complexity, replace every $H$ by its integer kernel and retain
 $h_t$, the number already processed. Actual numerator amplitudes are
 integers with squared norm $2^{h_t}$ and polynomial bit height. Gaussian
 branch coefficients have polynomial heights between resets. A reset
-scalar is an actual amplitude. Recanonicalize train mode after each
-update using original-amplitude minors. Lemma~\ref{m5:lem:train-access}
+scalar is an actual amplitude. Rebuild the train after each
+update by cross interpolation of the original amplitudes. Lemma~\ref{m5:lem:train-access}
 then bounds the new gauge independently of the old one. A one-step
 temporary update has polynomial height in the previous bounded gauge
 and caps. Thus repeated exact conversions do not hide a growing
@@ -107,23 +116,22 @@ so restarting eventually succeeds, possibly at exponential cost.
 Stopping at a prescribed stage tests only the caps reached by then,
 all in the same wire order.
 
-\subsection{Constructible independent components}
+\subsection{Independent circuit components}
 Form the gate-support hypergraph on wires. Its connected components $B$
 are found by disjoint-set union. Let $U_B$ be the gates on $B$, in their
 inherited chronological order, and use the inherited relative wire order.
 No gate crosses these components.
 
-\begin{theorem}[Factorwise adaptive compilation]
+\begin{theorem}[Simulation by connected components]
 \label{m5:thm:components}
-For a basis input, the syntactically constructed components give an exact
-state factorization at every prefix. Let $T_{*,B}$ be the adaptive cap
-scale of each component. Exact parity evaluation and output sampling
+For a basis input, the connected components of the gate hypergraph give an exact
+state factorization at every prefix. Write $T_{*,B}$ for $T_*$ on component $B$. Exact parity evaluation and output sampling
 have work
 \[
  \poly(N)+\sum_B\poly(N_B,T_{*,B}),
 \]
 including component construction, all local restarts, and output-index
-maps. The cap scales are not multiplied.
+maps.
 \end{theorem}
 \begin{proof}
 The basis input factors, and each gate updates one factor, so induction
@@ -131,8 +139,8 @@ preserves the product. Gates on distinct factors commute, so we can process thei
 chronological subsequences independently. Apply
 Theorem~\ref{m5:thm:adaptive} independently. The parity observable
 factors, so multiply the normalized component expectations. For sampling,
-split a uniform $h$-bit ticket into independent segments of sizes $h_B$,
-the local Hadamard counts, and apply the component ticket samplers.
+split a uniform $h$-bit string into independent segments of sizes $h_B$,
+the local Hadamard counts, and apply the component samplers.
 Map their outputs back to global wire indices. The law is exactly the
 product law. The algorithm keeps the factors separate instead of forming
 a Cartesian product of Gaussian lists or train bonds. Costs therefore add.
@@ -142,13 +150,13 @@ For one selected parity, a component on which its mask is zero contributes
 exactly one and may be omitted. Sampling all output bits requires
 every component.
 
-\begin{proposition}[Conservative selected-observable cone]
+\begin{proposition}[Backward light cone of a parity observable]
 \label{m5:prop:cone}
 Start with the support of the target parity and scan gates backward.
 Delete a gate disjoint from the current support set. Otherwise retain it
 and add all its wires to that set. The retained circuit on the accumulated
 wire set has the same selected expectation on the restricted basis input.
-The scan is polynomial and can precede factorwise adaptive compilation.
+The scan is polynomial and can precede simulation by component.
 \end{proposition}
 \begin{proof}
 A gate disjoint from an operator's support leaves it unchanged by
@@ -160,23 +168,24 @@ observable. Its guarantee concerns only the specified expectation.
 
 \begin{example}[Changing regimes and simultaneous independent costs]
 \label{m5:ex:hybrid}
-Prepare $m$ Bell pairs whose halves straddle a cut using Hadamards
-and controlled-$Z$ gates (a target Hadamard on either side of a
-controlled-$Z$ implements a controlled-$X$). This state is Gaussian
+Prepare $m$ Bell pairs across a cut. For each pair, start with
+$|00\rangle$, apply a Hadamard to the control and then apply
+controlled-$X$. We implement controlled-$X$ by applying a Hadamard to
+the target before and after controlled-$Z$. The resulting state is Gaussian
 but has rank $2^m$ at that cut. Undo the pairs and then prepare disjoint
 contiguous three-wire factors $CCZ|+\rangle^{\otimes3}$. After the
 first such factor, the sign on the free coordinates has a nonzero cubic
-monomial. No later prefix in this construction is Gaussian. The excursion count grows with
+monomial. No later prefix in this construction is Gaussian. The count $g_t$ grows with
 the number of factors, but each contiguous cut crosses at most one
-three-wire factor and has rank at most two. Thus the global hybrid can
+three-wire factor and has rank at most two. Thus switching representations can
 succeed even when both separate worst-case parameters are large.
 
 Alternatively keep the Bell pairs while preparing $q$ independent cubic
 factors. A cut separating the Bell halves still has rank at least $2^m$,
-and the Gaussian excursion is $q$. Fixed global caps fail when $q>k$
+and the counter is $g_t=q$. Fixed global caps fail when $q>k$
 and $2^m>R$. The support hypergraph nevertheless constructs two-wire
 Bell components and three-wire cubic components. Each satisfies the
-local cover with $(k,R)=(0,2)$, so factorwise compilation is polynomial.
+local cover with $(k,R)=(0,2)$, so simulation by component is polynomial.
 Appending the inverse circuit gives a final identity with the same
 intermediate costs. Even a final identity can violate both global caps.
 \end{example}

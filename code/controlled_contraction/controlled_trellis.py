@@ -246,26 +246,28 @@ def cut_profile(chart: WeightedGaussianChart) -> dict:
             "all_table_entries_nonzero": plan["all_table_entries_nonzero"]}
 
 
-def evaluate_chart(chart: WeightedGaussianChart, *,
-                   max_frontier_states: int = 65536,
-                   max_transitions: int = 1000000) -> dict:
-    """Exact trellis contraction, with conservative caps checked before expansion.
+def contract_prefix(chart: WeightedGaussianChart, cut: int, *,
+                    max_frontier_states: int = 65536, max_transitions: int = 1000000) -> dict:
+    """Prepare all cut maps, then merge signed rows up to the supplied cut.
 
-    The cap uses the certified 2**width frontier bound, even if cancellations
-    would make the actually reached dictionary smaller.  Such rejection is
-    unresolved, not a numerical zero or an algorithmic lower bound.
+    State and transition caps are checked only for the exact portion. The
+    returned plan contains exact linear maps for decoding the residual rows.
     """
     for cap in (max_frontier_states, max_transitions):
         if not isinstance(cap, int) or cap < 0:
             raise ValueError("work caps must be nonnegative integers")
+    if not isinstance(cut, int) or not 0 <= cut <= len(chart.tables):
+        raise ValueError("cut must be a complete-block boundary")
     plan = _prepare(chart)
     if plan["early_zero"]:
         return {"status": "exact", "value": Fraction(0), "reason": plan["early_zero"],
                 "profiles": [], "work": {"candidate_transitions_inspected": 0,
                 "candidate_transitions_planned": 0, "global_assignment_loop": False}}
-    profiles = plan["profiles"]
+    profiles = plan["profiles"][:cut + 1]
+    planned = sum(profiles[j]["state_bound"] * len(table)
+                  for j, table in enumerate(plan["tables"][:cut]))
     work = {
-        "candidate_transitions_planned": plan["planned_transitions"],
+        "candidate_transitions_planned": planned,
         "candidate_transitions_inspected": 0,
         "max_width": max(p["width"] for p in profiles),
         "max_unquotiented_width": max(p["unquotiented_width"] for p in profiles),
@@ -275,14 +277,14 @@ def evaluate_chart(chart: WeightedGaussianChart, *,
         "caps_are_conservative": True, "global_assignment_loop": False,
     }
     reason = ("frontier_state_cap" if work["max_frontier_states_bound"] > max_frontier_states
-              else "transition_cap" if plan["planned_transitions"] > max_transitions else None)
+              else "transition_cap" if planned > max_transitions else None)
     if reason:
         return {"status": "unresolved", "value": None, "reason": reason,
                 "profiles": profiles, "work": work}
     current = {(0, 0): Fraction(1)}
     work["retained_frontier_counts"].append(1)
     work["max_frontier_states_actual"] = 1
-    for j, (size, table) in enumerate(zip(chart.block_sizes, plan["tables"])):
+    for j, (size, table) in enumerate(zip(chart.block_sizes, plan["tables"][:cut])):
         start, end = plan["starts"][j:j + 2]
         now, later = plan["cuts"][j:j + 2]
         local_mask = (1 << size) - 1
@@ -320,8 +322,28 @@ def evaluate_chart(chart: WeightedGaussianChart, *,
         assert len(current) <= profiles[j + 1]["state_bound"]
         work["retained_frontier_counts"].append(len(current))
         work["max_frontier_states_actual"] = max(work["max_frontier_states_actual"], len(current))
+    assert work["candidate_transitions_inspected"] <= planned
+    return {"status": "prefix", "profiles": profiles, "work": work,
+            "frontier": current, "plan": plan}
+
+
+def evaluate_chart(chart: WeightedGaussianChart, *,
+                   max_frontier_states: int = 65536,
+                   max_transitions: int = 1000000) -> dict:
+    """Exact trellis contraction, with conservative caps checked before expansion.
+
+    The cap uses the certified 2**width frontier bound, even if cancellations
+    would make the actually reached dictionary smaller.  Such rejection is
+    unresolved, not a numerical zero or an algorithmic lower bound.
+    """
+    result = contract_prefix(chart, len(chart.tables),
+                             max_frontier_states=max_frontier_states,
+                             max_transitions=max_transitions)
+    if result["status"] != "prefix":
+        return result
+    plan, current = result["plan"], result["frontier"]
+    work, profiles = result["work"], result["profiles"]
     assert set(current) <= {(0, 0)}
-    assert work["candidate_transitions_inspected"] <= work["candidate_transitions_planned"]
     value = plan["scalar"] * current.get((0, 0), Fraction(0))
     return {"status": "exact", "value": value, "reason": "gaussian_character_trellis",
             "profiles": profiles, "work": work,

@@ -649,6 +649,153 @@ def find_rank_one_certificate(history: History) -> AffineCertificate | None:
     return None
 
 
+@dataclass(frozen=True)
+class MixedDifferenceTest:
+    """Successive separating directions or a subspace witnessing failure."""
+
+    witnesses: tuple[int, ...]
+    obstruction: AffineSpace | None
+
+    @property
+    def passed(self) -> bool:
+        return self.obstruction is None
+
+
+def mixed_difference_test(history: History) -> MixedDifferenceTest:
+    """Decide Appendix E's simultaneous condition without listing subspaces.
+
+    A successful row on U cuts U down by one dimension. For every nonzero
+    L in the initial kernel, the first row that cuts L gives its witness.
+    A failed test is compatible with balance.
+    """
+    f = history.phase
+    if f.degree > 3:
+        raise ValueError("the mixed-difference test requires degree at most three")
+    current = history.kernel
+    witnesses = []
+    while current.dimension:
+        directions = solve_affine(f.n, (
+            (row, 0) for v in current.basis for row in cubic_contraction_rows(f, v) if row
+        ))
+        assert directions is not None
+        for e in directions.basis:
+            # Bilinear on directions x current. Evaluate the constant at x=0.
+            alpha = sum((f(e ^ v) ^ f(e) ^ f(v) ^ f(0)) << i
+                        for i, v in enumerate(current.basis))
+            if alpha:
+                break
+        else:
+            return MixedDifferenceTest(tuple(witnesses), current)
+        witnesses.append(e)
+        remaining = solve_affine(current.dimension, [(alpha, 0)])
+        assert remaining is not None
+        current = AffineSpace(f.n, 0, (current.linear_image(b) for b in remaining.basis))
+    return MixedDifferenceTest(tuple(witnesses), None)
+
+
+def _first_factor(
+    f: BooleanPolynomial, certificate: AffineCertificate,
+    witnesses: tuple[int, ...], rank: int,
+) -> AffineCertificate:
+    """Project the displacement on the original space down to a single line."""
+    n = f.n
+    columns = tuple(_matrix_vector(certificate.matrix_rows, 1 << i) for i in range(n))
+    beta = certificate.beta
+    while rank > 1:
+        # Before the first row that cuts the current image, every preceding
+        # row vanishes on it. Thus this row is linear on the entire image.
+        for e in witnesses:
+            def alpha(v: int) -> int:
+                return f(e ^ v) ^ f(e) ^ f(v) ^ f(0)
+            if any(alpha(v) for v in columns):
+                break
+        else:
+            raise AssertionError("a nonzero displacement image has no witness")
+        u = 0
+        for bit in _bits(e):
+            u ^= columns[bit.bit_length() - 1]
+        if alpha(u) != 1:
+            raise AssertionError("the witness fails the displacement pivot identity")
+        columns = tuple(v ^ u if alpha(v) else v for v in columns)
+        if alpha(beta):
+            beta ^= u
+        rank -= 1
+    rows = tuple(sum(((v >> i) & 1) << j for j, v in enumerate(columns)) for i in range(n))
+    return AffineCertificate(rows, beta)
+
+
+def _descend_certificate(
+    certificate: AffineCertificate, step: AffineCancellationReduction,
+) -> AffineCertificate:
+    """Transport the remaining displacement through this fixed-set quotient."""
+    # Write the chosen section as x = o + Qz. A dual row of Q vanishing
+    # on the removed image reads off one coordinate of the surviving shift.
+    vectors = step.image_basis + step.quotient_basis
+    rows = []
+    beta = 0
+    at_origin = certificate.beta ^ _matrix_vector(certificate.matrix_rows, step.fixed_origin)
+    for i, v in enumerate(step.quotient_basis):
+        dual = solve_affine(step.original_history_dimension, ((w, int(w == v)) for w in vectors))
+        assert dual is not None
+        row = _compose_matrix_row(dual.origin, certificate.matrix_rows)
+        rows.append(sum(parity(row & w) << j for j, w in enumerate(step.quotient_basis)))
+        beta |= parity(dual.origin & at_origin) << i
+    return AffineCertificate(tuple(rows), beta)
+
+
+def factor_affine_certificate(history: History, certificate: AffineCertificate) -> SequenceReduction:
+    """Factor a specified productive move into rank-one certificates (Appendix E).
+
+    Returns the successive quotient charts chosen by apply_sequence, which
+    need not use the direct quotient's coordinates. Reversing the list of
+    lift_history calls recovers the same surviving cosets as the direct step.
+    Requires the simultaneous mixed-difference condition. No history or
+    subspace enumeration is used.
+    """
+    current = history
+    remaining = certificate
+    rank = apply_sequence(current, [remaining]).reductions[0].rank
+    reductions = []
+    certificates = []
+    while rank:
+        test = mixed_difference_test(current)
+        if not test.passed:
+            raise ValueError("the simultaneous mixed-difference condition failed")
+        move = _first_factor(current.phase, remaining, test.witnesses, rank)
+        step = apply_sequence(current, [move])
+        reduction = step.reductions[0]
+        if reduction.rank != 1:
+            raise AssertionError("projected move must have rank one")
+        certificates.append(move)
+        reductions.append(reduction)
+        current = step.history
+        rank -= 1
+        if rank:
+            remaining = _descend_certificate(remaining, reduction)
+            if apply_sequence(current, [remaining]).reductions[0].rank != rank:
+                raise AssertionError("residual displacement has unexpected rank")
+    return SequenceReduction(current, tuple(reductions), tuple(certificates))
+
+
+def reduce_chronological(history: History) -> SequenceReduction:
+    """Obtain a terminal representative on the domain certified in Appendix E.
+
+    The test also admits abstract presentations. A terminal representative
+    may have nonzero hidden dimension. The certificates replay via apply_sequence.
+    """
+    if not mixed_difference_test(history).passed:
+        raise ValueError("the simultaneous mixed-difference condition failed")
+    current = history
+    reductions = []
+    certificates = []
+    while (move := find_rank_one_certificate(current)) is not None:
+        step = apply_sequence(current, [move])
+        reductions.extend(step.reductions)
+        certificates.append(move)
+        current = step.history
+    return SequenceReduction(current, tuple(reductions), tuple(certificates))
+
+
 def evaluate_terminal_parity(
     history: History, output_mask: int, *, max_sectors: int | None = 1_000_000
 ) -> Fraction:

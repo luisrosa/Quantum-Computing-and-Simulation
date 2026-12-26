@@ -11,6 +11,9 @@ from fractions import Fraction as F
 from functools import lru_cache
 from math import factorial, isqrt
 
+from weighted_quadratic.certificate_rationals import encode_rational
+from .metadata import encode_metadata
+
 
 def _floor(x: F) -> int:
     return x.numerator // x.denominator
@@ -27,11 +30,18 @@ class RI:
     bits: int = 80
 
     def __post_init__(self):
+        # Never let integer division produce an uncharged float midpoint.
+        if isinstance(self.lo, float) or isinstance(self.hi, float):
+            raise TypeError("use rational endpoints or explicit rational bounds")
+        object.__setattr__(self, "lo", F(self.lo))
+        object.__setattr__(self, "hi", F(self.hi))
         if self.bits < 8 or self.lo > self.hi:
             raise ValueError("invalid interval or precision")
 
     @classmethod
     def enclose(cls, lo, hi=None, bits=80):
+        if isinstance(lo, float) or isinstance(hi, float):
+            raise TypeError("use rational endpoints or explicit rational bounds")
         lo, hi = F(lo), F(lo if hi is None else hi)
         if lo > hi:
             raise ValueError("reversed interval")
@@ -106,7 +116,8 @@ class RI:
         return RI(a, b, self.bits)
 
     def as_dict(self):
-        return {"lo": str(self.lo), "hi": str(self.hi), "bits": self.bits}
+        return {"lo": encode_rational(self.lo), "hi": encode_rational(self.hi),
+                "bits": encode_metadata(self.bits)}
 
 
 @dataclass(frozen=True)
@@ -240,14 +251,16 @@ def pi_interval(bits=80):
 def sincos_pi(ratio: F, bits=80):
     """Certified sin(pi*ratio), cos(pi*ratio), with exact range reduction."""
     ratio = F(ratio) % 2
-    if ratio > 1:
-        ratio -= 2
-    if (2 * ratio).denominator == 1:
-        z = i_power(int(2 * ratio))
+    # Reduce to [-pi/4, pi/4]. Otherwise rounded high-order coefficients
+    # can be amplified by powers of pi during Horner evaluation.
+    quadrant = _floor(2 * ratio + F(1, 2))
+    ratio -= F(quadrant, 2)
+    if not ratio:
+        z = i_power(quadrant)
         return RI.enclose(z.imag, bits=bits), RI.enclose(z.real, bits=bits)
     x = pi_interval(bits) * ratio
     # Taylor's theorem: every real derivative of sin/cos is bounded by one.
-    bound, degree = F(4), 0
+    bound, degree = F(1), 0
     goal = F(1, 1 << (bits + 6))
     while bound ** (degree + 1) / factorial(degree + 1) > goal:
         degree += 1
@@ -261,7 +274,8 @@ def sincos_pi(ratio: F, bits=80):
             value = value * x + a
         remainder = bound ** (degree + 1) / factorial(degree + 1)
         return (value + RI.enclose(-remainder, remainder, bits)).intersect(-1, 1)
-    return series("sin"), series("cos")
+    s, c = series("sin"), series("cos")
+    return ((s, c), (c, -s), (-s, -c), (-c, s))[quadrant % 4]
 
 
 def exp_i_pi(ratio, bits=80):

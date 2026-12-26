@@ -8,21 +8,21 @@
 \definecolor{ink}{HTML}{132E45}
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
-\hypersetup{pdftitle={Constructive conversion of Gaussian sums into tensor trains},pdfauthor={L. F. Rosario Freytes},
-  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+\hypersetup{pdftitle={Constructing tensor trains from sums of binary quadratic phases},pdfauthor={L. F. Rosario Freytes},
+  pdfsubject={Research draft, 26 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
 \setcounter{tocdepth}{1}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{ink}Gaussian sums and tensor trains}
+\fancyhead[L]{\small\sffamily\color{ink}Quadratic phases and tensor trains}
 \fancyhead[R]{\small\sffamily\color{ink}L. F. Rosario Freytes}
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
-\title{Constructive conversion of Gaussian sums\\into tensor trains}
+\title{Constructing tensor trains from sums\\of binary quadratic phases}
 \author{L. F. Rosario Freytes}
-\date{Research draft, 25 December 2026}
+\date{Research draft, 26 December 2026}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{plain}
@@ -56,32 +56,34 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We convert a sum of $J$ real quadratic signs on binary affine supports
-into a tensor train in a prescribed bit order. To locate pivots after
-cancellation we evaluate the squared mass of entire blocks of the
-residual. We either construct an exact train within a given bond cap
-or return a nonsingular minor that certifies failure. For approximation
-we use four copies of the residual to select columns of the original
-unfoldings. If the best squared rank-$r_t$ error at each cut $t$ is
-at most $e_t/2$, the train has squared error at most $\sum_t e_t$ and,
-for $v\ne0$, bonds $O(r_t[1+\max(0,\log(\|v\|^2/e_t))])$.
-Over a fixed real number field, construction and verification take
-polynomial bit work in the input length, numerical ranks and tolerance
-bit lengths. We also give an exact circuit algorithm that detects when
-to switch between the two representations.
+Given a sum $v$ of $J$ binary quadratic signs with real coefficients
+and affine supports, we construct a tensor train in a prescribed bit
+order. We find pivots by summing squared amplitudes over blocks, including
+all interference terms. Exact conversion either meets a supplied bond cap
+or returns a nonsingular minor excluding that cap. For approximation, we
+use prefix sums of a column selection score to find a column with at
+least the mean gain under squared-norm sampling. If the best squared
+rank-$r_t$ error at each cut $t$ is at most $e_t/2$, the train has squared
+error at most $\sum_t e_t$ and, for $v\ne0$, bonds of size
+$O(r_t[1+\max(0,\log(\|v\|^2/e_t))])$. The selected column addresses
+suffice to check the cores and certify the error bound without testing
+the rank assumptions. Over a fixed real number field both constructions
+use polynomial bit work in the input length, numerical rank bounds and
+tolerance bit lengths. We also give an exact simulation algorithm that
+switches representations during a circuit.
 \end{abstract}
 
 \section{Introduction}
-A matrix with just one nonzero entry has rank one. We can recover
-it from a single row and column, provided we know which ones to use.
-With point queries alone, we may have to inspect every entry to find
-that pivot. A matrix obtained by splitting $n$ binary coordinates
-into a row and a column index has $2^n$ entries.
+Suppose a matrix has a single nonzero entry. Once we find it,
+its row and column determine the whole matrix. Yet the matrix
+formed by splitting $n$ bits into row and column indices has $2^n$
+entries, and point queries alone may require checking all of them.
 
 We study a representation that lets us search entire blocks at once.
-Our input is a sum $v$ of $J$ real binary Gaussian atoms. An atom is a
-constant times a quadratic sign on an affine subspace, as in the real
-stabilizer formalism \cite{m5:dehaene,m5:aaronson}. Such sums arise in
+Our input is a sum $v$ of $J$ terms, each a real multiple of a
+quadratic sign on an affine subspace. We call such a term a
+\emph{Gaussian atom}. A nonzero atom is proportional to a real
+stabilizer state \cite{m5:dehaene,m5:aaronson}. Such sums arise in
 circuit simulation \cite{m5:bravyi}. Even if two atoms have full support,
 their sum can vanish on half the register. To find a surviving entry
 we compute the squared mass of the \emph{sum} on each successive prefix.
@@ -93,12 +95,13 @@ one bit at a time and reach a nonzero amplitude in $n$ steps.
 We fix the bit order. At each cut we arrange $v$ in a matrix with
 prefixes as rows and suffixes as columns. For a nonzero tensor the
 smallest possible bond at this cut equals the matrix rank
-\cite{m5:oseledets}. TT-cross interpolation reconstructs a train from
+\cite{m5:oseledets}. A tensor train (TT) is an open-boundary matrix product state.
+TT-cross interpolation reconstructs a train from
 suitable rows and columns \cite{m5:ttcross,m5:savostyanov}. For graph
 states, Van den Nest et al.\ \cite{m5:graphtrain} construct tree
 networks at low Schmidt-rank width. Our task is to \emph{find} the
-rows and columns for the whole signed sum. We search successive Schur
-residuals by squared mass. Each pivot enlarges a nonsingular minor of
+rows and columns for the whole signed sum. We search successive Schur complements
+by squared mass. Each pivot enlarges a nonsingular minor of
 the original matrix. We therefore obtain either the train or a short
 certificate that a proposed cap fails in this order
 (Theorem~\ref{m5:thm:exact-tt}).
@@ -117,9 +120,9 @@ We use the greedy column score of Farahat, Ghodsi and Kamel
 \cite{m5:farahat}, also called a nuclear score \cite{m5:fornace},
 and the mean decrease from randomly pivoted Cholesky \cite{m5:chen}.
 Two- and four-copy Gaussian contractions let us find a column attaining
-at least this mean without scanning the columns. At each step we rebuild
-the residual from original slices, so the list length grows polynomially
-with the number of selected columns.
+at least this mean without scanning the columns. We give two ways to compute the score. One rebuilds
+the residual from original slices. The other contracts four copies of
+the input and uses small Gram matrices to account for projections.
 
 Shi, Ruth and Townsend \cite[Theorem~3.2, (3.1)--(3.2)]{m5:shi}
 assemble a train from adjacent orthonormal bases and bound its squared
@@ -130,14 +133,34 @@ Theorem~\ref{m5:thm:approx-tt} combines the search, assembly and
 verification. The tail promise bounds the work needed to succeed.
 We can verify the attained error bound without knowing the optimal error.
 
+\begin{center}\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.18\linewidth}
+                  >{\raggedright\arraybackslash}p{.34\linewidth}
+                  >{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+\toprule
+Conversion & On success & When a cap stops the search\\
+\midrule
+Exact & Every bond meets the cap. &
+A nonsingular minor excludes every train within the cap in this order.\\
+Approximate & The chosen columns certify a squared error bound.
+Bonds can exceed $r_t$. & The residual describes the selected space.
+Another space may meet the tolerance.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \paragraph{Switching during a circuit.}
 Exact conversion preserves every amplitude. We can therefore test for
-a return to a single Gaussian even while storing a train.
+a return to a single Gaussian from a train.
 Section~\ref{m5:sec:hybrid} turns that observation into a circuit
-algorithm that tracks both budgets at every prefix. Approximate conversion
-has a different guarantee. It controls the error on the state used to
-select the columns. Figure~\ref{m5:fig:turn} shows how successive small
-losses on changing states can lead to an almost orthogonal final vector.
+algorithm that tracks both budgets at every prefix of a fixed gate
+sequence. For a single approximate conversion, the vector error controls
+the full record distribution of a common finite experiment, including
+one with feedback (Section~\ref{m5:sec:readout}). Repeated conversions
+require separate analysis. Figure~\ref{m5:fig:turn} shows how small
+successive losses on changing states can lead to an almost orthogonal
+final vector.
 
 \input{papers/gaussian_tensor_trains/sections/01_model_and_queries}
 \input{papers/gaussian_tensor_trains/sections/02_recognition}
@@ -146,5 +169,16 @@ losses on changing states can lead to an almost orthogonal final vector.
 \input{papers/gaussian_tensor_trains/sections/05_physical_readout}
 \input{papers/gaussian_tensor_trains/sections/06_exact_hybrid}
 \input{papers/gaussian_tensor_trains/sections/07_implementation_scope}
+\appendix
+\input{papers/gaussian_tensor_trains/sections/A_sampling}
 \input{papers/gaussian_tensor_trains/references}
+\par\medskip
+\begingroup\small
+\noindent\textbf{Research and verification.}
+L.~F.~Rosario Freytes proposed the research direction.
+OpenAI tools assisted with mathematical development, writing,
+literature searches, programming and Lean proofs.
+The accompanying tests check finite cases. The Lean development
+verifies selected steps of the arguments.
+\par\endgroup
 \end{document}

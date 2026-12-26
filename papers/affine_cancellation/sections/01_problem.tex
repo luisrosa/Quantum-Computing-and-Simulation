@@ -1,10 +1,20 @@
 \section{The history model and the reduction problem}
 \label{sec:setup}
 
-Two histories with opposite signs at the same endpoint contribute
-zero. The challenge is to turn the surviving histories into a
-smaller sum with the correct normalization. A five-bit example
-shows why simply deleting the canceled paths falls short.
+A three-wire circuit admits two useful path sums. With one bit per
+Hadamard, we can reduce its sixteen-bit history to a single term
+by eliminating eight successive pairs. Contract the reversible gates
+first and just six bits remain. Now the only productive affine
+cancellation preserving the output removes all six at once. Section~\ref{M1:sec:comparison} derives both
+counts. What makes elimination one pair at a time complete in the
+first presentation?
+
+We prove that keeping the order of the Hadamards supplies a common
+finite-difference identity for each subspace of hidden directions.
+This identity lets us factor any productive affine cancellation
+that preserves the output. Starting with one presentation, every
+maximal sequence of these reductions gives the same terminal
+presentation up to affine isomorphism.
 
 Take $(a_1,a_2,b_1,b_2,w)$ from Example~\ref{ex:ranktwo}.
 We observe $(b_1,b_2,w)$, so each output
@@ -49,12 +59,19 @@ But the four entries agree. We can replace them by one sign per
 $w$ and use the one-bit normalization $2^{-1/2}$. Thus a rule
 whose fixed set imposes two equations removes four bits.
 
-Theorem~\ref{thm:balanced} explains the second pair of bits.
-Orthogonality under translations forces every surviving row to
-have constant sign. For a displacement of rank $r$ we first
-restrict to the fixed set, losing $r$ bits, then quotient out
-equal copies, losing another $r$. The same orthogonality holds
-afterward, so the argument can be repeated.
+Here each surviving row is one coset of the displacement space.
+In general an endpoint can contain several cosets.
+Theorem~\ref{thm:balanced} shows that translation orthogonality
+forces the signs to agree \emph{within} each surviving coset. We
+identify those equal copies and retain the relative signs between
+cosets. This preserves the state for any later circuit acting on
+the output wires. If a register couples coherently to intermediate
+bits, we must include it when computing the joint state. Two histories
+with opposite signs and register vectors $v$ and $w$ contribute a
+vector proportional to $v-w$. They cancel only when $v=w$.
+For a register accumulating linear parities, Appendix~\ref{M1:app:records}
+computes the exact error from keeping a reduction chosen without
+the register.
 
 \subsection{Inputs, normalization, and target observables}
 
@@ -85,7 +102,7 @@ nonnegative weight at an endpoint $y$ are
 An empty fiber contributes zero. For arbitrary $f$ and $\pi$, the
 weights need not sum to one.
 
-\begin{definition}[Balance]\label{def:balance}
+\begin{definition}[Translation orthogonality in the endpoint kernel]\label{def:balance}
 The pair $(f,K)$ is \emph{balanced} if
 \begin{equation}\label{eq:balance}
  \E_{u\in V} F(u)F(u+h)=\mathbf1_{\{h=0\}}
@@ -94,12 +111,11 @@ The pair $(f,K)$ is \emph{balanced} if
 Here $\E$ denotes the uniform average over the displayed finite set.
 \end{definition}
 
-There are two uses of \emph{balanced} here. In path-sum notation
-it can mean that all paths have the same magnitude
-\cite[Eq.~(1)]{amy-balanced}. Every summand in \eqref{eq:amplitude}
-already has that property, whatever $f$ is.
-Definition~\ref{def:balance} asks for orthogonality under each
-nonzero translation that leaves the endpoint unchanged.
+Thus the translates of $F$ by $K$ are orthonormal for the uniform
+inner product. We use \emph{balanced} for this property of the pair.
+In path-sum notation the same word can refer to equal path magnitudes
+\cite[Eq.~(1)]{amy-balanced}, which hold automatically in
+\eqref{eq:amplitude}.
 
 To see why this gives normalization, expand the square in
 \eqref{eq:amplitude}. Pairs with equal endpoints have the unique form
@@ -191,25 +207,37 @@ one at the zero displacement. Each update uses affine forms and
 degree-at-most-three ANF arithmetic, so the extraction cost is polynomial.
 \end{proof}
 
-Once we contract a pair of Hadamards, the remaining coordinates need
-no longer record the gates in chronological order. The choice of
-coordinates matters in Section~\ref{sec:cv_gold_obstruction}.
+We call the resulting presentation a \emph{chronological history}.
+The proof gives more than balance. Fix a nonzero subspace of
+the new kernel. If $A_i h$ is nonzero somewhere on its projection,
+the same fresh bit $z$ pairs opposite signs in the correlation for
+\emph{every} $h$ with $A_i h=1$. Otherwise the entire projection
+lies in the old kernel and we can look back one gate. This simultaneous
+choice is the hypothesis of Theorem~\ref{M1:thm:chronology}.
 
 \subsection{Relation to symbolic simulation}
 
 Montanaro expresses a circuit amplitude as a normalized sum of
-low-degree Boolean signs~\cite[Proposition~1]{montanaro}. The
-rank-one summation in Section~\ref{sec:examples} is the standard
-Hadamard-pair rule~\cite[Section~3.2]{amy-hh}. We choose affine
-coordinates that reduce its substitution to setting a bit to zero,
-which also fits the restricted rule of Amy and
-Stinchcombe~\cite[Definition~10]{amy}. They prove confluence
-for a symbolic rewrite system and apply it to hidden-shift
-circuits. Vilmart proves equational completeness for the
-Toffoli--Hadamard fragment~\cite[Theorem~5.3]{vilmart}.
+low-degree Boolean signs~\cite[Proposition~1]{montanaro}. Once an
+affine change of coordinates exposes a pair $a,b$ with phase
+$ab+g(b,z)$ and endpoint independent of $a$, eliminating the pair
+is the usual Hadamard-pair rule~\cite[Section~3.2]{amy-hh}. The
+substitution $b=0$ also fits the restricted rule of Amy and
+Stinchcombe~\cite[Definition~10]{amy}.
 
-Our result concerns the structure of the resulting history.
-Given a sign-reversing involution, we derive constancy on the
+Amy and Stinchcombe prove confluence modulo simple equivalence for
+their symbolic rewrite system~\cite[Theorem~19]{amy}. Their Example~6
+shows how changing coordinates can obscure an available substitution.
+We allow arbitrary affine relabeling and test all hidden directions by
+linear algebra. Our proof that two rank-one choices can be joined
+uses the same common-kernel idea as their Lemma~17. The additional
+question here is whether a \emph{specified higher-rank involution}
+can be replaced by such steps while identifying exactly its surviving
+cosets. Equality of the final amplitudes, as in an equational
+completeness result for the Toffoli--Hadamard fragment
+\cite[Theorem~5.3]{vilmart}, leaves those identifications undetermined.
+
+Given an endpoint-preserving affine sign reversal, we derive constancy on the
 surviving displacement cosets and identify the translations for
 which orthogonality descends. For comparison, when $K=V$ the
 orthogonality condition is bentness. A normal bent function is
@@ -219,14 +247,14 @@ starts from cancellation off the fixed set, allows $K$ to be a
 proper subspace, and proves the constancy needed to iterate.
 
 The examples in Section~\ref{sec:examples} separate larger affine
-moves from a first common-radical deletion. We make no claim of
+moves from a first rank-one elimination. We make no claim of
 a lower bound on derivation length in a complete rewrite system.
 In Section~\ref{sec:cv_gold_obstruction} we use a classical
 permutation phase~\cite[Proposition~1]{amy} built from the cube
 map of the Gold family~\cite{gold}. The point mass follows from
-character orthogonality. The obstruction to every productive
-affine move and the sharp degree for polynomial cleanup concern
-the allowed transformations of that presentation.
+character orthogonality. For that presentation we exclude every
+productive endpoint-preserving affine move and determine the minimum
+degree for complete polynomial cancellation.
 Appendix~\ref{M1:app:field-proofs} proves the field calculations.
 Appendix~\ref{app:gauss} gives the quadratic sum used in both the
 obstruction and the readout algorithm.

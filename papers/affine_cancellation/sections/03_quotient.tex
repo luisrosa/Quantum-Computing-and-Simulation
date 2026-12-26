@@ -15,7 +15,7 @@ on the affine quotient $V'=S/L$. Its inherited endpoint map has kernel
 \[
  K'=(K\cap\ker M)/L,
 \]
-and $(f',K')$ is balanced. Every normalized endpoint amplitude is preserved:
+and $(f',K')$ is balanced. For every endpoint $y$ we have
 \begin{equation}\label{eq:quotientamplitude}
  2^{-t/2}\sum_{\pi(u)=y}(-1)^{f(u)}
  =2^{-(t-2r)/2}\sum_{\pi'(z)=y}(-1)^{f'(z)}.
@@ -34,14 +34,16 @@ Then $S=u_0+\ker M$, and \eqref{eq:matrixconditions} gives
 $L\le K\cap\ker M$. Since $\beta=Mu_0$, the displacement
 $h(u)=Mu+\beta$ belongs to $L$ and is constant along each $L$-coset.
 
-For any subspace $L\le V$, write
-$P_LF(u)=|L|^{-1}\sum_{a\in L}F(u+a)$ for its translation average.
-Consider this average for $L=\im M$.
-Outside $S$, translation by the nonzero $h(u)$ reverses all signs on the
-entire $L$-coset; hence $P_LF=0$ there. Balance yields
+Let $T_aF(u)=F(u+a)$. For any subspace $L$, the group average
+$P_L=|L|^{-1}\sum_{a\in L}T_a$ is the orthogonal projection onto
+functions constant on $L$-cosets. Indeed, $P_L^*=P_L=P_L^2$
+and each coset is averaged separately. For $L=\im M$, translation
+by $h(u)$ pairs opposite signs throughout every coset outside $S$,
+so $P_LF$ vanishes there. By orthogonality,
 \begin{equation}\label{eq:saturation}
  \E_u|P_LF(u)|^2
- =|L|^{-2}\sum_{a,b\in L}\E_uF(u+a)F(u+b)=|L|^{-1}.
+ =\langle F,P_LF\rangle
+ =|L|^{-1}\sum_{a\in L}\langle F,T_aF\rangle=|L|^{-1}.
 \end{equation}
 But $S$ has density $2^{-r}=|L|^{-1}$, and $|P_LF|\le1$.
 Equality forces $|P_LF|=1$ at every point of $S$.
@@ -49,21 +51,20 @@ An average of signs has magnitude one only when all signs agree.
 Consequently $F|_S$ is constant on $L$-cosets and
 $P_LF=\mathbf1_SF$.
 
-For $h\in K\cap\ker M$, expanding both orbit averages gives
+For $h\in K\cap\ker M$, translations commute with $P_L$, so
 \[
- \E_uP_LF(u)P_LF(u+h)=|L|^{-1}\mathbf1_{\{h\in L\}}.
+ \langle P_LF,T_hP_LF\rangle
+ =\langle F,P_LT_hF\rangle
+ =|L|^{-1}\mathbf1_{\{h\in L\}}.
 \]
-Exactly $|L|$ pairs $(a,b)\in L^2$ satisfy $h+a+b=0$ when $h\in L$;
-balance cancels all other terms. Since $S+h=S$, dividing by its density
-gives
-$\E_{u\in S}F(u)F(u+h)=\mathbf1_{\{h\in L\}}$,
-which is balance on $S/L$.
+Since $P_LF=\mathbf1_SF$ and $S+h=S$, dividing by the density
+of $S$ yields $\E_{u\in S}F(u)F(u+h)=\mathbf1_{\{h\in L\}}$.
+This is translation orthogonality on $S/L$.
 
 Cancellation first restricts each endpoint sum to $S$.
 Constancy along $L$ then extracts $2^r$.
 Since $\dim(S/L)=t-2r$, this is precisely the change of normalization
-in \eqref{eq:quotientamplitude}. The endpoint kernel has dimension
-$d-q-r$; rank--nullity gives the other formulas.
+in \eqref{eq:quotientamplitude}. Rank--nullity gives $d-q-r$ for the new kernel dimension and hence the other formulas.
 Choose a matrix $J$ whose columns form a basis of a complement of $L$
 in $\ker M$ and use
 $f'(z)=f(u_0+Jz)$,
@@ -89,6 +90,9 @@ Form the quotient & A verified move preserves the amplitudes,
 balance and the degree bound. The new endpoint offset is $x_0+Au_0$.\\[.25em]
 Find a rank-one move & Proposition~\ref{prop:rankone} covers
 every balanced cubic input.\\[.25em]
+Reduce a chronological history & Rank-one search suffices throughout
+by Theorem~\ref{M1:thm:chronology}. The terminal class is unique up
+to affine isomorphism.\\[.25em]
 Find higher ranks & Proposition~\ref{M1:prop:block-finder} covers
 separated copies of one rank-three example.\\[.25em]
 Read out the result & With $d_*$ hidden bits left in a cubic
@@ -116,9 +120,9 @@ parametrization can raise the degree or make the endpoint nonlinear.
 
 \begin{corollary}[One fully coherent affine fixed set is restrictive]
 \label{cor:uniform}
-Under the hypotheses of Theorem~\ref{thm:balanced}, if all fixed histories
-in each nonempty endpoint fiber additionally have
-the same sign, the output law is uniform on the affine image $\pi(S)$.
+Suppose, in addition to Theorem~\ref{thm:balanced}, that all fixed histories
+in each nonempty endpoint fiber have
+the same sign. Then the output law is uniform on the affine image $\pi(S)$.
 Writing $b_S=\dim\pi(S)$, normalization forces $b_S=t-2r$ and $d\le2r$.
 For cubic phases this gives $d\le6$.
 \end{corollary}

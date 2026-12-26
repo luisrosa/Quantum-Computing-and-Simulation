@@ -1,10 +1,15 @@
 \section{Complete output laws from quadratic history fibers}\label{m4:sec:laws}
 
-Consider a measurement that gives $000$ half the time and splits
-the remaining probability equally among $100,101,110,111$.
-We can assign four three-bit strings to $000$ and one to each
-other outcome. Two fair bits cannot produce an event of
-probability $1/8$, so three bits are optimal.
+Take two hidden bits $k$ and three output bits $z$. The cubic phase
+\[
+ f(k,z)=k_1k_2 z_1+k_1z_2+k_2z_3
+\]
+gives probability $1/2$ to $000$ and $1/8$ to each output starting
+with one. Indeed, at $z_1=0$ the sum over $k$ is $4\1_{z_2=z_3=0}$.
+At $z_1=1$ it is $2(-1)^{z_2z_3}$. Squaring and dividing by $2^5$
+gives the claimed probabilities. Figure~\ref{m4:fig:tickets}
+samples this law with three fair bits. Two bits cannot produce
+an event of probability $1/8$.
 
 \begin{figure}[htbp]
 \centering
@@ -15,7 +20,7 @@ probability $1/8$, so three bits are optimal.
   \foreach \i in {1,2,3}{\draw[dashed,sea!65] (\i,0)--(\i,1);}
   \foreach \i in {4,5,6,7}{\draw[ink] (\i,0)--(\i,1);}
   \foreach \i in {0,...,7}{\node at (\i+.5,.5) {$\i$};}
-  \node[anchor=east] at (-.12,.5) {ticket};
+  \node[anchor=east] at (-.12,.5) {index};
   \node[anchor=east] at (-.12,1.45) {output};
   \node[text=sea] at (2,1.45) {$000$};
   \draw[sea,thick] (.08,1.12)--(3.92,1.12);
@@ -23,14 +28,13 @@ probability $1/8$, so three bits are optimal.
     \node at (\i+.5,1.45) {$\z$};
   }
 \end{tikzpicture}
-\caption{Each ticket has probability $1/8$. The first output bit
-splits the tickets into equal halves. Only the second half needs
-to be split again. Section~\ref{m4:law:examples} gives the cubic
-phase that produces this law.}
+\caption{Exact sampling for $f(k,z)=k_1k_2 z_1+k_1z_2+k_2z_3$.
+Choose a uniform integer from zero to seven. Four indices give
+$000$, and the remaining four give distinct outputs.}
 \label{m4:fig:tickets}
 \end{figure}
 
-For a large register we must assign tickets without listing
+For a large register we must assign indices without listing
 the outcomes. A prefix of the output specifies an affine event,
 so its probability is exactly the query handled by
 Corollary~\ref{m4:open:queries}. We now derive the quadratic
@@ -45,7 +49,7 @@ Boolean algebraic normal form $f(k,z)$ of total degree at most three.
 Assume that no monomial contains three hidden coordinates.  Equivalently,
 the restriction to every affine fiber with $z$ fixed is quadratic in $k$.
 An original affine endpoint map of rank $b$ supplies these coordinates by
-binary elimination; the physical output is then an explicitly known affine
+binary elimination. The physical output is then an explicitly known affine
 injection of $z$.  Later affine observations need not be injective.
 
 Define amplitudes and their nonnegative squared masses by
@@ -69,7 +73,7 @@ assumption on translated histories.
 
 Write $q_z(k)=f(k,z)+f(0,z)$, so $q_z(0)=0$, and let $B(z)$
 be its polarization matrix on $K$. Each hidden quadratic coefficient
-is affine in $z$. We call this family of alternating matrices a pencil.
+is affine in $z$. Thus $B(z)$ is an affine family of alternating matrices.
 Its radical is $\operatorname{rad}B(z)=\ker B(z)$.
 
 \begin{lemma}[Quadratic-fiber masses]\label{m4:law:fiber}
@@ -78,7 +82,7 @@ If $r(z)=\operatorname{rank}B(z)$, then
  p(z)=2^{d-r(z)-b}
        \mathbf1_{\{q_z|_{\operatorname{rad}B(z)}=0\}}.
 \end{equation}
-For any fixed radical basis on a constant-pencil slice, its vanishing
+For any fixed radical basis on a slice with constant polarization, its vanishing
 condition is a system of explicit quadratic tests in the endpoint
 coordinates.
 \end{lemma}
@@ -94,61 +98,67 @@ its polarization there vanishes and $q_z(0)=0$.  Its character sum is
 therefore $2^{d-r(z)}$ if the restriction is zero, and zero otherwise.
 Multiplying by $2^{-(d+b)}$ proves the formula.  At a fixed hidden
 direction $h$, the polynomial $f(h,z)+f(0,z)$ has endpoint degree at
-most two: endpoint-only monomials cancel, and every surviving cubic
+most two. Endpoint-only monomials cancel, and every surviving cubic
 monomial contained a hidden coordinate.  A radical basis suffices
 because the restriction is linear.
 \end{proof}
 
 Let $s$ be the rank of the linear part of $z\mapsto B(z)$.
-Choose independent linear selectors $P:Z\to\F^s$ spanning
-all its coefficient functionals.  The $2^s$ fibers of $P$ are disjoint
+Choose $P:Z\to\F^s$ whose rows form a basis of the linear
+parts of the entries of $B(z)$.  The $2^s$ fibers of $P$ are disjoint
 affine endpoint slices and $B$ is constant on each.  Construct their
 affine parametrizations, their constant ranks $r_j$, and radical bases
 by binary elimination.  The number of hidden variables and the ranks
-$r_j$ can be large; they affect polynomial work and coefficient bits,
-but not the number of pencil slices.
+$r_j$ affect the polynomial factor. Only $s$ determines the number
+of slices.
 
 Within a slice, impose every affine equation in the current linear
 span of its quadratic tests and repeat after restriction.  A
 constant-one equation discards the slice.  Every nontrivial consistent
 restriction decreases its dimension, so this procedure terminates in
-polynomial work per slice.  It is linear-span reasoning, not a claim to
-compute every consequence of the polynomial ideal.  Retain the affine
+polynomial work per slice.  We use only linear combinations of the current tests.  Retain the affine
 embedding of the resulting coordinates into the original endpoint
 register throughout.
 
-\subsection{The complete law constructor and its exact queries}
+\subsection{Constructing and querying the distribution}
 \label{m4:law:constructor}
 
-\begin{theorem}[Full-law construction with a small rank-two complement]
+\begin{theorem}[Computing the output distribution]
 \label{m4:law:full-law}
 For the input of Subsection~\ref{m4:law:setup}, let $s$ be the
-polarization-pencil rank.  After polynomial affine-test saturation on
-each constant-pencil slice, suppose the remaining test-polarization
-space has a rank-two core of defect at most $c_j$ on slice $j$.
-Empty slices may be discarded.  A deterministic algorithm constructs the nonnegative squared-fiber masses,
-checks their normalization, and answers arbitrary affine-event and
-parity-weighted-event queries. On unit total mass it returns a probability
-law; otherwise it reports a normalization failure for the sampling interface.  Its construction work is
+rank of the linear part of $B(z)$. Index by $\mathcal J$ the
+constant-polarization slices on which affine saturation does not
+detect inconsistency. For $j\in\mathcal J$, suppose the remaining
+test-polarization span contains a rank-two core of defect at most
+$c_j$. Let $\mathcal J_+\subseteq\mathcal J$ index the slices
+with positive total mass.
+
+A deterministic algorithm constructs the nonnegative masses,
+checks their normalization, and answers affine-event and
+parity-weighted-event queries. It returns a probability law if
+the total mass is one and reports a normalization failure otherwise.
+The construction costs
 \begin{equation}\label{m4:law:construction-work}
  \operatorname{poly}(N)\left(2^s+
-                   \sum_j2^{c_j+O(1)}\right),
+                   \sum_{j\in\mathcal J}2^{c_j+O(1)}\right).
 \end{equation}
-and each subsequent query costs
+Each subsequent query costs
 \begin{equation}\label{m4:law:query-work}
- \operatorname{poly}(N)\sum_j4\cdot2^{c_j}.
+ \operatorname{poly}(N)\left(1+\sum_{j\in\mathcal J_+}4\cdot2^{c_j}\right).
 \end{equation}
 All arithmetic is exact rational arithmetic with polynomial coefficient
-bit lengths.  In particular $s+\max_jc_j=O(\log(N+2))$ is a sufficient
-polynomial regime.  Neither the hidden dimension nor the number of
-independent radical tests must be logarithmic.
+bit lengths. Include the event description in $N$ for each query.
+In particular $s+\max_{j\in\mathcal J}c_j=O(\log(N+2))$ suffices for
+polynomial work, with the empty maximum taken as zero. The hidden
+dimension and the number of independent radical tests can be larger
+than logarithmic.
 The bounds $c_j$ may be supplied per slice.  Alternatively, the core
 finder can be run at caps $0,1,2,\ldots$ until its first success on
-each slice; then the same bound holds with $c_j$ equal to its minimum
+each slice. Then the same bound holds with $c_j$ equal to its minimum
 core defect, with all preceding failed searches charged.
 \end{theorem}
 \begin{proof}
-Construct the pencil slices and their radical tests as in
+Construct the slices and their radical tests as in
 Lemma~\ref{m4:law:fiber}.  On slice $j$, the nonzero point weight
 is the fixed number $2^{d-r_j-b}$.  Retain the affine embedding after
 each affine restriction and apply Theorem~\ref{m4:core:finder}
@@ -159,32 +169,67 @@ at the minimum defect because the zero core is available by the full
 polarization-space dimension.  Summing the bounds of the earlier
 searches is a geometric sum of order $2^{c_j+O(1)}$.
 
-For an affine endpoint event, pull every equation back through the
-retained affine embedding.  An endpoint parity also pulls back to
-an affine sign, which may be added to each quadratic phase.  Contract
-each Gaussian term once and multiply by $2^{d-r_j-b}$; summing over
-the disjoint pencil slices gives the requested query.  The same
-calculation with no event checks normalization and identifies
-zero-mass slices.  They are empty feasible slices because their
-underlying indicators are nonnegative, even if their expansions
-contain signed terms.
+To determine $\mathcal J_+$, sum each symbolic indicator over
+its local variables and multiply by $2^{d-r_j-b}$. The indicator
+is nonnegative despite the signed expansion. Its sum vanishes
+exactly when the slice has no feasible endpoint. Thus we can
+discard all zero-mass slices after charging their searches and
+contractions. Summing the remaining masses checks normalization.
 
-The construction and query bounds count each pencil label, each core
-candidate, and every planned Fourier branch, including inconsistent
-branches.  Polynomial-degree ANFs and binary matrices have polynomial
-descriptions.  All dyadic exponents are bounded by the variable and
-test dimensions, and sums over these finite binary spaces have
-polynomial integer bit lengths.  No exponential-precision request is
-hidden in the arithmetic.  Multiple adaptive queries reuse the same
-constructed data and pay their individual displayed costs.
+For an affine endpoint event, pull each equation back through the
+retained embedding on each $j\in\mathcal J_+$. An endpoint parity
+pulls back to an affine sign and can be added to each quadratic
+phase. Contract each Gaussian term once and multiply by
+$2^{d-r_j-b}$. Summing over disjoint slices gives the requested
+query. The additive one in~\eqref{m4:law:query-work} covers
+the fixed overhead even if no slice survives.
+
+The initial $2^s$ term pays for slicing and affine saturation.
+Each search, planned Fourier branch and normalization contraction
+on $\mathcal J$ fits within~\eqref{m4:law:construction-work}.
+The ANFs and binary matrices have polynomial descriptions.
+All weights are dyadic with exponents bounded by the variable
+and test dimensions. Even before cancellation, adding the terms
+over all branches and slices requires only polynomially many
+bits because the logarithm of their count is polynomial.
 \end{proof}
 
 We can choose the method separately on each slice. For a
 test-polarization space of dimension $a_j$, direct expansion gives
-$2^{a_j}$ terms and avoids the core search. The implementation
-uses a common cap $C$ when searching for cores. Its worst-case
+$2^{a_j}$ terms and avoids the core search. If the caller supplies a common cap $C$, the implementation runs
+one search per slice. Its worst-case
 search cost per attempted slice is $2^{C+O(1)}\poly(N)$ even
 if it finds a better core.
+
+\paragraph{An empty slice can dominate construction.}
+For $m=t+2$ hidden bits and distinct output bits
+$x,y,z,u_j,v_j$, consider the phase
+\[
+ F=k_1(1+xy)+k_2(1+(1+y)z)+
+       \sum_{j=1}^t k_{j+2}u_jv_j .
+\]
+The hidden polarization is zero. The first two radical tests
+force $y=1$ and $y=0$, respectively. The quadratic parts of all
+$m$ tests are independent, so affine saturation misses this
+contradiction. The first two polarizations span a common-factor
+core of dimension two. The other $t$ forms live on disjoint
+pairs. Any sum involving one of them and another nonzero block
+has rank at least four. Hence no larger core exists and the
+defect is $t$.
+
+The same cost occurs for a normalized input. Add an output bit $w$,
+$m$ hidden bits $h_i$ and one unused hidden bit. Use the phase
+\[
+ f=F+w\sum_{i=1}^m k_i h_i .
+\]
+At $w=0$ the same impossible tests remain. At $w=1$ the hidden
+polarization has rank $2m$ and the unused bit spans its radical. Since $d=2m+1$, every endpoint with $w=1$ has mass
+$2^{1-b}$. Thus the law is uniform on that half of the register.
+For $t=0,\ldots,6$ the implementation charged $2^{t+1}$ planned
+branches on the discarded slice and one on the retained slice.
+All subsequent queries used a single term. The example satisfies
+normalization alone. Translation along the unused bit preserves
+the phase, so the stronger balance condition fails.
 
 \begin{corollary}[Explicit affine-cell law at zero defect]
 \label{m4:law:zero-defect}
@@ -197,7 +242,7 @@ total mass $2^{e+d-r_j-b}$.
 \begin{proof}
 Use the affine decomposition directly on each slice's radical tests.
 Cells from one slice have distinct selector labels, and cells from
-different slices have distinct pencil values.  Hence their union is
+different slices have distinct polarizations.  Hence their union is
 disjoint.  The weights follow from
 Lemma~\ref{m4:law:fiber}.
 \end{proof}
@@ -212,15 +257,23 @@ affine endpoint event does not increase the number of stored terms.
 \begin{proof}
 Pull affine equations and parity characters back along the observation.
 Their degrees remain at most one and their descriptions remain
-polynomial.  Added equations only restrict existing affine supports;
-they do not require expanding the pencil or the Fourier characters.
-For sampling, sample $z$ and compute $y_0+Az$.
+polynomial. Added equations restrict existing affine supports and
+introduce no new terms.
+For sampling, draw $z$ and compute $y_0+Az$.
 \end{proof}
+
+Later questions may depend on earlier answers if they all concern
+the same endpoint $z$. For example, after observing a parity one
+may choose a second parity and intersect the two equations. Drawing
+$z$ once and answering every question from it gives the joint law
+of this protocol. An intervening gate that mixes amplitudes can
+change which information is needed.
 
 \subsection{Exact sampling and the optimal bounded fair-bit budget}
 \label{m4:law:sampling}
 
-We use standard sequential sampling from prefix masses~\cite{bgl}.
+We use inverse transform sampling in lexicographic order, computing
+prefix masses as needed~\cite{bgl}.
 The dyadic weights allow one initial random integer to drive
 the entire sequence. For the binary decision-tree formulation
 see~\cite[Theorem~2.1 and Example~2.2]{saad}.
@@ -228,14 +281,14 @@ see~\cite[Theorem~2.1 and Example~2.2]{saad}.
 \begin{theorem}[Bounded-work exact sampling]
 \label{m4:law:sampler}
 Assume the constructed law is normalized.  It can be sampled exactly
-with one uniform $b$-bit ticket and at most $b$ event queries after
-normalization.  The work bound holds for every ticket.  For an affine
+with one uniform $b$-bit integer and at most $b$ event queries after
+normalization.  The work bound holds for every index.  For an affine
 event $A$ with positive mass, exact conditional sampling has expected
 work bounded by the same query scale and polynomial overhead,
 independently of $1/p(A)$.
 \end{theorem}
 \begin{proof}
-Every point has integer ticket count
+Every point gets an integer number of indices
 \[
  N_z=2^bp(z)\in\{0,2^{d-r(z)}\},
  \qquad\sum_zN_z=2^b.
@@ -243,29 +296,31 @@ Every point has integer ticket count
 The event oracle computes the integer $N_A=2^bp(A)$ exactly.
 Draw $R$ uniformly from $\{0,\ldots,2^b-1\}$.  At each endpoint
 coordinate, query the mass of the zero child of the current prefix.
-If $R$ is below that child's ticket count, choose zero; otherwise
+If $R$ is below that child's count, choose zero. Otherwise
 subtract that count and choose one.  The parent mass supplies the
 other child's count by subtraction.  After $b$ decisions, endpoint
-$z$ has received exactly its $N_z$ tickets.
+$z$ has received exactly its $N_z$ indices.
 
 For conditioning, first draw a uniform integer below $N_A$ and run
-the same prefix subdivision with $A$ imposed on every query.  Drawing
-from the next power of two and rejecting oversized integers has
-acceptance probability greater than one half.  There is no repeated
-physical simulation until the event occurs.  If $N_A$ is not a power
+the same prefix subdivision with $A$ imposed on every query.
+The event count costs one query in addition to the $b$ prefix
+queries. Draw $\lceil\log_2 N_A\rceil$ bits per attempt, using
+zero bits when $N_A=1$. Rejecting oversized integers succeeds
+in fewer than two attempts on average. Each accepted integer
+has the conditional uniform law on $\{0,\ldots,N_A-1\}$.  If $N_A$ is not a power
 of two, the conditional distribution can be non-dyadic and a
 uniformly bounded fair-bit guarantee is not claimed.
 \end{proof}
 
 In Figure~\ref{m4:fig:tickets} some outputs receive a single
-ticket. Whenever all counts are even we can halve every count
+index. Whenever all counts are even we can halve every count
 without changing the law. The largest rank on a positive-mass
 slice determines exactly how many such divisions are possible.
 
 \begin{theorem}[Exact minimum worst-case fair-bit budget]
 \label{m4:law:minimal-randomness}
 Let $r_*$ be the largest polarization rank among the positive-mass
-pencil slices of a normalized law.  Then
+slices of a normalized law.  Then
 \[
  B_*=b-d+r_*\ge0
 \]
@@ -275,13 +330,13 @@ this bound within the work of Theorem~\ref{m4:law:sampler}.
 \end{theorem}
 \begin{proof}
 The smallest nonzero point probability is exactly
-$2^{d-r_*-b}=2^{-B_*}$: a positive-mass maximum-rank slice has at
+$2^{d-r_*-b}=2^{-B_*}$. A positive-mass maximum-rank slice has at
 least one feasible point.  Every other point probability is an
 integer power-of-two multiple of it.  Normalization implies
-$B_*\ge0$.  Divide every original ticket count by
-$2^{d-r_*}$ and use a single $B_*$-bit ticket in the same prefix
-construction.  Equivalently, multiply that compressed ticket by
-$2^{d-r_*}$ before calling the original $b$-bit ticket selector.
+$B_*\ge0$.  Divide every original count by
+$2^{d-r_*}$ and use a single $B_*$-bit integer in the same prefix
+construction.  Equivalently, multiply the random integer by $2^{d-r_*}$ before
+using the original $b$-bit algorithm.
 
 Any sampler using at most $B'$ fair bits can be padded to a depth-$B'$
 binary decision tree.  Every output probability is then an integer
@@ -295,17 +350,8 @@ minimality claim applies to the original endpoint law.
 \subsection{Examples and limits of the law representation}
 \label{m4:law:examples}
 
-\paragraph{A variable pencil with unequal point probabilities.}
-Figure~\ref{m4:fig:tickets} comes from $d=2$, $b=3$ and
-\[
- f(k,z)=k_1k_2z_1+k_1z_2+k_2z_3.
-\]
-At $z_1=0$, the polarization is zero and the radical tests impose
-$z_2=z_3=0$.  That point has probability $1/2$.
-At $z_1=1$, the rank is two and all four points in that slice have
-probability $1/8$.  Thus $s=1$, the core defects are zero, and the
-law consists of one point and one affine plane.  Its minimal bounded
-fair-bit budget is $B_*=3$.
+In Figure~\ref{m4:fig:tickets}, $s=1$, both defects are zero,
+and $r_*=2$. The formula recovers $B_*=3$.
 
 \paragraph{Many independent tests with one common factor.}
 Let $x=(x_0,\ldots,x_m)$ and $y=(y_1,\ldots,y_m)$ be endpoint
@@ -314,8 +360,8 @@ coordinates, and let $k_1,\ldots,k_m$ be hidden.  Set
  f(k,x,y)=\sum_{i=1}^m k_i(y_i+x_0x_i).
 \]
 The law is uniform on the graph $y_i=x_0x_i$.  Here $d=m$,
-$b=2m+1$, $s=0$, and the $m$ radical tests have a rank-two
-common-factor polarization span.  Fixing $x_0$ gives two affine
+$b=2m+1$, $s=0$, and the $m$ radical tests have a common-factor
+polarization span of upper rank two.  Fixing $x_0$ gives two affine
 cells.  Construction and sampling are polynomial in $m$, despite
 the growing hidden dimension and independent test count.  The
 optimal fair-bit budget is $B_*=m+1$, the number of free $x$ bits.
@@ -329,18 +375,14 @@ $k$, take
  f(k,x,y)=k\left(y+\sum_{i=1}^{a}x_{2i-1}x_{2i}\right).
 \]
 The sole test can have arbitrarily large polarization rank.  Its
-rank-two core can be zero with defect one; two Fourier characters
+rank-two core can be zero with defect one. Two Fourier characters
 therefore answer every affine-event mass query.  A positive
 four-cell decomposition is not supplied by this argument.  This
 illustrates why core codimension and maximum individual rank are
 different parameters.
 
-\paragraph{Two boundaries of the format.}
-The constraints $x_1x_2=0$ and $x_3x_4=0$ each have rank-two
-polarization, but their sum has rank four.  Whole-span recognition
-correctly rejects the zero-defect case.
-
-Conversely, take $f(k,z)=\operatorname{Tr}(kz^3)$ over
+\paragraph{Large defect for a point mass.}
+We take $f(k,z)=\operatorname{Tr}(kz^3)$ over
 $\mathbb F_{2^m}$ for odd $m\ge5$. The trace pairing is
 nondegenerate, so the sum over $k$ vanishes unless $z=0$.
 At zero all $2^m$ signs agree and the amplitude is one.
@@ -349,12 +391,5 @@ are the components $\operatorname{Tr}(\lambda z^3)=0$ for basis
 elements $\lambda$. As shown in the proof of
 Proposition~\ref{prop:gold-ledger}, each nonzero combination has
 polar rank $m-1$. Thus the only rank-two core is zero and its
-defect is $m$. The defect thus measures the expense of representing
-a point mass by these particular tests.
-
-The distinction between laws and amplitudes persists even with
-a single output bit. The states $\lvert+\rangle$ and
-$\lvert-\rangle$ have identical computational-basis laws. A
-Hadamard sends them to distinct deterministic outcomes. For a
-later coherent operation we retain the pointwise amplitude
-representation of Section~\ref{m4:sec:representations}.
+defect is $m$. Although the resulting distribution is trivial to
+sample, a bound based on this presentation grows exponentially.

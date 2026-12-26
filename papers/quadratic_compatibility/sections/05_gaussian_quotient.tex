@@ -1,11 +1,12 @@
 \section{A larger Gaussian quotient and its additive regime}\label{m4:sec:gaussian}
 Section~\ref{m4:sec:closed} eliminates directions in the radical
 of both the tests and the phase. We now eliminate the full
-common radical of the tests. This can remove more variables at
-the price of raising the degree of the remaining phase to four.
+common radical of the tests. The elimination may remove more variables and raise the degree of
+the remaining phase to four. In this appendix $c$ denotes an affine
+codimension, distinct from the core defect in the main text.
 
 \begin{theorem}[Constrained Gaussian quotient]\label{thm:constraint-gauss}
-For a quadratic constraint chart, let
+For the input $\mathcal C$ in Section~\ref{sec:constraints}, let
 \[
  \begin{gathered}
  R=\bigcap_i\rad B_{q_i},\qquad d=\dim R,\qquad
@@ -23,7 +24,8 @@ There is a deterministic polynomial construction of a Boolean polynomial $P$ of 
 \end{equation}
 Its uniform-average coefficient has absolute value
 $|\kappa|2^{n-b-r/2}$.
-If affine saturation of the output tests produces codimension $c$, the final coefficient is
+If affine saturation leaves a nonempty affine domain of codimension
+$c$, the absolute value of the final coefficient is
 \begin{equation}\label{eq:constraint-normalization}
  \boxed{M=|\kappa|2^{n-b-r/2-c}.}
 \end{equation}
@@ -43,7 +45,7 @@ Thus the constrained sum over $R$ is a quadratic Gauss sum over $K$ after a quad
        +\sum_{j=1}^{d-b-r}w_jC_j(y).
 \]
 Here $\deg P_0\le4$ and $\deg A_i,\deg B_i,\deg C_j\le2$.
-This follows directly from substituting a degree-two shift into a quadratic polynomial; coefficients involving two internal variables remain constant.
+This follows directly from substituting a degree-two shift into a quadratic polynomial. Coefficients involving two internal variables remain constant.
 Each hyperbolic pair contributes
 $2(-1)^{A_iB_i}$, and each radical coordinate contributes
 $2\1_{C_j=0}$. Consequently
@@ -60,10 +62,41 @@ There is also a direct joint-Gauss explanation of the gain. Introduce dual bits 
  \qquad \rank=2b+r.
 \]
 The rank identity follows by pairing the $b$ nondegenerate cross directions and retaining $B_Q|_{\ker L}$.
-No cubic coefficient contains two of these internal directions, because $R$ is a common radical of the test polarizations. Constant-polarization elimination therefore gains $b+r/2$ in the normalization exponent. This connects the constrained quotient to constant-polarization elimination.
+No cubic coefficient contains two of these internal directions, because $R$ is a common radical of the test polarizations. Constant-polarization elimination therefore gains $b+r/2$ in the normalization exponent.
 
 \paragraph{Estimating the signed bias.}
-For fixed degree $D$, a Boolean polynomial on $s$ bits, and error $0<\eta<1$, Viola's generator has seed length $O(D\log(s+2)+D2^D\log(1/\eta))$, is uniformly evaluable in polynomial work, and approximates the expectation of its $\{-1,1\}$ phase to error $\eta$ under a uniform seed~\cite[Theorem 2 and following seed-length bound]{viola}. Enumerating all seeds gives $\poly(s,1/\eta)$ work when $D=4$. The error is additive for the signed bias. It may be large relative to the mass on the constraint set. 
+For a degree-four phase on $s$ bits we need a deterministic
+approximation to the uniform average of its sign. We give the
+construction to make the dependence on the tolerance explicit.
+A distribution on $\F^s$ has bias at most $\xi$ if the expected
+sign of each nonzero linear form has absolute value at most $\xi$.
+Viola's theorem~\cite[Definition~1 and Theorem~2]{viola} states
+that the sum of four independent such strings estimates the
+signed bias of every polynomial of degree at most four to error
+at most $16\xi^{1/8}$. This is an additive error for the whole
+average, which may be large relative to a rare event.
+
+We use the finite-field construction of Alon et al.\
+\cite[Construction~3]{m4:aghp}. For error $0<\eta<1$ and
+$s\ge1$, set $\xi=(\eta/16)^8$.
+Choose the least positive $h$ with $2^h>s/\xi$ and fix a nonzero
+binary linear functional $\ell$ on $\mathbb F_{2^h}$. For uniform
+independent field elements $a,b$, take the $s$ bits
+$\ell(ba^j)$ for $0\le j<s$. A nonzero linear form in these bits
+equals $\ell(bp(a))$ for a nonzero polynomial $p$ of degree less
+than $s$. Conditional on $p(a)\ne0$, averaging over $b$ gives
+zero signed bias. The remaining probability is at most
+$(s-1)2^{-h}<\xi$ by the root bound. Four independent copies
+therefore use $8h$ seed bits. Even the smallest permitted field
+gives a large enumeration. Its seed count satisfies
+\[
+ s^8(16/\eta)^{64}<2^{8h}\le 2^8s^8(16/\eta)^{64}.
+\]
+For dyadic $\eta$ of length $O(1+\log(1/\eta))$ the total bit cost
+is $\poly(s,1/\eta)$, including a search for an irreducible polynomial
+of degree $h$ to construct the field. The irreducibility test in
+Theorem~\ref{thm:field-transport} applies at any degree. When
+$s=0$ the single sign is exact.
 
 \begin{corollary}[Deterministic approximation after the constrained quotient]\label{cor:constraint-approx}
 For a supplied rational additive accuracy $0<\varepsilon\le1$, the representation produced by Theorem~\ref{thm:constraint-gauss} is deterministically approximable to error $\varepsilon$ in
@@ -78,13 +111,14 @@ Introduce independent uniform multiplier bits $t_j$. Character orthogonality rew
 \[
  \Psi(y,t)=P(y)+\sum_jt_js_j(y),\qquad \deg\Psi\le4.
 \]
-Viola's fixed-degree generator gives a deterministic additive-$\eta$ estimate of this bias in $\poly(N,1/\eta)$ work by enumeration of its logarithmic-length seed~\cite{viola}.
+The construction above gives a deterministic additive-$\eta$ estimate
+of this bias by enumerating the seeds in $\poly(N,1/\eta)$ work.
 If $M\le\varepsilon$, output zero directly. Otherwise take a dyadic $\eta$ between $\varepsilon/(2M)$ and $\varepsilon/M$, multiply the estimate by the exact coefficient $\alpha$, and charge its polynomial bit length. Then $1/\eta=O(M/\varepsilon)$, which proves the stated bound also when $M<1$.
 \end{proof}
 The implementation computes the quotient and reports its exact coefficient.
 It does not evaluate the pseudorandom generator.
 
-Theorem~\ref{thm:constraint-gauss} is a one-shot theorem from a quadratic phase. Applying it again to its quartic output requires a new internal-degree and polarization check. Repeated nonlinear substitution can increase degree; degree four is not an invariant of arbitrary repeated graph elimination.
+Theorem~\ref{thm:constraint-gauss} is a one-shot theorem from a quadratic phase. Applying it again to its quartic output requires a new internal-degree and polarization check. Repeated nonlinear substitution can increase the degree.
 
 \subsection{A graph constraint with unit final coefficient}
 Let $x\in\F^a$, let $F_1,\ldots,F_m$ be explicit quadratic Boolean polynomials, and let $Q(x,z)$ be any explicit quadratic phase. Consider
@@ -92,12 +126,12 @@ Let $x\in\F^a$, let $F_1,\ldots,F_m$ be explicit quadratic Boolean polynomials, 
  Z=2^{-a}\sum_{x,z}(-1)^{Q(x,z)}
        \prod_{i=1}^m\1_{z_i=F_i(x)}.
 \]
-Its initial counting envelope is $2^m$. The $z$-directions lie in the common constraint radical and map independently under $L$. Apply the constrained quotient on this supplied radical subspace: $d=b=m$, $K=0$, and the result is
+Its initial bound $\Gamma$ is $2^m$. The $z$-directions lie in the common constraint radical and map independently under $L$. Apply the constrained quotient on this supplied radical subspace. Then $d=b=m$, $K=0$, and the result is
 \[
  Z=\E_x(-1)^{Q(x,F(x))},\qquad \deg Q(x,F(x))\le4,\qquad M=1.
 \]
-The proof of Theorem~\ref{thm:constraint-gauss} applies to any supplied subspace of the common constraint radical; using the full radical may eliminate additional variables.
-If the $F_i$ have independent quadratic tops, no nonzero affine test combination exists initially. The factor $2^{-m}$ of nonlinear support density is nevertheless removed exactly by the graph quotient.
+The proof of Theorem~\ref{thm:constraint-gauss} applies to any supplied subspace of the common constraint radical. Using the full radical may eliminate additional variables.
+If the $F_i$ have linearly independent polarizations, no nonzero affine test combination exists initially. The factor $2^{-m}$ of nonlinear support density is nevertheless removed exactly by the graph quotient.
 
-These are circuit-derived expectations. Prepare the $x$ register uniformly, a readout bit in $|+\rangle$, and $z$ ancillas in zero. Compute the quadratic map $z=F(x)$ reversibly, apply the phase $(-1)^{cQ(x,z)}$ controlled by the readout bit $c$, uncompute $F$, and Hadamard the readout. Its $Z$ expectation is the displayed $Z$. Quadratic $F$ is computed with a polynomial number of NOT, CNOT, and Toffoli operations; the controlled quadratic phase uses $Z,CZ,CCZ$. NOT and CNOT are expressible by $HZH$ and a target-Hadamard conjugation of $CZ$, and Toffoli by a target-Hadamard conjugation of $CCZ$.
+These are circuit-derived expectations. Prepare the $x$ register uniformly, a readout bit in $|+\rangle$, and $z$ ancillas in zero. Compute the quadratic map $z=F(x)$ reversibly, apply the phase $(-1)^{cQ(x,z)}$ controlled by the readout bit $c$, uncompute $F$, and Hadamard the readout. Its $Z$ expectation is the displayed $Z$. Quadratic $F$ is computed with a polynomial number of NOT, CNOT, and Toffoli operations. The controlled quadratic phase uses $Z,CZ,CCZ$. NOT and CNOT are expressible by $HZH$ and a target-Hadamard conjugation of $CZ$, and Toffoli by a target-Hadamard conjugation of $CCZ$.
 Thus every circuit in this explicit growing family has a deterministic polynomial-time additive estimator. The number $m$ can be quadratic in $a$, for example by retaining every distinct input pair product. For each $x$ there is just one allowed $z$, which cancels the initial factor $2^m$.

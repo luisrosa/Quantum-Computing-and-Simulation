@@ -5,8 +5,10 @@ from dataclasses import dataclass, field
 from fractions import Fraction as F
 from math import comb, factorial
 
+from weighted_quadratic.certificate_rationals import encode_rational
 from .arithmetic import CI, RI, i_power, sincos_pi
 from .clifford import Pauli, Word, pauli_rotation_clifford
+from .metadata import encode_metadata
 
 
 @dataclass(frozen=True)
@@ -136,11 +138,12 @@ class JetResult:
         return self.status == "ok"
 
     def as_dict(self):
-        return {"status": self.status, "anchor_pi": str(self.anchor_pi),
+        return encode_metadata({
+                "status": self.status, "anchor_pi": encode_rational(self.anchor_pi),
                 "order": self.order, "normalization_degree": self.normalization_degree,
                 "intervals": [x.as_dict() for x in self.intervals],
                 "reason": self.reason, "precision_bits": self.precision_bits,
-                "stats": self.stats}
+                "stats": self.stats})
 
 
 @dataclass(frozen=True)
@@ -180,42 +183,46 @@ def _evaluate_once(circuit, anchor, order, cap, degree, bits, max_terms):
              "amplitude_evaluations": 0}
     terms = [_Term(0, 0, CI.enclose(1, bits=bits), circuit.initial_observable())]
 
-    def expand(inputs, rotation, side):
+    def expand(inputs, rotation, side, waiting):
         outputs = []
-        for term in inputs:
+        for i, term in enumerate(inputs):
             angle = rotation.alpha_pi + rotation.frequency * anchor
             new_defects = term.defects + int((4 * angle).denominator != 1)
             if new_defects > cap:
                 stats["max_defects"] = max(stats["max_defects"], new_defects)
                 raise _BudgetExceeded("per-branch relative defect cap exceeded")
             for q, defect, scalar, word in _factor_terms(rotation, anchor, order - term.order, bits):
+                if max_terms is not None and stats["created_terms"] >= max_terms:
+                    raise _BudgetExceeded("explicit term-work cap exceeded")
                 w = word @ term.word if side == "left" else term.word @ word
                 outputs.append(_Term(term.order + q, term.defects + defect,
                                      term.coefficient * scalar, w))
                 stats["created_terms"] += 1
                 stats["max_defects"] = max(stats["max_defects"], term.defects + defect)
-                if max_terms is not None and stats["created_terms"] > max_terms:
-                    raise _BudgetExceeded("explicit term-work cap exceeded")
-        stats["max_live_terms"] = max(stats["max_live_terms"], len(outputs))
+                # Count the logical frontier, including pending siblings and
+                # partial output even if the next branch exhausts the budget.
+                live = waiting + len(inputs) - i - 1 + len(outputs)
+                stats["max_live_terms"] = max(stats["max_live_terms"], live)
         return outputs
 
     try:
         for block in reversed(circuit.blocks):
             all_terms = []
-            for term in terms:
+            for index, term in enumerate(terms):
+                waiting = len(terms) - index - 1 + len(all_terms)
                 stats["fold_tests"] += 1
                 residual = relative_fold(block, term.word)
                 current = [term]
                 if residual is not None:
                     stats["successful_folds"] += 1
                     for rotation in residual:
-                        current = expand(current, rotation, "left")
+                        current = expand(current, rotation, "left", waiting)
                 else:
                     for rotation in reversed(block):
                         stats["fallback_rotations"] += 1
                         inverse = Rotation(rotation.pauli, -rotation.alpha_pi, -rotation.frequency)
-                        current = expand(current, inverse, "left")
-                        current = expand(current, rotation, "right")
+                        current = expand(current, inverse, "left", waiting)
+                        current = expand(current, rotation, "right", waiting)
                 all_terms.extend(current)
             terms = all_terms
             stats["max_live_terms"] = max(stats["max_live_terms"], len(terms))
@@ -250,6 +257,8 @@ def evaluate_jet(circuit, anchor_pi=F(0), order=0, cap=0, degree=1,
     anchor, eta = F(anchor_pi), F(eta)
     if order < 0 or cap < 0 or degree <= 0 or eta <= 0:
         raise ValueError("invalid order, cap, normalization degree, or tolerance")
+    if max_terms is not None and (not isinstance(max_terms, int) or max_terms < 0):
+        raise ValueError("term-work cap must be a nonnegative integer")
     frequency = max((abs(g.frequency) for b in circuit.blocks for g in b), default=0)
     m = circuit.rotations
     target_bits = max(0, eta.denominator.bit_length() - eta.numerator.bit_length() + 2)
@@ -257,8 +266,10 @@ def evaluate_jet(circuit, anchor_pi=F(0), order=0, cap=0, degree=1,
                + order * (2 * m * frequency + 2).bit_length() + 24)
     if bits > max_bits:
         return JetResult("erasure", anchor, order, degree,
-                         reason="requested precision exceeds explicit precision cap")
-    attempts, total_terms = 0, 0
+                         reason="requested precision exceeds explicit precision cap",
+                         stats={"precision_attempts": 0, "max_live_terms": 0,
+                                "total_created_terms": 0, "total_amplitude_evaluations": 0})
+    attempts, total_terms, total_amplitudes, peak = 0, 0, 0, 0
     while True:
         remaining = None if max_terms is None else max_terms - total_terms
         if remaining is not None and remaining < 1:
@@ -266,10 +277,16 @@ def evaluate_jet(circuit, anchor_pi=F(0), order=0, cap=0, degree=1,
                              reason="explicit term-work cap exceeded",
                              precision_bits=bits,
                              stats={"precision_attempts": attempts,
-                                    "total_created_terms": total_terms})
+                                    "max_live_terms": peak,
+                                    "total_created_terms": total_terms,
+                                    "total_amplitude_evaluations": total_amplitudes})
         result = _evaluate_once(circuit, anchor, order, cap, degree, bits, remaining)
         attempts += 1
         total_terms += result.stats.get("created_terms", 0)
+        total_amplitudes += result.stats.get("amplitude_evaluations", 0)
+        peak = max(peak, result.stats["max_live_terms"])
+        result.stats["max_live_terms"] = peak
+        result.stats["total_amplitude_evaluations"] = total_amplitudes
         result.stats["precision_attempts"] = attempts
         result.stats["total_created_terms"] = total_terms
         if not result.ok or all(x.radius <= eta for x in result.intervals):
@@ -316,3 +333,18 @@ def perturbed_family(pairs, offsets, basis=0):
         paired[2 * j + 1] = Rotation(g.pauli, g.alpha_pi + F(offset), g.frequency)
     return Circuit(circuit.n, (circuit.blocks[0], tuple(paired), circuit.blocks[2]),
                    circuit.observable, circuit.basis, circuit.preparation, circuit.final)
+
+
+def aliased_ghz(sign):
+    """A degree-eight response with target sign hidden from one values-only grid.
+
+    Both signs agree at all 16 half-shifted nodes, and their slopes there
+    are opposite. At those anchors the relative rotations cost no defects.
+    """
+    if sign not in (-1, 1):
+        raise ValueError("sign must be -1 or 1")
+    offsets = (-1 if sign == 1 else 3, 1, 1, 1)
+    block = tuple(Rotation(Pauli(4, 0, 1 << j), F(k, 16), 1)
+                  for j, k in enumerate(offsets))
+    prep = Word(4, (("H", 0), ("CX", 0, 1), ("CX", 0, 2), ("CX", 0, 3)))
+    return Circuit(4, (block,), Pauli(4, 15), preparation=prep)

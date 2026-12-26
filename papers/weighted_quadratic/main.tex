@@ -9,7 +9,7 @@
 \definecolor{sea}{HTML}{006B65}
 \usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
 \hypersetup{pdftitle={Exact and additive contraction of weighted quadratic sums},pdfauthor={L. F. Rosario Freytes},
-  pdfsubject={Research draft, 25 December 2026},bookmarksnumbered}
+  pdfsubject={Research draft, 26 December 2026},bookmarksnumbered}
 \allowdisplaybreaks
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
@@ -22,7 +22,7 @@
 \renewcommand{\headrulewidth}{0.3pt}
 \title{Exact and additive contraction\\of weighted quadratic sums}
 \author{L. F. Rosario Freytes}
-\date{Research draft, 25 December 2026}
+\date{Research draft, 26 December 2026}
 \makeatletter
 \renewcommand{\maketitle}{%
   \thispagestyle{plain}
@@ -55,26 +55,17 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Two large terms can nearly cancel when they multiply the same
-remaining sum. We turn that cancellation into a precision bound
-for weighted Boolean quadratic sums with affine constraints.
-For rational tables on disjoint blocks, we sum a prescribed prefix
-exactly. We merge rows by their constraint syndrome and their
-character on the kernel of the remaining constraints, retaining
-the sign on each translated fiber. The absolute mass $B_t$ after
-merging decreases or stays fixed at every cut. For target error
-$\varepsilon<B_t$, each surviving normalized sum needs accuracy
-only $\varepsilon/B_t$. We bound deterministic bit work by the
-prefix transitions and the cost of these residual calls.
-
-Only the remaining blocks need a lower bound on atom or parity
-probabilities. For these blocks we also allow quadratic phases
-modulo four. A large invertible minor across distinct blocks
-certifies a small value. If the search stops at size $r$, we
-construct a symmetric completion of rank at most $2r$ on the
-untouched blocks and evaluate the sum exactly. For overlapping
-observations we give a separate algorithm under an attenuation
-hypothesis.
+We bound the cost of estimating a Boolean quadratic sum with
+affine constraints and rational weights on disjoint blocks. After
+summing a prescribed prefix exactly, we merge proportional rows
+with their relative signs on the affine fiber. The resulting bound
+$B_t$ on the magnitude of the sum never increases as the prefix
+grows. If $B_t\le\varepsilon$, zero meets the tolerance. Otherwise
+accuracy $\varepsilon/B_t$ suffices for each normalized remaining
+sum. We charge for reaching the cut and evaluating each surviving
+row. Only the remaining blocks need a lower bound on atom or parity
+probabilities. A separate algorithm treats overlapping linear
+observations under a bound on table magnitudes.
 \end{abstract}
 \input{papers/weighted_quadratic/sections/01_introduction.tex}
 \input{papers/weighted_quadratic/sections/02_preliminaries.tex}
@@ -89,4 +80,13 @@ hypothesis.
 \raggedright
 \input{papers/weighted_quadratic/references.tex}
 \endgroup
+\par\medskip
+\begingroup\small
+\noindent\textbf{Research and verification.}
+L.~F.~Rosario Freytes proposed the research direction.
+OpenAI tools assisted with mathematical development, writing,
+literature searches, programming and Lean proofs.
+The accompanying tests check finite cases. The Lean development
+verifies selected steps of the arguments.
+\par\endgroup
 \end{document}

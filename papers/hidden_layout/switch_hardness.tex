@@ -8,8 +8,7 @@ so all the difficulty lies in selecting compatible blocks.
 \begin{theorem}[Exact recognition]\label{thm:swhard}
 Deciding existence of a rectangular layout under a linear change of
 dual bases is $\mathsf{NP}$-complete. Hardness holds when both third
-differences have zero radical and both primitive decompositions consist
-entirely of three-dimensional volume forms. The quadratic terms can be
+differences have zero radical and all indecomposable summands are three-dimensional volume forms. The quadratic terms can be
 confined to disjoint pairs of coordinates on one side.
 \end{theorem}
 \begin{proof}
@@ -46,8 +45,8 @@ alternating trilinear form vanishes in dimension less than three.
 Every centroid idempotent must therefore choose whole triples, even
 when the candidate bases can mix arbitrary coordinates.
 
-Let $p_v$ select the outgoing block of $v$ as a left long block and
-$q_v$ the incoming block of $v$ as a right long block. The arc $v\to u$ belongs to the outgoing block of $v$ and
+Let $p_v$ select the outgoing block of $v$ for $a$ and
+$q_v$ the incoming block of $v$ for $d$. The arc $v\to u$ belongs to the outgoing block of $v$ and
 the incoming block of $u$. In (S1) its two labels are $p_v,q_u$.
 Summing the three opposite labels for each triple gives
 \[
@@ -135,7 +134,7 @@ The arc $0\to12$ violates the reversal clause.
   \coordinate (v) at (4.48,.94);
   \foreach \j in {0,1,2}{\draw[edge,dashed] (u)--(c\j);}
   \foreach \j in {3,4,5}{\draw[edge,dashed] (v)--(c\j);}
-  \draw[marked] (a0)--(c0);
+  \draw[marked,->,>=stealth,shorten >=10pt] (a0)--(c0);
   \foreach \j [evaluate=\j as \b using int(6+\j),
                 evaluate=\j as \c using int(12+\j)] in {0,...,5}{
     \node[vertex,fill=sea!15] at (a\j) {\j};
@@ -148,9 +147,11 @@ The arc $0\to12$ violates the reversal clause.
   \node[anchor=east,font=\small] at (-.3,0) {neither};
   \node[anchor=east,font=\small] at (-.3,-1.8) {$q$ only};
 \end{tikzpicture}
-\caption{Each vertex in the middle row meets one vertex of each cycle. Vertices 18 and 19 belong to both selections. Dashed
-edges show their three neighbors each. The thick edge marks the
-violation at $0\to12$. Crossings are not vertices.}
+\caption{Without the quadratic terms, $p$ and $q$ give a layout.
+Vertices 18 and 19 belong to both selections. Dashed edges show
+their neighbors. The arrow $0\to12$ rules out this choice once
+the terms are restored. The equation $4z_1+z_{12}=2$ rules out
+\emph{every} common choice. Crossings are not vertices.}
 \label{fig:reversal}
 \end{figure}
 
@@ -212,8 +213,8 @@ the widths are free. For a component on $m_C$ variables, the
 algorithm of Bodlaender et al.~\cite{swbod} takes
 $2^{O(k)}m_C$ time to produce a decomposition of width at most
 $5k+4$ or certify that $w_C>k$. Try $k=1,2,\ldots$ until it returns
-a decomposition, which occurs by $k=\max\{1,w_C\}$. Apply the bag
-algorithm of Theorem~\ref{thm:swcsp}. Interleave that computation
+a decomposition, which occurs by $k=\max\{1,w_C\}$. Apply the dynamic
+program of Theorem~\ref{thm:swcsp}. Interleave that computation
 with the rational elimination and enumeration algorithm on the
 same component, stopping at the first completed answer. Both solve
 exactly the same local constraints. Summing costs over the

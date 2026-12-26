@@ -1,4 +1,3 @@
-% Self-contained circuit application; detailed cocycle proof is in Appendix D.
 \section{Circuit inputs and grouped coefficient factors}
 \label{wq:sec:purified}
 
@@ -18,10 +17,8 @@ sign of every transported Pauli. Write
 \]
 Here $D$ is Clifford. The labels $u,z$ in $X^u Z^z$ tell us on
 which qubits to apply each operator, with all $X$'s on the left.
-Labels, vector spaces and ranks are over $\F=\mathbb F_2$ unless
-specified otherwise. We keep the exponents of $i$ modulo four.
-
-Indices increase chronologically.  Write
+Labels, vector spaces and ranks are over $\F$ unless
+specified otherwise. Indices increase chronologically. Write
 $P_j=i^{\eta_j}X^{u_j}Z^{z_j}$ and
 $P_a=i^{\eta_a}X^{u_a}Z^{z_a}$, retaining their phases modulo four.
 Set
@@ -34,20 +31,37 @@ Set
  0,&j\ge\ell .
  \end{cases}
 \]
-All displayed binary products are over $\F$.  For a branch word
-$b\in\F^m$, put $c(b)=s+Cb$ and define
-\begin{align}
+Propagate $P_a$ backward from $m$ to 1. At rotation $j$,
+let $c_j=1$ indicate anticommutation and let $b_j$ select a term
+of the pullback. Write $P$ for the current Pauli, omitting its
+scalar coefficient. The table gives all allowed local choices.
+\[
+\begin{array}{cccc}
+ \toprule
+ c_j&b_j&\text{new operator}&\text{weight}\\
+ \midrule
+ 0&0&P&1\\
+ 1&0&P&1/\sqrt2\\
+ 1&1&iP_jP&1/\sqrt2\\
+ \bottomrule
+\end{array}
+\]
+Thus $b_j(1+c_j)=0$. Only later choices affect $c_j$,
+so $c(b)=s+Cb$ with $C$ strictly upper triangular.
+The final $X$ label is $u_a+Ab$. It must vanish for the
+matrix element on $|x\rangle$ to survive. The phase of the
+ordered product, including this matrix element on the surviving
+paths, is $i^{Q(b)}$ with
+\begin{equation}
+\begin{aligned}
 Q(b)&=\eta_a+2z_a^\top x
 +\sum_{j=1}^m
-\big(1+\eta_j+2z_j^\top u_a+2z_j^\top x\big)b_j \notag\\
+\big(1+\eta_j+2z_j^\top u_a+2z_j^\top x\big)b_j\\
 &\quad+2\sum_{1\le j<\ell\le m}
 (z_j^\top u_\ell)b_jb_\ell .
+\end{aligned}
 \label{wq:eq:phase-explicit}
-\end{align}
-The bit $b_j$ records the choice of branch at rotation $j$.
-The bit $c_j$ records whether the current Pauli anticommutes with
-the axis at that step. In the backward calculation, only choices
-at later indices can affect $c_j$. This is why $C$ is triangular.
+\end{equation}
 
 We count bit operations. Coefficients lie in one fixed effective
 number field containing $i$, with rational coordinates in a fixed
@@ -60,7 +74,7 @@ binary polarization of $F$, so for $f=F-F(0)$,
 \]
 Appendix~\ref{pc:app:gauss} gives the elimination argument used below.
 
-\begin{theorem}[Constructed weighted input for a selected Pauli]
+\begin{theorem}[Pauli path expansion from an elementary circuit]
 \label{wq:thm:circuit-input}
 Polynomial work constructs the preceding data from the elementary gate
 word, including the signs of every transported axis.  Its exact
@@ -71,47 +85,58 @@ expectation is
  \qquad c(b)=s+Cb .
 \end{equation}
 If the endpoint fiber $\mathcal F=\{b:Ab=u_a\}$ is nonempty, choose
-$b_0$ in it and let $K=\ker A$.  In coordinates $b=b_0+Ny$ on this
+$b_0$ in it and let $K=\ker A$.  If the columns of $N$ form a basis of $K$, then in coordinates $b=b_0+Ny$ on this
 fiber, every local coefficient depends on the two affine forms
 $\alpha_j(y)=b_j$ and $\gamma_j(y)=c_j(b)$.  Its values lie in
 $\mathbb Q(i,\sqrt2)$, its modulus is at most one, and the remaining
-phase is quadratic modulo four.  No converse realization assumption
-is used.
+phase is quadratic modulo four.
 \end{theorem}
 \begin{proof}
-Maintain the Clifford scaffold while moving each $T$ rotation to its
-right.  A $T$ on site $k$ contributes the signed axis $D^\dagger Z_kD$;
-a new Clifford left-multiplies $D$.  Binary Clifford conjugation tracks
-the labels and their signs in polynomial work.
+Track the accumulated Clifford $D$ with a signed symplectic tableau.
+A $T$ on qubit $k$ adds a rotation about $D^\dagger Z_k D$.
+For a current Pauli $P$, conjugation through rotation $j$ gives
+$P$ when the operators commute and $(P+iP_jP)/\sqrt2$ otherwise.
+The later choices add $\sum_{\ell>j}b_\ell(u_\ell,z_\ell)$ to the
+target label. Taking its updated symplectic product with the axis
+gives $c_j(b)$. Thus the allowed paths satisfy $b_j(1+c_j)=0$.
 
-For a current Pauli term $Q$, a commuting pullback fixes $Q$, whereas
-an anticommuting pullback gives $(Q+iP_jQ)/\sqrt2$.  The already
-selected later axes change its label by $\sum_{\ell>j}b_\ell
-(u_\ell,z_\ell)$, so its anticommutation bit is $s_j+(Cb)_j$.
-A selected second branch requires that bit to be one, which is exactly
-$b_j(1+c_j)=0$.  The coefficient is $2^{-|c(b)|/2}$ and the ordered
-operator product is $i^{|b|}P_1^{b_1}\cdots P_m^{b_m}P_a$.
-Using $Z^zX^{u'}=(-1)^{z^\top u'}X^{u'}Z^z$ gives the cross and
-axis phases in \eqref{wq:eq:phase-explicit}.  Its basis matrix element
-vanishes unless $Ab=u_a$; otherwise the remaining $Z$ label supplies
-the two input-character terms there.  This proves the scalar identity.
-
-Appendix~\ref{pc:app:gauss} shows that affine substitution
-preserves this quadratic phase class.  Each local pair has
-four possible values, so its complete table and the restricted
-polynomial are explicit and polynomial-size.
+The path contributes $2^{-|c(b)|/2} i^{|b|}
+P_1^{b_1}\cdots P_m^{b_m}P_a$. Its basis expectation vanishes
+unless $Ab=u_a$. Commuting all $Z$ factors to the right and evaluating
+them on $|x\rangle$ gives~\eqref{wq:eq:phase-explicit}, as detailed in
+Appendix~\ref{wq:sec:pauli-cocycle}. Each local table has at most
+four entries. Gaussian elimination and affine substitution
+(Appendix~\ref{pc:app:gauss}) construct the restricted data
+in polynomial time.
 \end{proof}
 
-Appendix~\ref{wq:sec:pauli-cocycle} derives the ordered product,
-its polarization and the fixed-pattern algorithm. The formula retains
-the signs of the axes and target as well as the input address.
-
-The single-event algorithm maps the current affine fiber to each
+\paragraph{Propagating one constraint at a time.}
+An inexpensive first test maps the current affine fiber to each
 pair $(b_j,c_j)$ and intersects its image with
 $\{(0,0),(0,1),(1,1)\}$. It pulls back the affine hulls of these
-intersections, restricts the fiber to their common preimage and repeats.  It preserves all admissible
-histories and terminates after at most $m$ dimension drops.  If its
-final direction space is $K_*$, write $q_*=\dim C(K_*)$.
-The grouped construction below can improve on this quantity because
-it intersects constraints sharing an observation space before taking
-their affine hull.
+intersections, restricts the fiber to their common preimage and repeats.  An empty intersection gives exact zero. Otherwise the procedure
+retains all admissible histories and terminates after at most $m$
+dimension drops. If the final direction space is $K_*$, then
+$q_*=\dim C(K_*)$ bits specify the entire split pattern.
+Proposition~\ref{wq:prop:refine} uses this to evaluate $E$ in
+$2^{q_*}$ times polynomial work. The next example shows what
+single-event refinement can miss.
+
+\paragraph{Three rotations on one qubit.}
+Use the chronological axes $(X,Y,X)$ in $R_j=\exp(-i\pi P_j/8)$,
+input $|0\rangle$, $D=I$, and target $Y$. Each axis is a Clifford
+conjugate of $Z$. The endpoint requires odd parity, so write
+\[
+ b=(1+u+v,u,v),\qquad c=(1+u,v,1).
+\]
+The first constraint is $(1+u+v)u=0$, which excludes $11$.
+The second is $u(1+v)=0$, which excludes $10$. The third is
+automatic. Neither individual test reduces the affine hull.
+Their intersection gives the line $u=0$ in Figure~\ref{wq:fig:plane}.
+
+The two surviving histories $(1,0,0)$ and $(0,0,1)$ both have
+$Q=2\bmod 4$, with weights $1/2$ and $1/(2\sqrt2)$ respectively.
+Hence $E=-(1+1/\sqrt2)/2$. In the notation of the next section the
+dimension, common attenuation count and deficit $(d,h_0,e)$ change
+from $(2,1,2)$ to $(1,2,0)$ because $1+u$ becomes constant one.
+This change is visible before any quadratic sum is evaluated.

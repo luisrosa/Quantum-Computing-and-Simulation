@@ -17,9 +17,9 @@ We credit an earlier result whenever it gives the same step under the same assum
 At a cut between complete blocks, split the constraints into $D_P,D_F$ and write $C$ for the cross term of the Boolean phase. The two parts of the width are
 
 $$
-\sigma=\operatorname{rank}D_P+\operatorname{rank}D_F-\operatorname{rank}D,
+\sigma=\mathrm{rank}(D_P)+\mathrm{rank}(D_F)-\mathrm{rank}(D),
 \qquad
-\rho=\operatorname{rank}(N_P^\top C N_F).
+\rho=\mathrm{rank}(N_P^\top C N_F).
 $$
 
 The columns of $N_P,N_F$ span the respective kernels. The first number counts shared syndrome bits. The second counts the independent characters still visible when future variables satisfy a fixed syndrome.
@@ -80,9 +80,9 @@ There is also an internal implication. After grouping, a weight factor takes val
 
 ### Fourier and code claims
 
-[Forney and Vontobel, normal factor graph duality theorem, 2011](https://arxiv.org/pdf/1102.0316#page=6) give the general transform identity. M2B Corollary 4.1 accounts for the Gauss factor and the absolute masses of the transformed local tables. Theorem 4.3 gives a decrease of at least $\tfrac{t}{2}\log_2(4/3)$ in that logarithmic bound under its specified $t$ changes. Proposition 5.4 fixes the scalar, summation space and local magnitudes. Canceling adjacent inverse gates changes the representation and escapes that lower bound.
+[Forney and Vontobel, normal factor graph duality theorem, 2011](https://arxiv.org/pdf/1102.0316#page=6) give the general transform identity. M2B Corollary 4.1 accounts for the Gauss factor and the absolute masses of the transformed local tables. Theorem 4.3 gives a decrease of at least $\frac{t}{2}\log_2(4/3)$ in that logarithmic bound under its specified $t$ changes. Proposition 5.4 fixes the scalar, summation space and local magnitudes. Canceling adjacent inverse gates changes the representation and escapes that lower bound.
 
-[Knill and Laflamme, 1999](https://arxiv.org/abs/quant-ph/9909094) connect signed enumerators and quantum computation. [Shepherd, §§2.2 and 3.4, Theorems 1–2, 2010](https://arxiv.org/pdf/1005.1744#page=9) already relates commuting circuits, code weights and parity correlations. [Vyalyi, Theorem 1, 2003](https://arxiv.org/pdf/cs/0304044#page=2) supplies the counting complexity. M2B Theorem 5.1 gives a particular realization of $2^{-\operatorname{rank}M}W_{\operatorname{im} M}(1/\sqrt 2)$ with zero deficit. Even without the circuit, selecting $r$ independent rows of $M$ bounds the average by $((1+1/\sqrt2)/2)^r$. Small rank permits direct enumeration. The example's value is the comparison of several costs on the same gate list. Its counting reduction requires exact oracle answers.
+[Knill and Laflamme, 1999](https://arxiv.org/abs/quant-ph/9909094) connect signed enumerators and quantum computation. [Shepherd, §§2.2 and 3.4, Theorems 1–2, 2010](https://arxiv.org/pdf/1005.1744#page=9) already relates commuting circuits, code weights and parity correlations. [Vyalyi, Theorem 1, 2003](https://arxiv.org/pdf/cs/0304044#page=2) supplies the counting complexity. M2B Theorem 5.1 gives a particular realization of $2^{-\mathrm{rank}(M)}W_{\mathrm{im}(M)}(1/\sqrt 2)$ with zero deficit. Even without the circuit, selecting $r$ independent rows of $M$ bounds the average by $((1+1/\sqrt2)/2)^r$. Small rank permits direct enumeration. The example's value is the comparison of several costs on the same gate list. Its counting reduction requires exact oracle answers.
 
 ## M3 · Cost and accuracy of reconstruction
 
@@ -109,6 +109,8 @@ For a complete grid with derivatives, let $d=2D+1$ and $\kappa_r=(r+1)^{-r-1/2}$
 In fact, whenever $b\ge1$ this sufficient condition implies $M\ge2bd$. The available values alone therefore meet the stable value-only test. We assign the reduction to $\lceil d/(r+1)\rceil$ sample locations to the complete grid only. Also, under the circuit's integer slopes a shift by $\pi$ only changes the global sign. This gives half the nominal frequency range after rescaling the angle. The rescaled grid can change which attempts succeed.
 
 **Attribution.** Theorem 2.2 contributes the combined certificate for supplied circuit syntax, all attempts, finite precision and the actual surviving data. The Hermite estimate is a finite-grid specialization of established sampling and matrix arguments. For a comparison, keep the same simplified circuit, angle family, target error and node cap. Measure successful nodes, work spent on erasures, sizes of actual reconstruction weights and total bit work. Compare direct evaluation at zero, value-only interpolation and normalized derivatives. The accuracy required for a poor subset can overwhelm its apparent savings in sample count.
+
+The implementation also offers a single optional solve when a surviving set misses the sufficient coverage bound. A proposed set of weights must pass the same interval residual and data-error test. This a posteriori test does not extend the uniform frame theorem. The erasure controls in the benchmark deliberately suppress otherwise available data.
 
 ## Search record and limits
 

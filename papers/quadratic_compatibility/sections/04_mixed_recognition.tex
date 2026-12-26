@@ -1,5 +1,5 @@
-\section{Mixed exact evaluation and complete low-rank recognition}\label{m4:sec:mixed}
-We can always expand every constraint in characters
+\section{Linear restrictions and Fourier expansion}\label{m4:sec:mixed}
+Fourier inversion on $\F^m$ gives
 \[
  Z(\mathcal C)=\kappa\,2^{-m}
        \sum_{\lambda\in\F^m}\sum_x
@@ -7,7 +7,7 @@ We can always expand every constraint in characters
 \]
 With $a$ independent tests this gives $2^a$ quadratic Gauss sums. A supplied linear slice can reduce that number before enumeration.
 
-\begin{theorem}[Mixed linear slicing and test dualization]\label{thm:constraint-mixed}
+\begin{theorem}[Linear restrictions and Fourier expansion]\label{thm:constraint-mixed}
 Let $P:\F^n\to\F^h$ have full row rank, put $W=\ker P$, and define
 \[
  \rho(P)=\dim\operatorname{span}\{B_{q_i}|_{W\times W}:1\le i\le m\}.
@@ -19,9 +19,9 @@ There is an exact evaluation algorithm with at most $2^{h+\rho(P)}$ quadratic Ga
 Row-reduce the linear map
 $\lambda\mapsto\sum_i\lambda_iB_{q_i}|_{W\times W}$.
 An invertible change of test generators replaces the original zero system by an equivalent one with $m-\rho(P)$ tests whose restricted polarizations vanish, and at most $\rho(P)$ others.
-On any affine fiber $Px=a$, the first tests are affine functions of its free coordinates. Solve them simultaneously, discarding inconsistent fibers and parametrizing the others injectively. The remaining tests and the restricted phase remain quadratic. Dualize only those remaining tests and apply quadratic Gauss elimination. There are $2^h$ primal fibers and at most $2^{\rho(P)}$ characters on each; further affine saturation can only lower this count. All substitutions are affine and all exact numerator and denominator lengths are polynomially bounded.
+On any affine fiber $Px=a$, the first tests are affine functions of its free coordinates. Solve them simultaneously, discarding inconsistent fibers and parametrizing the others injectively. The remaining tests and the restricted phase remain quadratic. Expand the remaining indicators in characters and apply Lemma~\ref{m4:lem:gauss}. There are $2^h$ fibers and at most $2^{\rho(P)}$ characters on each. Further affine saturation can only lower this count. All substitutions are affine and all exact numerator and denominator lengths are polynomially bounded.
 \end{proof}
-At $h=0$ this is direct dualization. At $\rho(P)=0$ all tests
+At $h=0$ this is direct Fourier expansion. At $\rho(P)=0$ all tests
 are affine on each fiber. To measure the gain from fixing one more bit,
 append to $P$ any extension of a nonzero linear form
 $a\in W^*$ and let $\mathcal B_W=\operatorname{span}\{B_{q_i}|_W\}$.
@@ -46,24 +46,28 @@ Every alternating form of rank two is $a\wedge b$ with row space
 $\langle a,b\rangle$. The proof uses these row spaces to find the
 slicing coordinates over $\F$.
 
-\begin{theorem}[Rank-two polarization spaces admit at most four calls]\label{thm:constraint-rank-two}
+\begin{theorem}[Four Gauss sums suffice at upper rank two]\label{thm:constraint-rank-two}
 Let $\mathcal B=\operatorname{span}\{B_{q_i}\}$.
 The property
 \[
  \rank B\le2\quad\text{for every }B\in\mathcal B
 \]
-is recognizable in polynomial time. If it holds, every quadratic phase $Q$ and exact scalar $\kappa$ in the constraint chart admit exact evaluation with at most four quadratic Gauss calls.
+is recognizable in polynomial time. If it holds, every quadratic phase $Q$ and exact scalar $\kappa$ in the input admit exact evaluation with at most four quadratic Gauss calls.
 
-More precisely, a polynomial finder returns one of the following:
+On success the algorithm identifies one of the following cases and
+constructs the indicated coordinates.
 \begin{enumerate}[label=(\alph*)]
-\item $\mathcal B=0$: every test is affine, so one call suffices;
-\item a nonzero linear form $a$ with $\mathcal B\subseteq a\wedge(\F^n)^*$: fixing $a$ gives at most two calls;
-\item a three-dimensional dual subspace $T$ with $\mathcal B\subseteq\bigwedge^2T$: fixing any two independent coordinates of $T$ gives at most four calls.
+\item If $\mathcal B=0$, every test is affine and one call suffices.
+\item If $\mathcal B\subseteq a\wedge(\F^n)^*$ for a nonzero $a$,
+fixing $a$ gives at most two calls.
+\item If $\mathcal B\subseteq\bigwedge^2 T$ for a three-dimensional
+dual subspace $T$, fixing any two independent coordinates of $T$
+gives at most four calls.
 \end{enumerate}
 If the property fails, the same test supplies a concrete polarization in the span of rank at least four.
 \end{theorem}
 \begin{proof}
-Compute a basis $B_1,\ldots,B_s$ of $\mathcal B$. If $s=0$, return case (a). Otherwise check the rank of every basis element and every pairwise sum. Any rank at least four is the promised failure witness. Suppose all tests pass. Each nonzero basis element has rank two. Two distinct rank-two forms have a rank-at-most-two sum exactly when their two-dimensional row spaces meet in a line: disjoint row spaces give a nondegenerate rank-four sum, while an intersecting pair can be written $a\wedge b,a\wedge c$ and sums to $a\wedge(b+c)$.
+Compute a basis $B_1,\ldots,B_s$ of $\mathcal B$. If $s=0$, return case (a). Otherwise check the rank of every basis element and every pairwise sum. Any rank at least four is the promised failure witness. Suppose all tests pass. Each nonzero basis element has rank two. Two distinct rank-two forms have a rank-at-most-two sum exactly when their two-dimensional row spaces meet in a line. Disjoint row spaces give a sum of rank four, while an intersecting pair can be written $a\wedge b,a\wedge c$ and sums to $a\wedge(b+c)$.
 
 If all row spaces coincide, choose any nonzero direction in that space for case (b). Otherwise choose two distinct ones
 $U_1=\langle a,b\rangle$ and $U_2=\langle a,c\rangle$, with $T=U_1+U_2$ of dimension three.
@@ -71,18 +75,20 @@ If all other row spaces contain $a$, case (b) holds. Otherwise choose $U_3$ not 
 
 In case (b), every linear combination is $a\wedge v$ and has rank at most two. In case (c), every combination is an alternating form on a three-dimensional space and again has rank at most two. Thus the polynomially many basis and pair tests certify the property for the entire span, without enumerating its elements.
 
-Fixing $a$ in case (b) kills the restriction of every polarization. In case (c), after fixing two independent coordinates of $T$, the surviving image of $T$ has dimension at most one, so all alternating restrictions vanish. Apply Theorem~\ref{thm:constraint-mixed} with $\rho(P)=0$. The row spaces, their intersections, and the slicing coordinates are constructed by binary elimination.
+In case (b) all polarizations vanish on $\ker a$. In case (c), after fixing two independent coordinates of $T$, the surviving image of $T$ has dimension at most one, so all alternating restrictions vanish. Apply Theorem~\ref{thm:constraint-mixed} with $\rho(P)=0$. The row spaces, their intersections, and the slicing coordinates are constructed by binary elimination.
 \end{proof}
 In Figure~\ref{m4:fig:graphs}, $ab,ac$ share the factor $a$.
 Adding $bc$ gives a space with three-dimensional support and no
 common row direction.
-No one-dimensional linear slice makes all three of the latter tests affine; any two-dimensional kernel in that three-dimensional support has a nonzero restriction of some alternating form.
+No single linear equation makes all three of the latter tests affine. Any two-dimensional kernel in that three-dimensional support has a nonzero restriction of some alternating form.
 
-The same result evaluates a large affine cell in the dual label space collectively. For $\lambda=\lambda_0+T\theta$, summing $\theta$ first gives
+We can also sum over many dual labels at once. Parametrize an affine
+cell of labels injectively by $\lambda=\lambda_0+T\theta$ with
+$\theta\in\F^e$. Summing $\theta$ first gives
 \[
  \sum_{\theta,x}(-1)^{Q(x)+\lambda_0^\top\mathbf q(x)
                       +\theta^\top T^\top\mathbf q(x)}
- =2^{\dim\theta}\sum_x(-1)^{Q(x)+\lambda_0^\top\mathbf q(x)}
+ =2^e\sum_x(-1)^{Q(x)+\lambda_0^\top\mathbf q(x)}
                     \1_{T^\top\mathbf q(x)=0}.
 \]
-If the polarization span of these combined tests satisfies the theorem, the entire cell takes at most four calls, even when it contains exponentially many dual labels. The original dual coefficient $2^{-m}$ and the displayed factor $2^{\dim\theta}$ remain part of its normalization.
+If the polarization span of these combined tests satisfies the theorem, the entire cell takes at most four calls, even when it contains exponentially many dual labels. The original dual coefficient $2^{-m}$ and the displayed factor $2^e$ remain part of its normalization.

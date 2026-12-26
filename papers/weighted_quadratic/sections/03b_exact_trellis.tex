@@ -1,9 +1,11 @@
 \section{Exact contraction in a given block order}\label{trellis:sec:input}
 We now specialize to rational tables and a Boolean quadratic sign.
-Our state after processing a prefix records the function it induces
-on the remaining bits, up to an overall coefficient. We can compare
-these functions on the permitted affine fiber even when table entries
-vanish or change sign. Related constructions include code
+The preceding evaluator took a whole sum as input. Here we fix a
+block order and perform exact elimination one block at a time.
+Each state records the signed indicator that a prefix induces on
+the remaining bits, up to an overall coefficient. The future
+tables stay outside that indicator, so the comparison remains
+valid when their entries vanish or change sign. Related constructions include code
 trellises~\cite{Kashyap2007}, stabilizer cut ranks~\cite{Fattal2004},
 and the linear-layout algorithm of de Colnet et al.~\cite[Theorem 3]{decolnet}.
 
@@ -20,33 +22,17 @@ with an explicit ordered partition into coefficient blocks. Consider
 where $q$ is Boolean quadratic, $D$ is binary linear, the scalar $\kappa$
 is rational, and each $w_j$ is a complete explicit rational table.
 All sums use counting measure. Every normalization is in $\kappa$ or the
-tables. Cuts below occur between complete blocks; a factor crossing a cut
-cannot be ignored.
+tables. We cut only between complete blocks. Splitting a table
+would require tracking the dependence between its parts.
 
-\paragraph{A table used in the examples.}
-The results here start from the explicit sum~\eqref{trellis:eq:target}.
-The last two examples in Appendix~\ref{trellis:sec:structure}
-use only the following identities. On a bit $x$,
-$Z|x\rangle=(-1)^x|x\rangle$ and
-$H|x\rangle=2^{-1/2}\sum_y(-1)^{xy}|y\rangle$, so $HZH=X$
-flips the bit. The three-bit diagonal gate $CCZ$ has sign
-$(-1)^{abc}$. Its Walsh expansion follows by subtracting twice
-the indicator of $111$ from the constant one. With
-$z=(a,b,c)$ and $|\xi|$ denoting Hamming weight, we get
-\[
- (-1)^{abc}=\sum_{\xi\in\F^3}w(\xi)(-1)^{\xi^\top z},
- \qquad w(\xi)=\1_{\xi=0}-\tfrac14(-1)^{|\xi|}.
-\]
-Thus the table used in both examples and in the layout reduction is
+For the examples in Appendix~\ref{trellis:sec:structure} we use
+the Walsh coefficients of a three-bit $\mathrm{CCZ}$ gate,
 \begin{equation}\label{wq:eq:fixed-table}
 w(0)=\frac34,\qquad w(\xi)=\frac{(-1)^{|\xi|+1}}4\quad(\xi\ne0).
 \end{equation}
-Expanding each gate on both sides of the selected observable gives
-one block on the ket and one on the bra. We order these pairs
-chronologically.
-Permuting complete blocks together with $D,q$ and the tables changes
-the order of summation. The gate order is already encoded in the
-coefficients.
+We derive this table in the appendix. Permuting blocks together
+with their columns in $D$ and the variables in $q$ changes only the
+order of summation.
 
 First solve $Dx=c$. Inconsistency certifies zero. Otherwise choose a
 solution $x_0$ and put $x=x_0+y$. Replace
@@ -56,11 +42,11 @@ solution $x_0$ and put $x=x_0+y$. Replace
  \kappa\ \longmapsto\ \kappa(-1)^{q(x_0)}.
 \]
 The new constraint is homogeneous and the new phase has zero constant
-term. This is a bijective translation: there is no factor
-$2^{-\rank D}$, and the independent table structure is preserved.
+term. Translation is bijective and preserves the product structure.
+No factor $2^{-\rank D}$ enters.
 The rest of the construction uses this homogeneous presentation.
 
-\subsection{Compatible syndromes and future row classes}
+\subsection{Syndromes and proportional rows}
 \label{trellis:sec:rank}
 
 At a complete-block cut write $x=(p,f)\in P\oplus F$ and
@@ -87,7 +73,7 @@ Appendix~\ref{trellis:sec:structure} relates these counts to the rank
 of the complete tensor. For one scalar we need only the rows that
 survive cancellation.
 
-A processed assignment is viable precisely when
+A prefix $p$ extends to a solution precisely when
 $D_Pp\in\operatorname{im}D_F$. Choose a linear section
 $R_F:\operatorname{im}D_F\to F$ and a covector lift $E_F$ satisfying
 \begin{equation}\label{trellis:eq:duality}
@@ -112,13 +98,13 @@ Thus the normalized future row is
  \phi_{d,\beta}(f)=
  \1_{D_Ff=d}(-1)^{q_F(f)+(E_F\beta)^\top f},
 \end{equation}
-and its coherent prefix coefficient contains
+and its coefficient includes the signed prefix weight
 \begin{equation}\label{trellis:eq:prefix-weight}
  (-1)^{q_P(p)+\ell_p^\top R_Fd}\prod_{j\in P}w_j(p_j).
 \end{equation}
 
-\begin{lemma}[Complete future row quotient]\label{trellis:lem:rows}
-For viable processed assignments, equality of $(d,\beta)$ is equivalent
+\begin{lemma}[Classification of proportional rows]\label{trellis:lem:rows}
+For prefixes that extend to solutions, equality of $(d,\beta)$ is equivalent
 to proportionality of their complete unweighted future rows.
 Equation~\eqref{trellis:eq:prefix-weight} retains the exact relative
 scalar. Distinct surviving labels in~\eqref{trellis:eq:row} are linearly
@@ -138,11 +124,16 @@ consists of $\ker D_P$, whose character image has rank $\rho$.
 The complete image consequently has dimension $\sigma+\rho=w$.
 \end{proof}
 
-Nonzero future tables preserve this quotient's completeness by invertible
-multiplication. With zeros it remains safe, but additional identifications
-may exist.
+The labels index a basis for signed rows. The coefficients carry
+their relative signs and can cancel. Thus $2^w$ measures linear
+dimension. A stochastic implementation would also have to realize
+its predictions with nonnegative probabilities and valid updates.
 
-Let $w_{\rm raw}$ be the rank of the unquotiented summary
+If all remaining table entries are nonzero, multiplying the columns by
+these entries preserves the classification. Zero entries can create
+additional proportional rows.
+
+Let $w_{\rm raw}$ be the rank of the linear map
 $(D_Pp,C^\top p)$ on viable prefixes. The same image/kernel argument gives
 \[
  w_{\rm raw}=\sigma+\rank(C^\top|_{\ker D_P}),
@@ -156,22 +147,18 @@ $\operatorname{row}D_F$. Therefore
 \end{equation}
 These are exactly the future characters that become scalar constants
 on a surviving syndrome fiber. They may be forgotten after their scalar
-is transferred to the coherent coefficient.
+is absorbed into the coefficient.
 
-This does not justify forgetting a physical control just because its
-wire has had its final named use. For instance
-\[
- \sum_c(-1)^{cxy}=2\1_{xy=0}
-\]
-has nonaffine three-point support on $(x,y)$. A discarded
-controlled-Clifford selector can leave a non-Gaussian constraint.
-Here the full remaining influence is represented by the coefficient
-tables, affine compatibility, quadratic phase, and row class.
+Simply dropping a bit after its last gate can lose this information.
+For example, outside the quadratic model, summing a control bit of a
+cubic sign gives
+$\sum_c(-1)^{cxy}=2\1_{xy=0}$. The remaining three-point support
+is no longer affine.
 
-\subsection{Explicit transfer, minimality, and exact work}
+\subsection{Trellis recursion and bit complexity}
 \label{trellis:sec:transfer}
 
-Let the next complete block be $B$ and write $F=B\oplus F'$:
+Split off the next block $B$ by writing $F=B\oplus F'$ with
 \[
  D_F=(D_B\ D_{F'}),\qquad
  q_F(v,f')=q_B(v)+q_{F'}(f')+v^\top C_{BF'}f'.
@@ -193,7 +180,7 @@ Otherwise put $\beta'=N_{F'}^\top\ell'$ and update
 The last term comes from evaluating the discarded part of the
 covector at the chosen section. Dropping it can reverse a sign.
 
-\begin{theorem}[Constructive exact-frontier trellis]
+\begin{theorem}[Exact summation by a trellis]
 \label{trellis:thm:algorithm}
 Initialize the empty-prefix state $(0,0)$ with coefficient one.
 Apply~\eqref{trellis:eq:update} block by block, adding coefficients of
@@ -227,7 +214,7 @@ Lemma~\ref{trellis:lem:rows} bounds the number.
 We add signed coefficients before taking absolute values. This
 order matters for the error bound in Section~\ref{wq:sec:hybrid-frontier}.
 
-\begin{corollary}[Identified width and exact bit work]
+\begin{corollary}[Bit complexity in terms of trellis width]
 \label{trellis:cor:cost}
 Let $N$ be the complete explicit input length, including all table entries
 and coefficient bit lengths. All widths, sections, and character lifts
@@ -235,9 +222,9 @@ are constructible in polynomial work. Exact evaluation costs
 \begin{equation}\label{trellis:eq:cost}
  \poly(N)+\poly(N)\sum_{t=0}^{s-1}2^{w_t+k_{t+1}}.
 \end{equation}
-For the literal circuit constructor, $k_j=3$ and the work is at most
-$(s+1)\,2^{\max_t w_t}\poly(N)$. Hence a computed logarithmic width is a
-constructive polynomial exact regime.
+For the three-bit tables in~\eqref{wq:eq:fixed-table}, the work is at most
+$(s+1)\,2^{\max_t w_t}\poly(N)$. Thus logarithmic width gives a polynomial-time
+exact algorithm for this family.
 \end{corollary}
 \begin{proof}
 Compute kernels and ranks at each cut, followed by ordinary binary column
@@ -249,16 +236,23 @@ For rational arithmetic, use for each table a common denominator dividing
 the product of all of its explicit entry denominators. Their product
 over processed blocks is a common denominator for partial coefficients.
 Summing at most $2^n$ assignments adds $O(n)$ numerator bits, and all
-products have bit length polynomial in $N$. Gauge factors are signs.
+products have bit length polynomial in $N$. Changing the representative of a fiber costs only a sign.
 For the fixed tables in~\eqref{wq:eq:fixed-table}, denominator $4^s$ suffices and numerator lengths
 are $O(s)$, apart from the original scalar.
 \end{proof}
 
-The prototype computes every cut profile before expansion. It compares
+The exact evaluator computes every cut profile before expansion.
+It compares
 $\max_t2^{w_t}$ with a state cap and the bound in
 \eqref{trellis:eq:cost}, without its polynomial factor, with a transition
 cap. Exceeding either returns \emph{unresolved} with no numerical value
-before any frontier expansion. Cancellations might have made the
+before processing the first block. Cancellations might have made the
 actual dictionary smaller. Another order or a rewrite can also
 change the bound.
+
+For a prescribed prefix we need only the transitions through its
+last block. At that cut the dictionary in \eqref{trellis:eq:invariant}
+provides both the coefficients of the remaining sums and their
+signed cancellations. The next step bounds the error of replacing
+those sums by approximations.
 

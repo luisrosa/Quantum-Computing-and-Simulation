@@ -2,13 +2,14 @@
 from fractions import Fraction as F
 import json
 
+from certificate_rationals import encode_rational
 from algebra import C8, Phase
 from algorithms import Block, ProductSum, Factor, WeightedSum, exact_product, recursive_packing
 
 
 def record(result):
-    return {"value_Qzeta8": [str(a) for a in result.value.a], "exact": result.exact,
-            "error_bound": str(result.error_bound), "certificate": result.certificate, "stats": result.stats}
+    return {"value_Qzeta8": [encode_rational(a) for a in result.value.a], "exact": result.exact,
+            "error_bound": encode_rational(result.error_bound), "certificate": result.certificate, "stats": result.stats}
 
 
 def main():

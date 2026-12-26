@@ -1,0 +1,155 @@
+\section{When rank one suffices}
+\label{M1:app:chronology}
+
+We prove the factorization and confluence statement from
+Section~\ref{sec:examples}.
+
+For $L\le K$ ask for a single direction $e$ whose mixed differences
+are constant on the history space for every $\ell\in L$, with at least
+one of these constants equal to one. The condition we use is
+\begin{equation}\label{M1:eq:mixed}
+ \forall\,0\ne L\le K\quad
+ \exists\,e\in V,\ 0\ne\alpha\in L^*\quad
+ \Delta_e\Delta_\ell f(x)=\alpha(\ell)
+ \qquad(x\in V,\ \ell\in L).
+\end{equation}
+The constants are linear in $\ell$ by the identity
+$\Delta_{v+w}g(x)=\Delta_v g(x+w)+\Delta_wg(x)$.
+Taking $L$ to be a line proves balance, since translation by $e$
+pairs opposite contributions to the corresponding correlation.
+The condition is invariant under affine relabeling of the history
+with phase and endpoint transported together.
+
+\begin{theorem}[Factoring affine moves on chronological histories]
+\label{M1:thm:chronology}
+The literal histories of Lemma~\ref{M1:lem:extraction} satisfy
+\eqref{M1:eq:mixed}. On every cubic presentation satisfying this
+condition, each productive endpoint-preserving affine cancellation
+of rank $r$ factors into $r$ successive rank-one cancellations with
+the same quotient up to affine isomorphism preserving phase and endpoint.
+The condition persists on all these quotients. Every maximal sequence
+of productive endpoint-preserving affine cancellations from a given
+input ends in the same affine isomorphism class. We can test the
+condition and, when it holds, compute a terminal representative
+in polynomial bit work.
+\end{theorem}
+
+The quotient identification respects the surviving histories.
+A terminal representative need not have few hidden bits.
+Uniqueness concerns reductions from one input.
+It gives no test of equivalence between arbitrary presentations.
+
+\begin{proof}
+\emph{Chronological histories.}
+Initially the kernel is zero. A diagonal gate adds a function of the
+endpoint, so every hidden derivative stays unchanged. At a Hadamard
+the new hidden displacements have the form $(\ell,0)$. By the calculation
+in Lemma~\ref{M1:lem:extraction},
+\[
+ \Delta_{(\ell,0)}f'(x,z)=\Delta_\ell f(x)+zA_i\ell .
+\]
+If $A_i$ is nonzero on the projected subspace, the fresh bit gives
+the required direction. Otherwise the whole projected subspace lies in
+the old kernel and its old witness lifts with last coordinate zero.
+Thus a single fresh bit at the last relevant gate works simultaneously
+on the subspace.
+
+\emph{Testing the condition.}
+Start at $U=K$. For each nonzero current $U$, compute
+\[
+ D_U=\{e\in V:\mathcal T(e,U,V)=0\}
+\]
+by linear algebra. For $e\in D_U$ and $\ell\in U$ the mixed difference
+is constant in $x$, since every further difference is zero. Its value
+is bilinear on $D_U\times U$ by the difference identity above. If the
+matrix vanishes, this $U$ witnesses failure. Otherwise choose a nonzero
+row $\alpha$ and replace $U$ by its kernel in $U$. If this process reaches
+zero, each nonzero $L\le K$ has a first step at which it ceases to lie
+in the current space. That step's row restricts to the requested
+nonzero functional on $L$. At most $\dim K$ successful steps suffice.
+This test uses cubic degree only in the calculation of $D_U$.
+
+\emph{Lowering one rank.}
+Write $h(x)=Mx+\beta$ for the displacement of a productive
+endpoint-preserving affine cancellation and $L=\im M$. Existence of a fixed point gives $h(V)=L$. We have
+$L\le K\cap\ker M$. Choose $e,\alpha$ as in \eqref{M1:eq:mixed} and
+put $u=Me$. If $u=0$, then $h(x+e)=h(x)$, so the difference along
+$e$ of $f(x+h(x))+f(x)=\mathbf1_{\{h(x)\ne0\}}$ is zero. It also
+equals $\alpha(h(x))$, contradicting $h(V)=L$. For any fixed point
+$x_0$, Theorem~\ref{thm:balanced} gives $\Delta_u f(x_0)=0$, whereas
+$h(x_0+e)=u\ne0$ gives $\Delta_u f(x_0+e)=1$. Hence $\alpha(u)=1$.
+
+Project along $u$ by setting
+\[
+ h'(x)=h(x)+\alpha(h(x))u,\qquad
+ y=x+\alpha(h(x))e .
+\]
+The image of $h'$ is $\ker\alpha$ inside $L$. Its rank is $r-1$.
+It is constant on $L$-cosets, hence gives an endpoint-preserving
+involution. Since $h(y)=h'(x)$ and $\alpha(h'(x))=0$,
+\[
+ \Delta_{h'(x)} f(x)=\Delta_{h'(x)} f(y)=\mathbf1_{\{h'(x)\ne0\}}.
+\]
+The first equality holds with the direction $h'(x)$ held fixed.
+This proves reversal for the projected displacement.
+
+\emph{Executing the factors.}
+Repeat on the original space to obtain $h_r=h,\ldots,h_0=0$.
+Write $L_j=h_j(V)$ and $S_j=h_j^{-1}(0)$. The images grow with $j$
+and the fixed sets shrink. Each displacement is constant on the
+original $L$-cosets. On $S_{j-1}$ the image of $h_j$ is exactly
+the line projected away in forming $h_{j-1}$. Its intersection with
+$L_{j-1}$ is zero. Thus $h_j$ induces a rank-one displacement on
+$S_{j-1}/L_{j-1}$, with fixed set $S_j/L_{j-1}$. The phase and
+endpoint descend by Theorem~\ref{thm:balanced}, and the reversal
+identity persists there. The new equivalence classes in $S_j$ are
+precisely the $L_j$-cosets. Running these steps in order from $1$
+to $r$ gives $S_r/L_r$ as claimed.
+
+\emph{Inheritance.}
+Use the adapted coordinates of Proposition~\ref{prop:rankone}. Write
+$f(a,b,z)=ab+g(b,z)$, with the endpoint independent of $a$. The
+quotient has phase $g(0,z)$. If $U$ is a nonzero subspace of its
+hidden directions, all $(d,0,\ell)$ with $\ell\in U$ and $d\in\F$
+are hidden upstairs. Apply \eqref{M1:eq:mixed} first to
+$(0,0,U)$, obtaining $e$ and a nonzero functional $c$ on $U$.
+If $e_b=0$, restriction to $b=0$ gives the desired witness $e_z$.
+
+If $e_b=1$, lift $U$ instead to the graph
+$L'=\{(c(\ell),0,\ell):\ell\in U\}$. The new mixed differences
+along $e$ all vanish, since the extra $a$ displacement adds
+$c(\ell)e_b$. Take a witness $e'$ for $L'$ and replace it by
+$e'+e'_b e$. This preserves its mixed differences on $L'$ and
+sets its $b$ coordinate to zero. On $b=0$ the $ab$ term now
+contributes nothing. The projected direction gives the nonzero
+functional on $U$ pulled back from $L'$. This proves inheritance
+under rank one and, by factorization, under every allowed quotient.
+
+\emph{Independence of choices.}
+For two distinct rank-one directions $v,w$ let $\lambda_i=\Delta_i f$
+and $S_i=\{\lambda_i=0\}$ for $i=v,w$. Their linear parts are independent.
+Otherwise those two nonzero binary forms coincide and
+$\Delta_{v+w}f$ is constant, contradicting balance.
+The mixed difference $\Delta_v\Delta_wf$ is a constant bit.
+If zero, either direction descends after deleting the other and the
+remaining derivative is nonconstant by independence. Both orders give
+$(S_v\cap S_w)/\langle v,w\rangle$.
+If one, every $v$-coset in $S_v$ has a unique representative in
+$S_v\cap S_w$, since translating by $v$ toggles $\lambda_w$.
+The same holds on the other side. Both quotients identify affinely
+with that intersection, carrying its phase and endpoint.
+
+Thus rank-one reduction is locally confluent on affine isomorphism
+classes, since conjugation transports subsequent moves. Each step
+removes two coordinates, so the system terminates. By Newman's lemma~\cite{newman} the normal form is unique. By factorization every maximal sequence ends there.
+Proposition~\ref{prop:rankone} finds a direction or certifies there is
+none, and Theorem~\ref{thm:sequence} bounds the work of iteration.
+\end{proof}
+
+\paragraph{Where the hypothesis matters.}
+In the six-bit example of Theorem~\ref{thm:rankthree}, the test fails
+already at $U=K$. The only direction $e$ with
+$\mathcal T(e,K,V)=0$ is zero, as is seen by inserting a hidden
+coordinate and then an arbitrary coordinate into the displayed
+polarization. The contracted example has balance without
+\eqref{M1:eq:mixed}.
